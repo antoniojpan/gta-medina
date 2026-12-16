@@ -1,0 +1,86 @@
+"""Recorta las partes de edificio INSPIRE de Medina y las sitúa en el plano del juego."""
+import json
+import math
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from zipfile import ZipFile
+from collections import defaultdict
+from shapely import Polygon, box, union_all, make_valid, get_parts
+
+# ETRS89 / UTM 30N (EPSG:25830), elipsoide GRS80. Serie de Mercator transversa
+# en la zona de Medina. El eje vertical del plano del juego crece hacia el sur.
+A=6378137.
+E2=0.00669438002290
+
+def utm30(lon,lat):
+    phi=math.radians(lat)
+    t=math.tan(phi)**2
+    c=E2/(1-E2)*math.cos(phi)**2
+    n=A/math.sqrt(1-E2*math.sin(phi)**2)
+    a=math.cos(phi)*math.radians(lon+3)
+    m=A*((1-E2/4-3*E2**2/64-5*E2**3/256)*phi
+         -(3*E2/8+3*E2**2/32+45*E2**3/1024)*math.sin(2*phi)
+         +(15*E2**2/256+45*E2**3/1024)*math.sin(4*phi)
+         -35*E2**3/3072*math.sin(6*phi))
+    east=500000+.9996*n*(a+(1-t+c)*a**3/6+(5-18*t+t*t+72*c-58*E2/(1-E2))*a**5/120)
+    north=.9996*(m+n*math.tan(phi)*(a*a/2+(5-t+9*c+4*c*c)*a**4/24+
+                     (61-58*t+t*t+600*c-330*E2/(1-E2))*a**6/720))
+    return east,north
+
+def local_plane(lon,lat):
+    # Invert the local Jacobian to account for UTM convergence and scale.
+    x,y=utm30(lon,lat)
+    p=math.radians(lat)
+    q=1-E2*math.sin(p)**2
+    east=math.degrees(math.sqrt(q)/(A*math.cos(p)))
+    south=math.degrees(q**1.5/(A*(1-E2)))
+    a,b=utm30(lon+east,lat)
+    c,d=utm30(lon,lat-south)
+    a,b,c,d=a-x,b-y,c-x,d-y
+    det=a*d-b*c
+    def convert(u,v):
+        return ((d*(u-x)-c*(v-y))/det,(a*(v-y)-b*(u-x))/det)
+    return convert
+
+def extract(source,origin):
+    to_local=local_plane(*origin)
+    area=box(-107,-273,348,147)
+    groups=defaultdict(list)
+    with ZipFile(source) as z, z.open('A.ES.SDGC.BU.11023.buildingpart.gml') as f:
+        for _,e in ET.iterparse(f):
+            if not e.tag.endswith('}BuildingPart'):
+                continue
+            floors=int(e.findtext('{*}numberOfFloorsAboveGround'))
+            if floors>0:
+                key=e.findtext('.//{*}localId').split('_part')[0]
+                for surface in e.findall('.//{*}Surface'):
+                    if not surface.get('srsName','').endswith('::25830'):
+                        raise ValueError('Se esperaba EPSG:25830')
+                    for patch in surface.findall('.//{*}PolygonPatch'):
+                        rings=[]
+                        for line in patch.findall('.//{*}posList'):
+                            vals=iter(map(float,line.text.split()))
+                            rings.append([to_local(u,v) for u,v in zip(vals,vals)])
+                        poly=Polygon(rings[0],rings[1:])
+                        if area.intersects(poly):
+                            groups[key,floors].append(make_valid(poly).intersection(area))
+            e.clear()
+    if not groups:
+        raise ValueError('Sin cobertura en el centro de Medina')
+    def ring(r):
+        return [[round(x,2),round(z,2)] for x,z in list(r.coords)[:-1]]
+    parts=[]
+    ids={}
+    for (key,n),polys in sorted(groups.items()):
+        for p in get_parts(union_all(polys)):
+            if p.area<.5 or p.geom_type!='Polygon':
+                continue
+            parts.append([ids.setdefault(key,len(ids)),n,ring(p.exterior),[ring(r) for r in p.interiors]])
+    return dict(source='Dirección General del Catastro · INSPIRE BU 11023',origin=origin,parts=parts)
+
+if __name__=='__main__':
+    origin=json.loads(Path('centro.json').read_text())['origin']
+    result=extract(sys.argv[1],origin)
+    Path('edificios.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
+    print(len(result['parts']),'partes de',len(set(p[0] for p in result['parts'])),'edificios')

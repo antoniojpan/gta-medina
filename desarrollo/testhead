@@ -1,0 +1,3 @@
+const noop=()=>{},ui={},ctx=new Proxy({},{get:()=>noop})
+globalThis.document={getElementById:(id)=>ui[id]??={getContext:()=>ctx,classList:{add:noop,remove:noop}},createElement:()=>({getContext:()=>ctx}),querySelectorAll:()=>[]}
+globalThis.innerWidth=1040;globalThis.innerHeight=640;globalThis.devicePixelRatio=1;globalThis.window=globalThis;globalThis.requestAnimationFrame=noop

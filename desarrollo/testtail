@@ -1,0 +1,66 @@
+const assert=require('node:assert/strict')
+// Every roof must cover the outer ring minus its courtyards.
+const buildings=new Set()
+let courtyards=0
+for(let [ring,fac,n,h,k] of houses){
+ assert(Number.isInteger(n)&&n>0)
+ if(k>=0)buildings.add(k)
+ courtyards+=h.length
+ const [p,...holes]=[ring,...h].map(r=>r.map(([x,z])=>new T.Vector2(x,z)))
+ const faces=T.ShapeUtils.triangulateShape(p,holes),v=[p,...holes].flat()
+ const expected=abs(T.ShapeUtils.area(p))-holes.reduce((s,r)=>s+abs(T.ShapeUtils.area(r)),0)
+ const got=faces.reduce((s,f)=>s+abs(T.ShapeUtils.area(f.map(i=>v[i]))),0)
+ assert(expected>0&&abs(expected-got)<.001,`Incorrect roof at building ${k}`)
+}
+assert(buildings.size>350&&courtyards>80,'Check cadastral coverage')
+console.log(buildings.size,'cadastral buildings,',courtyards,'inner rings,',houses.length,'roofs verified')
+for(let k=0;k<grid.length;k++)if(!grid[k])assert(via[k]>=0)
+assert(free(1,-60)&&streetName(1,-60)==='Calle San Juan','Market frontage inaccessible')
+assert(!free(27,-122)&&free(35,-108),'Check blind end of Fermín Salvochea')
+let samples=0
+// Check the full centreline of each segment, except the outermost boundary cell.
+for(let {id,name,p} of roads){
+ for(let j=1;j<p.length;j++){
+  const [a,b]=p[j-1],dx=p[j][0]-a,dz=p[j][1]-b,n=Math.ceil(hypot(dx,dz)*5)
+  for(let i=0;i<=n;i++){
+   let u=a+dx*i/n,v=b+dz*i/n
+   if(min(u-west,east-u,v-north,south-v)<.5)continue
+   assert(free(u,v)&&via[idx(u,v)]>=0,`${id} ${name} blocked at ${u}, ${v}`)
+   samples++
+  }
+ }
+}
+console.log(roads.length,'street segments checked at',samples,'points')
+for(let [n,u,v] of goals)assert(free(u,v)&&via[idx(u,v)]>=0,n)
+for(let [u,v,name] of [[0,0,'La Alameda'],[12.6,62.4,'Pasadizo del Ayuntamiento'],
+ [63,-99,'Calle Atahona'],[130,-81.5,'Calle Cilla'],[271,78,'Camino del castillo']]){
+ assert.equal(streetName(u,v),name)
+}
+assert(!free(21,59)&&!free(196,-155)&&!free(74,-55),'Building interior accessible')
+assert(!free(165,-115)&&!free(219,-100),'Shortcut through the garden or Villa Vieja')
+assert(goals[4][1]>0&&goals[4][2]>0,'Castle should be southeast of La Alameda')
+console.log('Meshes',chunks.length,'objects',chunks.reduce((a,m)=>a+m.count,0),goals.map(([n,x,z])=>[n,free(x,z),via[idx(x,z)]]))
+frameLoop(16);console.log('HUD',ui.task.innerText,ui.distance.innerText)
+for(let fps of [13,20,30,60,120]){
+ spawn();collected.clear();plan();follow();let last=0
+ for(let i=0;i<fps*210&&auto;i++){move(1/fps);if(collected.size!==last){last=collected.size;console.log(fps,last,Math.round(i/fps))}}
+ assert.equal(collected.size,5,`Route stalled at ${fps} fps`)
+}
+assert.equal(collected.size,5)
+follow()
+assert.equal(collected.size,0)
+assert.equal(auto,false)
+const oldZ=z
+onkeydown({code:'ArrowUp',preventDefault:noop})
+for(let i=0;i<20;i++)move(.05)
+onkeyup({code:'ArrowUp'})
+assert(z>oldZ+3)
+mapToggle();assert.equal(open,true);mapToggle()
+cameraToggle();assert.equal(first,true);cameraToggle()
+for(let i=0;i<500;i++)move(.05)
+spawn()
+keys.ArrowUp=true
+for(let i=0;i<300;i++)move(.04)
+assert(z<55&&z>45)
+assert(collected.has(0))
+console.log("Move, pickup, wall, camera, map, reset OK")
