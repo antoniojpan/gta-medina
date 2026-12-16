@@ -79,6 +79,25 @@ function paving(plaza){
  },1)
 }
 const pathTex=paving(false),plazaTex=paving(true)
+const junctionRings=[[[-4.41,-89.7],[-8.65,-108.0],[-21.0,-108.0],[-21.0,-107.04],[-19.54,-96.15],[-17.26,-83.86],[-14.86,-72.0],[-0.29,-72.0],[-0.51,-72.79],[-3.73,-86.07],[3.07,-87.51],[16.0,-90.08],[16.0,-93.85]]]
+const junctionTex=(()=>paintTex(512,c=>{
+ c.fillStyle='#7c807b';c.fillRect(0,0,512,512)
+ let y=0,row=0
+ while(y<512){
+  let h=16,x=-(row%2)*11
+  while(x<512){
+   let w=22+rand()*6,l=46+rand()*12
+   c.fillStyle='hsl('+(190+rand()*40)+' '+(3+rand()*6)+'% '+(l+rand()*5)+'%)'
+   c.fillRect(x+1,y+1,w-2,h-2)
+   x+=w
+  }
+  y+=h;row++
+ }
+ c.fillStyle='#c2beb0';for(let k=0;k<512;k+=256){c.fillRect(0,k,512,8);c.fillRect(k,0,8,512)}
+ c.fillStyle='#8c8a80';for(let k=0;k<512;k+=256){c.fillRect(0,k+8,512,2);c.fillRect(k+8,0,2,512)}
+ for(let i=0;i<12000;i++){c.fillStyle=rand()<.5?'#ffffff14':'#00000016';c.fillRect(rand()*512,rand()*512,2,2)}
+ for(let i=0;i<26;i++){let px=rand()*512,py=rand()*512,r=16+rand()*44;c.fillStyle='#3f423e18';c.beginPath();c.ellipse(px,py,r,r*.65,rand()*3,0,6.3);c.fill()}
+},1))()
 const plasterTex=(()=>{let e=document.createElement('canvas');e.width=e.height=256;let c=e.getContext('2d');let s=9137,r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296);c.fillStyle='#ffffff';c.fillRect(0,0,256,256)
  for(let i=0;i<42;i++){let x=r()*256,y=r()*256,w=20+r()*70,h=12+r()*48;c.fillStyle=r()<.5?'#f1eee8':'#ffffff';c.globalAlpha=.05+r()*.06;c.beginPath();c.ellipse(x,y,w,h,r()*3,0,6.3);c.fill()}
  c.globalAlpha=1
@@ -105,6 +124,7 @@ terrain(970,930,100,-80,8,null,0x98a161,-.35)
 terrain(512,512,120,-63,2,null,0x97a563,-.08)
 terrain(512,512,120,-63,2,pathTex,0xfff0da,0,pavementMask(streets))
 terrain(512,512,120,-63,2,plazaTex,0xfff4e3,.034,pavementMask(plazas.map(t=>t[1])))
+terrain(512,512,120,-63,2,junctionTex,0xffffff,.052,pavementMask(junctionRings))
 for(let i=0;i<56;i++){let a=i*2.4,r=380+rand()*240;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
 let verts=[],colors=[],uvs=[]
 function tri(a,b,c,k){verts.push(...a,...b,...c);let col=new T.Color(k);for(let i=0;i<3;i++)colors.push(col.r,col.g,col.b)
@@ -115,6 +135,11 @@ function flush(){let g=new T.BufferGeometry();g.setAttribute('position',new T.Fl
 function sign(x,y,z,a,title,w,h){
  let tex=paintTex(512,c=>{c.scale(1,w/h);let d=512*h/w;c.fillStyle='#163e54';c.fillRect(0,0,512,d);c.strokeStyle='#f9ddad';c.lineWidth=4;c.strokeRect(7,7,498,d-14);c.fillStyle='#fff4db';c.font='bold '+Math.floor(d*.52)+'px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText(title,256,d*.52,470)},1)
  let m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);m.rotation.y=a;scene.add(m)}
+function streetSign(text,x,y,z,a,w){
+ let e=document.createElement('canvas');e.width=512;e.height=112;let c=e.getContext('2d');c.clearRect(0,0,512,112);c.fillStyle='#2a2724';c.font='bold 82px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,256,59,480)
+ let tex=new T.CanvasTexture(e);tex.colorSpace=T.SRGBColorSpace
+ let m=new T.Mesh(new T.PlaneGeometry(w,w*112/512),new T.MeshBasicMaterial({map:tex,transparent:true,side:T.DoubleSide,depthWrite:false}));m.position.set(x,y,z);m.rotation.y=a;scene.add(m)
+}
 // Each cadastral part has its own floor count. Keep courtyards open in
 // the roof mesh, inside walls, camera collision mask and map.
 const styles=new Map()
@@ -143,6 +168,7 @@ for(let [p,fac,floors,holes,id] of houses){
   shutter:pick([0xe9e3d5,0xddd5c4,0xd2c9b7,0xf1ede3,0xbdb4a5]),
   roof:pick([0xa94a30,0xb25536,0xbb5d3e,0x9e432b,0xc26844])})
  let {wall,trim,plinth,door,shutter,roof}=styles.get(id)
+ if(id===158)plinth=0x777b78
  let [outer,...inner]=rings.map(r=>r.map(([x,z])=>new T.Vector2(x,z)))
  for(let face of T.ShapeUtils.triangulateShape(outer,inner))
   tri(...face.map(n=>[points[n][0],top,points[n][1]]),roof)
@@ -205,6 +231,10 @@ for(let [p,fac,floors,holes,id] of houses){
  }
  })
 }
+function sagWire(a,b,sag,n=14){for(let i=0;i<n;i++){let t0=i/n,t1=(i+1)/n,p=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-sag*4*t*(1-t),a[2]+(b[2]-a[2])*t];cablePos.push(...p(t0),...p(t1))}}
+sagWire([-1.8,height(-1.8,-86.5)+5.1,-86.5],[-17.85,height(-17.85,-87.2)+5.4,-87.2],.55)
+sagWire([-3.2,height(-3.2,-86.3)+4.7,-86.3],[-18.7,height(-18.7,-92)+5.0,-92],.65)
+sagWire([-1.0,height(-1.0,-86.6)+5.5,-86.6],[-17.3,height(-17.3,-84.2)+5.1,-84.2],.45)
 if(cablePos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cablePos,3));scene.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x2d2f31,transparent:true,opacity:.85})))}
 if(numberPos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(numberPos,3));g.setAttribute('uv',new T.Float32BufferAttribute(numberUv,2));g.setIndex(numberIdx);scene.add(new T.Mesh(g,new T.MeshBasicMaterial({map:numberTex,transparent:true,side:T.DoubleSide,depthWrite:false})))}
 flush()
@@ -293,6 +323,20 @@ function tree(x,z,s=1){
  for(let i=0;i<17;i++){let a=i*2.39;orb(x+cos(a)*2.46*s,y+(3.23+rand()*1.23)*s,z+sin(a)*2.46*s,.14,.15,.14,0xff8824)}
 }
 function lamp(x,z){let y=height(x,z);cyl(x,y+1.93,z,.136,3.9,iron);cyl(x,y+.47,z,.3,.95,iron);cyl(x,y+3.84,z,.58,.13,iron);box(x,y+4.26,z,.47,.8,.47,0xffe6a3);piece(cone,x,y+4.86,z,.96,.56,.96,iron);orb(x,y+5.17,z,.105,.17,.1,iron)}
+function topiary(x,z,s=1){
+ let y=height(x,z);block(x,z,.72,.72)
+ box(x,y+.045,z,1.45,.04,1.45,0x55554f)
+ cyl(x,y+1.02*s,z,.17*s,1.85*s,0x6d4d38)
+ let cy=y+2.55*s
+ for(let k=0;k<8;k++){let a=k*2.4,r=k?.52*s:0;orb(x+cos(a)*r,cy+sin(k*1.9)*.14*s,z+sin(a)*r,.95*s,.9*s,.92*s,pick([0x3e6a32,0x4c7a39,0x35602d,0x56853f]))}
+ orb(x,cy+.35*s,z,.72*s,.62*s,.72*s,0x4f7d3b)
+}
+function bench(x,z,a=PI/2){
+ let y=height(x,z),b=frame(x,z,a,y);block(x,z,2.45,.58,a)
+ for(let k=-1;k<=1;k++)b(0,.56,.21*k,2.45,.095,.19,0x6b432d)
+ for(let k=0;k<3;k++)b(0,.78+k*.16,-.32,2.45,.13,.07,0x6b432d)
+ for(let k of [-1,1]){b(k*.92,.56,-.13,.09,1.02,.4,iron);b(k*.92,.56,.24,.08,.92,.05,iron)}
+}
 // The two rows of trees converge at the southern end of the Alameda.
 for(let [side,p] of trees.entries()){
  let i=side?1:-1
@@ -312,6 +356,22 @@ for(let [side,p] of trees.entries()){
  }
 }
 for(let [x,z] of [[144,-99],[149,-110],[164,-116],[168,-108],[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!free(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
+// Plaza del cruce de Calle San Juan con Calle Atahona.
+topiary(-14.6,-84.2,.94)
+topiary(-15.3,-90.4,1.0)
+topiary(-16.2,-96.0,.92)
+bench(-16.5,-84.1,PI/2)
+bench(-17.85,-90.1,PI/2)
+bench(-18.85,-95.8,PI/2)
+lamp(-12.8,-87.6)
+lamp(-13.1,-98.4)
+box(-13.1,height(-13.1,-85.6)+.48,-85.6,.36,.92,.36,0x3a3f3f)
+box(-13.1,height(-13.1,-85.6)+.97,-85.6,.42,.07,.42,0x222625)
+for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,-88.9]]){
+ let my=height(mx,mz)+.075
+ cyl(mx,my,mz,.68,.022,0x464842);cyl(mx,my+.012,mz,.52,.014,0x585a53)
+}
+streetSign('ATAHONA',-1.463,height(-1.463,-90.263)+2.55,-90.263,.2,1.45)
 for(let {p,width} of roads)if(width>=4.5)for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v)
  if(L<14||hypot(x,z)<48)continue

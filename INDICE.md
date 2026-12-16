@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 16 de diciembre de 2026 · Versión 0.4.0**  
+**Estado a 16 de diciembre de 2026 · Versión 0.5.0**  
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -8,7 +8,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.4 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría y el aspecto se revisaron con renderizado por software y capturas de navegador; falta confirmar el resultado y el rendimiento en un móvil real.
+2. Si retomas la versión 0.5 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría y el aspecto se revisaron con renderizado por software y capturas de navegador; falta confirmar el resultado y el rendimiento en un móvil real.
 3. Usa **M** para el mapa, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -88,6 +88,15 @@ Revisión estética inspirada en una captura de Google Street View de **Calle At
 - **Detalles de calle**: faroles de pared, canalones y cables finos mediante `LineSegments`, tuberías y macetas en planta baja.
 - **Suelo y luz**: pavimento de losas claras cálidas, cielo azul más limpio, menor niebla y luz ambiental más blanca para que las paredes encaladas no salgan grises.
 - Se comprobaron capturas en navegador de Calle Atahona (primera persona) y de la Alameda/Plaza de España (tercera persona), además de `npm test && npm run build` (pruebas superadas). Queda pendiente revisar el rendimiento en móvil real y ampliar las referencias de Street View a otras calles.
+
+### Cruce de San Juan con Atahona · 16 de diciembre de 2026 · versión 0.5.0
+
+Contrastado con Street View en el propio cruce (panorámicas `qHjVXIFY3NUqzY4MXUgPUQ` en Atahona y `czEvF20lWmmo1rKg9IUXQw` en San Juan; capturas solo de referencia local) y con el callejero de Google Maps. El cruce real es una T: San Juan baja desde el norte, Atahona sale hacia el este y la esquina noreste tiene el rótulo **ATAHONA**; la calle se ensancha en una placita empedrada con árboles podados, bancos y farol. Cambios en `main.js`, `page.html` y `testtail`:
+
+- **Pavimento propio del cruce**: losas de adoquín gris azulado con bandas de piedra clara, recortadas a la superficie transitable real, desde la placita por San Juan y el inicio de Atahona; tapas de registro metálicas.
+- **Mobiliario de la placita**: tres árboles de copa redonda podada, tres bancos de madera con hierro, dos faroles, papelera y cableado aéreo cruzando la plaza.
+- **Rótulo ATAHONA** de letras oscuras sobre la fachada norte del inicio de Atahona y zócalo gris oscuro en el edificio del lado sur (id catastral 158), como en la referencia.
+- **Comprobación de paso**: nueva aserción en `testtail` que verifica que el cruce y el arranque de Atahona son transitables y que el nombre de calle se resuelve bien. `npm test && npm run build` superado y capturas en navegador desde San Juan (norte y sur) y Atahona (este y oeste). Queda pendiente el contraste sobre el terreno y el rendimiento en móvil real.
 
 ## 5. Trabajo pendiente y continuidad
 

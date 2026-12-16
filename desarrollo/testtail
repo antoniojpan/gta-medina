@@ -16,6 +16,8 @@ assert(buildings.size>350&&courtyards>80,'Check cadastral coverage')
 console.log(buildings.size,'cadastral buildings,',courtyards,'inner rings,',houses.length,'roofs verified')
 for(let k=0;k<grid.length;k++)if(!grid[k])assert(via[k]>=0)
 assert(free(1,-60)&&streetName(1,-60)==='Calle San Juan','Market frontage inaccessible')
+assert(free(-11.3,-85.4)&&free(-6,-88)&&free(-1,-88.6)&&free(2,-88.6),'Cruce San Juan-Atahona bloqueado')
+assert.equal(streetName(2,-88.6),'Calle Atahona')
 assert(!free(27,-122)&&free(35,-108),'Check blind end of Fermín Salvochea')
 let samples=0
 // Check the full centreline of each segment, except the outermost boundary cell.
