@@ -6,6 +6,8 @@ Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: ex
 
 El juego es un único archivo HTML autónomo (`index.html`, copia de `Medina.html`). Para continuar el proyecto, consulta el [índice del proyecto](INDICE.md) y el [README de desarrollo](desarrollo/README.md).
 
+Más herramientas y juegos en [antoniojpan.github.io/tools](https://antoniojpan.github.io/tools/).
+
 ## Créditos
 
 - Datos viarios y elementos urbanos © colaboradores de OpenStreetMap, bajo ODbL 1.0.
