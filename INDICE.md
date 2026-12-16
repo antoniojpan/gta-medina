@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 16 de diciembre de 2026 · Versión 0.3.0**  
+**Estado a 16 de diciembre de 2026 · Versión 0.4.0**  
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -8,7 +8,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.3 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría se revisó con renderizado por software. Falta confirmar el resultado gráfico en el navegador.
+2. Si retomas la versión 0.4 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría y el aspecto se revisaron con renderizado por software y capturas de navegador; falta confirmar el resultado y el rendimiento en un móvil real.
 3. Usa **M** para el mapa, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -78,6 +78,17 @@ La importación del Catastro, la generación del barrio, las pruebas automática
 - Se comprobaron **75 tramos y 23 991 muestras** de los ejes, excluida la franja exterior de 0,5 m. La misión se completó a 13, 20, 30, 60 y 120 fotogramas por segundo simulados.
 - Se revisaron vistas con renderizado por software. La comprobación de materiales, luces y rendimiento en WebGL 2 sigue pendiente.
 
+### Mejora visual 0.4 · 16 de diciembre de 2026
+
+Revisión estética inspirada en una captura de Google Street View de **Calle Atahona** (panorama `CVE9TmeHyQoCShT79_JCig`, a la altura de los números 5 y 12; la captura es solo referencia local, no se guarda en el repositorio por derechos de autor). Cambios en `main.js` y `page.html`:
+
+- **Fachadas encaladas**: paleta de blancos, textura procedural de yeso y zócalo gris claro; se eliminan los tonos beige y los marcos marrones.
+- **Huecos y carpintería**: marcos blancos más finos, persianas enrollables con listones, ventanas con cristal y cruz blanca, rejas de hierro negro más finas en planta baja y en algunas puertas, puertas de madera oscura con paneles, tiradores y número de portal pintado.
+- **Balcones y aleros**: balcones de losa blanca con barandilla negra y macetas ocasionales; cornisa blanca y alero de teja árabe con remates.
+- **Detalles de calle**: faroles de pared, canalones y cables finos mediante `LineSegments`, tuberías y macetas en planta baja.
+- **Suelo y luz**: pavimento de losas claras cálidas, cielo azul más limpio, menor niebla y luz ambiental más blanca para que las paredes encaladas no salgan grises.
+- Se comprobaron capturas en navegador de Calle Atahona (primera persona) y de la Alameda/Plaza de España (tercera persona), además de `npm test && npm run build` (pruebas superadas). Queda pendiente revisar el rendimiento en móvil real y ampliar las referencias de Street View a otras calles.
+
 ## 5. Trabajo pendiente y continuidad
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
@@ -85,7 +96,7 @@ Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 1. **Revisión visual.** Recorrer la Alameda, el pasadizo del Ayuntamiento, la subida por San Juan y Atahona, el Arco de Belén, Santa María y el acceso al castillo. Probar ambas cámaras y contrastar el mapa con lo que se ve al caminar.
 2. **Correcciones locales.** Anotar cada discrepancia con calle, cruce, ID OSM, fuente y resultado esperado. Añadir a `testtail` un punto que deba permanecer abierto o cerrado cuando corresponda.
 3. **Relieve.** El siguiente paso propuesto es sustituir `height` en `main.js` por un modelo digital del terreno del IGN. Alinear con el origen de la Alameda, revisar pendientes y escalones, y comprobar especialmente la base del Ayuntamiento, que ahora tiene cota fija.
-4. **Fachadas.** Contrastar puertas, balcones, cubiertas y comercios con fotografías de referencia de cada calle.
+4. **Fachadas.** Continuar el contraste con fotografías de referencia de cada calle (Atahona ya se tomó como modelo en la 0.4), y revisar comercios, rótulos y detalles singulares.
 
 Al terminar una sesión que cambie el juego, actualiza este índice con la fecha, versión, cambios, fuentes nuevas, pruebas ejecutadas y siguiente comprobación pendiente. Distingue lo comprobado en navegador de lo simulado.
 
