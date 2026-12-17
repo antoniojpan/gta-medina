@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 17 de diciembre de 2026 · Versión 0.6.0**  
+**Estado a 17 de diciembre de 2026 · Versión 0.6.1**  
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -112,6 +112,11 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 - **Separación**: murete perimetral blanco con remate gris, bancos de forja adosados mirando al interior de la plaza y huecos de acceso amplios en los lados oeste, este, norte (junto al acceso peatonal de San Juan) y sur (dirección al Ayuntamiento); escalones y pasamanos metálicos en los accesos laterales.
 - **Arbolado y coches**: alcorques cuadrados en los árboles de las dos filas; se retiran los bancos de madera interiores; siete coches aparcados en el anillo exterior (sin bloquear los ejes de calle que comprueban las pruebas).
 - **Pruebas**: `npm test && npm run build` superado; capturas en navegador desde la plaza, desde el anillo oeste mirando al interior y desde el norte. Queda pendiente el contraste sobre el terreno y el rendimiento en móvil real.
+
+### Calzada hasta el cañón del Ayuntamiento y detrás · 17 de diciembre de 2026 · versión 0.6.1
+
+- La calzada asfaltada de La Alameda se prolonga por la plaza de España hasta el **pasadizo del Ayuntamiento** (way `289203475`, 3,7 m de ancho), cruza bajo los arcos y continúa por **Plaza de la Libertad** (`289203476`) y el bucle trasero (`1047714849`), además de **Calle Maripérez** (`228483554`) por detrás del edificio consistorial.
+- Se regeneró la máscara `alamedaRoadRings` uniendo el anillo de la Alameda con el buffers de esas vías recortado a la superficie transitable: un único polígono con el hueco de la isla de La Alameda. `npm test && npm run build` superado y capturas en navegador desde la plaza de España, dentro del pasadizo y en Plaza de la Libertad. Queda pendiente el contraste sobre el terreno y el rendimiento en móvil real.
 
 ## 5. Trabajo pendiente y continuidad
 
