@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 17 de diciembre de 2026 · Versión 0.5.1**  
+**Estado a 17 de diciembre de 2026 · Versión 0.6.0**  
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -8,7 +8,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.5 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría y el aspecto se revisaron con renderizado por software y capturas de navegador; falta confirmar el resultado y el rendimiento en un móvil real.
+2. Si retomas la versión 0.6 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría y el aspecto se revisaron con renderizado por software y capturas de navegador; falta confirmar el resultado y el rendimiento en un móvil real.
 3. Usa **M** para el mapa, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -102,6 +102,16 @@ Contrastado con Street View en el propio cruce (panorámicas `qHjVXIFY3NUqzY4MXU
 
 - El HUD muestra bajo la distancia la posición actual del jugador con **X, Y, Z** en metros del plano del juego, con un decimal: `X 2,0 · Y 0,0 · Z 4,0` (X al este, Y altura del suelo, Z al sur). Se actualiza con el HUD cada 100 ms y usa coma decimal.
 - Cambios en `desarrollo/page.html` (capa `#coords` y estilos, también en móvil) y `desarrollo/main.js` (`hud`). Verificado con `npm test && npm run build` y captura en navegador.
+
+### La Alameda: plaza peatonal y anillo rodado · 17 de diciembre de 2026 · versión 0.6.0
+
+Contrastado con satélite de Google Maps y Street View en el lado oeste de la Alameda (panorámica `Z2Puj9c9PcHcY8mh5SciMQ`): la Alameda es una plataforma peatonal elevada, separada del anillo de tráfico rodado por un murete blanco con bancos de forja, con escalones y pasamanos en los accesos laterales, árboles podados en alcorques y coches aparcados alrededor. En el juego toda la zona compartía el mismo pavimento peatonal y los bancos estaban dentro. Cambios en `main.js`:
+
+- **Anillo de circulación**: superficie de asfalto oscuro alrededor de la isla de La Alameda (`alamedaRoadRings`), recortada a la superficie transitable real entre la plaza y las fachadas.
+- **Plaza peatonal**: pavimento propio de losas claras de piedra (`alamedaPlazaTex`) dentro del polígono de La Alameda.
+- **Separación**: murete perimetral blanco con remate gris, bancos de forja adosados mirando al interior de la plaza y huecos de acceso amplios en los lados oeste, este, norte (junto al acceso peatonal de San Juan) y sur (dirección al Ayuntamiento); escalones y pasamanos metálicos en los accesos laterales.
+- **Arbolado y coches**: alcorques cuadrados en los árboles de las dos filas; se retiran los bancos de madera interiores; siete coches aparcados en el anillo exterior (sin bloquear los ejes de calle que comprueban las pruebas).
+- **Pruebas**: `npm test && npm run build` superado; capturas en navegador desde la plaza, desde el anillo oeste mirando al interior y desde el norte. Queda pendiente el contraste sobre el terreno y el rendimiento en móvil real.
 
 ## 5. Trabajo pendiente y continuidad
 

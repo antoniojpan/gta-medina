@@ -98,6 +98,29 @@ const junctionTex=(()=>paintTex(512,c=>{
  for(let i=0;i<12000;i++){c.fillStyle=rand()<.5?'#ffffff14':'#00000016';c.fillRect(rand()*512,rand()*512,2,2)}
  for(let i=0;i<26;i++){let px=rand()*512,py=rand()*512,r=16+rand()*44;c.fillStyle='#3f423e18';c.beginPath();c.ellipse(px,py,r,r*.65,rand()*3,0,6.3);c.fill()}
 },1))()
+const alamedaPoly=plazas.find(([n])=>n==='La Alameda')[1]
+const alamedaRoadRings=[[[-1.42,37.31],[-0.62,38.18],[0.31,38.89],[2.37,40.17],[3.32,40.65],[4.33,40.97],[6.97,41.57],[8.18,41.73],[9.4,41.65],[10.58,41.34],[20.04,37.9],[21.16,37.37],[22.73,36.1],[23.57,35.17],[24.21,34.09],[24.98,32.23],[25.24,30.53],[13.26,-18.64],[14.12,-18.84],[13.36,-22.08],[11.98,-21.76],[11.72,-22.89],[12.37,-22.84],[13.15,-22.99],[13.08,-23.3],[12.92,-23.26],[12.68,-24.28],[12.12,-24.17],[11.17,-27.96],[10.68,-28.85],[8.92,-31.49],[8.05,-32.53],[6.98,-33.37],[4.08,-35.18],[2.47,-35.9],[-0.78,-36.84],[-1.91,-37.06],[-3.07,-37.07],[-4.2,-36.87],[-16.58,-33.62],[-18.0,-33.06],[-19.24,-32.18],[-23.18,-28.63],[-24.05,-27.68],[-24.71,-26.56],[-26.57,-22.53],[-26.96,-21.43],[-27.15,-20.28],[-27.12,-19.11],[-26.6,-14.68],[-1.92,36.49]],[[-20.36,-14.16],[-21.0,-19.96],[-19.11,-24.03],[-15.08,-27.66],[-2.58,-30.95],[0.83,-29.97],[3.81,-28.08],[5.59,-25.41],[7.0,-22.3],[19.16,29.43],[19.05,30.65],[18.63,31.52],[18.03,32.08],[8.43,35.59],[5.65,34.97],[3.48,33.61]]]
+const asphaltTex=(()=>paintTex(512,c=>{
+ c.fillStyle='#4d5053';c.fillRect(0,0,512,512)
+ for(let i=0;i<18000;i++){let l=36+rand()*24;c.fillStyle='hsl('+(200+rand()*40)+' '+(2+rand()*5)+'% '+(l+rand()*6)+'%)';c.fillRect(rand()*512,rand()*512,1.5+rand()*2.4,1.5+rand()*2.4)}
+ for(let i=0;i<22;i++){let px=rand()*512,py=rand()*512,r=20+rand()*58;c.fillStyle='#0000001c';c.beginPath();c.ellipse(px,py,r,r*.6,rand()*3,0,6.3);c.fill()}
+ for(let i=0;i<90;i++){c.fillStyle='#ffffff0e';c.fillRect(rand()*512,rand()*512,12+rand()*42,6+rand()*18)}
+},1))()
+const alamedaPlazaTex=(()=>paintTex(512,c=>{
+ c.fillStyle='#c9c8c1';c.fillRect(0,0,512,512)
+ let y=0,row=0
+ while(y<512){
+  let h=48,x=-(row%2)*36
+  while(x<512){
+   let w=72+rand()*26,l=77+rand()*7
+   c.fillStyle='hsl('+(38+rand()*12)+' '+(4+rand()*5)+'% '+(l+rand()*4)+'%)';c.fillRect(x+1.4,y+1.4,w-2.8,h-2.8)
+   c.fillStyle='#ffffff40';c.fillRect(x+2,y+2,w-4,1.4);c.fillStyle='#5a564d22';c.fillRect(x+2,y+h-3,w-4,1.6)
+   x+=w
+  }
+  y+=h;row++
+ }
+ for(let i=0;i<9000;i++){c.fillStyle=rand()<.5?'#ffffff22':'#5b4a3512';c.fillRect(rand()*512,rand()*512,1.6,1.4)}
+},1))()
 const plasterTex=(()=>{let e=document.createElement('canvas');e.width=e.height=256;let c=e.getContext('2d');let s=9137,r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296);c.fillStyle='#ffffff';c.fillRect(0,0,256,256)
  for(let i=0;i<42;i++){let x=r()*256,y=r()*256,w=20+r()*70,h=12+r()*48;c.fillStyle=r()<.5?'#f1eee8':'#ffffff';c.globalAlpha=.05+r()*.06;c.beginPath();c.ellipse(x,y,w,h,r()*3,0,6.3);c.fill()}
  c.globalAlpha=1
@@ -124,6 +147,8 @@ terrain(970,930,100,-80,8,null,0x98a161,-.35)
 terrain(512,512,120,-63,2,null,0x97a563,-.08)
 terrain(512,512,120,-63,2,pathTex,0xfff0da,0,pavementMask(streets))
 terrain(512,512,120,-63,2,plazaTex,0xfff4e3,.034,pavementMask(plazas.map(t=>t[1])))
+terrain(512,512,120,-63,2,asphaltTex,0xffffff,.04,pavementMask(alamedaRoadRings))
+terrain(512,512,120,-63,2,alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
 terrain(512,512,120,-63,2,junctionTex,0xffffff,.052,pavementMask(junctionRings))
 for(let i=0;i<56;i++){let a=i*2.4,r=380+rand()*240;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
 let verts=[],colors=[],uvs=[]
@@ -337,6 +362,34 @@ function bench(x,z,a=PI/2){
  for(let k=0;k<3;k++)b(0,.78+k*.16,-.32,2.45,.13,.07,0x6b432d)
  for(let k of [-1,1]){b(k*.92,.56,-.13,.09,1.02,.4,iron);b(k*.92,.56,.24,.08,.92,.05,iron)}
 }
+// Banco de forja adosado al murete perimetral de la Alameda (mira hacia el interior de la plaza).
+function perimeterBench(px,pz,a,nx,nz){
+ let s=(sin(a)*nx+cos(a)*nz)>0?1:-1,fr=frame(px,pz,a,height(px,pz))
+ for(let k=0;k<3;k++)fr(0,.49,s*(.22+k*.17),1.86,.06,.15,0x5b3a25)
+ fr(0,.99,s*.08,1.92,.055,.055,iron);fr(0,.74,s*.08,1.86,.04,.04,iron)
+ for(let k=-4;k<=4;k++)fr(k*.205,.76,s*.08,.026,.5,.04,iron)
+ for(let k of [-1,1]){
+  fr(k*.9,.5,s*.36,.07,.08,.58,iron);fr(k*.86,.26,s*.5,.06,.5,.06,iron)
+  fr(k*.9,.76,s*.08,.07,.62,.07,iron);fr(k*1.0,.88,s*.08,.16,.14,.06,iron)
+ }
+ block(px+sin(a)*s*.34,pz+cos(a)*s*.34,1.95,.78,a)
+}
+function car(x,z,a,color){
+ let y=height(x,z),f=frame(x,z,a,y);block(x,z,4.05,1.82,a)
+ f(0,.55,0,3.95,.52,1.68,color)
+ f(0,1.02,-.08,2.18,.48,1.54,0x25313a)
+ f(0,1.29,-.08,2.02,.075,1.48,color)
+ f(1.98,.56,0,.08,.22,1.64,0x2a2c2e);f(-1.98,.56,0,.08,.22,1.64,0x2a2c2e)
+ for(let k of [-1,1]){
+  f(1.985,.7,k*.55,.035,.13,.28,0xfff2cf);f(-1.985,.7,k*.55,.035,.13,.28,0xb4433d)
+  f(1.26,.09,k*.84,.62,.18,.06,0x2a2c2e);f(-1.26,.09,k*.84,.62,.18,.06,0x2a2c2e)
+ }
+ let ca=cos(a),sa=sin(a)
+ for(let ux of [-1.26,1.26])for(let fz of [-.82,.82]){
+  let wx=x+ca*ux+sa*fz,wz=z-sa*ux+ca*fz
+  orb(wx,y+.3,wz,.56,.56,.24,0x1c1e20)
+ }
+}
 // The two rows of trees converge at the southern end of the Alameda.
 for(let [side,p] of trees.entries()){
  let i=side?1:-1
@@ -344,16 +397,72 @@ for(let [side,p] of trees.entries()){
   let [x,z]=p[j-1],dx=p[j][0]-x,dz=p[j][1]-z,n=round(hypot(dx,dz)/8)
   for(let k=0;k<n;k++){
    let t=(k+.32)/n,u=x+t*dx,v=z+t*dz
+   box(u,height(u,v)+.035,v,1.5,.04,1.5,0x62594d)
    tree(u,v,.82+rand()*.16)
    if(k%2===0)lamp(u-1.42*i,v+1.3)
-   else{
-    let a=atan2(dx,dz)-i*PI/2,b=frame(u-1.75*i,v,a);block(u-1.75*i,v,2.6,.65,a)
-    for(let k=-1;k<=1;k++)b(0,.57,.23*k,2.65,.105,.207,0x954d2c)
-    for(let k=0;k<3;k++)b(0,.75+k*.18,-.34,2.65,.14,.08,0x954d2c)
-    for(let k of [-1,1])b(k*.97,.57,-.15,.095,1.07,.4,iron)
+  }
+ }
+}
+// La Alameda: plataforma peatonal separada del anillo rodado por murete blanco y bancos de forja.
+{
+ const poly=alamedaPoly,N=poly.length
+ let cx0=0,cz0=0;for(let [px,pz] of poly){cx0+=px;cz0+=pz}cx0/=N;cz0/=N
+ const gaps=[[-9.0,8.0,2.15,1],[14.8,12.0,2.15,1],[-4.2,-30.3,2.4,0],[13.14,33.6,2.2,0]]
+ for(let e=0;e<N;e++){
+  let A=poly[e],B=poly[(e+1)%N],dx=B[0]-A[0],dz=B[1]-A[1],L=hypot(dx,dz),ux=dx/L,uz=dz/L,a=atan2(-uz,ux)
+  let nx=-uz,nz=ux
+  if((cx0-A[0])*nx+(cz0-A[1])*nz<0){nx=-nx;nz=-nz}
+  let cuts=[[0,L]]
+  for(let [gx,gz,hw] of gaps){
+   let t=(gx-A[0])*ux+(gz-A[1])*uz,d=abs((gx-A[0])*(-uz)+(gz-A[1])*ux)
+   if(d>1.4)continue
+   let lo=t-hw,hi=t+hw,next=[]
+   for(let [s0,s1] of cuts){
+    if(hi<=s0||lo>=s1){next.push([s0,s1]);continue}
+    if(lo>s0)next.push([s0,lo])
+    if(hi<s1)next.push([hi,s1])
+   }
+   cuts=next
+  }
+  for(let [s0,s1] of cuts){
+   let len=s1-s0;if(len<.25)continue
+   let chunks=max(1,Math.ceil(len/3.2)),cl=len/chunks
+   for(let k=0;k<chunks;k++){
+    let s=s0+(k+.5)*cl,px=A[0]+ux*s,pz=A[1]+uz*s
+    let fr=frame(px,pz,a,height(px,pz))
+    fr(0,.22,0,cl,.44,.34,0xf2efe7);fr(0,.455,0,cl,.05,.42,0xd9d4ca)
+    block(px,pz,cl,.42,a)
+   }
+   if(len>=2.2){
+    let nb=max(1,floor(len/5.2))
+    for(let k=0;k<nb;k++){
+     let s=s0+len*(k+.5)/nb,px=A[0]+ux*s,pz=A[1]+uz*s
+     if(gaps.some(([gx,gz,hw])=>hypot(px-gx,pz-gz)<hw+1.1))continue
+     perimeterBench(px,pz,a,nx,nz)
+    }
    }
   }
  }
+ // Escalones y pasamanos en los accesos laterales; huecos abiertos en los extremos.
+ for(let [gx,gz,hw,rail] of gaps){
+  let best=null
+  for(let e=0;e<N;e++){
+   let A=poly[e],B=poly[(e+1)%N],dx=B[0]-A[0],dz=B[1]-A[1],L2=dx*dx+dz*dz
+   let t=clamp(((gx-A[0])*dx+(gz-A[1])*dz)/L2,0,1),px=A[0]+dx*t,pz=A[1]+dz*t,d=hypot(px-gx,pz-gz)
+   if(!best||d<best.d){let L=hypot(dx,dz);best={d,px,pz,ux:dx/L,uz:dz/L}}
+  }
+  let {px,pz,ux,uz}=best,a=atan2(-uz,ux),nx=-uz,nz=ux
+  if((cx0-px)*nx+(cz0-pz)*nz<0){nx=-nx;nz=-nz}
+  let s=(sin(a)*nx+cos(a)*nz)>0?1:-1,fr=frame(px,pz,a,height(px,pz))
+  fr(0,.05,-s*.2,hw*2-.3,.10,.38,0xd5d0c4);fr(0,.13,s*.02,hw*2-.55,.12,.3,0xdedad0)
+  for(let k of [-1,1])fr(k*(hw-.12),.3,s*.08,.26,.6,.26,0xf2efe7)
+  if(rail)for(let k of [-1,1]){
+   let u=k*(hw-.62)
+   fr(u,.52,-s*.22,.055,1.04,.055,0xbfc4c8);fr(u,.52,s*.44,.055,1.04,.055,0xbfc4c8);fr(u,1.04,s*.11,.06,.06,.72,0xbfc4c8)
+  }
+ }
+ // Coches aparcados en el anillo exterior.
+ for(let [px,pz,a,col] of [[-3.25,30.96,2.034,0xe6e6e1],[-5.63,26.2,2.034,0x8e99a3],[13.56,-12.92,-1.34,0xa83a32],[16.6,0.01,-1.34,0xe6e6e1],[21.47,20.7,-1.34,0x4c5054],[-5.0,-35.32,.26,0xd8d8d2],[4.84,-33.17,-.558,0x2f4254]])car(px,pz,a,col)
 }
 for(let [x,z] of [[144,-99],[149,-110],[164,-116],[168,-108],[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!free(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
 // Plaza del cruce de Calle San Juan con Calle Atahona.
