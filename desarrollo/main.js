@@ -597,6 +597,8 @@ function hud(t){
  $('count').innerText=collected.size+' / 5';$('walk').innerText=goal<0?'Jugar otra vez':auto?'Detener paseo':'Paseo automático'
  $('task').innerText=goal<0?'Ruta completada':goals[goal][0]
  $('distance').innerText=goal<0?'Explora libremente':Math.round(route.reduce((n,[x,z],i)=>i?n+hypot(x-route[i-1][0],z-route[i-1][1]):0,0))+' m'
+ let f1=n=>n.toFixed(1).replace('.',',')
+ $('coords').innerText='X '+f1(x)+' · Y '+f1(height(x,z))+' · Z '+f1(z)
  if(t>toastEnd)$('toast').classList.remove('show')
 }
 function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,1.35,Math.sqrt(1760000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false)}

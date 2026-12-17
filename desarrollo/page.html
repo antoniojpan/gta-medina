@@ -17,6 +17,7 @@ h1,h2{font:normal 30px Georgia,serif;margin:3px 0 11px;letter-spacing:-.7px}
 .line{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:14px}
 #street{max-width:210px;letter-spacing:1px;margin-right:10px}#count{color:var(--gold);font-weight:bold;font-variant-numeric:tabular-nums}
 #distance{opacity:.83;font-size:12px}
+#coords{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff26;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;color:#e7f0f0;opacity:.92;white-space:nowrap}
 #atlas{position:fixed;right:24px;top:24px;padding:0;border-radius:50%;width:162px;height:162px;overflow:hidden;border:4px solid #15353ef5;box-shadow:0 3px 18px #2414004a}
 #atlas:after{content:"N";position:absolute;top:0;left:45%;background:#163845;color:white;font-size:11px;padding:1px 5px 3px;border-radius:0 0 5px 5px}
 #mini{width:100%;height:100%;display:block}
@@ -42,12 +43,12 @@ p{font-size:14px;line-height:1.55;margin:10px 0}
 #pad{display:none;position:fixed;left:13px;bottom:16px;grid-template-columns:repeat(3,47px);gap:4px}
 #pad button{padding:9px 0;font-size:21px;background:#153540be}
 @media (pointer:coarse),(max-width:760px){#pad{display:grid}#tips{display:none}#tools{flex-direction:column;right:13px;bottom:16px}#tools button{padding:11px;font-size:12px}
-#hud{top:12px;left:12px;min-width:170px;padding:10px 12px}h1{font-size:22px;margin-bottom:5px}small{font-size:9px;letter-spacing:1px}.line{font-size:12px}#atlas{width:106px;height:106px;top:12px;right:12px}#toast{bottom:30%;font-size:12px}}
+#hud{top:12px;left:12px;min-width:170px;padding:10px 12px}h1{font-size:22px;margin-bottom:5px}small{font-size:9px;letter-spacing:1px}.line{font-size:12px}#coords{font-size:10px;margin-top:6px;padding-top:5px}#atlas{width:106px;height:106px;top:12px;right:12px}#toast{bottom:30%;font-size:12px}}
 @media(max-height:500px){#hud{top:8px;padding:8px 14px}h1{font-size:21px;margin:2px 0}#atlas{width:98px;height:98px;top:8px}#tips{display:none}#tools{bottom:10px}}
 </style></head>
 <body>
 <canvas id="view" aria-label="Explorar Medina Sidonia en tres dimensiones"></canvas>
-<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span>Recoge los sellos</span><span id="distance"></span></div></section>
+<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span>Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div></section>
 <button id="atlas" aria-label="Abrir mapa y controles"><canvas id="mini" width="360" height="360"></canvas><span>Mapa · M</span></button>
 <div id="tips"><kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Correr　<kbd>Arrastra</kbd> Mirar</div>
 <div id="tools"><button id="camera">1ª persona</button><button id="walk">Paseo automático</button></div>
@@ -60,7 +61,7 @@ p{font-size:14px;line-height:1.55;margin:10px 0}
 <p>Sigue la línea verde o explora por tu cuenta. Acércate a cada sello dorado para recogerlo. Puedes hacerlo en cualquier orden.</p>
 <p><b>Flechas</b> caminar y girar · <b>WASD</b> moverte · <b>Mayús</b> correr · <b>Arrastrar</b> mirar<br><b>C</b> cámara · <b>G</b> paseo automático · <b>M</b> mapa · <b>R</b> volver a la plaza</p>
 <div class="buttons"><button id="home">Volver a la plaza</button><button id="again">Reiniciar ruta</button><button id="close">Seguir jugando</button></div>
-<p id="credit">Casco histórico · Versión 0.5 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Alturas, fachadas y relieve aproximados. Motor gráfico Three.js (MIT).</p>
+<p id="credit">Casco histórico · Versión 0.5.1 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Alturas, fachadas y relieve aproximados. Motor gráfico Three.js (MIT).</p>
 </div></div>
 <div id="loading">Preparando la Alameda…</div>
 <script>window.onerror=function(m){let e=document.getElementById('loading');if(e&&!e.hidden&&!e.textContent.includes('WebGL'))e.textContent='No se ha podido abrir el juego. '+m}</script>

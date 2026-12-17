@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 16 de diciembre de 2026 · Versión 0.5.0**  
+**Estado a 17 de diciembre de 2026 · Versión 0.5.1**  
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -97,6 +97,11 @@ Contrastado con Street View en el propio cruce (panorámicas `qHjVXIFY3NUqzY4MXU
 - **Mobiliario de la placita**: tres árboles de copa redonda podada, tres bancos de madera con hierro, dos faroles, papelera y cableado aéreo cruzando la plaza.
 - **Rótulo ATAHONA** de letras oscuras sobre la fachada norte del inicio de Atahona y zócalo gris oscuro en el edificio del lado sur (id catastral 158), como en la referencia.
 - **Comprobación de paso**: nueva aserción en `testtail` que verifica que el cruce y el arranque de Atahona son transitables y que el nombre de calle se resuelve bien. `npm test && npm run build` superado y capturas en navegador desde San Juan (norte y sur) y Atahona (este y oeste). Queda pendiente el contraste sobre el terreno y el rendimiento en móvil real.
+
+### Coordenadas visibles · 17 de diciembre de 2026 · versión 0.5.1
+
+- El HUD muestra bajo la distancia la posición actual del jugador con **X, Y, Z** en metros del plano del juego, con un decimal: `X 2,0 · Y 0,0 · Z 4,0` (X al este, Y altura del suelo, Z al sur). Se actualiza con el HUD cada 100 ms y usa coma decimal.
+- Cambios en `desarrollo/page.html` (capa `#coords` y estilos, también en móvil) y `desarrollo/main.js` (`hud`). Verificado con `npm test && npm run build` y captura en navegador.
 
 ## 5. Trabajo pendiente y continuidad
 
