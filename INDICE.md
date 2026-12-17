@@ -1,6 +1,7 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 17 de diciembre de 2026 · Versión 0.6.1**  
+**Estado a 17 de diciembre de 2026 · Versión 0.8.0**
+
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -8,8 +9,8 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.6 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. La geometría y el aspecto se revisaron con renderizado por software y capturas de navegador; falta confirmar el resultado y el rendimiento en un móvil real.
-3. Usa **M** para el mapa, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
+2. Si retomas la versión 0.8 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
 ## 2. Qué archivo tocar
@@ -21,7 +22,9 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El recorte de edificios, sus patios y sus plantas | [importar_catastro.py](desarrollo/importar_catastro.py) y [edificios.json](desarrollo/edificios.json) | `local_plane`, `extract` y `parts`. La importación reemplaza el JSON |
 | Anchuras, plazas, manzanas o límites | [barrio.py](desarrollo/barrio.py) | `widths`, `overrides`, `spaces`, `walk`, `align`, `shifts`, `reserved`, `pieces`, `bounds` |
 | El resultado geométrico que consume el juego | [barrio.json](desarrollo/barrio.json) | `roads`, `paving`, `houses`, `plazas`, `monuments`, `walls`, `parks`, `trees`. Se regenera con Python |
-| Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
+| El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
+| Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
+| Búsqueda, perfil, puntero y flechas | [callejero.js](desarrollo/callejero.js) | `directory`, `searchBox`, `mapPoint`, `profile`, `createGuide`, `createPin` |
 | Misión, recorrido y nombres de calles | [main.js](desarrollo/main.js) | `spawn`, `goals`, `plan`, `move`, `collect`, `streetName`, `labels`, `drawMap` |
 | Interfaz, controles táctiles o créditos | [page.html](desarrollo/page.html) | Plantilla HTML y estilos. Conserva los marcadores `LICENSE_TEXT` y `GAME_SCRIPT` |
 | Dependencias o compilación | [package.json](desarrollo/package.json) y [build.py](desarrollo/build.py) | Three.js 0.180.0 y esbuild 0.25.12 |
@@ -29,14 +32,14 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 
 ## 3. Cómo encajan el plano y el juego
 
-La versión 0.1 usaba calles dibujadas a mano. La 0.2 parte de un extracto de OpenStreetMap. El archivo XML original es externo y solo hace falta para repetir la importación. La 0.3 sustituye la subdivisión artificial de manzanas por partes de edificios del Catastro. Los extractos locales son `centro.json` y `edificios.json`.
+La versión 0.1 usaba calles dibujadas a mano. La 0.2 parte de un extracto de OpenStreetMap. El archivo XML original es externo y solo hace falta para repetir la importación. La 0.3 sustituye la subdivisión artificial de manzanas por partes de edificios del Catastro. La 0.7 incorpora el MDT02 del IGN. Los extractos locales son `centro.json`, `edificios.json` y `relieve.json`.
 
-- **Edificios.** La Dirección General del Catastro aporta los contornos y el número de plantas por parte de edificio (INSPIRE BU 11023, agosto de 2026). La escena estima 3,25 m por planta y 35 cm de remate. Las fachadas y el relieve siguen siendo aproximados. Los colores del mapa distinguen las plantas. Consulta las [fuentes y condiciones de uso](desarrollo/README.md#créditos).
+- **Edificios.** La Dirección General del Catastro aporta los contornos y el número de plantas por parte de edificio (INSPIRE BU 11023, agosto de 2026). La escena estima 3,25 m por planta y 35 cm de remate. Las fachadas son recreaciones. Los colores del mapa distinguen las plantas. Consulta las [fuentes y condiciones de uso](desarrollo/README.md#créditos).
 
 - **Coordenadas.** El origen es el centroide de la Alameda, vía OSM `186301296`. En `centro.json`, `origin` guarda primero longitud y después latitud, aproximadamente `[-5.92781642, 36.45658441]`. Las parejas del juego son `[X,Z]` en metros. X crece al este, Z al sur e Y hacia arriba.
 - **Alcance.** El plano jugable abarca X de −94 a 335 y Z de −260 a 134. Se conserva la superficie conectada con la Alameda. Si falta una calle periférica, comprueba el recorte y si su conexión queda fuera del escenario.
 - **Anchuras.** Se usa primero `width` de OSM, después `overrides` por identificador y finalmente `widths` por tipo. El generador ensancha el espacio junto al mercado de San Juan, recorta el pavimento contra los edificios y reserva 1,08 m a cada lado del eje para mantener el paso. Al ensanchar una calle, comprueba que no se abra un atajo a través de una manzana.
-- **Suelo y movimiento.** `paving` contiene el contorno transitable y sus huecos. En JavaScript se importa como `streets`. Alimenta el pavimento, el mapa y la cuadrícula de paso de 0,5 m. Los edificios y otros obstáculos añaden colisiones. El planificador penaliza caminar junto a los bordes.
+- **Suelo y movimiento.** `paving` contiene el contorno transitable y sus huecos. En JavaScript se importa como `streets`. Alimenta el pavimento, el mapa y la cuadrícula de paso de 0,5 m. Los edificios y otros obstáculos añaden colisiones. El planificador penaliza las pendientes fuertes y caminar junto a los bordes.
 - **Elementos manuales.** Los modelos de los monumentos, los sellos, los rótulos del mapa y parte de la plaza de España tienen coordenadas explícitas. Si cambia el origen, revisa todas estas posiciones. Si amplías el escenario, revisa también `pavementMask`, `terrain` y la escala de `drawMap`.
 
 ### Discrepancias entre fuentes
@@ -67,9 +70,11 @@ npm test && npm run build
 
 Para cambios cartográficos se necesita además Shapely 2.1. Desde `desarrollo/`, ejecuta `python3 barrio.py` antes de las pruebas. **Solo si vas a renovar los datos OSM**, ejecuta primero `python3 importar_osm.py /ruta/map.osm`. Para renovar los edificios ejecuta `python3 importar_catastro.py /ruta/A.ES.SDGC.BU.11023.zip` después de importar OSM y antes de generar el barrio. El [README](desarrollo/README.md) indica los límites de exportación y el enlace municipal. Compara los identificadores y el origen antes de sustituir la versión jugable.
 
-El resultado es `Medina.html` en la raíz. Los archivos `game.js`, `test.js` y `verify.cjs` son intermediarios generados.
+Para renovar el relieve tras cambiar el origen, el trazado o las anchuras, sigue el [procedimiento de importación](desarrollo/README.md#mantenimiento) después de regenerar el barrio.
 
-### Última verificación · 16 de diciembre de 2026
+La compilación produce dos archivos idénticos en la raíz, `Medina.html` e `index.html`. Los archivos `game.js`, `test.js` y `verify.cjs` son intermediarios generados.
+
+### Verificación de la versión 0.3 · 16 de diciembre de 2026
 
 La importación del Catastro, la generación del barrio, las pruebas automáticas y la compilación se ejecutaron con la versión 0.3.
 
@@ -118,15 +123,29 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 - La calzada asfaltada de La Alameda se prolonga por la plaza de España hasta el **pasadizo del Ayuntamiento** (way `289203475`, 3,7 m de ancho), cruza bajo los arcos y continúa por **Plaza de la Libertad** (`289203476`) y el bucle trasero (`1047714849`), además de **Calle Maripérez** (`228483554`) por detrás del edificio consistorial.
 - Se regeneró la máscara `alamedaRoadRings` uniendo el anillo de la Alameda con el buffers de esas vías recortado a la superficie transitable: un único polígono con el hueco de la isla de La Alameda. `npm test && npm run build` superado y capturas en navegador desde la plaza de España, dentro del pasadizo y en Plaza de la Libertad. Queda pendiente el contraste sobre el terreno y el rendimiento en móvil real.
 
+### Relieve del IGN · 17 de diciembre de 2026 · versión 0.7.0
+
+- La [hoja 1069-II del IGN](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=11275646) de 2020 cubre todo el escenario. El [recorte](desarrollo/README.md#relieve) usa el plano del Catastro, con Y = 0 en la Alameda y una altitud de referencia de 259,18 m. Los sellos del Arco de Belén, Santa María y el castillo quedan a unos 283,3, 297,0 y 330,4 m de altitud, respectivamente.
+- El pavimento y el movimiento comparten los triángulos del terreno. El personaje apoya los pies en los peldaños y la cámara sigue el perfil continuo. La distancia de ruta incluye el desnivel. Se ajustaron los cimientos, las portadas, el mobiliario y el hueco del pasadizo del Ayuntamiento.
+- Se ejecutaron `npm test` y `npm run build`. Se verificaron 131.072 triángulos, 354 peldaños, 864 cubiertas y 23.991 muestras de 75 tramos. Los rayos de prueba comprobaron 2,4 m libres sobre el eje del pasadizo y bajo el Arco de Belén. El paseo recogió los cinco sellos a 13, 20, 30, 60 y 120 fotogramas por segundo simulados.
+- Se inspeccionaron vistas de la geometría por software, entre ellas la Alameda, el pasadizo, Atahona, Altamirano, el Arco de Belén, Santa María y el castillo. Quedan pendientes la revisión de esta versión en WebGL 2, el móvil y el contraste sobre el terreno.
+
+### Callejero interactivo · 17 de diciembre de 2026 · versión 0.8.0
+
+- **M** abre el buscador de 59 destinos, con los 50 nombres distintos de las vías de `barrio.json`, plazas, accesos y sellos. Se mantienen los datos de OSM, Catastro e IGN de la versión anterior. La selección por toque y la búsqueda se describen en el [README de desarrollo](desarrollo/README.md#callejero-interactivo).
+- En `main.js`, `waypoint` identifica el destino libre, `goal` conserva el siguiente sello y `destination()` da prioridad al primero. La llegada se comprueba por distancia y proximidad en la red transitable. Si cambia el plano, mantén sincronizadas las coordenadas de dibujo y de toque mediante `mapView`.
+- El perfil usa la misma ruta y las cotas del planificador. Las flechas opcionales se ajustan al relieve y a los peldaños. La marca roja indica el punto elegido. El planificador conserva las colisiones y recalcula el itinerario si se cambia de destino.
+- `npm test` y `npm run build` superados. Se simularon los 59 trayectos desde la Alameda, la selección en un mapa con márgenes, el rechazo de un punto en el interior de Santa María, el desvío con sellos y la misión completa a cinco frecuencias. Se revisaron por software las flechas en ambas cámaras y los dibujos del mapa y del perfil. Queda por comprobar la interacción en WebGL 2 y móvil.
+
 ## 5. Trabajo pendiente y continuidad
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 
-1. **Revisión visual.** Recorrer la Alameda, el pasadizo del Ayuntamiento, la subida por San Juan y Atahona, el Arco de Belén, Santa María y el acceso al castillo. Probar ambas cámaras y contrastar el mapa con lo que se ve al caminar.
+1. **Revisión visual.** Probar el teclado táctil y la selección en el plano desde un móvil. Recorrer la Alameda, el pasadizo del Ayuntamiento, la subida por San Juan y Atahona, el Arco de Belén, Santa María y el acceso al castillo. Probar ambas cámaras y contrastar el mapa con lo que se ve al caminar.
 2. **Correcciones locales.** Anotar cada discrepancia con calle, cruce, ID OSM, fuente y resultado esperado. Añadir a `testtail` un punto que deba permanecer abierto o cerrado cuando corresponda.
-3. **Relieve.** El siguiente paso propuesto es sustituir `height` en `main.js` por un modelo digital del terreno del IGN. Alinear con el origen de la Alameda, revisar pendientes y escalones, y comprobar especialmente la base del Ayuntamiento, que ahora tiene cota fija.
+3. **Relieve.** Contrasta con fotografías o mediciones las pendientes transversales de Altamirano, las escaleras de Atahona y Cilla y la entrada de Santa María. Para corregir un tramo modifica el ajuste en el importador, regenera el recorte y revisa la continuidad del suelo.
 4. **Fachadas.** Continuar el contraste con fotografías de referencia de cada calle (Atahona ya se tomó como modelo en la 0.4), y revisar comercios, rótulos y detalles singulares.
 
 Al terminar una sesión que cambie el juego, actualiza este índice con la fecha, versión, cambios, fuentes nuevas, pruebas ejecutadas y siguiente comprobación pendiente. Distingue lo comprobado en navegador de lo simulado.
 
-Edificios adaptados de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/). Datos viarios © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Three.js se distribuye con su licencia MIT dentro del HTML.
+Obra derivada de MDT02-cob2 2015-2021 [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) [scne.es](https://www.scne.es/). Recorte, reproyección y adaptación de la [hoja 1069-II del IGN](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=11275646). Edificios adaptados de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/). Datos viarios © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Three.js se distribuye con su licencia MIT dentro del HTML.

@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {mapView,mapPoint,roadAliases,directory,searchBox,profile,createGuide,createPin} from './callejero.js'
+import relief from './relieve.json'
 import {houses,roads,bounds,paving as streets,plazas,parks,monuments,walls,trees} from './barrio.json'
 const $=s=>document.getElementById(s),{sin,cos,hypot,PI,abs,round,floor,max,min,atan2}=Math,clamp=(n,a,b)=>min(b,max(a,n)), V=T.Vector3
 let seed=7307; const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[floor(rand()*a.length)]
@@ -15,8 +17,25 @@ scene.add(sun,sun.target,new T.HemisphereLight(0xf5f9ff,0xf2efea,1.86))
 const sky=new T.Mesh(new T.SphereGeometry(860,40,22),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 dir;
 void main(){vec3 n=normalize(dir);float l=max(dot(n,normalize(vec3(.55,.62,.55))),0.);vec3 c=mix(vec3(.84,.92,.99),vec3(.32,.61,.93),pow(clamp(n.y*1.45,0.,1.),.55));c+=vec3(.30,.22,.10)*pow(l,10.)+.8*pow(l,900.);gl_FragColor=vec4(c,1.);}`}))
 scene.add(sky)
-// Approximate relief. Keep the Alameda level, with two rises to the east.
-const height=(x,z)=>clamp((x-26)*.181,0,45)+clamp((-z-43)*.068,0,9)-clamp((-x-26)*.073,0,6)
+// MDT02. The outer landscape shares the boundary vertices of the 2 m grid.
+const {center:[cxDEM,czDEM],half,step:spacing,margin,outerStep,altitude}=relief
+const core=half*2/spacing,size=core+2*margin+1
+const elevations=(()=>{
+ const bytes=Uint8Array.from(atob(relief.cm),c=>c.charCodeAt(0)),data=new DataView(bytes.buffer)
+ if(bytes.length!==size*size*2)throw Error('Malla de elevaciones incompleta')
+ return Float32Array.from({length:size*size},(_,i)=>data.getInt16(i*2,true)/100)
+})()
+function gridCoord(d){
+ const t=clamp(d,-half,half)
+ return clamp(margin+(t+half)/spacing+(d-t)/outerStep,0,size-1)
+}
+function height(x,z){
+ // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
+ const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
+ const k=j*size+i,f=u-i,g=v-j,h=elevations
+ return f+g<=1?h[k]*(1-f-g)+h[k+1]*f+h[k+size]*g:
+  h[k+size+1]*(f+g-1)+h[k+size]*(1-f)+h[k+1]*(1-g)
+}
 const [west,north,east,south]=bounds
 const W=(east-west)*2+3,H=(south-north)*2+3
 const idx=(x,z)=>round((x-west)*2)+1+W*(round((z-north)*2)+1)
@@ -126,12 +145,23 @@ const plasterTex=(()=>{let e=document.createElement('canvas');e.width=e.height=2
  c.globalAlpha=1
  for(let i=0;i<7000;i++){c.fillStyle=r()<.5?'#ffffff26':'#b3aa9b14';c.fillRect(r()*256,r()*256,1+r()*2,1+r()*1.4)}
  let t=new T.CanvasTexture(e);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})()
-function terrain(w,d,x,z,step,tex,color,lift=0,alphaMap=null){
- let g=new T.PlaneGeometry(w,d,Math.ceil(w/step),Math.ceil(d/step));g.rotateX(-PI/2);g.translate(x,0,z)
- let p=g.attributes.position
- for(let i=0;i<p.count;i++)p.setY(i,height(p.getX(i),p.getZ(i))+lift)
- g.computeVertexNormals();if(tex)tex.repeat.set(w/5,d/5)
- let m=new T.Mesh(g,new T.MeshLambertMaterial({map:tex,color,alphaMap,alphaTest:alphaMap ? .5 : 0}));m.receiveShadow=true;scene.add(m)}
+function groundMesh(border){
+ const n=core+2*border,g=new T.PlaneGeometry(2*half,2*half,n,n)
+ const axis=i=>clamp(i-border,0,core)*spacing-half+(i-clamp(i,border,border+core))*outerStep
+ const p=g.attributes.position
+ for(let j=0,k=0;j<=n;j++)for(let i=0;i<=n;i++,k++){
+  const x=cxDEM+axis(i),z=czDEM+axis(j)
+  p.setXYZ(k,x,height(x,z),z)
+ }
+ g.computeVertexNormals()
+ return g
+}
+const pavement=groundMesh(0)
+function terrain(tex,color,lift,alphaMap=null){
+ if(tex)tex.repeat.set(half*2/5,half*2/5)
+ const m=new T.Mesh(tex?pavement:groundMesh(margin),new T.MeshLambertMaterial({map:tex,color,alphaMap,alphaTest:alphaMap ? .5 : 0}))
+ m.position.y=lift;m.receiveShadow=true;scene.add(m)
+}
 // Draw the actual pedestrian surface on the hillside, including the plaza outlines.
 function trace(c,p){
  c.moveTo(...p[0]);for(let j=1;j<p.length;j++)c.lineTo(...p[j]);c.closePath()
@@ -139,18 +169,17 @@ function trace(c,p){
 function pavementMask(rings){
  return paintTex(2048,c=>{
  c.fillStyle='black';c.fillRect(0,0,2048,2048)
- c.scale(4,4);c.translate(136,319)
+ c.scale(1024/half,1024/half);c.translate(half-cxDEM,half-czDEM)
  c.fillStyle='white';c.beginPath();for(let p of rings)trace(c,p);c.fill('evenodd')
  },1)
 }
-terrain(970,930,100,-80,8,null,0x98a161,-.35)
-terrain(512,512,120,-63,2,null,0x97a563,-.08)
-terrain(512,512,120,-63,2,pathTex,0xfff0da,0,pavementMask(streets))
-terrain(512,512,120,-63,2,plazaTex,0xfff4e3,.034,pavementMask(plazas.map(t=>t[1])))
-terrain(512,512,120,-63,2,asphaltTex,0xffffff,.04,pavementMask(alamedaRoadRings))
-terrain(512,512,120,-63,2,alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
-terrain(512,512,120,-63,2,junctionTex,0xffffff,.052,pavementMask(junctionRings))
-for(let i=0;i<56;i++){let a=i*2.4,r=380+rand()*240;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
+terrain(null,0x97a563,-.08)
+terrain(pathTex,0xfff0da,0,pavementMask(streets))
+terrain(plazaTex,0xfff4e3,.034,pavementMask(plazas.map(t=>t[1])))
+terrain(asphaltTex,0xffffff,.04,pavementMask(alamedaRoadRings))
+terrain(alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
+terrain(junctionTex,0xffffff,.052,pavementMask(junctionRings))
+for(let i=0;i<56;i++){let a=i*2.4,r=550+rand()*150;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
 let verts=[],colors=[],uvs=[]
 function tri(a,b,c,k){verts.push(...a,...b,...c);let col=new T.Color(k);for(let i=0;i<3;i++)colors.push(col.r,col.g,col.b)
  let ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2]
@@ -184,7 +213,12 @@ function addHouseNumber(cx,cz,a,u,v,f,text){
 for(let [p,fac,floors,holes,id] of houses){
  poly(p,.47,holes)
  let rings=[p,...holes],points=rings.flat(),foot=points.map(([x,z])=>height(x,z))
- let base=max(...foot),top=base+floors*3.25+.35
+ // Sample long edges as well as corners to cover dips between cadastral vertices.
+ for(let ring of rings)ring.forEach(([x,z],i)=>{
+  let [X,Z]=ring[(i+1)%ring.length],n=Math.ceil(hypot(X-x,Z-z)/spacing)
+  for(let j=1;j<n;j++)foot.push(height(x+(X-x)*j/n,z+(Z-z)*j/n))
+ })
+ let base=max(...foot),bottom=min(...foot)-.8,top=base+floors*3.25+.35
  if(!styles.has(id))styles.set(id,{
   wall:pick([0xffffff,0xfffdf8,0xfaf8f2,0xf7f5ef,0xfdfbf5,0xf5f2ea,0xfbf6ec,0xfffcf5]),
   trim:pick([0xffffff,0xf7f5ef,0xf0ede5,0xe9e4da,0xe2ddd2]),
@@ -198,7 +232,7 @@ for(let [p,fac,floors,holes,id] of houses){
  for(let face of T.ShapeUtils.triangulateShape(outer,inner))
   tri(...face.map(n=>[points[n][0],top,points[n][1]]),roof)
  for(let ring of rings)ring.forEach(([x,z],i)=>{
- let [X,Z]=ring[(i+1)%ring.length],b=min(...foot)-.7
+ let [X,Z]=ring[(i+1)%ring.length],b=bottom
  tri([x,b,z],[x,top,z],[X,b,Z],wall);tri([X,b,Z],[x,top,z],[X,top,Z],wall)
  if(ring!==p||!fac.includes(i))return
  let cx=(x+X)/2,cz=(z+Z)/2,a=PI+atan2(z-Z,X-x),w=hypot(x-X,z-Z),f=frame(cx,cz,a,0)
@@ -210,7 +244,7 @@ for(let [p,fac,floors,holes,id] of houses){
  let n=max(1,floor(w/2.95)),entry=floor(rand()*n),cable=rand()<.62
  for(let j=0;j<n;j++){
  let q=w*((j+.5)/n-.5),y=height(cx+cos(a)*q,cz-sin(a)*q)
- f(q,y+.26,.03,w/n,.52,.065,plinth)
+ f(q,(y+.52+bottom)/2,.03,w/n,y+.52-bottom,.065,plinth)
  if(cable){let u0=q-w/n/2,u1=q+w/n/2,g=.04;cablePos.push(cx+cos(a)*u0+sin(a)*g,y+3.5,cz-sin(a)*u0+cos(a)*g,cx+cos(a)*u1+sin(a)*g,y+3.5,cz-sin(a)*u1+cos(a)*g)}
  if(rand()<.35)f(q-w/n*.36,y+1.7,.068,.048,3.35,.05,0xe9e6df)
  for(let l=0;l<floors;l++){
@@ -222,7 +256,7 @@ for(let [p,fac,floors,holes,id] of houses){
   f(q,v,.162,.024,dh,.02,dark)
   for(let s of [-1,1]){f(q+s*dw*.25,v,.155,.026,dh*.86,.022,dark);f(q+s*dw*.25,v+.2,.158,dw*.36,dh*.3,.02,dark);f(q+s*dw*.25,v-.43,.158,dw*.36,dh*.28,.02,dark)}
   f(q+dw*.34,v-.02,.185,.06,.095,.04,ochre);f(q+dw*.34,v+.08,.178,.085,.032,.036,ochre)
-  f(q,y+.055,.18,dw+.2,.11,.38,0xd9d4ca)
+  f(q,y-.19,.18,dw+.2,.6,.38,0xd9d4ca)
   if(rand()<.45){let bars=7;for(let k=0;k<bars;k++)f(q-dw*.42+k*dw*.84/(bars-1),v,.215,.021,dh*.94,.032,iron);for(let k of [-1,1])f(q,v+k*dh*.33,.222,dw*.9,.022,.036,iron)}
   addHouseNumber(cx,cz,a,q,y+.09+dh+.34,.028,''+(1+floor(rand()*48)))
   if(rand()<.48){let lq=q+(rand()<.5?1:-1)*(dw/2+.62),lv=y+3.05;f(lq,lv+.1,.17,.036,.036,.3,iron);f(lq,lv-.06,.31,.14,.21,.14,iron);f(lq,lv-.06,.315,.085,.14,.085,0xffe9b0);f(lq,lv+.055,.31,.18,.04,.18,iron);f(lq,lv+.09,.31,.06,.04,.06,iron)}
@@ -273,12 +307,16 @@ function arch(f,u,v,r,h,d,color,open=false){
 // Town hall
 {
  // The westernmost arch is the passage from Plaza de España to Plaza de la Libertad.
- let a=PI+.314,x=21.56,z=59.51,front=frame(x,z,a,0)
+ let a=PI+.314,x=21.56,z=59.51,y=height(x+7.5*sin(a),z+7.5*cos(a)),front=frame(x,z,a,y)
  let f=(u,v,d,w,h,l,c,r)=>front(.8*u,v,.82*d,.8*w,h,.82*l,c,r)
- let pier=(u,w)=>{f(u,2,0,w,5.6,18,0xf5dfb9);block(x+.8*u*cos(a),z-.8*u*sin(a),.8*w,14.76,a)}
+ let pier=(u,w)=>{f(u,.9,0,w,7.8,18,0xf5dfb9);block(x+.8*u*cos(a),z-.8*u*sin(a),.8*w,14.76,a)}
  pier(-3,25);pier(14.8,1.4)
  f(0,9.78,0,31,10.05,18,0xf5dfb9)
- for(let v of [.17,5.54,10.36,14.68]){f(0,v,9.12,31.7,.32,.94,0xaf794e);f(0,v+.23,9.12,31.95,.15,1.04,cream)}
+ // Split the plinth at the western opening so the approach is clear down to the road.
+ for(let [u,w] of [[-3.1,25.2],[15,1.8]]){
+  f(u,-.32,9.12,w,1.3,.94,0xaf794e);f(u,.4,9.12,w,.15,1.04,cream)
+ }
+ for(let v of [5.54,10.36,14.68]){f(0,v,9.12,31.7,.32,.94,0xaf794e);f(0,v+.23,9.12,31.95,.15,1.04,cream)}
  for(let i=-2;i<=2;i++){let u=i*5.89
  arch(f,u,0,i===0?2.54:2.27,2.52,9.36,stone,i===2)
  f(u,7.96,9.09,2.6,3.8,.22,stone);f(u,7.88,9.23,2.04,3.29,.17,green)
@@ -291,7 +329,7 @@ function arch(f,u,v,r,h,d,color,open=false){
  for(let i=-1;i<=1;i++){f(i*3,9.1,10.51,.075,4.8,.08,iron);for(let j=-1;j<=1;j++)f(i*3+.97,10.56+j*.42,10.52,1.92,.425,.046,[j?green:cream,j?0xbd3038:0xffbc28,j?0x3074a4:cream][i+1])}
  for(let i=0;i<32;i++){let b=i*PI/16;f(cos(b)*1.25,12.71+sin(b)*1.25,9.42,.24,.3,.28,iron,b);f(cos(b)*.6,12.71+sin(b)*.6,9.31,1.2,.26,.24,cream,b)}
  f(.32,12.83,9.59,.77,.081,.08,iron,.38);f(-.19,13.07,9.6,.083,.9,.09,iron,.52)
- sign(x+9.1*sin(a),5.46,z+9.1*cos(a),a,'MEDINA SIDONIA',5.9,.8)
+ sign(x+9.1*sin(a),y+5.46,z+9.1*cos(a),a,'MEDINA SIDONIA',5.9,.8)
 }
 // Stone gate with a real passage
 {
@@ -306,22 +344,43 @@ function arch(f,u,v,r,h,d,color,open=false){
  f(0,5.64,1.2,1.32,1.54,.16,cream);f(0,5.64,1.3,.89,1.13,.14,0x356893)
 }
 // Stone treads follow only the segments tagged as stairs.
+const treads=[]
 for(let {kind,p,width} of roads)if(kind==='steps')for(let j=1;j<p.length;j++){
- let [x,z]=p[j-1],dx=p[j][0]-x,dz=p[j][1]-z,n=Math.ceil(hypot(dx,dz)/.54)
+ let [x,z]=p[j-1],dx=p[j][0]-x,dz=p[j][1]-z,n=Math.ceil(max(hypot(dx,dz)/.5,abs(height(x+dx,z+dz)-height(x,z))/.16))
  for(let k=0;k<n;k++){
   let u=x+dx*(k+.5)/n,v=z+dz*(k+.5)/n
-  box(u,height(u,v)-.04,v,width*.91,.205,.48,stone,atan2(dx,dz))
+  let depth=hypot(dx,dz)/n,run=atan2(dx,dz),w=width*.91
+  let rise=abs(height(u+dx/(2*n),v+dz/(2*n))-height(u-dx/(2*n),v-dz/(2*n)))
+  let across=height(u+cos(run)*w/2,v-sin(run)*w/2)-height(u-cos(run)*w/2,v+sin(run)*w/2)
+  let roll=atan2(across,w),top=height(u,v)+rise/2+.06
+  box(u,top-.29,v,hypot(w,across),.58,depth+.012,stone,run,0,roll)
+  treads.push({u,v,sa:sin(run),ca:cos(run),width:w/2,depth:depth/2+.006,
+   offset:-.29*sin(roll),slope:across/w,y:top-.29+.29/cos(roll)})
  }
+}
+// Feet land on the stone while the camera follows the continuous terrain.
+function footHeight(x,z){
+ let y=height(x,z)+.045
+ for(let t of treads){
+  let dx=x-t.u,dz=z-t.v
+  if(abs(dx)>t.width+t.depth+.3||abs(dz)>t.width+t.depth+.3)continue
+  let across=dx*t.ca-dz*t.sa
+  if(abs(across-t.offset)<=t.width&&abs(dx*t.sa+dz*t.ca)<=t.depth)
+   y=max(y,t.y+across*t.slope)
+ }
+ return y
 }
 // Church of Santa Maria, campanile and rose window
 {
  let x=196,z=-155,a=-.755,y=height(x,z),base=frame(x,z,a,y)
  let f=(u,v,t,w,h,d,c,r)=>base(u,v,t*1.35,w,h,d*1.35,c,r)
- function solid(u,v,w,d,h,c){f(u,h/2-3,v,w,h+6,d,c);block(x+u*cos(a)+1.35*v*sin(a),z-u*sin(a)+1.35*v*cos(a),w,1.35*d,a)}
+ function solid(u,v,w,d,h,c){f(u,h/2-5,v,w,h+10,d,c);block(x+u*cos(a)+1.35*v*sin(a),z-u*sin(a)+1.35*v*cos(a),w,1.35*d,a)}
  solid(0,0,23,42,12,0xd5b182);solid(0,0,11,42.4,16,0xe2be8b)
  for(let i of [-1,1]){f(3*i,16.9,0,6.8,.46,43,clay,-i*.34);f(8.7*i,12.75,0,6.74,.39,43,clay,-i*.26)
- for(let k=-19;k<=19;k+=6)f(11.6*i,5.1,k,2,15,1.45,stone)}
- arch(f,0,-1,2.35,5.8,21.64,0xa47749)
+ for(let k=-19;k<=19;k+=6)f(11.6*i,1.3,k,2,22.6,1.45,stone)}
+ // The portal opens onto the lower end of the church, below the centre of the nave.
+ let threshold=height(x+21.64*1.35*sin(a),z+21.64*1.35*cos(a))-y
+ arch(f,0,threshold-.6,2.35,5.4,21.64,0xa47749)
  for(let i=0;i<24;i++){let b=PI*i/12;f(2.07*cos(b),11.5+2.07*sin(b),21.57,.48,.56,.55,stone,b);f(cos(b),11.5+sin(b),21.4,2,.56,.3,ink,b);f(cos(b),11.5+sin(b),21.77,2,.079,.13,cream,b)}
  solid(-14,-6,7.2,5.4,25,0xcba278)
  for(let v of [13,19,25])f(-14,v,-6,8,.6,6,cream)
@@ -335,7 +394,7 @@ for(let [index,p] of walls.entries())for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v),n=Math.ceil(L/4),a=atan2(-v,u)
  for(let k=0;k<n;k++){
   let X=x+u*(k+.5)/n,Z=z+v*(k+.5)/n,y=height(X,Z),h=index?1.3+rand()*2.9:6.1
-  box(X,y+h/2-.6,Z,L/n+.12,h+1.2,1.35,index&&k%2?0xb68b67:stone,a)
+  box(X,y+h/2-1.6,Z,L/n+.12,h+3.2,1.35,index&&k%2?0xb68b67:stone,a)
   block(X,Z,L/n,1.35,a)
  }
  if(index===1&&j%3===0){box(x,height(x,z)+2,z,4.6,7,4.6,0xb68b67);block(x,z,4.6,4.6)}
@@ -357,14 +416,14 @@ function topiary(x,z,s=1){
  orb(x,cy+.35*s,z,.72*s,.62*s,.72*s,0x4f7d3b)
 }
 function bench(x,z,a=PI/2){
- let y=height(x,z),b=frame(x,z,a,y);block(x,z,2.45,.58,a)
+ let b=groundFrame(x,z,a,.92);block(x,z,2.45,.58,a)
  for(let k=-1;k<=1;k++)b(0,.56,.21*k,2.45,.095,.19,0x6b432d)
  for(let k=0;k<3;k++)b(0,.78+k*.16,-.32,2.45,.13,.07,0x6b432d)
  for(let k of [-1,1]){b(k*.92,.56,-.13,.09,1.02,.4,iron);b(k*.92,.56,.24,.08,.92,.05,iron)}
 }
 // Banco de forja adosado al murete perimetral de la Alameda (mira hacia el interior de la plaza).
 function perimeterBench(px,pz,a,nx,nz){
- let s=(sin(a)*nx+cos(a)*nz)>0?1:-1,fr=frame(px,pz,a,height(px,pz))
+ let s=(sin(a)*nx+cos(a)*nz)>0?1:-1,fr=groundFrame(px,pz,a,1)
  for(let k=0;k<3;k++)fr(0,.49,s*(.22+k*.17),1.86,.06,.15,0x5b3a25)
  fr(0,.99,s*.08,1.92,.055,.055,iron);fr(0,.74,s*.08,1.86,.04,.04,iron)
  for(let k=-4;k<=4;k++)fr(k*.205,.76,s*.08,.026,.5,.04,iron)
@@ -374,8 +433,19 @@ function perimeterBench(px,pz,a,nx,nz){
  }
  block(px+sin(a)*s*.34,pz+cos(a)*s*.34,1.95,.78,a)
 }
+// Rigid props follow the local slope. Buildings and trees stay vertical.
+function groundFrame(x,z,a,r){
+ const sa=sin(a),ca=cos(a),y=height(x,z)
+ const slope=(u,v)=>(height(x+u*r,z+v*r)-height(x-u*r,z-v*r))/(2*r)
+ const tilt=-Math.atan(slope(sa,ca)),roll=Math.atan(slope(ca,-sa)*cos(tilt))
+ const rotation=new T.Euler(tilt,a,roll,'YXZ')
+ return (u,v,t,w,h,d,c)=>{
+  const p=new V(u,v,t).applyEuler(rotation)
+  box(x+p.x,y+p.y,z+p.z,w,h,d,c,a,tilt,roll)
+ }
+}
 function car(x,z,a,color){
- let y=height(x,z),f=frame(x,z,a,y);block(x,z,4.05,1.82,a)
+ let f=groundFrame(x,z,a,1.26);block(x,z,4.05,1.82,a)
  f(0,.55,0,3.95,.52,1.68,color)
  f(0,1.02,-.08,2.18,.48,1.54,0x25313a)
  f(0,1.29,-.08,2.02,.075,1.48,color)
@@ -387,7 +457,7 @@ function car(x,z,a,color){
  let ca=cos(a),sa=sin(a)
  for(let ux of [-1.26,1.26])for(let fz of [-.82,.82]){
   let wx=x+ca*ux+sa*fz,wz=z-sa*ux+ca*fz
-  orb(wx,y+.3,wz,.56,.56,.24,0x1c1e20)
+  orb(wx,height(wx,wz)+.3,wz,.56,.56,.24,0x1c1e20)
  }
 }
 // The two rows of trees converge at the southern end of the Alameda.
@@ -397,7 +467,7 @@ for(let [side,p] of trees.entries()){
   let [x,z]=p[j-1],dx=p[j][0]-x,dz=p[j][1]-z,n=round(hypot(dx,dz)/8)
   for(let k=0;k<n;k++){
    let t=(k+.32)/n,u=x+t*dx,v=z+t*dz
-   box(u,height(u,v)+.035,v,1.5,.04,1.5,0x62594d)
+   groundFrame(u,v,0,.75)(0,.035,0,1.5,.04,1.5,0x62594d)
    tree(u,v,.82+rand()*.16)
    if(k%2===0)lamp(u-1.42*i,v+1.3)
   }
@@ -429,8 +499,8 @@ for(let [side,p] of trees.entries()){
    let chunks=max(1,Math.ceil(len/3.2)),cl=len/chunks
    for(let k=0;k<chunks;k++){
     let s=s0+(k+.5)*cl,px=A[0]+ux*s,pz=A[1]+uz*s
-    let fr=frame(px,pz,a,height(px,pz))
-    fr(0,.22,0,cl,.44,.34,0xf2efe7);fr(0,.455,0,cl,.05,.42,0xd9d4ca)
+    let fr=groundFrame(px,pz,a,1)
+    fr(0,.14,0,cl,.60,.34,0xf2efe7);fr(0,.455,0,cl,.05,.42,0xd9d4ca)
     block(px,pz,cl,.42,a)
    }
    if(len>=2.2){
@@ -453,7 +523,7 @@ for(let [side,p] of trees.entries()){
   }
   let {px,pz,ux,uz}=best,a=atan2(-uz,ux),nx=-uz,nz=ux
   if((cx0-px)*nx+(cz0-pz)*nz<0){nx=-nx;nz=-nz}
-  let s=(sin(a)*nx+cos(a)*nz)>0?1:-1,fr=frame(px,pz,a,height(px,pz))
+  let s=(sin(a)*nx+cos(a)*nz)>0?1:-1,fr=groundFrame(px,pz,a,1)
   fr(0,.05,-s*.2,hw*2-.3,.10,.38,0xd5d0c4);fr(0,.13,s*.02,hw*2-.55,.12,.3,0xdedad0)
   for(let k of [-1,1])fr(k*(hw-.12),.3,s*.08,.26,.6,.26,0xf2efe7)
   if(rail)for(let k of [-1,1]){
@@ -495,6 +565,9 @@ meshData.clear()
 function model(parent,g,x,y,z,w,h,d,c){
  let m=new T.Mesh(g,new T.MeshLambertMaterial({color:c}));m.scale.set(w,h,d);m.position.set(x,y,z);parent.add(m);return m}
 function group(parent,x=0,y=0,z=0){let m=new T.Group();m.position.set(x,y,z);parent.add(m);return m}
+function groundNormal(x,z,r){
+ return new V(height(x-r,z)-height(x+r,z),2*r,height(x,z-r)-height(x,z+r)).normalize()
+}
 function person(shirt,skin,player){
  let m=group(scene),body=group(m),limbs=[]
  let B=(...a)=>model(body,unit,...a),O=(...a)=>model(body,ball,...a)
@@ -512,7 +585,10 @@ function person(shirt,skin,player){
  B(0,1.08,-.234,.402,.47,.216,0x8c4c28);B(0,1.14,-.27,.376,.377,.22,0xde8b38);B(0,1.23,-.387,.39,.148,.055,0xf1ad52);B(0,1.16,-.42,.082,.135,.05,0x77412a)
  }
  let shadow=new T.Mesh(new T.CircleGeometry(.44,16),new T.MeshBasicMaterial({transparent:true,opacity:.26,color:0x37291b,depthWrite:false}));shadow.rotation.x=-PI/2;shadow.position.y=.095;m.add(shadow)
- return {m,pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
+ return {m,place:(x,z)=>{
+  m.position.set(x,footHeight(x,z),z)
+  shadow.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,.44).applyAxisAngle(new V(0,1,0),-m.rotation.y))
+ },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
 }
 const hero=person(0x137677,0xe29d6e,true),people=[];hero.m.rotation.y=.36
 for(let [x,z,r,a] of [[-2,-12,9,.31],[4,2,9,.29],[-4,-55,8,.235],[24,-93,9,1.78],[106,-1,6,-.19],[150,-128,4,-.79],[239,-112,7,.18],[51,91,9,1.57]]){
@@ -525,15 +601,18 @@ const coins=goals.map(([name,x,z])=>{
  model(m,tube,0,0,0,1.12,.18,1.12,0xffaf12).rotation.x=PI/2
  for(let s of [-1,1]){model(m,tube,0,0,s*.105,.9,.047,.9,0xf58516).rotation.x=PI/2
  for(let a of [0,PI/4])model(m,unit,0,0,s*.14,.45,.45,.04,0xffef91).rotation.z=a}
- let ring=new T.Mesh(new T.TorusGeometry(1.13,.052,6,36),new T.MeshBasicMaterial({color:0xffc12d}));ring.rotation.x=PI/2;ring.position.y=-1.24;root.add(ring)
+ let ring=new T.Mesh(new T.TorusGeometry(1.13,.052,6,36),new T.MeshBasicMaterial({color:0xffc12d}));ring.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,1));ring.position.y=-1.24;root.add(ring)
  return {root,m,ring}})
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},collected=new Set(),goal=-1,via,route=[],toastEnd=0,audio
+let waypoint=null,showGuide=true
+const destination=()=>waypoint||goals[goal]
 const spawn=()=>{x=2;z=4;yaw=.36;pitch=.154;auto=false;keys={}}
 // Cost in units of 5 cm. Prefer the interior of a street to skimming walls.
-// Dial's algorithm uses cyclic buckets, since all edge weights are integers <= 22.
+// Dial's algorithm uses cyclic buckets, with an extra cost of up to 12 for steep edges.
 const steps=[1,-1,W,-W,W+1,W-1,1-W,-1-W]
-const edgeCost=new Uint8Array(W*H)
+const edgeCost=new Uint8Array(W*H),levels=new Float32Array(W*H),bucketCount=35
 for(let k=0;k<grid.length;k++)if(!grid[k]){
+ levels[k]=height(eastOf(k),southOf(k))
  for(let step of steps){
   if(grid[k+step]){edgeCost[k]=8;break}
   if(grid[k+2*step])edgeCost[k]=2
@@ -541,29 +620,39 @@ for(let k=0;k<grid.length;k++)if(!grid[k]){
 }
 function plan(){
  goal=goals.findIndex((g,i)=>!collected.has(i))
- via=new Int32Array(W*H);via.fill(-1);if(goal<0){auto=false;return}
- const [,gx,gz]=goals[goal],start=idx(gx,gz)
- const costs=new Int32Array(W*H).fill(2147483647),buckets=Array.from({length:23},()=>[])
+ via=new Int32Array(W*H);via.fill(-1);if(!destination()){auto=false;return}
+ const [,gx,gz]=destination(),start=idx(gx,gz)
+ const costs=new Int32Array(W*H).fill(2147483647),buckets=Array.from({length:bucketCount},()=>[])
  costs[start]=0;via[start]=start;buckets[0].push(start)
  let pending=1,d=0
  while(pending){
-  while(!buckets[d%23].length)d++
-  let a=buckets[d%23].pop();pending--
+  while(!buckets[d%bucketCount].length)d++
+  let a=buckets[d%bucketCount].pop();pending--
   if(costs[a]!==d)continue
   for(let step of steps){
    let p=a+step,diagonal=abs(step)>1&&abs(step)!==W
    if(grid[p]||costs[p]<=d)continue
    if(diagonal&&(grid[a+Math.sign(step)*W]||grid[p-Math.sign(step)*W]))continue
-   let cost=d+(diagonal?14:10)+edgeCost[p]
+   let rise=levels[p]-levels[a],flat=diagonal?14:10
+   // Quadratic grade penalty in 5 cm units. Max edge cost is 14 + 8 + 12.
+   let cost=d+flat+edgeCost[p]+min(12,round(400*rise*rise/flat))
    if(cost>=costs[p])continue
-   costs[p]=cost;via[p]=a;buckets[cost%23].push(p);pending++
+   costs[p]=cost;via[p]=a;buckets[cost%bucketCount].push(p);pending++
   }
  }
 }
+let routeLength=0
 function updatePath(){
- route=[];if(goal<0)return
+ route=[];routeLength=0
+ if(!destination())return
  let k=idx(x,z)
- for(let t=0;t<3000&&k>=0;t++){route.push([eastOf(k),southOf(k)]);if(via[k]===k)break;k=via[k]}
+ for(let t=0;t<grid.length&&k>=0;t++){
+  route.push([eastOf(k),southOf(k)])
+  let p=via[k]
+  if(p===k||p<0)break
+  routeLength+=hypot(eastOf(p)-eastOf(k),southOf(p)-southOf(k),levels[p]-levels[k])
+  k=p
+ }
 }
 plan()
 // Seal tiny isolated cells between facades left by rasterisation.
@@ -577,19 +666,42 @@ function ding(){
 function collect(){
  goals.forEach(([s,a,b],i)=>{if(collected.has(i)||hypot(a-x,b-z)>2.05)return
  collected.add(i);coins[i].root.visible=false;plan();ding();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
+ // Check graph proximity too, so a thin wall cannot count as arrival.
+ if(waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<1.25){
+  let k=idx(x,z)
+  for(let i=0;i<3;i++)k=via[k]
+  if(k===idx(waypoint[1],waypoint[2])){
+   const name=waypoint[0]
+   waypoint=null;auto=false;plan()
+   msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
+  }
+ }
 }
 function follow(){
- if(goal<0){collected.clear();coins.forEach(c=>c.root.visible=true);spawn();plan();msg('Comienza una nueva ruta');return}
+ if(!destination()){collected.clear();coins.forEach(c=>c.root.visible=true);spawn();plan();msg('Comienza una nueva ruta');return}
  auto=!auto;keys={};if(auto){pitch=.197;msg('Paseo automático. Usa las flechas para tomar el control.')}
 }
-function mapToggle(){open=!open;$('overlay').hidden=!open;keys={};if(open)drawMap(true)}
+function mapToggle(){
+ open=!open;$('overlay').hidden=!open;keys={};drag=null;clearSearch()
+ for(const id of ['tools','atlas','pad'])$(id).inert=open
+ if(open){
+  $('mapStatus').textContent='Elige una calle o toca el plano'
+  drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
+ }else{
+  $('search').blur();$('atlas').focus({preventScroll:true})
+  drawMap(false);hud(performance.now())
+ }
+}
 function cameraToggle(){first=!first;pitch=first?.04:.154;$('camera').innerText=first?'3ª persona':'1ª persona'}
 $('walk').onclick=follow;$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
-$('again').onclick=()=>{collected.clear();spawn();plan();coins.forEach(c=>c.root.visible=true);mapToggle()}
+$('again').onclick=()=>{waypoint=null;collected.clear();spawn();plan();coins.forEach(c=>c.root.visible=true);mapToggle()}
 window.onkeydown=e=>{
- let k=e.code;if(k.startsWith('Arrow')||k==='Space')e.preventDefault()
- if(e.repeat)return;if(k==='KeyM'||k==='Escape'){mapToggle();return}if(open)return
+ let k=e.code
+ if(e.repeat){if(!open&&(k.startsWith('Arrow')||k==='Space'))e.preventDefault();return}
+ if(k==='KeyM'||k==='Escape'){mapToggle();return}
+ if(open)return
+ if(k.startsWith('Arrow')||k==='Space')e.preventDefault()
  if(k==='KeyG')follow();if(k==='KeyC')cameraToggle();if(k==='KeyR')spawn()
  if(/^Arrow|^Key[WASD]/.test(k))auto=false;keys[k]=true
 }
@@ -606,18 +718,22 @@ function move(dt){
  yaw+=dt*2.15*(key('ArrowLeft')-key('ArrowRight'))
  let f=key('KeyW')+key('ArrowUp')-key('KeyS')-key('ArrowDown'),r=key('KeyD')-key('KeyA')
  let u=sin(yaw)*f-cos(yaw)*r,v=cos(yaw)*f+sin(yaw)*r
- if(auto&&goal>=0){
+ if(auto&&destination()){
  let k=idx(x,z),p=via[k]
  if(p<0){spawn();msg('Reanudamos desde la Alameda');auto=true;return}
  let a=eastOf(p),b=southOf(p)
  u=a-x;v=b-z
  let look=p;for(let i=0;i<10;i++)look=via[look]
- let incline=height(x+8*sin(yaw),z+8*cos(yaw))-height(x,z);pitch+=((first?.04:.154)-incline*.118-(goal===3?.16:0)-pitch)*min(1,dt*4)
+ let ahead=eastOf(look),southAhead=southOf(look)
+ let incline=atan2(height(ahead,southAhead)-height(x,z),max(2,hypot(ahead-x,southAhead-z)))
+ pitch+=(clamp((first?.04:.154)-incline-(!waypoint&&goal===3?.16:0),-.55,.87)-pitch)*min(1,dt*4)
  let dif=atan2(eastOf(look)-x,southOf(look)-z)-yaw
  yaw+=atan2(sin(dif),cos(dif))*min(1,dt*6)
  }
  let l=hypot(u,v),speed=auto?5.8:key('ShiftLeft')||key('ShiftRight')?8:4.25
- if(l>.001){let d=min(dt*speed,auto?l:1)/l,dx=u*d,dz=v*d
+ if(l>.001&&dt>0){
+ let travel=min(dt*speed,auto?l:1),rise=height(x+u*travel/l,z+v*travel/l)-height(x,z)
+ let d=travel/l*travel/hypot(travel,rise),dx=u*d,dz=v*d
  let n=Math.ceil(max(abs(dx),abs(dz))/.24)
  for(let j=0;j<n;j++){if(free(x+dx/n,z))x+=dx/n;if(free(x,z+dz/n))z+=dz/n}
  step+=speed*dt*2.14}
@@ -640,12 +756,59 @@ function streetName(x,z){
  for(let r of roads)for(let j=1;j<r.p.length;j++){
   let [a,b]=r.p[j-1],u=r.p[j][0]-a,v=r.p[j][1]-b,t=clamp(((x-a)*u+(z-b)*v)/(u*u+v*v||1),0,1)
   let d=hypot(a+t*u-x,b+t*v-z)
-  if(d<closest&&d<=(r.id===391412814?9:r.width/2+1.35)){closest=d;name=r.name||({
-   289203475:'Pasadizo del Ayuntamiento',186301292:'Plaza de España',
-   1320132830:'Camino del castillo',1047701564:'Acceso al castillo'
-  })[r.id]||(r.kind==='steps'?'Escaleras':'')}
+  if(d<closest&&d<=(r.id===391412814?9:r.width/2+1.35)){closest=d;name=r.name||roadAliases[r.id]||(r.kind==='steps'?'Escaleras':'')}
  }
  return name||((x>-35&&x<30&&z<57&&z>-36)?'Plaza de España':'Medina Sidonia')
+}
+// Snap only to the connected grid, never through an entire block.
+function nearest(u,v,radius){
+ let point=null,best=Infinity
+ for(let a=max(west,Math.ceil((u-radius)*2)/2);a<=min(east,u+radius);a+=.5)
+ for(let b=max(north,Math.ceil((v-radius)*2)/2);b<=min(south,v+radius);b+=.5){
+  if(!free(a,b))continue
+  let d=hypot(a-u,b-v),cost=d+edgeCost[idx(a,b)]*.08
+  if(d<=radius&&cost<best){point=[a,b];best=cost}
+ }
+ return point
+}
+const places=directory(roads,plazas,goals,nearest,streetName)
+const guide=createGuide(scene,footHeight),pin=createPin(scene)
+const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
+function selectPlace(place){
+ clearSearch();waypoint=place;auto=false
+ $('mapStatus').textContent=place?'Destino marcado en el plano':'Ruta de los cinco sellos'
+ plan();drawMap(true)
+}
+large.onclick=e=>{
+ const point=mapPoint(large,e.clientX,e.clientY)
+ if(!point)return
+ const [u,v]=point
+ const seal=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
+ if(seal){selectPlace(seal);return}
+ const q=nearest(u,v,8)
+ if(q)selectPlace([streetName(...q),...q])
+ else $('mapStatus').textContent='Sin paso cercano. Toca una calle o una plaza.'
+}
+$('panel').onpointerdown=e=>{
+ if(!e.target.closest('.finder'))clearSearch()
+}
+$('seals').onclick=()=>selectPlace(null)
+$('guide').onchange=e=>{showGuide=e.target.checked}
+$('go').onclick=()=>{auto=false;mapToggle();follow()}
+$('manual').onclick=()=>{auto=false;mapToggle()}
+function itinerary(){
+ const dest=destination(),stats=profile($('profile'),route,(u,v)=>altitude+levels[idx(u,v)])
+ $('where').textContent=dest?dest[0]:'Ruta completada'
+ $('kind').textContent=waypoint?'Destino libre':dest?'Siguiente sello':'Cinco sellos conseguidos'
+ $('seals').hidden=!waypoint;$('stats').hidden=!stats;$('go').hidden=!stats
+ $('manual').textContent=stats?'Ir a pie':'Explorar'
+ if(!stats)return
+ $('length').textContent=round(stats.distance)+' m'
+ const metres=v=>v.toFixed(1).replace('.',',')+' m'
+ $('up').textContent=metres(stats.gain)
+ $('down').textContent=metres(stats.loss)
+ $('startLevel').textContent='Salida · '+metres(stats.start)
+ $('endLevel').textContent='Llegada · '+metres(stats.end)
 }
 const labels=[
  ['San Juan',-15,-105,80],['Atahona',61,-99,-5],['Victoria',68,-145,37],
@@ -660,9 +823,9 @@ const labels=[
  ['Plateros',164,-239,-49],['P. Iglesias',28,114,77],['Romanos',120,110,-29]
 ]
 function drawMap(full){
- let map=full?large:mini,c=map.getContext('2d'),size=map.width,h=map.height,scale=full?min(size/452,h/414):size/100
+ let map=full?large:mini,c=map.getContext('2d'),size=map.width,h=map.height,scale=full?mapView.scale(size,h):size/100
  c.fillStyle='#b8c89f';c.fillRect(0,0,size,h)
- c.save();c.translate(size/2,h/2);c.scale(scale,scale);c.translate(full?-120:-x,full?63:-z)
+ c.save();c.translate(size/2,h/2);c.scale(scale,scale);c.translate(full?-mapView.x:-x,full?-mapView.z:-z)
  function line(p){c.beginPath();p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b))}
  c.beginPath();for(let p of streets)trace(c,p);c.fillStyle='#fff9e2';c.fill('evenodd')
  // The shade on the map indicates the number of storeys above ground.
@@ -682,18 +845,45 @@ function drawMap(full){
  c.setLineDash([])
  for(let p of trees){line(p);c.strokeStyle='#93b47b';c.lineWidth=2.3;c.stroke()}
  updatePath()
- if(route.length){line(route);c.strokeStyle='#07757c';c.lineWidth=full?2.45:1.55;c.stroke()}
+ if(full)itinerary()
+ else guide.update(route,showGuide)
+ if(waypoint&&full){
+  c.strokeStyle='#f6aa40';c.lineWidth=full?4.8:2.5
+  for(let r of roads)if((r.name||roadAliases[r.id])===waypoint[0]){line(r.p);c.stroke()}
+ }
+ if(route.length){
+  line(route);c.lineJoin='round';c.lineCap='round'
+  c.strokeStyle='#fffcec';c.lineWidth=full?4.6:2.7;c.stroke()
+  c.strokeStyle='#00736c';c.lineWidth=full?2.6:1.55;c.stroke()
+ }
  if(full){
-  c.font='600 7.6px sans-serif';c.fillStyle='#5e493a';c.strokeStyle='#fff9e2';c.lineWidth=2.1;c.lineJoin='round'
+  c.font='600 8.3px sans-serif';c.fillStyle='#5e493a';c.strokeStyle='#fff9e2';c.lineWidth=2.1;c.lineJoin='round'
   for(let [title,u,v,angle] of labels){
    c.save();c.translate(u,v);c.rotate(angle*PI/180);c.textAlign='center'
    c.strokeText(title,0,2.4);c.fillText(title,0,2.4);c.restore()
   }
  }
  goals.forEach(([s,a,b],i)=>{
- c.beginPath();c.arc(a,b,full?5:3.3,0,2*PI);c.fillStyle=collected.has(i)?'#168578':i===goal?'#ed811c':'#f6bc32';c.fill();c.strokeStyle='#fff';c.lineWidth=1.1;c.stroke()
+ c.beginPath();c.arc(a,b,full?5:3.3,0,2*PI);c.fillStyle=collected.has(i)?'#168578':!waypoint&&i===goal?'#ed811c':'#f6bc32';c.fill();c.strokeStyle='#fff';c.lineWidth=1.1;c.stroke()
  if(full){c.fillStyle='#213944';c.font='bold 8px sans-serif';c.lineWidth=2;c.strokeStyle='#fff8dc';let u=a+[7,7,9,-59,8][i],v=b+[2,12,8,-2,2][i];c.strokeText(s,u,v);c.fillText(s,u,v)}
  })
+ if(waypoint){
+  const [,a,b]=waypoint,r=full?6:3.6
+  c.save();c.translate(a,b);c.scale(r,r)
+  c.beginPath();c.moveTo(0,0);c.lineTo(-.8,-1.15);c.arc(0,-1.75,1,PI*.8,PI*2.2);c.closePath()
+  c.fillStyle='#bd412b';c.fill();c.lineWidth=.21;c.strokeStyle='#fffdf2';c.stroke()
+  c.beginPath();c.arc(0,-1.75,.39,0,PI*2);c.fillStyle='#fffdf2';c.fill()
+  c.restore()
+ }
+ if(full){
+  c.save();c.translate(320,-237);c.fillStyle='#153f46';c.textAlign='center'
+  c.font='bold 10px sans-serif';c.fillText('N',0,-8)
+  line([[0,-5],[-5,10],[0,6],[5,10]]);c.closePath();c.fill()
+  c.strokeStyle='#153f46';c.lineWidth=1.5
+  line([[-35,28],[-35,32],[15,32],[15,28]]);c.stroke()
+  c.font='600 8.5px sans-serif';c.fillText('50 m',-10,26)
+  c.restore()
+ }
  c.translate(x,z);c.rotate(-yaw);c.beginPath();let d=full?7:5;c.moveTo(0,d);c.lineTo(-d*.8,-d);c.lineTo(0,-d*.63);c.lineTo(d*.8,-d);c.closePath();c.fillStyle='#103b50';c.lineWidth=1;c.strokeStyle='white';c.fill();c.stroke();c.restore()
 }
 let lightX=1e3,lightZ=1e3,prev=0,uiTime=-200
@@ -703,11 +893,13 @@ function hud(t){
  let next=streetName(x,z)
  if(next!==pendingStreet){pendingStreet=next;streetSince=t}
  if(t-streetSince>=350||!$('street').innerText)$('street').innerText=next
- $('count').innerText=collected.size+' / 5';$('walk').innerText=goal<0?'Jugar otra vez':auto?'Detener paseo':'Paseo automático'
- $('task').innerText=goal<0?'Ruta completada':goals[goal][0]
- $('distance').innerText=goal<0?'Explora libremente':Math.round(route.reduce((n,[x,z],i)=>i?n+hypot(x-route[i-1][0],z-route[i-1][1]):0,0))+' m'
+ $('count').innerText=collected.size+' / 5';$('walk').innerText=!destination()?'Jugar otra vez':auto?'Detener paseo':'Paseo automático'
+ $('task').innerText=destination()?.[0]||'Ruta completada'
+ $('mode').innerText=waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
+ $('distance').innerText=!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(height(x,z))+' · Z '+f1(z)
+ $('altitude').innerText='Altitud aprox. '+f1(altitude+height(x,z))+' m'
  if(t>toastEnd)$('toast').classList.remove('show')
 }
 function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,1.35,Math.sqrt(1760000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false)}
@@ -717,7 +909,7 @@ function frameLoop(t){
  let dt=min(.08,(t-prev)/1000);prev=t;if(open)return
  move(dt)
  let y=height(x,z),s=sin(yaw),c=cos(yaw),time=t/1000
- hero.m.position.set(x,y+.045,z);hero.m.visible=!first
+ hero.place(x,z);hero.m.visible=!first
  let dist=first?0:4.65
  for(let i=.35;i<dist;i+=.17)if(inside(x-s*i,z-c*i)&&solidGrid[idx(x-s*i,z-c*i)]){dist=max(.25,i-.25);break}
  if(dist<1.09)hero.m.visible=false
@@ -725,11 +917,17 @@ function frameLoop(t){
  cam.position.set(x-s*v,max(height(x-s*v,z-c*v)+.71,y+(first?1.67:1.62)+dist*sin(pitch)),z-c*v)
  cam.lookAt(x+s*8*cos(pitch),y+(first?1.67:1.62)-8*sin(pitch)+(first?0:.62),z+c*8*cos(pitch))
  sky.position.copy(cam.position)
+ pin.visible=!!waypoint&&!coins.some((c,i)=>c.root.visible&&goals[i]===waypoint)
+ if(pin.visible){
+  const [,u,v]=waypoint
+  pin.position.set(u,footHeight(u,v)+.65+.08*sin(time*3),v)
+  pin.rotation.y=atan2(cam.position.x-u,cam.position.z-v)
+ }
  if(hypot(x-lightX,z-lightZ)>23){lightX=x;lightZ=z;sun.position.set(x+62,y+87,z-46);sun.target.position.set(x,y,z);renderer.shadowMap.needsUpdate=true
  for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;m.visible=hypot(p.x-x,p.z-z)<130+r}}
  coins.forEach(({m,ring},i)=>{m.rotation.y=time*2.1;m.position.y=.2*sin(time*3+i);ring.scale.setScalar(1+sin(time*4)*.11)})
  people.forEach(({npc,x,z,r,a},i)=>{let phase=time*1.14/r+i*2.1,d=sin(phase)*r,u=x+sin(a)*d,v=z+cos(a)*d
- npc.m.position.set(u,height(u,v)+.048,v);npc.m.rotation.y=a+(cos(phase)<0?PI:0);npc.pose(time*4.2+i,.7)})
+ npc.m.rotation.y=a+(cos(phase)<0?PI:0);npc.place(u,v);npc.pose(time*4.2+i,.7)})
  if(t-uiTime>100){drawMap(false);hud(t);uiTime=t}
  renderer.render(scene,cam);$('loading').hidden=true
 }

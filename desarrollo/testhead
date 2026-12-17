@@ -1,3 +1,8 @@
 const noop=()=>{},ui={},ctx=new Proxy({},{get:()=>noop})
-globalThis.document={getElementById:(id)=>ui[id]??={getContext:()=>ctx,classList:{add:noop,remove:noop}},createElement:()=>({getContext:()=>ctx}),querySelectorAll:()=>[]}
+function element(){return {getContext:()=>ctx,classList:{add:noop,remove:noop,toggle:noop},focus:noop,blur:noop,scrollIntoView:noop,
+ children:[],append(b){this.children.push(b)},replaceChildren(){this.children=[]}}}
+globalThis.document={getElementById:(id)=>ui[id]??=element(),createElement:element,querySelectorAll:()=>[]}
 globalThis.innerWidth=1040;globalThis.innerHeight=640;globalThis.devicePixelRatio=1;globalThis.window=globalThis;globalThis.requestAnimationFrame=noop
+document.getElementById('large').width=1104;ui.large.height=1012
+document.getElementById('mini').width=ui.mini.height=360
+document.getElementById('profile').width=640;ui.profile.height=128

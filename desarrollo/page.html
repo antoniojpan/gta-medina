@@ -17,6 +17,7 @@ h1,h2{font:normal 30px Georgia,serif;margin:3px 0 11px;letter-spacing:-.7px}
 .line{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:14px}
 #street{max-width:210px;letter-spacing:1px;margin-right:10px}#count{color:var(--gold);font-weight:bold;font-variant-numeric:tabular-nums}
 #distance{opacity:.83;font-size:12px}
+#altitude{font-size:11px;margin-top:4px;color:#e7f0f0}
 #coords{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff26;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px;color:#e7f0f0;opacity:.92;white-space:nowrap}
 #atlas{position:fixed;right:24px;top:24px;padding:0;border-radius:50%;width:162px;height:162px;overflow:hidden;border:4px solid #15353ef5;box-shadow:0 3px 18px #2414004a}
 #atlas:after{content:"N";position:absolute;top:0;left:45%;background:#163845;color:white;font-size:11px;padding:1px 5px 3px;border-radius:0 0 5px 5px}
@@ -28,18 +29,65 @@ h1,h2{font:normal 30px Georgia,serif;margin:3px 0 11px;letter-spacing:-.7px}
 kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gold)}
 #toast{position:fixed;left:50%;transform:translate(-50%,12px);bottom:18%;max-width:90%;width:max-content;background:var(--navy);box-shadow:0 8px 20px #0001;padding:13px 20px;border-radius:12px;text-align:center;opacity:0;transition:.24s;pointer-events:none}
 #toast.show{transform:translate(-50%,0);opacity:1}
-.panel{max-height:97dvh;overflow-y:auto;touch-action:pan-y;width:min(94vw,620px);border:1px solid #fff4;padding:20px;border-radius:20px;background:#112f39}
+#task{max-width:285px;line-height:1.04;overflow-wrap:anywhere}
+.panel{max-height:96dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;width:min(96vw,940px);border:1px solid #fff4;padding:20px;border-radius:20px;background:#102e38;box-shadow:0 20px 70px #0005;text-align:left}
 .panel *{touch-action:pan-y}
-#large{width:100%;max-height:49dvh;object-fit:contain;display:block;margin:auto;border-radius:8px}
-p{font-size:14px;line-height:1.55;margin:10px 0}
-.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;margin:9px auto 0;color:#e0e9e9;font-size:12px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:#e1c9a8}
+.panel header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel header{margin-bottom:16px}
+.panel h2{margin:4px 0 0}
+.panel button{box-shadow:none;padding:10px 13px;background:#204651;font-size:13px}
+.panel button:hover,.panel button:focus-visible{background:#30606a}
+#close{border-radius:50%;font:24px/1 system-ui;width:40px;height:40px;padding:0;flex-shrink:0}
+.planner{display:grid;grid-template-columns: minmax(0,1.58fr) minmax(280px,1fr);grid-template-areas:"map find" "map info";gap:16px 22px;grid-template-rows:auto 1fr}
+.cartography{grid-area:map;min-width:0;align-self:start}
+#large{width:100%;height:auto;max-height:57dvh;object-fit:contain;display:block;margin:auto;border-radius:10px;cursor:crosshair;background:#0b222a}
+.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;margin:9px auto 0;color:#e0e9e9;font-size:11px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:#e1c9a8}
 .legend span:nth-child(3) i{background:#d1ac86}
 .legend span:nth-child(4) i{background:#bd8e69}
 .legend span:nth-child(5) i{background:#ac7254}
+.finder{grid-area:find;position:relative;min-width:0}
+#search{width:100%;padding:12px 12px 12px 40px;border-radius:10px;font:16px system-ui;color:#122e33;outline-offset:3px;border:0;background:#fff9e9;user-select:text;touch-action:manipulation}
+.finder svg{position:absolute;top:13px;left:12px;pointer-events:none}
+#results{position:absolute;z-index:2;top:48px;left:0;right:0;max-height:min(265px,36dvh);overflow-y:auto;overscroll-behavior:contain;background:#fff9e9;color:#163943;padding:5px;border-radius:10px;box-shadow:0 10px 28px #06171da8}
+#results button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:10px 9px;border-radius:7px;font-size:14px}
+#results .selected,#results button:hover,#results button:focus-visible{background:#c9e6d9}
+#mapStatus{color:#c8dfdc;font-size:12px;margin:7px 0 0}
+.itinerary{grid-area:info;min-width:0}
+.itinerary h3{margin:5px 0 13px;font:normal 26px/1.05 Georgia,serif;color:#fff9e9}
+#stats{border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;padding:11px 0}
+.measurements{text-align:left;font-size:12px;color:#c7dcda}
+.measurements strong{display:block;font:600 19px/1.4 system-ui;color:#fff9e9;font-variant-numeric:tabular-nums}
+#profile{width:100%;height:64px;display:block;margin:10px 0 4px}
+.altitudes{font-size:11px;color:#c7dcda}
+.altitudes span:last-child{color:var(--gold)}
+.switch{display:flex;align-items:center;font-size:13px;gap:8px;margin:13px 0;cursor:pointer}
+#guide{width:17px;height:17px;accent-color:#7ddbc9;margin:0}
+.actions{gap:7px}
+.actions button{flex:1;padding:13px 5px}
+#go{background:var(--gold);color:#163541;flex:1.45}
+#go:hover{background:#ffe5a0}
+#seals{background:none;color:#91e5d4;border:0;padding:12px 0 3px;text-decoration:underline;text-underline-offset:3px}
+.panel details{margin-top:12px;border-top:1px solid #ffffff26;padding-top:12px;color:#cededc;font-size:13px}
+.panel summary{cursor:pointer;color:#e2eee9;font-weight:600}
+.panel p{line-height:1.55;margin:10px 0}
 #credit{font-size:11px;color:#c2d3d5}
-.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
-#close{background:var(--gold);color:#163541}
+@media (max-width:720px){
+ .panel{padding:14px;width:min(96vw,500px);border-radius:14px}
+ .panel header{margin-bottom:10px}.panel h2{font-size:24px}
+ .planner{grid-template-columns:1fr;grid-template-areas:"find" "map" "info";grid-template-rows:auto;gap:10px}
+ #large{max-height:33dvh}.legend{margin-top:5px;font-size:10px;gap:4px 9px}
+ .itinerary h3{font-size:22px;margin:3px 0 8px}#stats{padding:6px 0}
+ #profile{height:40px;margin:4px 0}
+ .switch{margin:9px 0}.measurements strong{font-size:16px}
+}
+@media (max-width:600px){#task{max-width:calc(100vw - 175px)}#street{max-width:calc(100vw - 227px)}}
+@media (max-height:500px) and (min-width:570px){
+ .panel{width:96vw;padding:12px}.panel header{margin-bottom:8px}.panel h2{font-size:21px}
+ .planner{grid-template-columns:minmax(0,1fr) minmax(255px,.86fr);grid-template-areas:"map find" "map info";gap:8px 14px;grid-template-rows:auto 1fr}
+ #large{max-height:65dvh}#profile{height:35px;margin:3px 0}
+ .itinerary h3{font-size:20px;margin:4px 0}#stats{padding:4px 0}.switch{margin:6px 0}
+}
 #pad{display:none;position:fixed;left:13px;bottom:16px;grid-template-columns:repeat(3,47px);gap:4px}
 #pad button{padding:9px 0;font-size:21px;background:#153540be}
 @media (pointer:coarse),(max-width:760px){#pad{display:grid}#tips{display:none}#tools{flex-direction:column;right:13px;bottom:16px}#tools button{padding:11px;font-size:12px}
@@ -48,21 +96,42 @@ p{font-size:14px;line-height:1.55;margin:10px 0}
 </style></head>
 <body>
 <canvas id="view" aria-label="Explorar Medina Sidonia en tres dimensiones"></canvas>
-<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span>Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div></section>
+<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span id="mode">Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div><div id="altitude">Altitud aprox. 259,2 m</div></section>
 <button id="atlas" aria-label="Abrir mapa y controles"><canvas id="mini" width="360" height="360"></canvas><span>Mapa · M</span></button>
 <div id="tips"><kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Correr　<kbd>Arrastra</kbd> Mirar</div>
 <div id="tools"><button id="camera">1ª persona</button><button id="walk">Paseo automático</button></div>
 <div id="pad"><span></span><button data-k="ArrowUp" aria-label="Avanzar">↑</button><span></span><button data-k="ArrowLeft" aria-label="Girar a la izquierda">←</button><button data-k="ArrowDown" aria-label="Retroceder">↓</button><button data-k="ArrowRight" aria-label="Girar a la derecha">→</button></div>
 <div id="toast" role="status"></div>
-<div id="overlay" hidden><div class="panel">
-<small>Medina Sidonia · Cádiz</small><h2>La ruta de los cinco sellos</h2>
-<canvas id="large" width="1104" height="1012"></canvas>
+<div id="overlay" hidden><section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+<header><div><small>Medina Sidonia · Cádiz</small><h2 id="mapTitle">Callejero del casco histórico</h2></div><button id="close" aria-label="Cerrar mapa">×</button></header>
+<div class="planner">
+<div class="finder">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#22605d" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
+<input type="search" id="search" aria-label="Buscar calle, plaza o monumento" aria-controls="results" placeholder="Calle, plaza o monumento" spellcheck="false" autocomplete="off">
+<div id="results" hidden></div><div id="mapStatus" role="status"></div>
+</div>
+<div class="cartography">
+<canvas id="large" width="1104" height="1012" aria-label="Plano de Medina. Toca una calle para marcar el destino."></canvas>
 <div class="legend"><span>Plantas sobre rasante</span><span><i></i>1</span><span><i></i>2</span><span><i></i>3</span><span><i></i>4 o más</span></div>
-<p>Sigue la línea verde o explora por tu cuenta. Acércate a cada sello dorado para recogerlo. Puedes hacerlo en cualquier orden.</p>
+</div>
+<div class="itinerary">
+<small id="kind"></small><h3 id="where" aria-live="polite"></h3>
+<div id="stats">
+<div class="row measurements"><div>Recorrido<strong id="length"></strong></div><div>Subida<strong id="up"></strong></div><div>Bajada<strong id="down"></strong></div></div>
+<canvas id="profile" width="640" height="128" aria-label="Perfil de altitud del recorrido"></canvas>
+<div class="row altitudes"><span id="startLevel"></span><span id="endLevel"></span></div>
+</div>
+<label class="switch"><input type="checkbox" id="guide" checked>Flechas en el suelo</label>
+<div class="actions"><button id="manual">Ir a pie</button><button id="go">Paseo automático</button></div>
+<button id="seals" hidden>Volver a la ruta de los sellos</button>
+</div>
+</div>
+<details><summary>Controles, reinicio y créditos</summary>
+<p>Recoge los cinco sellos dorados en cualquier orden. Si eliges otro destino, conservarás tus sellos y el paseo se detendrá al llegar. La línea verde marca tu camino. El perfil muestra la altitud estimada y ajusta la escala vertical a cada trayecto.</p>
 <p><b>Flechas</b> caminar y girar · <b>WASD</b> moverte · <b>Mayús</b> correr · <b>Arrastrar</b> mirar<br><b>C</b> cámara · <b>G</b> paseo automático · <b>M</b> mapa · <b>R</b> volver a la plaza</p>
-<div class="buttons"><button id="home">Volver a la plaza</button><button id="again">Reiniciar ruta</button><button id="close">Seguir jugando</button></div>
-<p id="credit">Casco histórico · Versión 0.6.1 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Alturas, fachadas y relieve aproximados. Motor gráfico Three.js (MIT).</p>
-</div></div>
+<button id="home">Volver a la plaza</button> <button id="again">Reiniciar ruta</button>
+<p id="credit">Casco histórico · Versión 0.8.0 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Obra derivada de MDT02-cob2 2015-2021 <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> <a style="color:inherit" href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> · IGN.<br>Alturas y fachadas aproximadas. Motor gráfico Three.js (MIT).</p>
+</details></section></div>
 <div id="loading">Preparando la Alameda…</div>
 <script>window.onerror=function(m){let e=document.getElementById('loading');if(e&&!e.hidden&&!e.textContent.includes('WebGL'))e.textContent='No se ha podido abrir el juego. '+m}</script>
 <script>/* LICENSE_TEXT */
