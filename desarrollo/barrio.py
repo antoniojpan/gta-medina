@@ -114,7 +114,10 @@ occupied=union_all([p for k,n,p in pieces])
 # Let the facades define the sides of each lane. Absorb small verge gaps
 # between the approximate OSM widths and the real walls.
 street=walk.buffer(1.25,quad_segs=3).intersection(occupied.buffer(1.35,quad_segs=3))
-expanded=union_all([street,walk]).intersection(extent)
+# Completar el pavimento de Basurto hasta la fachada norte. El ancho estimado
+# dejaba una franja sin suelo entre la calzada y la acera junto a la Alameda.
+basurto=Polygon([(10,-19),(11,-24.4),(51,-32.5),(51,-28)])
+expanded=union_all([street,walk,basurto]).intersection(extent)
 space=expanded.difference(occupied)
 walk=next(p for p in get_parts(space) if p.contains(Point(0,0))).simplify(.045)
 paving=[outline(walk)]+[coords(r)[:-1] for r in walk.interiors if Polygon(r).area>.25]

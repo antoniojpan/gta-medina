@@ -10,7 +10,7 @@ Pulsa **M** o toca el minimapa. Escribe parte de un nombre, con o sin tildes, y 
 
 El buscador elige un punto transitable cerca del centro del tramo más largo de cada calle. El toque en el mapa busca paso hasta 8 m alrededor, con preferencia por el interior de la calle. Los cinco sellos tienen prioridad en un radio de 6 m. Si no hay paso cercano, se conserva la selección anterior. Las rutas y los desniveles son estimaciones dentro del escenario.
 
-## Geografía de la versión 0.10.0
+## Geografía de la versión 0.12.2
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -26,6 +26,14 @@ En `main.js`, el perímetro de la isla OSM `186301296` se divide en tramos con c
 
 Los identificadores de `plazaFronts` corresponden al recorte actual del Catastro. Al renovarlo, revisa las orientaciones y comprueba que los miradores, toldos, mesas y bolardos de `frontage` siguen alineados con sus fachadas. En `townHall` el eje local positivo de la fachada apunta al oeste. Mantén despejado el último arco y comprueba el pasadizo de la vía `289203475`.
 
+## Plaza de Abastos
+
+[mercado.js](mercado.js) sustituye la manzana genérica del mercado. Al actualizar Catastro, comprueba el identificador local 21 y el orden de los 14 vértices. Los vértices 6 a 9 delimitan el zaguán. La orientación del eje local sigue la línea entre sus dos esquinas exteriores. En `marketPoint(u,d)`, `u` aumenta hacia Atahona y `d` hacia San Juan. El centro del patio está en (0, −13,85) en estas coordenadas.
+
+La cota de `marketFloor` sigue una rampa desde la verja hasta el pavimento interior. `surface` la incorpora al movimiento, la cámara y las rutas sin modificar la malla del MDT02. La rejilla solo se abre dentro del patio y el corredor de entrada. Los pilares, las mesas y el mobiliario exterior se añaden antes de guardar `groundGrid`. Al cambiar las dimensiones, revisa el contorno `marketPatio`, los obstáculos y los recorridos de los dos peatones en `main.js`.
+
+Usa **M** y busca **mercado** o **Abastos** para probar el recorrido. Con **C** puedes comprobar el rótulo desde la calle y la cubierta desde el patio. Las [referencias de la versión 0.12](../INDICE.md) documentan la interpretación del interior.
+
 ## Iluminación
 
 El botón bajo el minimapa y **L** recorren los tres ambientes de [luz.js](luz.js). El cambio es manual. Cada ambiente modifica el cielo, la niebla, la luz hemisférica, la dirección de las sombras y la intensidad del alumbrado. El sol y la luna siguen direcciones artísticas fijas.
@@ -34,6 +42,17 @@ El botón bajo el minimapa y **L** recorren los tres ambientes de [luz.js](luz.j
 - `bake` prepara al arrancar una textura RGBA de 1024 × 1024 (4 MiB) con el alcance del alumbrado y la cota del terreno. `illuminate` la consulta en coordenadas del mundo sobre materiales Lambert. La luz local se atenúa con la distancia y con la altura. Es una aproximación que puede atravesar muros delgados. Solo la luz direccional proyecta sombras.
 - `lanternGlow` agrupa los halos en una sola llamada de dibujo y los oculta de día. Las sombras se actualizan al cambiar la iluminación y cuando el jugador se aleja más de 23 m de la referencia anterior.
 - Al cambiar de versión de Three.js, revisa `project_vertex` y `opaque_fragment` en el material Lambert. Comprueba en WebGL 2 el cambio de ambiente con el mapa cerrado y el funcionamiento del buscador al escribir la letra L.
+
+## Conducción
+
+Los cinco coches del anillo de la Alameda están en `parking` en [coches.js](coches.js). La orientación se mide en radianes desde +Z hacia +X. `vehicle` coloca el coche en el relieve y `drive` aplica aceleración, frenada y dirección con subpasos de hasta 1/120 s. El límite de juego es 11 m/s hacia delante y 4,25 m/s hacia atrás. La cámara de capó se activa con C y también cuando no cabe la cámara exterior.
+
+- **Maniobras.** La carrocería ocupa unos 3,46 × 1,50 m. El centro del coche debe permanecer en suelo pavimentado y dentro del mapa. Los bordes fijos y las huellas orientadas de otros coches se comprueban con cada avance. Evita usar `free` para el coche porque la rejilla peatonal redondea las posiciones y añade margen de paso. Si la rejilla tapa el centro del vehículo, `updatePath` busca una celda cercana para iniciar la ruta a pie.
+- **Roces.** Si se bloquea el giro, se prueba un avance recto y pequeñas correcciones de dirección a velocidad reducida. Todas pasan por `collision`. Si ninguna cabe, `blocked` guarda el sentido del último impacto y `blockedBy` identifica el obstáculo en pantalla hasta el siguiente desplazamiento. El volante sigue respondiendo en parado.
+- **Acción o E.** En `main.js`, `boarding` guarda un destino temporal si no hay ningún coche al alcance. Se elige el acceso libre más cercano en línea recta y se llega por el grafo peatonal. Acción, las flechas o abrir el mapa cancelan el acercamiento. `driving` apunta al vehículo activo. El marcador y los sellos son independientes.
+- **Circulación.** `traffic` usa los polígonos que dibujan calles, plazas, adoquines de la Alameda y el cruce de San Juan con Atahona. `pavedArea` aplica la regla par-impar en cada capa y se admite la unión de las capas. Al añadir pavimentos, incluye sus anillos en `traffic`. Los ejes de OSM y sus anchuras aproximadas dejaban huecos al maniobrar. Las calles peatonales pavimentadas como San Juan son accesibles en el juego. La plataforma elevada, el mercado y los peldaños quedan reservados al paseo mediante `lanes.reserve`. La línea verde y el perfil son peatonales. El juego no comprueba sentidos únicos ni restricciones de tráfico reales.
+- **Aparcamiento.** `groundGrid` conserva la geometría fija. `refreshGrid` añade las huellas de los coches aparcados y vuelve a comprobar la conexión con la Alameda. `leaveCar` busca espacio libre y evita dejar inaccesibles destinos del directorio, sellos o la marca elegida. R devuelve coches y jugador al inicio y conserva los sellos. Recargar reinicia la partida.
+- **Luz.** `headlights` en [luz.js](luz.js) orienta el haz delantero con el coche al atardecer y de noche. Las luces de freno y marcha atrás se controlan en el modelo.
 
 ## Relieve
 
@@ -45,7 +64,7 @@ La malla tiene 257 × 257 nodos a 2 m entre X = −136 y 376 y Z = −320 y 192.
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 59 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `coches.js`, `mercado.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 59 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 

@@ -20,7 +20,8 @@ export const roadAliases={
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
 export function matches(places,query){
  const words=fold(query).split(/\s+/)
- const result=places.filter(([name])=>words.every(w=>fold(name).includes(w)))
+ const result=places.filter(([name])=>words.every(w=>fold(name).includes(w)||
+  (name==='Plaza de Abastos'&&'mercado municipal'.includes(w))))
  const rank=([name])=>fold(name).replace(/^(calle|el|la) /,'')===fold(query)?0:1
  return result.sort((a,b)=>rank(a)-rank(b))
 }

@@ -1,8 +1,14 @@
 # GTA Medina Sidonia · La ruta de los cinco sellos
 
-Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie, recoge los cinco sellos o activa el paseo guiado.
+Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
+
+Pulsa **Acción** o **E** para subir a un coche. Si estás lejos, el personaje se acerca primero. Conduce con las flechas o WASD, mantén ↓ o S para frenar y retroceder y usa Espacio para detenerte. Con el coche parado, pulsa **Bajar** o **E**. La tecla **C** cambia entre la cámara exterior y la vista desde el capó.
+
+El indicador identifica qué frena el coche. Puedes conducir por San Juan en el juego. La plataforma de la Alameda, el mercado y las escaleras se recorren a pie.
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
+
+Para entrar en la **Plaza de Abastos**, busca **Abastos** en el mapa y elige **Paseo automático**. El acceso está en la calle San Juan. Pulsa **C** para ver el patio en primera persona.
 
 Pulsa **L** o toca el botón bajo el minimapa para alternar entre día, atardecer y noche sin interrumpir el recorrido.
 

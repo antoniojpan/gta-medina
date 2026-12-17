@@ -1,16 +1,16 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 17 de diciembre de 2026 · Versión 0.10.0**
+**Estado a 17 de diciembre de 2026 · Versión 0.12.2**
 
-El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
+El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
 
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.10 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
-3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara, **L** para alternar día, atardecer y noche y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
+2. Si retomas la versión 0.12.2 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara, **L** para alternar día, atardecer y noche y **R** para volver a la Alameda. Pulsa **Acción** o **E** para entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. Al recargar se reinicia la partida.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
 ## 2. Qué archivo tocar
@@ -25,6 +25,8 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
 | Alameda y Ayuntamiento | [alameda.js](desarrollo/alameda.js) y [main.js](desarrollo/main.js) | `plazaStone`, `townHall`, `promenade`, `frontage`. Revisa `plazaFronts` y los accesos `gaps` al cambiar la cartografía |
+| Plaza de Abastos y entrada de San Juan | [mercado.js](desarrollo/mercado.js) y [main.js](desarrollo/main.js) | `marketPoint`, `marketFloor`, `buildMarket`, `marketMap`, `marketDestination` y edificio 21 |
+| Coches, conducción y aparcamiento | [coches.js](desarrollo/coches.js) y [main.js](desarrollo/main.js) | `parking`, `vehicle`, `traffic`, `pavedArea`, `collision`, `drive`, `action`, `enterCar`, `leaveCar`, `refreshGrid` y `driveCamera` |
 | Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `modes`, `skyDome`, `bake`, `illuminate`, `lanternGlow`, `lightingRig` y `changeLight` |
 | Búsqueda, perfil, puntero y flechas | [callejero.js](desarrollo/callejero.js) | `directory`, `searchBox`, `mapPoint`, `profile`, `createGuide`, `createPin` |
 | Misión, recorrido y nombres de calles | [main.js](desarrollo/main.js) | `spawn`, `goals`, `plan`, `move`, `collect`, `streetName`, `labels`, `drawMap` |
@@ -154,6 +156,35 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 - [Implementación de la iluminación](desarrollo/README.md#iluminación). Revisa las luces del Ayuntamiento, el Arco de Belén y Santa María si cambian sus coordenadas. Comprueba los puntos de inserción de los shaders al actualizar Three.js.
 - Se superaron `npm test` y `npm run build`. Los dos HTML son idénticos. Las pruebas incluyen cambios de luz durante los 59 recorridos, teclado y botón, conservación de sellos y comprobaciones del mapa de luz.
 - Se probaron las escenas 3D de la Alameda, Atahona, el Arco de Belén y Santa María con el renderizador de Three.js sobre OpenGL ES por software (Mesa/EGL), con texturas de lienzo aproximadas y sin la interfaz HTML. Las vistas de referencia se generaron en ese entorno. Queda por probar el botón, la calidad de las sombras y el rendimiento en navegador y móvil.
+
+### Coches conducibles · 17 de diciembre de 2026 · versión 0.11.0
+
+- **Acción** o **E** permite ir al coche, subir y bajar en parado. Se puede conducir cualquiera de los cinco vehículos, aparcar y entrar en otro. Los controles incluyen pedales táctiles, marcha atrás, freno, velocímetro y dos cámaras. [Vista al atardecer](desarrollo/referencias/conduccion-0.11.jpg).
+- [Conducción y colisiones](desarrollo/README.md#conducción). Se reutilizan las vías y el relieve del proyecto sin datos nuevos. Se mantiene la ruta peatonal del plano. El paseo automático solo funciona a pie.
+- `npm test` y `npm run build` superados. Ambos HTML son idénticos. Las pruebas cubren los cinco coches, entrada manual y automática, frenada, marcha atrás, giro, colisiones, aparcamiento y reinicio, además de los 59 destinos y la misión a pie.
+- Se revisaron las dos cámaras, la salida del coche y el alumbrado con Three.js y Mesa/EGL por software. La vista de referencia no incluye la interfaz HTML. Queda probar en móvil los pedales y el giro simultáneo, y revisar la cámara al maniobrar junto a toldos y en pasos cubiertos.
+
+### Plaza de Abastos y sentido de los coches · 17 de diciembre de 2026 · versión 0.12.0
+
+- Abre **M**, escribe **Abastos** o **mercado municipal** y elige **Paseo automático**. El recorrido entra desde San Juan. El patio es peatonal y se puede visitar sin alterar la ruta de los cinco sellos.
+- [Vista de la fachada](desarrollo/referencias/san-juan-0.12.jpg) y [vista del patio](desarrollo/referencias/abastos-0.12.jpg) obtenidas con Three.js y Mesa/EGL por software. El juego incluye el acceso acristalado, las galerías con arcos, quince puestos, veladores, peatones y alumbrado. El interior es una interpretación de las fotografías. Queda por contrastar la distribución exacta de los puestos y las alturas.
+- La referencia de la fachada es [Street View en San Juan](https://www.google.com/maps/@?api=1&map_action=pano&pano=7TgDP60lIg_mjwBL5w-PhQ&heading=282&pitch=6&fov=90). Para las galerías se consultaron [Guía de Cádiz](https://www.guiadecadiz.com/turismo-cultural-detalle/mercado-abastos) y [la fotografía del patio de Portal de Cádiz](https://www.portaldecadiz.com/provinciacadiz/116617-descubre-el-nuevo-mercado-gastronomico-de-medina-sidonia-en-la-historica-plaza-de-abastos). El juego genera la geometría y las texturas localmente.
+- Se invirtió el sentido de los cinco coches de la Alameda. Los tres del lado este apuntan al norte y los dos de la cabecera hacia el oeste. El blanco queda paralelo a los otros dos para que pueda arrancar sin rozar la fachada.
+- `npm test` comprueba la entrada libre, las colisiones del mobiliario, el paso de los peatones, los 60 destinos y la orientación y conducción de los cinco coches. Las pruebas visuales por software no cubren la interfaz táctil ni el rendimiento de un móvil real.
+
+### Maniobras en la Alameda · 17 de diciembre de 2026 · versión 0.12.1
+
+- Se redujeron un 10 % el largo y el ancho de los coches. Se ajustaron los ejes, las ruedas y la posición de los faros. Los coches conservan su orientación. Se acercaron los dos veladores del Bar Cádiz al centro del toldo para despejar el giro junto a Varos.
+- El margen peatonal producía bloqueos en el murete oeste, por ejemplo en X = −20,75 y Z = −13,29. En `fits` se comprueban los límites del mapa, la calzada, los contornos reales, los demás coches y los peatones. La rejilla peatonal sigue controlando el paseo, la salida del vehículo y la ruta dibujada.
+- La dirección se centra con más rapidez y se modera la velocidad en curvas cerradas. Ante un roce, `drive` prueba giros cortos con la misma comprobación geométrica. Un choque de frente detiene el vehículo. El indicador sugiere retroceder o avanzar.
+- `npm test` reproduce la salida del coche blanco junto al rojo y 40 vueltas con pulsaciones simuladas, cinco coches, cuatro consignas de velocidad y dos frecuencias de actualización. Se revisó la vista exterior de día y de noche mediante Mesa/EGL. Queda probar el tacto de los controles en un móvil real.
+
+### Barreras invisibles al conducir · 17 de diciembre de 2026 · versión 0.12.2
+
+- Se reprodujeron paradas en la entrada de San Juan y en la explanada del Ayuntamiento. El coche podía estar sobre el pavimento visible y quedar fuera de la franja calculada a partir del eje de la calle. `traffic` comprueba ahora las mismas capas de pavimento que se dibujan. `collision` sustituye a `fits` e identifica el obstáculo en el indicador de conducción.
+- Como decisión de jugabilidad se puede circular por calles peatonales pavimentadas como San Juan. El paseo elevado, el mercado y las escaleras se mantienen para peatones. El viandante de San Juan camina junto a la fachada este. Estas reglas solo se aplican al juego.
+- [barrio.py](desarrollo/barrio.py) completa la franja de Basurto junto a la fachada norte. Se regeneró [barrio.json](desarrollo/barrio.json) y solo cambió `paving`. Las vías que alimentan el relieve se conservaron.
+- Las pruebas incluyen las salidas desde la Alameda, el ensanche de San Juan, el Ayuntamiento, Basurto, 40 vueltas y 700 secuencias de dirección sin ruta prefijada. En las 682 paradas del ensayo se pudo retroceder al menos medio metro en un segundo. Se revisó la escena con Mesa/EGL. Las maniobras simuladas no reproducen todas las combinaciones de entrada y movimiento de peatones.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -240,7 +240,7 @@ export function promenade({scene,height,groundFrame,block,box,piece,cyl,tube,bal
    uv.push(u<0?0:Math.round(len/.47),v)
   }
   faces.push(k,k+1,k+2,k,k+2,k+3)
-  block(px+nx*.32,pz+nz*.32,len,.65,a)
+  block(px+nx*.32,pz+nz*.32,len,.65,a,'Banco')
  }
  function tree(px,pz,a,nx,nz){
   const x=px+nx*.89,z=pz+nz*.89,y=height(x,z),g=groundFrame(x,z,a,.5)
@@ -337,7 +337,7 @@ export function frontage({scene,height,box,groundFrame,block,cyl,iron},fronts){
  }
  function cafe(x,z,a,color){
   const g=groundFrame(x,z,a,.5)
-  block(x,z,1.52,.62,a)
+  block(x,z,1.52,.62,a,'Terraza')
   g(0,.78,0,.64,.06,.65,color);g(0,.4,0,.06,.77,.06,iron);g(0,.13,0,.39,.08,.36,iron)
   for(let s of [-1,1]){
    g(.54*s,.49,0,.39,.057,.43,color)
@@ -401,7 +401,11 @@ export function frontage({scene,height,box,groundFrame,block,cyl,iron},fronts){
     f(u,base+2.52,d,span/2-.06,.31,.095,edge)
     for(let k of [-1,1])box(X(u+k*(span/4-.095),1.1),base+2.72,Z(u+k*(span/4-.095),1.1),.033,.041,1.8,iron,a,.12)
     if(title)lettering(X(u,2.028),base+2.52,Z(u,2.028),a,span*.38,.319,title,sweets?'#314877':'#ffe094')
-    if(cadiz||bar)cafe(X(u,1.05),Z(u,1.05),a,cadiz?0xe6a923:0x476253)
+    if(cadiz||bar){
+     // Dejar libre la esquina del giro desde Varos bajo el toldo del bar.
+     const seat=bar?u*.56:u,depth=bar?.93:1.05
+     cafe(X(seat,depth),Z(seat,depth),a,cadiz?0xe6a923:0x476253)
+    }
    }
   }
   if(id!==22){
@@ -417,7 +421,7 @@ export function frontage({scene,height,box,groundFrame,block,cyl,iron},fronts){
    let count=Math.floor(w/2.5)
    for(let i=0;i<count;i++){
     let u=w*((i+.5)/count-.5),x=X(u,1.42),z=Z(u,1.42),v=height(x,z)
-    block(x,z,.22,.22);cyl(x,v+.35,z,.148,.57,iron);cyl(x,v+.63,z,.185,.092,iron);cyl(x,v+.133,z,.201,.105,iron)
+    block(x,z,.22,.22,0,'Bolardo');cyl(x,v+.35,z,.148,.57,iron);cyl(x,v+.63,z,.185,.092,iron);cyl(x,v+.133,z,.201,.105,iron)
    }
   }
  }

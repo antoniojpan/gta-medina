@@ -107,7 +107,7 @@ function illuminate(material,uniforms){
    #endif
    vTown=(modelMatrix*townPoint).xyz;
    #include <project_vertex>`)
-  shader.fragmentShader='varying vec3 vTown; uniform sampler2D streetMap; uniform vec3 townBounds; uniform float evening;\n'+
+  shader.fragmentShader='varying vec3 vTown; uniform vec4 headlamps; uniform vec2 beam; uniform sampler2D streetMap; uniform vec3 townBounds; uniform float evening;\n'+
    shader.fragmentShader.replace('#include <opaque_fragment>',`
     if(evening>0.){
      vec2 gridUV=(vTown.xz-townBounds.xy)*townBounds.z+.5;
@@ -117,6 +117,16 @@ function illuminate(material,uniforms){
      float power=pool.r*(1.-smoothstep(.1,3.2,h))+pool.g*wall;
      power+=pool.b*(.4+.6*smoothstep(0.,5.,h))*(1.-smoothstep(13.,35.,h));
      outgoingLight+=diffuseColor.rgb*vec3(1.,.515,.19)*power*evening;
+     if(headlamps.w>0.){
+      vec3 rel=vTown-headlamps.xyz;
+      float along=dot(rel.xz,beam);
+      float side=abs(dot(rel.xz,vec2(beam.y,-beam.x)));
+      float span=.65+.26*along;
+      float cone=smoothstep(.0,1.6,along)*(1.-smoothstep(3.,16.,along));
+      float crossfall=1.-smoothstep(.15,.95,abs(side-.6)/max(.1,span));
+      float elevation=1.-smoothstep(.65,2.4,abs(rel.y+.07*along));
+      outgoingLight+=diffuseColor.rgb*vec3(1.,.91,.68)*cone*crossfall*elevation*evening;
+     }
     }
     #include <opaque_fragment>`)
  }
@@ -151,7 +161,8 @@ function lanternGlow(points,evening){
 export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coins,walkers}){
  const hemi=new T.HemisphereLight(),sky=skyDome(),evening={value:0}
  const glow=lanternGlow(points,evening)
- const uniforms={streetMap:{value:bake(points,height,cx,cz,half)},townBounds:{value:new T.Vector3(cx,cz,1/(2*half))},evening}
+ const headlamps={value:new T.Vector4(0,0,0,0)},beam={value:new T.Vector2()}
+ const uniforms={headlamps,beam,streetMap:{value:bake(points,height,cx,cz,half)},townBounds:{value:new T.Vector3(cx,cz,1/(2*half))},evening}
  const materials=new Set()
  scene.traverse(m=>{if(m.material?.isMeshLambertMaterial)materials.add(m.material)})
  for(const material of materials)illuminate(material,uniforms)
@@ -186,5 +197,11 @@ export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coin
  }
  set(0)
  return {sky,glow,get name(){return modes[index].name},next(){set((index+1)%modes.length)},
+  headlights(car){
+   if(!car){headlamps.value.w=0;return}
+   const s=Math.sin(car.yaw),c=Math.cos(car.yaw)
+   headlamps.value.set(car.x+car.nose*s,car.root.position.y+.69,car.z+car.nose*c,1)
+   beam.value.set(s,c)
+  },
   follow(x,y,z){sun.target.position.set(x,y,z);sun.position.copy(sun.target.position).addScaledVector(u.source.value,116)}}
 }

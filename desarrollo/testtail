@@ -41,6 +41,24 @@ for(const [a,b,c,d] of [[10,55,14.89,69.47],[129.2,-81.07,131.4,-82.93]]){
   assert(free(u,v)&&!ray.intersectObjects(passageMeshes,false).length,'Passage obstructed at '+u+', '+v)
  }
 }
+// En el mercado se deben poder cruzar la verja, el zaguán y el patio.
+for(let d=3;d>=-23;d-=.5){
+ const [u,v]=marketPoint(0,d)
+ assert(free(u,v)&&via[idx(u,v)]>=0,'Paso cerrado en el mercado a '+d)
+ if(d<=-4.5)assert(abs(footHeight(u,v)-.9)<1e-5)
+ if(d>=-6&&d<=1){
+  ray.ray.origin.set(u,footHeight(u,v)+.01,v)
+  assert(!ray.intersectObjects(passageMeshes,false).length,'Puerta obstruida a '+d)
+ }
+}
+for(const p of [[5,-9.6],[-5,-18.24],[9.6,-13.85+1.92],[0,-25],[2.5,-1],[-12,-14]])
+ assert(!free(...marketPoint(...p)),'Obstáculo sin colisión en '+p)
+for(const p of [[0,-13.85],[-7,-14],[7,-14],[0,-22.3]]){
+ const q=marketPoint(...p)
+ assert(free(...q)&&!lanes.clear({x:q[0],z:q[1],yaw:0}))
+}
+for(const {x,z,r,a} of people.slice(-2))for(let j=-20;j<=20;j++)
+ assert(free(x+sin(a)*r*j/20,z+cos(a)*r*j/20),'Pasillo bloqueado en el mercado')
 // Every roof must cover the outer ring minus its courtyards.
 const buildings=new Set()
 let courtyards=0
@@ -147,7 +165,11 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,59)
+assert.equal(places.length,60)
+for(let term of ['abastos','mercado municipal']){
+ ui.search.value=term;ui.search.oninput()
+ assert.equal(ui.results.children.length,1)
+}
 for(const r of roads)if(r.name)assert(places.some(([n])=>n===r.name),r.name)
 ui.search.value='fermin salvochea';ui.search.oninput()
 assert.equal(ui.results.children.length,1)
@@ -194,6 +216,9 @@ walkThere(places.find(([n])=>n==='Pasadizo del Ayuntamiento'))
 assert(collected.has(1))
 for(let i=0;i<5;i++){collected.add(i);coins[i].root.visible=false}
 plan();assert(!destination())
+walkThere(marketDestination)
+assert.equal(streetName(x,z),'Plaza de Abastos')
+assert(pitch<0&&cos(yaw-marketHeading)<-.95)
 walkThere(places.find(([n])=>n==='Calle San Juan'))
 assert(collected.size===5&&!destination())
 for(const place of places){
@@ -201,3 +226,199 @@ for(const place of places){
  walkThere(place)
 }
 console.log(places.length,'map destinations reached, search, tap, elevation, guidance and seal progress OK')
+
+// Inclinar la cámara al pasar por el dintel no debe atravesar el rótulo.
+spawn()
+;[x,z]=marketPoint(0,-6.5)
+first=false;yaw=marketHeading+PI;pitch=.6
+frameLoop(380)
+assert(hypot(cam.position.x-x,cam.position.z-z)<2.33)
+pitch=.154
+frameLoop(395)
+assert(hypot(cam.position.x-x,cam.position.z-z)>4.4)
+
+// El coche es un obstáculo al aparcar, pero deja libre su ubicación anterior.
+assert.equal(cars.length,5)
+assert(cars.slice(0,3).every(car=>cos(car.yaw)<-.95))
+assert(cars.slice(3).every(car=>sin(car.yaw)<-.8))
+function runKeys(state,frames,fps=20){
+ keys=state
+ for(let j=0;j<frames;j++)move(1/fps)
+ keys={}
+}
+function resetDrive(){
+ waypoint=null;collected.clear();coins.forEach(c=>c.root.visible=true);spawn()
+}
+resetDrive()
+mapToggle();onkeydown({code:'KeyE'});assert(!boarding&&!driving);mapToggle()
+onkeydown({code:'KeyE'});onkeyup({code:'KeyE'});assert(boarding&&auto)
+onkeydown({code:'KeyE',repeat:true});assert(boarding)
+ui.action.onclick();assert(!boarding&&!auto)
+for(const car of cars){
+ resetDrive()
+ const a=car.x,b=car.z
+ assert(lanes.clear(car)&&!free(a,b))
+ const pt=door(car)
+ assert(pt&&free(...pt))
+ ;[x,z]=pt
+ ui.action.onclick()
+ assert(driving===car&&free(a,b)&&!auto&&!ui.pedals.hidden)
+ runKeys({KeyW:true},21)
+ assert(hypot(x-a,z-b)>2&&car.speed>3)
+ ui.action.onclick();assert(driving===car,'Salida en movimiento')
+ runKeys({Space:true},15)
+ assert.equal(car.speed,0)
+ const parked=[x,z]
+ ui.action.onclick()
+ assert(!driving&&free(x,z)&&free(a,b)&&!free(...parked))
+ assert(via[idx(x,z)]>=0&&!covers(car,x,z,.15))
+ ui.action.onclick();assert(driving===car)
+ runKeys({KeyS:true},12);assert(car.speed<0)
+}
+for(const fps of [13,30,60,120]){
+ resetDrive()
+ waypoint=places.find(([n])=>n==='Calle Atahona')
+ const saved=waypoint
+ collected.add(1);coins[1].root.visible=false
+ plan()
+ ui.action.onclick()
+ for(let j=0;j<fps*14&&boarding;j++)move(1/fps)
+ assert(driving===cars[1]&&!auto&&waypoint===saved&&collected.has(1))
+ frameLoop(400);assert(!hero.m.visible&&shader.uniforms.headlamps.value.w===1)
+ cameraToggle();assert(first);cameraToggle();assert(!first)
+ mapToggle();assert(ui.go.hidden);mapToggle()
+ runKeys({ArrowUp:true},fps*4,fps)
+ assert(z< -8&&z> -10&&driving.speed<.25,'Debe detenerse detrás del coche rojo')
+ runKeys({ArrowUp:true},fps*3,fps)
+ assert(driving.speed<.25&&z> -10,'Se atravesó el coche rojo')
+ hud(401);assert.equal(ui.mode.innerText,'Coche · Retrocede')
+ const limit=z
+ runKeys({ArrowDown:true},fps,fps)
+ assert(z>limit+1&&driving.speed<0&&!driving.blocked)
+ onkeydown({code:'KeyR'});onkeyup({code:'KeyR'})
+ assert(!driving&&x===2&&z===4&&waypoint===saved&&collected.has(1))
+}
+resetDrive()
+;[x,z]=door(cars[0])
+ui.action.onclick()
+runKeys({KeyW:true},100)
+assert(driving===cars[0]&&z< -22&&z> -25&&driving.speed<.25&&driving.blockedBy==='Bolardo','Se atravesó el bolardo de Basurto')
+resetDrive()
+;[x,z]=door(cars[1])
+ui.action.onclick()
+const startYaw=yaw
+runKeys({ArrowUp:true,ArrowLeft:true},18)
+assert(yaw>startYaw+.2)
+runKeys({Space:true},12)
+runKeys({KeyW:true,KeyD:true},14)
+assert(driving.steer<0)
+// Antes se detenían en mitad del cruce porque el ancho OSM se agotaba
+// al llegar a San Juan. Repetir ambas salidas desde el aparcamiento real.
+for(const [i,left,straight] of [[4,0,42],[0,12,98]]){
+ resetDrive()
+ ;[x,z]=door(cars[i])
+ action()
+ runKeys({KeyW:true,KeyA:true},left)
+ runKeys({KeyW:true},straight)
+ assert(z< -38&&driving.speed>8&&!driving.blocked,'Barrera invisible en San Juan')
+}
+// Atravesar el ensanche de San Juan y la explanada del Ayuntamiento,
+// alejados del eje de la calle. Probar también el hueco de Basurto.
+for(const [u,v,a,frames,minDistance] of [[0,-40,PI+.23,130,50],[8,45,PI/2,50,12],[12,-20,PI,18,1.75]]){
+ const c={x:u,z:v,yaw:a,speed:0,steer:0,pose:noop}
+ const hit=p=>collision(p,c,cars,people,lanes,inside)
+ assert(!hit(c))
+ for(let i=0;i<frames;i++){
+  drive(c,.05,{KeyW:true},hit)
+  assert(!c.blocked,'Paso cortado en '+c.x+', '+c.z+' por '+c.blockedBy)
+ }
+ assert(hypot(c.x-u,c.z-v)>minDistance)
+}
+assert.equal(lanes.obstacle({x:2,z:4,yaw:0}),'Paseo elevado')
+assert.equal(lanes.obstacle({x:marketDestination[1],z:marketDestination[2],yaw:0}),'Mercado')
+assert.equal(lanes.obstacle({x:treads[0].u,z:treads[0].v,yaw:0}),'Escalera')
+// Un patio vacío sigue siendo un hueco. Los polígonos de otras texturas
+// se suman sin que dos capas superpuestas anulen el suelo.
+const testSquare=(a,b)=>[[a,a],[b,a],[b,b],[a,b]]
+const masks=traffic([[testSquare(-8,8),testSquare(-4,4)],[testSquare(2,10)]])
+assert(!masks.clear({x:0,z:0,yaw:0}))
+for(const n of [3,6,9])assert(masks.clear({x:n,z:n,yaw:0}))
+console.log('Open junctions, paving masks, market, stairs and promenade OK')
+
+// Reproducir la salida del coche blanco junto al murete a distintas frecuencias.
+for(const fps of [20,30,60,120]){
+ resetDrive()
+ ;[x,z]=door(cars[1])
+ action()
+ runKeys({KeyW:true,KeyA:true},fps*.6,fps)
+ runKeys({KeyW:true},fps*3.4,fps)
+ assert(z< -15&&driving.speed>2,'Roce lateral al pasar el coche rojo a '+fps+' fps')
+}
+// La cuadrícula del peatón tiene un margen de seguridad que en esta esquina
+// recorta la calzada. Los bordes reales todavía dejan pasar la carrocería.
+const besideWall={x:-20.75,z:-13.29,yaw:6.74}
+assert(!free(besideWall.x,besideWall.z)&&!collision(besideWall,driving,cars,people,lanes,inside))
+assert.equal(collision(besideWall,driving,cars,[{npc:{m:{position:besideWall}}}],lanes,inside),'Peatón')
+assert(collision({...besideWall,x:-20.55},driving,cars,people,lanes,inside))
+
+// Conducir con pulsaciones de acelerador y dirección sin modificar las poses.
+// Cada coche parte de su aparcamiento con los otros cuatro como obstáculos.
+const loop=[
+ [11,-13],[9.6,-19],[8,-24.39],[6.55,-28.41],[4,-30.8],[1,-32],[-4,-32.8],[-9,-32.14],
+ [-22.7,-26.4],[-25.25,-24.45],[-24.45,-20],[-17,-3],[-9.5,12],[3.3,36.3],[5.5,41],
+ [9,42],[17.7,39.2],[21.5,35],[21.65,30.7],[19.25,21],[14.1,-.5]
+]
+let laps=0
+for(const [i,car] of cars.entries()){
+ resetDrive()
+ ;[x,z]=door(car)
+ action()
+ assert.equal(driving,car)
+ for(const fps of [30,60])for(const speed of [4,6,8,11]){
+  car.reset()
+  const start=[1,0,20,8,6][i]
+  let reached=0
+  for(let tick=0;tick<fps*90&&reached<loop.length;tick++){
+   const [u,v]=loop[(start+reached)%loop.length]
+   const delta=atan2(u-car.x,v-car.z)-car.yaw,angle=atan2(sin(delta),cos(delta))
+   keys={KeyW:car.speed<speed,KeyA:angle>.04,KeyD:angle<-.04}
+   move(1/fps)
+   if(hypot(car.x-u,car.z-v)<2.35)reached++
+  }
+  keys={}
+  assert.equal(reached,loop.length,'Coche '+i+' atascado en '+car.x+', '+car.z+' a '+fps+' fps y consigna '+speed)
+  laps++
+ }
+}
+console.log(laps,'laps around the Alameda, side contacts and pedestrian clearance OK')
+// Pulsaciones independientes del trazado, para detectar barreras invisibles
+// y comprobar que el coche puede salir marcha atrás de cada contacto.
+let inputSeed=4242,stops=0
+for(const car of cars){
+ resetDrive()
+ const hit=p=>collision(p,car,cars,people,lanes,inside)
+ for(let i=0;i<140;i++){
+  const pose={x:car.x,z:car.z,yaw:car.yaw,speed:0,steer:0,pose:noop}
+  let input
+  for(let j=0;j<200&&!pose.blocked;j++){
+   if(j%11===0){
+    inputSeed=(Math.imul(inputSeed,1664525)+1013904223)>>>0
+    const r=inputSeed/4294967296
+    input={KeyW:true,KeyA:r<.24,KeyD:r>.8}
+   }
+   drive(pose,.05,input,hit)
+  }
+  if(!pose.blocked)continue
+  stops++
+  const {x,z,blockedBy}=pose
+  assert.notEqual(blockedBy,'Fin del pavimento','Hueco en el anillo de la Alameda en '+x+', '+z)
+  for(let j=0;j<20;j++)drive(pose,.05,{KeyS:true},hit)
+  assert(hypot(pose.x-x,pose.z-z)>.5,'Sin marcha atrás junto a '+blockedBy+' en '+x+', '+z)
+ }
+}
+assert(stops>0)
+console.log('700 independent steering sequences, reverse after',stops,'stops OK')
+resetDrive()
+frameLoop(600)
+assert(hero.m.visible&&!driving&&shader.uniforms.headlamps.value.w===0)
+console.log('5 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
