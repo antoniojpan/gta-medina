@@ -22,12 +22,23 @@ for(const {u,v,y} of treads)assert(footHeight(u,v)>=y-1e-5)
 console.log(indices.length/3,'terrain triangles,',treads.length,'treads, castle rise',height(271,78).toFixed(2),'m')
 // The collision grid alone cannot catch a plinth or a low arch across the road.
 scene.updateMatrixWorld(true)
+assert.equal(alameda.trees.length,19)
+assert.equal(alameda.benches,24)
+assert.equal(alameda.lamps.length,2)
+assert.equal(alameda.posts.length,4)
+assert.equal(plazaFronts.length,12)
+for(const [u,v] of [[-9,8],[14.8,12],[13.14,33.6],[-4.2,-30.3],[18,46]]){
+ assert(free(u,v)&&via[idx(u,v)]>=0,'Alameda access blocked at '+u+', '+v)
+}
+const arches=scene.children.filter(m=>m.name==='Arco del Ayuntamiento')
+assert.equal(arches.length,5)
+const passageMeshes=chunks.concat(arches)
 const ray=new T.Raycaster(new V(),new V(0,1,0),0,2.4)
 for(const [a,b,c,d] of [[10,55,14.89,69.47],[129.2,-81.07,131.4,-82.93]]){
  for(let j=0;j<=16;j++){
   const u=a+(c-a)*j/16,v=b+(d-b)*j/16
   ray.ray.origin.set(u,footHeight(u,v)+.01,v)
-  assert(free(u,v)&&!ray.intersectObjects(chunks,false).length,'Passage obstructed at '+u+', '+v)
+  assert(free(u,v)&&!ray.intersectObjects(passageMeshes,false).length,'Passage obstructed at '+u+', '+v)
  }
 }
 // Every roof must cover the outer ring minus its courtyards.
@@ -78,6 +89,38 @@ assert(!free(165,-115)&&!free(219,-100),'Shortcut through the garden or Villa Vi
 assert(goals[4][1]>0&&goals[4][2]>0,'Castle should be southeast of La Alameda')
 console.log('Meshes',chunks.length,'objects',chunks.reduce((a,m)=>a+m.count,0),goals.map(([n,x,z])=>[n,free(x,z),via[idx(x,z)]]))
 frameLoop(16);assert(ui.altitude.innerText.includes("259,"));console.log('HUD',ui.task.innerText,ui.distance.innerText)
+// Cambio de luz por teclado y pantalla, sin alterar la partida.
+assert.equal(lightingRig.name,'Día')
+assert(!lightingRig.glow.visible)
+assert(sources.filter(p=>p.kind==='lantern').length>=8)
+const shader={...T.ShaderLib.lambert,uniforms:{}}
+mat.onBeforeCompile(shader)
+const lightTexture=shader.uniforms.streetMap.value
+assert(shader.vertexShader.includes('vTown=')&&shader.fragmentShader.includes('texture2D(streetMap'))
+const sampleLight=(u,v,channel)=>{
+ const {width:w,data}=lightTexture.image
+ return data[4*(floor(((v-czDEM)/(2*half)+.5)*w)*w+floor(((u-cxDEM)/(2*half)+.5)*w))+channel]
+}
+for(const [u,v] of alameda.lamps)assert(sampleLight(u,v,0)>120)
+for(const [u,v] of [[19,52],[130,-82],[176,-134]])assert(sampleLight(u,v,2)>100)
+const morning=sun.position.clone()
+renderer.shadowMap.needsUpdate=false
+onkeydown({code:'KeyL'});onkeyup({code:'KeyL'})
+assert.equal(ui.lightName.textContent,'Atardecer')
+assert(sun.position.x<sun.target.position.x&&lightingRig.glow.visible&&renderer.shadowMap.needsUpdate)
+onkeydown({code:'KeyL',repeat:true})
+mapToggle();onkeydown({code:'KeyL'});mapToggle()
+assert.equal(lightingRig.name,'Atardecer')
+ui.light.onclick()
+assert.equal(lightingRig.name,'Noche')
+assert.equal(shader.uniforms.evening.value,1)
+assert([...bulbs.values()].every(m=>m.emissiveIntensity>0))
+assert(coins[0].m.children[0].material.emissive.r>0)
+ui.light.onclick()
+assert.equal(lightingRig.name,'Día')
+assert(morning.distanceTo(sun.position)<1e-6&&!lightingRig.glow.visible)
+assert([...bulbs.values()].every(m=>!m.emissiveIntensity))
+console.log('Day, sunset, night, lamp pools and monument lighting OK')
 for(let fps of [13,20,30,60,120]){
  spawn();collected.clear();plan();follow();let last=0
  for(let i=0;i<fps*210&&auto;i++){move(1/fps);if(collected.size!==last){last=collected.size;console.log(fps,last,Math.round(i/fps))}}
@@ -139,6 +182,10 @@ function walkThere(place){
  mapToggle();selectPlace(place);assert(free(place[1],place[2]))
  assert.deepEqual(route.at(-1),place.slice(1))
  ui.go.onclick();assert(!open&&auto)
+ const current=waypoint,progress=[...collected]
+ ui.light.onclick()
+ assert(waypoint===current&&auto)
+ assert.deepEqual([...collected],progress)
  for(let i=0;i<20*180&&auto;i++)move(1/20)
  assert(!auto&&!waypoint&&hypot(x-place[1],z-place[2])<1.3,'Arrival failed at '+place[0])
 }

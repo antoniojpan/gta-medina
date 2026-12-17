@@ -10,13 +10,30 @@ Pulsa **M** o toca el minimapa. Escribe parte de un nombre, con o sin tildes, y 
 
 El buscador elige un punto transitable cerca del centro del tramo más largo de cada calle. El toque en el mapa busca paso hasta 8 m alrededor, con preferencia por el interior de la calle. Los cinco sellos tienen prioridad en un radio de 6 m. Si no hay paso cercano, se conserva la selección anterior. Las rutas y los desniveles son estimaciones dentro del escenario.
 
-## Geografía de la versión 0.8.0
+## Geografía de la versión 0.10.0
 
-Las calles, las escaleras, varias plazas, las hileras de árboles de la Alameda y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
+Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
 Las plantas y el número de pisos proceden del conjunto de edificios INSPIRE BU del Catastro. El archivo municipal incluye partes de edificio con distinto número de plantas sobre rasante. El juego conserva ese detalle y los huecos interiores. El mapa usa tonos más oscuros para las partes con más plantas. Los monumentos tienen modelos propios. Las Caballerizas del Duque y los depósitos conservan sus contornos de OpenStreetMap con alturas estimadas.
 
 Se asignan 3,25 m por planta más un remate de 35 cm, con cubierta horizontal sobre la cota más alta del contorno. Las fachadas, los huecos de ventanas y puertas, las cubiertas y el mobiliario son recreaciones. La franja peatonal se calcula a partir de las anchuras de referencia y se recorta contra las fachadas. El paseo usa una cuadrícula de medio metro. La distancia indicada suma las longitudes de los tramos en tres dimensiones.
+
+## La Alameda
+
+Se consultaron panorámicas de Google Street View de noviembre de 2024 del [Ayuntamiento](https://www.google.com/maps/@?api=1&map_action=pano&pano=whUzDEyRHRWtyl1BPkS9PA&heading=140&pitch=0&fov=75), [extremo norte](https://www.google.com/maps/@?api=1&map_action=pano&pano=UqlVY2Z_bm-AJoan5O8HfA&heading=159&pitch=0&fov=75), [lado oeste](https://www.google.com/maps/@?api=1&map_action=pano&pano=Z2Puj9c9PcHcY8mh5SciMQ&heading=140&pitch=0&fov=75) y [lado este](https://www.google.com/maps/@?api=1&map_action=pano&pano=gfZh17wYKCbg82049nND0w&heading=330&pitch=0&fov=75). El juego genera las texturas y los modelos localmente. Funciona sin descargar imágenes ni consultar Google Maps. Los comercios y el mobiliario son recreaciones aproximadas.
+
+En `main.js`, el perímetro de la isla OSM `186301296` se divide en tramos con cuatro accesos. En `alameda.js`, `promenade` reparte los árboles y bancos dentro de esos tramos y comparte la geometría de las copas entre todos los árboles. El plano dibuja esas mismas posiciones. Las líneas de árboles de `barrio.json` quedan como referencia. Las semillas fijas de `main.js` conservan la distribución previa de los detalles en el resto del pueblo.
+
+Los identificadores de `plazaFronts` corresponden al recorte actual del Catastro. Al renovarlo, revisa las orientaciones y comprueba que los miradores, toldos, mesas y bolardos de `frontage` siguen alineados con sus fachadas. En `townHall` el eje local positivo de la fachada apunta al oeste. Mantén despejado el último arco y comprueba el pasadizo de la vía `289203475`.
+
+## Iluminación
+
+El botón bajo el minimapa y **L** recorren los tres ambientes de [luz.js](luz.js). El cambio es manual. Cada ambiente modifica el cielo, la niebla, la luz hemisférica, la dirección de las sombras y la intensidad del alumbrado. El sol y la luna siguen direcciones artísticas fijas.
+
+- `lit` marca los cristales de los faroles, apliques, escaparates y ventanas. `piece` los agrupa por tipo en cajas instanciadas. `windowPane` elige interiores encendidos a partir de las coordenadas, sin alterar la semilla del escenario.
+- `bake` prepara al arrancar una textura RGBA de 1024 × 1024 (4 MiB) con el alcance del alumbrado y la cota del terreno. `illuminate` la consulta en coordenadas del mundo sobre materiales Lambert. La luz local se atenúa con la distancia y con la altura. Es una aproximación que puede atravesar muros delgados. Solo la luz direccional proyecta sombras.
+- `lanternGlow` agrupa los halos en una sola llamada de dibujo y los oculta de día. Las sombras se actualizan al cambiar la iluminación y cuando el jugador se aleja más de 23 m de la referencia anterior.
+- Al cambiar de versión de Three.js, revisa `project_vertex` y `opaque_fragment` en el material Lambert. Comprueba en WebGL 2 el cambio de ambiente con el mapa cerrado y el funcionamiento del buscador al escribir la letra L.
 
 ## Relieve
 
@@ -28,7 +45,7 @@ La malla tiene 257 × 257 nodos a 2 m entre X = −136 y 376 y Z = −320 y 192.
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 59 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 59 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 

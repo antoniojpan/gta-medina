@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 17 de diciembre de 2026 · Versión 0.8.0**
+**Estado a 17 de diciembre de 2026 · Versión 0.10.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie, recoger cinco sellos en cualquier orden o activar un paseo guiado.
 
@@ -9,8 +9,8 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.8 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
-3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
+2. Si retomas la versión 0.10 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara, **L** para alternar día, atardecer y noche y **R** para volver a la Alameda. Con las flechas se camina y se gira. Al recargar se reinicia la partida.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
 ## 2. Qué archivo tocar
@@ -24,6 +24,8 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El resultado geométrico que consume el juego | [barrio.json](desarrollo/barrio.json) | `roads`, `paving`, `houses`, `plazas`, `monuments`, `walls`, `parks`, `trees`. Se regenera con Python |
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
+| Alameda y Ayuntamiento | [alameda.js](desarrollo/alameda.js) y [main.js](desarrollo/main.js) | `plazaStone`, `townHall`, `promenade`, `frontage`. Revisa `plazaFronts` y los accesos `gaps` al cambiar la cartografía |
+| Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `modes`, `skyDome`, `bake`, `illuminate`, `lanternGlow`, `lightingRig` y `changeLight` |
 | Búsqueda, perfil, puntero y flechas | [callejero.js](desarrollo/callejero.js) | `directory`, `searchBox`, `mapPoint`, `profile`, `createGuide`, `createPin` |
 | Misión, recorrido y nombres de calles | [main.js](desarrollo/main.js) | `spawn`, `goals`, `plan`, `move`, `collect`, `streetName`, `labels`, `drawMap` |
 | Interfaz, controles táctiles o créditos | [page.html](desarrollo/page.html) | Plantilla HTML y estilos. Conserva los marcadores `LICENSE_TEXT` y `GAME_SCRIPT` |
@@ -136,6 +138,22 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 - En `main.js`, `waypoint` identifica el destino libre, `goal` conserva el siguiente sello y `destination()` da prioridad al primero. La llegada se comprueba por distancia y proximidad en la red transitable. Si cambia el plano, mantén sincronizadas las coordenadas de dibujo y de toque mediante `mapView`.
 - El perfil usa la misma ruta y las cotas del planificador. Las flechas opcionales se ajustan al relieve y a los peldaños. La marca roja indica el punto elegido. El planificador conserva las colisiones y recalcula el itinerario si se cambia de destino.
 - `npm test` y `npm run build` superados. Se simularon los 59 trayectos desde la Alameda, la selección en un mapa con márgenes, el rechazo de un punto en el interior de Santa María, el desvío con sellos y la misión completa a cinco frecuencias. Se revisaron por software las flechas en ambas cámaras y los dibujos del mapa y del perfil. Queda por comprobar la interacción en WebGL 2 y móvil.
+
+### La Alameda y el Ayuntamiento · 17 de diciembre de 2026 · versión 0.9.0
+
+- [Comparativa desde dos posiciones](desarrollo/referencias/alameda-0.8-0.9.jpg). La columna izquierda corresponde a la 0.8 y la derecha a la 0.9. Las imágenes se generaron por software con la geometría y las texturas del juego, sin las sombras WebGL ni el HUD.
+- El Ayuntamiento incorpora un pórtico de cinco arcos con profundidad, balconada corrida, ventanas, frontones, reloj y remate. El arco occidental conserva el paso a la plaza de la Libertad.
+- La isla tiene losas claras, 19 árboles de copa podada, 24 tramos de banco con respaldo de forja, cuatro pilares, dos farolas de cuatro brazos y una fuente. El callejero y el minimapa dibujan las copas del modelo. El anillo tiene adoquines y pasos de peatones. Se han personalizado 12 frentes de fachada y despejado el lateral oeste de coches.
+- [Referencias visuales y criterios de colocación](desarrollo/README.md#la-alameda). Las panorámicas de noviembre de 2024 sirven de referencia para modelar. Los rótulos, tamaños y posiciones son aproximados.
+- Se ejecutaron `npm test` y `npm run build` y se comprobó que ambos HTML son idénticos. Las pruebas verifican los cuatro accesos de la Alameda, el pasadizo, 23 991 puntos de 75 tramos, 59 destinos y la misión a cinco frecuencias. Se revisaron seis vistas por software. Queda por comprobar en WebGL 2 el aspecto de las sombras, la transparencia de la forja y el rendimiento en móvil.
+
+### Día, atardecer y noche · 17 de diciembre de 2026 · versión 0.10.0
+
+- **L** o el botón bajo el minimapa cambian la iluminación sin modificar la cámara, la ruta, los sellos ni el paseo automático. Al recargar se vuelve al día.
+- [Comparativa desde dos posiciones de la Alameda](desarrollo/referencias/luz-0.10.jpg). De izquierda a derecha se ven el día, el atardecer y la noche. La segunda fila muestra la plaza desde la fuente, sin el sello de la Alameda. El cielo, la dirección del sol, la luna, las ventanas encendidas y la iluminación monumental son decisiones artísticas. No se han importado datos nuevos.
+- [Implementación de la iluminación](desarrollo/README.md#iluminación). Revisa las luces del Ayuntamiento, el Arco de Belén y Santa María si cambian sus coordenadas. Comprueba los puntos de inserción de los shaders al actualizar Three.js.
+- Se superaron `npm test` y `npm run build`. Los dos HTML son idénticos. Las pruebas incluyen cambios de luz durante los 59 recorridos, teclado y botón, conservación de sellos y comprobaciones del mapa de luz.
+- Se probaron las escenas 3D de la Alameda, Atahona, el Arco de Belén y Santa María con el renderizador de Three.js sobre OpenGL ES por software (Mesa/EGL), con texturas de lienzo aproximadas y sin la interfaz HTML. Las vistas de referencia se generaron en ese entorno. Queda por probar el botón, la calidad de las sombras y el rendimiento en navegador y móvil.
 
 ## 5. Trabajo pendiente y continuidad
 

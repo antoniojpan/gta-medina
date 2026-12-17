@@ -4,6 +4,8 @@ Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: ex
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
+Pulsa **L** o toca el botón bajo el minimapa para alternar entre día, atardecer y noche sin interrumpir el recorrido.
+
 **Jugar en línea:** https://antoniojpan.github.io/gta-medina/
 
 El juego es un único archivo HTML autónomo (`index.html`, copia de `Medina.html`). Para continuar el proyecto, consulta el [índice del proyecto](INDICE.md) y el [README de desarrollo](desarrollo/README.md).
