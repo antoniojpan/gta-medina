@@ -1,3 +1,5 @@
+import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
+import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
 import {inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal} from './misiones.js'
 import {shopFronts,buildErrands} from './recados3d.js'
 import {buildSanJuan,sanJuanRings} from './sanjuan.js'
@@ -36,6 +38,10 @@ function gridCoord(d){
  const t=clamp(d,-half,half)
  return clamp(margin+(t+half)/spacing+(d-t)/outerStep,0,size-1)
 }
+lowerGround((x,z,limit)=>{
+ const k=gridCoord(x-cxDEM)+size*gridCoord(z-czDEM)
+ elevations[k]=min(elevations[k],limit)
+},spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
@@ -64,6 +70,7 @@ function openPavement(rings){
 }
 openPavement(streets)
 openPavement(sanJuanRings)
+for(const ring of [...arrierosRings,...atahonaPaving])openPavement([ring])
 // Sumar la franja peatonal hasta la fachada este antes de cerrar las huellas
 // de Catastro y los obstáculos. La calzada de los coches sigue igual.
 openPavement([cruzPavement])
@@ -71,6 +78,8 @@ openPavement([cruzPavement])
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
 function surface(x,z){
+ const stairs=stairSurface(x,z,height)
+ if(stairs!==null)return stairs-.045
  const floor=marketFloor(x,z)
  return floor===null?height(x,z):floor-.045
 }
@@ -193,7 +202,7 @@ terrain(plazaTex,0xfff4e3,.034,pavementMask(squares))
 terrain(cobbles,0xffffff,.04,pavementMask(alamedaRoadRings))
 terrain(alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
 terrain(junctionTex,0xffffff,.022,pavementMask(junctionRings))
-const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings])
+const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]]])
 lanes.reserve(alamedaPoly,'Paseo elevado')
 lanes.reserve(marketPatio,'Mercado')
 for(let i=0;i<56;i++){let a=i*2.4,r=550+rand()*150;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
@@ -237,6 +246,7 @@ for(let [p,fac,floors,holes,id] of houses){
   for(let j=1;j<n;j++)foot.push(height(x+(X-x)*j/n,z+(Z-z)*j/n))
  })
  let base=max(...foot),bottom=min(...foot)-.8,top=base+floors*3.25+.35
+ top=atahonaRoof(id,floors,roofLevel(id,floors,p,top))
  if(!styles.has(id))styles.set(id,{
   wall:pick([0xffffff,0xfffdf8,0xfaf8f2,0xf7f5ef,0xfdfbf5,0xf5f2ea,0xfbf6ec,0xfffcf5]),
   trim:pick([0xffffff,0xf7f5ef,0xf0ede5,0xe9e4da,0xe2ddd2]),
@@ -257,9 +267,11 @@ for(let [p,fac,floors,holes,id] of houses){
  // Sustituir solo estos alzados. Consumir los mismos números aleatorios
  // para que las casas del resto del pueblo conserven sus variaciones.
  const monastery=p===monasteryRing&&i>=4&&i<=7
- const custom=monastery||id===172&&floors===1||id===194&&i===11||id===40&&i===5
+ const arrieros=customFront(id,floors,i)
+ const atahona=atahonaFront(id,floors,i)
+ const custom=atahona||arrieros||monastery||id===172&&floors===1||id===194&&i===11||id===40&&i===5
  if(custom){
-  if(!monastery&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
+  if(!atahona&&!arrieros&&!monastery&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
   f=()=>{}
  }
  // Whitewashed cornice and a terracotta tiled eave.
@@ -348,7 +360,7 @@ townHall({scene,height,frame,block,box,piece,ball,cream,iron})
 }
 // Stone treads follow only the segments tagged as stairs.
 const treads=[]
-for(let {kind,p,width} of roads)if(kind==='steps')for(let j=1;j<p.length;j++){
+for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId)for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],dx=p[j][0]-x,dz=p[j][1]-z,n=Math.ceil(max(hypot(dx,dz)/.5,abs(height(x+dx,z+dz)-height(x,z))/.16))
  // Solo el ancho de los peldaños, sin alargar la escalera hacia el cruce.
  const r=width*.455/(hypot(dx,dz)||1),sx=dz*r,sz=-dx*r
@@ -499,16 +511,16 @@ const alameda=paseo.finish()
 frontage({scene,height,box,groundFrame,block,cyl,iron},plazaFronts)
 for(let [x,z] of [[144,-99],[149,-110],[164,-116],[168,-108],[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!free(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
 // Plaza del cruce de Calle San Juan con Calle Atahona.
-topiary(-14.6,-84.2,.94)
+topiary(-15.27,-87.56,.94)
 topiary(-15.3,-90.4,1.0)
 topiary(-16.2,-96.0,.92)
-bench(-16.5,-84.1,PI/2)
+bench(-16.5,-85.35,PI/2)
 bench(-17.85,-90.1,PI/2)
 bench(-18.85,-95.8,PI/2)
-lamp(-12.8,-87.6)
+lamp(-13.65,-83.53)
 lamp(-13.1,-98.4)
-box(-13.1,height(-13.1,-85.6)+.48,-85.6,.36,.92,.36,0x3a3f3f)
-box(-13.1,height(-13.1,-85.6)+.97,-85.6,.42,.07,.42,0x222625)
+box(-13.1,height(-13.1,-82.6)+.48,-82.6,.36,.92,.36,0x3a3f3f)
+box(-13.1,height(-13.1,-82.6)+.97,-82.6,.42,.07,.42,0x222625)
 for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,-88.9]]){
  let my=height(mx,mz)+.075
  cyl(mx,my,mz,.68,.022,0x464842);cyl(mx,my+.012,mz,.52,.014,0x585a53)
@@ -526,10 +538,12 @@ const marketTrees=buildMarket({scene,frame,piece,cyl,ball,block,poly,tri,paintTe
 const victoria=buildVictoria({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns,pavement,cruzFronts})
 const monasteryMeshes=buildMonastery({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns})
 shopFronts({scene,houses,frame,height,box})
+const arrierosMeshes=buildArrieros({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,cyl,poly,treads,lanes,tri})
+const atahonaMeshes=buildAtahona({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,block})
 const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing})
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...sanJuan]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -892,7 +906,7 @@ function driveCamera(y,dt){
   shoulder=shoulder===null?target:shoulder+(target-shoulder)*(1-Math.exp(-dt*12))
   shoulder=clamp(shoulder,min(0,.3-right),max(0,left-.3))
   const u=x-s*d+shoulder*c,v=z-c*d-shoulder*s
-  cam.position.set(u,max(height(u,v)+1.85,y+1.9+d*Math.tan(tilt+.135)),v)
+  cam.position.set(u,underUmbrellas(u,v,max(height(u,v)+1.85,y+1.9+d*Math.tan(tilt+.135)),height),v)
   cam.lookAt(x+s*2.6,y+1.08+2.6*Math.tan(slope),z+c*2.6)
  }
 }
@@ -943,6 +957,9 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
+ [atahonaDestination,{aim:[32,-92.9],first:-.09,third:-.025}],
+ [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
+ [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
  ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
  ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
@@ -1027,7 +1044,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1045,6 +1062,8 @@ large.onclick=e=>{
  if(item){selectPlace(item.place);return}
  if(onMonastery(u,v)){selectPlace(monasteryDestination);return}
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
+ if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
+ for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
  const q=nearest(u,v,8)
  if(q)selectPlace([streetName(...q),...q])
  else $('mapStatus').textContent='Sin paso cercano. Toca una calle o una plaza.'
@@ -1090,6 +1109,7 @@ function drawMap(full){
  c.beginPath();for(let p of streets)trace(c,p);c.fillStyle='#fff9e2';c.fill('evenodd')
  c.beginPath();trace(c,cruzPavement);c.fill()
  c.beginPath();for(const p of sanJuanRings)trace(c,p);c.fill('evenodd')
+ for(const ring of [...arrierosRings,...atahonaPaving]){c.beginPath();trace(c,ring);c.fill()}
  // The shade on the map indicates the number of storeys above ground.
  for(let [p,,floors,holes] of houses){
   if(!full&&hypot(p[0][0]-x,p[0][1]-z)>130)continue
@@ -1097,6 +1117,7 @@ function drawMap(full){
   c.fillStyle=floors===1?'#e1c9a8':floors===2?'#d1ac86':floors===3?'#bd8e69':'#ac7254'
   c.fill('evenodd');c.strokeStyle='#b59476';c.lineWidth=.25;c.stroke()
  }
+ c.beginPath();trace(c,porch);c.fillStyle="#d1ac86";c.fill()
  marketMap(c,full)
  victoriaMap(c,full)
  monasteryMap(c,full)
@@ -1106,8 +1127,10 @@ function drawMap(full){
  c.strokeStyle='#936948';c.lineWidth=2;for(let p of walls){line(p);c.stroke()}
  c.fillStyle='#7fa267';for(let p of parks){line(p);c.fill()}
  c.strokeStyle='#b48e65';c.lineWidth=1.5;c.setLineDash([.48,.65])
- for(let r of roads)if(r.kind==='steps'){line(r.p);c.stroke()}
+ for(let r of roads)if(r.kind==='steps'&&r.id!==stairId){line(r.p);c.stroke()}
  c.setLineDash([])
+ c.lineWidth=.32
+ for(let s=0;s<22;s+=1.25){const d=s>14?1.7:2.55;line([stepPoint(s,-d),stepPoint(s,d)]);c.stroke()}
  // En ambos planos se ven los mismos claros que entre las copas del paseo.
  for(const [u,,v,s] of alameda.trees){
   c.beginPath();c.arc(u,v,1.75*s,0,2*PI);c.fillStyle='#779d60';c.fill()
@@ -1230,7 +1253,8 @@ function frameLoop(t){
   }
   if(dist<1.09)hero.m.visible=false
   let v=dist*cos(pitch)
-  cam.position.set(x-s*v,max(surface(x-s*v,z-c*v)+.71,y+(first?1.67:1.62)+dist*sin(pitch)),z-c*v)
+  const px=x-s*v,pz=z-c*v,eye=max(surface(px,pz)+.71,y+(first?1.67:1.62)+dist*sin(pitch))
+  cam.position.set(px,underUmbrellas(px,pz,eye,height),pz)
   cam.lookAt(x+s*8*cos(pitch),y+(first?1.67:1.62)-8*sin(pitch)+(first?0:.62),z+c*8*cos(pitch))
  }
  lightingRig.headlights(driving)

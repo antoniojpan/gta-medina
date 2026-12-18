@@ -184,8 +184,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,65)
-for(let term of ['abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas']){
+assert.equal(places.length,67)
+for(let term of ['telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1)
 }
@@ -206,6 +206,9 @@ large.onclick({clientX:14,clientY:132})
 assert.equal(waypoint,original,'Letterboxed area changed the destination')
 tapMap(196,-155)
 assert.equal(waypoint,original,'Snapped through a building')
+tapMap(45.5,-97);assert.equal(waypoint,atahonaDestination)
+tapMap(30,-95.5);assert.equal(waypoint,umbrellaDestination)
+tapMap(103.3,6.6);assert.equal(waypoint,arrierosDestination)
 tapMap(-36,-108);assert.equal(waypoint,monasteryDestination)
 tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
 tapMap(...victoriaPoint(0,-14));assert.equal(waypoint,victoriaDestination)
@@ -249,14 +252,29 @@ walkThere(victoriaDestination)
 assert.equal(streetName(x,z),'Plaza de la Cruz')
 const [portalX,portalZ]=victoriaPoint(0,0)
 assert(pitch<-.35&&cos(yaw-atan2(portalX-x,portalZ-z))>.9)
+walkThere(arrierosDestination)
+assert(pitch<-.13&&sin(yaw)>.9)
 walkThere(places.find(([n])=>n==='Calle San Juan'))
 assert(collected.size===5&&!destination())
 for(const place of places){
  spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
  walkThere(place)
+ if(place===atahonaDestination||place===umbrellaDestination)
+  assert(sin(yaw)<-.68&&cos(yaw)>.08,'Atahona se mira cuesta abajo desde ambas fotos')
 }
 console.log(places.length,'map destinations reached, search, tap, elevation, guidance and seal progress OK')
 
+// En Atahona, incluso al inclinar la cámara, la vista debe quedar bajo
+// los mangos. El personaje y el coche usan cámaras independientes.
+spawn()
+first=false
+for(const sign of [-1,1]){
+ x=18;z=-92.42;yaw=atan2(sign,-.2*sign);pitch=.61
+ frameLoop(372)
+ assert(cam.position.y<height(cam.position.x,cam.position.z)+2.95)
+ driveCamera(height(x,z),.05)
+ assert(cam.position.y<height(cam.position.x,cam.position.z)+2.95)
+}
 // Inclinar la cámara al pasar por el dintel no debe atravesar el rótulo.
 spawn()
 ;[x,z]=marketPoint(0,-6.5)
@@ -386,6 +404,48 @@ for(let u=-17;u<11;u+=.25)for(const d of [4.85,5.75,6.6]){
 console.log('San Cristóbal, acceso desde Hércules y paso por San Juan OK')
 // San Juan. Comprobar el suelo dibujado y el paso por los dos ejes de OSM.
 const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
+// La aldaba y la señal de vado deben estar en la primera fachada tras
+// Telefónica. Comprobar las piezas que se dibujan, además del destino.
+{
+ const matrix=new T.Matrix4(),color=new T.Color()
+ let portal=false,garage=false
+ for(const m of chunks){
+  if(!m.isInstancedMesh||!m.instanceColor)continue
+  const ring=m.geometry.type==='TorusGeometry'
+  if(!ring&&m.geometry!==tube)continue
+  for(let i=0;i<m.count;i++){
+   m.getMatrixAt(i,matrix)
+   const [u,,v]=matrix.elements.slice(12,15)
+   if(ring&&hypot(u-26.52,v+92.43)<.25)portal=true
+   if(!ring&&hypot(u-22.94,v+91.7)<.25){
+    m.getColorAt(i,color)
+    if(color.getHex()===0xbe2f29)garage=true
+   }
+  }
+ }
+ assert(portal&&garage,'En Atahona el portón y la cochera van pegados a Telefónica')
+}
+// Las fachadas flanquean los 42 m de Atahona. Ni la nueva acera de
+// Sidón ni los recipientes deben interrumpir el eje transitable.
+for(let i=-14;i<=154;i++){
+ const x=i*.25,z=-88.82-.2*x,h=height(x,z)
+ down.ray.origin.set(x,h+1,z)
+ const hit=down.intersectObject(atahonaMeshes[0])[0]
+ assert(hit&&abs(hit.point.y-h-.054)<.0001,'Falta adoquín en Atahona '+x)
+ for(const dir of [-1,1]){
+  const yaw=atan2(dir,-dir*.2)
+  assert(free(x,z)&&lanes.clear({x,z,yaw}),'Paso cortado en Atahona '+x)
+ }
+}
+for(const [x,z] of [[41.18,-94.19],[42.07,-90.18],[42.394,-90.21]]){
+ assert(!free(x,z),'Falta colisión con contenedores en Sidón')
+}
+for(let i=0;i<60;i++){
+ const x=42.65+i*.145,z=-97.1+i*.4645
+ assert(lanes.clear({x,z,yaw:.303}),'Atasco en Sidón '+[x,z])
+}
+assert(!free(-15.27,-87.56)&&!free(-16.5,-85.35)&&free(-14.6,-84.2))
+console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y cámara bajo los paraguas OK')
 function checkSanJuan(x,z,sidewalk=false){
  const h=height(x,z)
  down.ray.origin.set(x,h+1,z)
@@ -434,6 +494,26 @@ const testSquare=(a,b)=>[[a,a],[b,a],[b,b],[a,b]]
 const masks=traffic([[testSquare(-8,8),testSquare(-4,4)],[testSquare(2,10)]])
 assert(!masks.clear({x:0,z:0,yaw:0}))
 for(const n of [3,6,9])assert(masks.clear({x:n,z:n,yaw:0}))
+// Subida a las Caballerizas. Medir a ambos lados, incluida la unión con
+// las dos calles. El ojo sigue la pendiente y los pies apoyan en la piedra.
+assert.equal(surface(103.3,6.6).toFixed(1),'13.0')
+for(const d of [-1.25,-.9,.9,1.25]){
+ let last=stepPoint(-1.25,d),count=0
+ for(let i=-24;i<=480;i++){
+  const q=stepPoint(i/20,d)
+  assert(free(...q)&&via[idx(...q)]>=0,'Paso cerrado en Arrieros '+q)
+  assert(abs(surface(...q)-surface(...last))<.055,'Salto de cámara en '+q)
+  const dh=footHeight(...q)-footHeight(...last)
+  assert(abs(dh)<.185,'Desnivel de los peldaños en '+q)
+  if(dh>.12)count++
+  last=q
+ }
+ assert.equal(count,58)
+}
+for(let s=0;s<14;s+=.2)assert(!free(...stepPoint(s,0)),'Pasamanos sin colisión')
+assert(lanes.clear({x:103.3,z:6.6,yaw:2.96}))
+assert.equal(lanes.obstacle({x:110,z:9,yaw:1.43}),'Escalera')
+console.log('Arrieros, pasamanos, dos pasos y enlace con Tartesos OK')
 console.log('Open junctions, paving masks, market, stairs and promenade OK')
 
 // Reproducir la salida del coche blanco junto al murete a distintas frecuencias.

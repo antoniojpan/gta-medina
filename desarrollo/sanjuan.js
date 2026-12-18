@@ -72,26 +72,7 @@ function slices(poly,axis,step){
  return parts
 }
 
-export function buildSanJuan({scene,paintTex,height,groundFrame,spacing}){
- const pavement=paintTex(512,c=>{
-  c.fillStyle='#ded9ca';c.fillRect(0,0,512,512)
-  c.translate(256,256);c.rotate(PI/4)
-  const size=512/Math.sqrt(2)/5
-  for(let i=-6;i<6;i++)for(let j=-6;j<6;j++){
-   c.fillStyle='hsl(32, 6%, '+(60+3*cos(i*27+j*34))+'%)'
-   c.fillRect(i*size,j*size,size-1.6,size-1.6)
-  }
- },1)
- const stone=paintTex(512,c=>{
-  c.fillStyle='#726f68';c.fillRect(0,0,512,512)
-  for(let row=0;row<20;row++)for(let j=-1;j<12;j++){
-   c.fillStyle='hsl(32, 6%, '+(53+6*cos(row*53+j*21))+'%)'
-   c.fillRect((j+row%2*.5)*512/12,row*25.6,40.5,23.5)
-  }
- },1)
- // Una única trama continua de 4 m, anclada en la puerta del monasterio.
- const [ox,oz]=church(0,0),[x1,z1]=church(1,0),dx=x1-ox,dz=z1-oz
- function surface(rings,map,lift){
+export function tiledSurface({scene,height,spacing},rings,map,lift,[ox,oz],[dx,dz]){
   const positions=[],uv=[]
   for(const ring of rings){
    const faces=T.ShapeUtils.triangulateShape(ring.map(p=>new T.Vector2(...p)),[])
@@ -117,6 +98,27 @@ export function buildSanJuan({scene,paintTex,height,groundFrame,spacing}){
   m.boundingSphere=g.boundingSphere;m.receiveShadow=true;scene.add(m)
   return m
  }
+
+export function buildSanJuan({scene,paintTex,height,groundFrame,spacing}){
+ const pavement=paintTex(512,c=>{
+  c.fillStyle='#ded9ca';c.fillRect(0,0,512,512)
+  c.translate(256,256);c.rotate(PI/4)
+  const size=512/Math.sqrt(2)/5
+  for(let i=-6;i<6;i++)for(let j=-6;j<6;j++){
+   c.fillStyle='hsl(32, 6%, '+(60+3*cos(i*27+j*34))+'%)'
+   c.fillRect(i*size,j*size,size-1.6,size-1.6)
+  }
+ },1)
+ const stone=paintTex(512,c=>{
+  c.fillStyle='#726f68';c.fillRect(0,0,512,512)
+  for(let row=0;row<20;row++)for(let j=-1;j<12;j++){
+   c.fillStyle='hsl(32, 6%, '+(53+6*cos(row*53+j*21))+'%)'
+   c.fillRect((j+row%2*.5)*512/12,row*25.6,40.5,23.5)
+  }
+ },1)
+ // Una única trama continua de 4 m, anclada en la puerta del monasterio.
+ const [ox,oz]=church(0,0),[x1,z1]=church(1,0),dx=x1-ox,dz=z1-oz
+ const surface=(rings,map,lift)=>tiledSurface({scene,height,spacing},rings,map,lift,[ox,oz],[dx,dz])
  for(const {kerb,blue=[]} of sides){
   for(let i=0;i<kerb.length-1;i++){
    const [x,z]=kerb[i],[X,Z]=kerb[i+1],a=atan2(z-Z,X-x)

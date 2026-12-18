@@ -21,7 +21,7 @@ Pulsa **M** o toca el minimapa. Escribe parte de un nombre, con o sin tildes, y 
 
 El buscador elige un punto transitable cerca del centro del tramo más largo de cada calle. El toque en el mapa busca paso hasta 8 m alrededor, con preferencia por el interior de la calle. Los cinco sellos tienen prioridad en un radio de 6 m. Si no hay paso cercano, se conserva la selección anterior. Las rutas y los desniveles son estimaciones dentro del escenario.
 
-## Geografía de la versión 0.17.0
+## Geografía de la versión 0.19.1
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -44,6 +44,20 @@ Los identificadores de `plazaFronts` corresponden al recorte actual del Catastro
 La cota de `marketFloor` sigue una rampa desde la verja hasta el pavimento interior. `surface` la incorpora al movimiento, la cámara y las rutas sin modificar la malla del MDT02. La rejilla solo se abre dentro del patio y el corredor de entrada. Los pilares, las mesas y el mobiliario exterior se añaden antes de guardar `groundGrid`. Al cambiar las dimensiones, revisa el contorno `marketPatio`, los obstáculos y los recorridos de los dos peatones en `main.js`.
 
 Usa **M** y busca **mercado** o **Abastos** para probar el recorrido. Con **C** puedes comprobar el rótulo desde la calle y la cubierta desde el patio. Las [referencias de la versión 0.12](../INDICE.md) documentan la interpretación del interior.
+
+## Atahona desde Sidón hasta San Juan
+
+Abre el mapa con **M** y busca «Telefónica» para llegar a **Calle Atahona** o «Paraguas» para llegar al portón y la cochera, justo al terminar el muro de ladrillo de Telefónica en dirección a San Juan. El paseo automático se orienta hacia San Juan. Pulsa **C** para verlo en primera persona. Las tres hileras de paraguas y las flores de Pascua recrean el aspecto de diciembre de 2026 y permanecen todo el año en esta versión.
+
+El modelo está en `atahona.js`. Las fotos del 18 de diciembre tenían los campos GPS vacíos. Antonio confirmó que el portón y el garaje son los primeros huecos tras Telefónica. Las cámaras se estiman por perspectiva. Desde `desarrollo/`, `python3 situar_fotos.py` lee las fotos de `../FOTOS/` con Pillow, descarta las coordenadas inválidas y convierte las posiciones válidas a X y Z. Comprueba visualmente la orientación y la acera antes de ubicar objetos. La cámara puede estar a varios metros del edificio fotografiado. Las fotos quedan fuera del HTML.
+
+## Arrieros y escalera de las Caballerizas del Duque
+
+Busca «Caballerizas» en el mapa y elige **Paseo automático**. El personaje se detiene en Arrieros mirando hacia la subida. Pulsa **C** para verla en primera persona. Puedes subir a ambos lados del pasamanos y continuar hasta la calle Tartesos.
+
+En `arrieros.js` la distancia `s` sigue la escalera hacia el este. El desplazamiento `d` es positivo hacia la derecha al subir. `stepPoint(s,d)` sitúa las piezas y las pruebas. `flights` fija el número de peldaños, la huella y la prolongación del último escalón de cada tramo. Los 58 peldaños y las cotas son estimaciones visuales. `stairSurface` guía la cámara y las rutas sobre un perfil continuo. `footHeight` apoya al personaje en los bloques horizontales.
+
+La intervención se limita al tramo de Arrieros y al enlace superior. Si cambian las parcelas de Catastro, comprueba los frentes 143, 262, 352 y 353 en `customFront`, `roofLevel` y `facades`. Mantén la exclusión de la vía OSM `228483556` en los generadores de escaleras y mapa de `main.js`. Las aceras comparten con San Juan la función `tiledSurface` para recortar las losas contra el terreno.
 
 ## Pavimento de San Juan
 
@@ -99,7 +113,7 @@ La malla tiene 257 × 257 nodos a 2 m entre X = −136 y 376 y Z = −320 y 192.
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 65 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 67 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 
