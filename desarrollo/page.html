@@ -93,15 +93,13 @@ kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gol
 @media (pointer:coarse),(max-width:760px){#pad{display:grid}#tips{display:none}#tools{flex-direction:column;right:13px;bottom:16px}#tools button{padding:11px;font-size:12px}
 #hud{top:12px;left:12px;min-width:170px;padding:10px 12px}h1{font-size:22px;margin-bottom:5px}small{font-size:9px;letter-spacing:1px}.line{font-size:12px}#coords{font-size:10px;margin-top:6px;padding-top:5px}#atlas{width:106px;height:106px;top:12px;right:12px}#toast{bottom:30%;font-size:12px}}
 @media(max-height:500px){#hud{top:8px;padding:8px 14px}h1{font-size:21px;margin:2px 0}#atlas{width:98px;height:98px;top:8px}#tips{display:none}#tools{bottom:10px}}
-#light{position:fixed;right:105px;top:198px;transform:translateX(50%);display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border-radius:22px;font-size:13px}
-#light .moon,#light .setting,#light.night .sun,#light.dusk .sun{display:none}
-#light.night .moon,#light.dusk .setting{display:inline}
-#light.night svg{color:#bbdaff}#light.dusk svg{color:#ffb086}
-#light svg{color:var(--gold);flex-shrink:0}#light kbd{font-size:11px;margin:0;border-left:1px solid #fff4;padding-left:8px}
-@media (pointer:coarse),(max-width:760px){#light{top:126px;right:65px;font-size:12px;padding:10px 9px;gap:5px}#light kbd{display:none}}
-@media(max-height:500px){#light{top:111px;right:73px;padding:6px 8px}#light kbd{display:none}}
-@media(max-height:500px) and (pointer:coarse),(max-height:500px) and (max-width:760px){#light{right:61px}}
-@media(max-height:300px){#light{top:8px;right:136px;transform:none}}
+#daytime{position:fixed;right:105px;top:194px;transform:translateX(50%);display:flex;align-items:center;gap:7px;pointer-events:none;padding:6px 11px;background:var(--navy);color:#fff7dc;border-radius:8px;font-size:12px}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+#daytime.night #clock{color:#bbdaff}#daytime.twilight #clock{color:#ffb086}
+@media (pointer:coarse),(max-width:760px){#daytime{top:123px;right:65px;font-size:11px;padding:5px 7px;gap:5px}}
+@media(max-height:500px){#daytime{top:110px;right:73px;padding:4px 7px}#phase{display:none}}
+@media(max-height:500px) and (pointer:coarse),(max-height:500px) and (max-width:760px){#daytime{right:61px}}
+@media(max-height:300px){#daytime{top:8px;right:136px;transform:none}}
 #action{display:flex;align-items:center;justify-content:center;gap:8px;color:#ffdf98;border-color:#ffc962aa;min-width:120px}
 #action kbd{margin:0;border:1px solid currentColor;border-radius:4px;padding:1px 5px;font-size:11px;color:inherit}
 #action.ready{background:#ffcf70;border-color:#ffe8b6;color:#122b34}
@@ -128,23 +126,51 @@ kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gol
 @media(max-width:570px) and (max-height:380px){
  #tools{flex-direction:column}#tools button{padding:7px 5px}#tools #action{min-width:96px}
 }
+#missions{pointer-events:auto;background:#0a232b85;padding:7px 10px;margin:9px 0 0;width:100%;display:flex;align-items:center;gap:7px;box-shadow:none;border:1px solid #ffcf704f;border-radius:9px;font-size:13px;color:var(--gold)}
+#missions:hover{background:#21545a}#wallet{margin-left:auto;color:#f8f6df;font-variant-numeric:tabular-nums}
+#journal{width:min(440px,93vw);padding:24px;color:inherit;border:1px solid #fff4;border-top:4px solid var(--gold);border-radius:18px;background:#102e38;box-shadow:0 20px 60px #031f2866;max-height:92dvh;overflow:auto;touch-action:pan-y}
+#journal *{touch-action:pan-y}#journal::backdrop{background:#091e2870;backdrop-filter:blur(2px)}
+#journal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#journal small{line-height:1.55;letter-spacing:1.55px}
+#dismiss{font-size:23px;padding:1px 9px 4px;box-shadow:none;border-radius:50%}
+#story{color:#e1eeec;line-height:1.48;margin:9px 0 16px}
+#purse{font-size:13px;font-variant-numeric:tabular-nums;border-block:1px solid #fff2;padding:11px 0;color:#a6e6cf;font-weight:650;white-space:pre-wrap}
+#choices{display:grid;gap:8px;margin-top:18px}#choices button{text-align:left;line-height:1.33;box-shadow:none;background:#204651;padding:13px 15px}
+#choices button:first-child{background:var(--gold);color:#122b34}#choices button:hover{filter:brightness(1.13)}
+#choices button:focus-visible,#dismiss:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#action .bubble,#action .sprout,#action.talk .car,#action.pick .car{display:none}
+#action.talk .bubble,#action.pick .sprout{display:block}
+@media (max-width:760px),(pointer:coarse){
+ #hud{max-width:calc(100vw - 142px);min-width:min(178px,calc(100vw - 142px))}
+ #missions{font-size:12px;margin:6px 0 0;padding:7px;gap:4px}
+ #missions kbd,#coords,#altitude{display:none}
+ #hud .line{flex-wrap:wrap;gap:3px}#hud #count{white-space:nowrap}#hud h1{font-size:19px}
+ #journal{padding:16px}#journal h2{font-size:25px}#story{font-size:14px}
+}
+@media(max-height:500px){#coords,#altitude{display:none}#missions{margin-top:4px;padding:5px}}
+@media(max-height:420px) and (min-width:540px){
+ #journal{width:min(94vw,630px);padding:10px 18px;max-height:97dvh}
+ #journal h2{font-size:23px;margin:-2px 0 3px}#story{font-size:13px;margin:6px 0;line-height:1.3}
+ #purse{padding:6px 0}#choices{margin-top:8px;gap:5px}#choices button{padding:8px 10px;font-size:13px}
+}
 </style></head>
 <body>
 <canvas id="view" aria-label="Explorar Medina Sidonia en tres dimensiones"></canvas>
-<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span id="mode">Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div><div id="altitude">Altitud aprox. 259,2 m</div></section>
+<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span id="mode">Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div><div id="altitude">Altitud aprox. 259,2 m</div><button id="missions" aria-keyshortcuts="J" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2" width="13" height="16" rx="2"/><path d="M1 6h6M1 10h6M1 14h6M9 9l2 2 4-5"/></svg>Misiones <kbd>J</kbd><span id="wallet">0 €</span></button></section>
 <button id="atlas" aria-label="Abrir mapa y controles"><canvas id="mini" width="360" height="360"></canvas><span>Mapa · M</span></button>
-<button id="light" title="Cambiar iluminación (L) · Día" aria-keyshortcuts="L"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><path class="setting" d="M2 16h20M6 20h12M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2m14 0 2-2"/></svg><span id="lightName" aria-live="polite">Día</span><kbd>L</kbd></button>
+<div id="daytime"><time id="clock" aria-label="Hora del juego">06:00</time><span id="phase">Amanecer</span></div>
 <div id="tips"><kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Correr　<kbd>Arrastra</kbd> Mirar</div>
 <div id="pedals" hidden><button id="reverse" data-k="ArrowDown" aria-label="Frenar y dar marcha atrás">Freno<br>y atrás</button><button id="gas" data-k="ArrowUp">Acelerar</button></div>
-<div id="tools"><button id="action" aria-keyshortcuts="E" title="Ir a un coche, entrar o bajar (E)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l2-5h12l2 5m-16 0h16l2 3v5H2v-5ZM5 14h2m10 0h2M5 18v2m14-2v2"/></svg><span id="actionText">Acción</span><kbd>E</kbd></button><button id="camera">1ª persona</button><button id="walk">Paseo automático</button></div>
+<div id="tools"><button id="action" aria-keyshortcuts="E" title="Hablar, recoger, entrar o bajar del coche (E)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bubble" d="M5 18l-2 4 7-4h7a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v5a5 5 0 0 0 3 5M7 10h.2M12 10h.2M17 10h.2"/><path class="sprout" d="M12 22v-8Q3 14 2 5q10 0 10 9M12 12Q12 2 22 2q-1 10-10 10"/><path class="car" d="M4 10l2-5h12l2 5m-16 0h16l2 3v5H2v-5ZM5 14h2m10 0h2M5 18v2m14-2v2"/></svg><span id="actionText">Acción</span><kbd>E</kbd></button><button id="camera">1ª persona</button><button id="walk">Paseo automático</button></div>
 <div id="pad"><span></span><button data-k="ArrowUp" aria-label="Avanzar">↑</button><span></span><button data-k="ArrowLeft" aria-label="Girar a la izquierda">←</button><button data-k="ArrowDown" aria-label="Retroceder">↓</button><button data-k="ArrowRight" aria-label="Girar a la derecha">→</button></div>
 <div id="toast" role="status"></div>
+<dialog id="journal" aria-labelledby="chapter" aria-describedby="story"><header><small id="speaker"></small><button id="dismiss" aria-label="Cerrar">×</button></header><h2 id="chapter"></h2><p id="story"></p><div id="purse"></div><div id="choices"></div></dialog>
 <div id="overlay" hidden><section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
 <header><div><small>Medina Sidonia · Cádiz</small><h2 id="mapTitle">Callejero del casco histórico</h2></div><button id="close" aria-label="Cerrar mapa">×</button></header>
 <div class="planner">
 <div class="finder">
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#22605d" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
-<input type="search" id="search" aria-label="Buscar calle, plaza o monumento" aria-controls="results" placeholder="Calle, plaza o monumento" spellcheck="false" autocomplete="off">
+<input type="search" id="search" aria-label="Buscar calle, plaza o monumento" aria-controls="results" placeholder="Calle, plaza o pastelería" spellcheck="false" autocomplete="off">
 <div id="results" hidden></div><div id="mapStatus" role="status"></div>
 </div>
 <div class="cartography">
@@ -166,10 +192,12 @@ kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gol
 <details><summary>Controles, reinicio y créditos</summary>
 <p>Busca <b>Abastos</b> en el mapa para visitar el mercado. Entra a pie por la verja de San Juan y pulsa <b>C</b> para recorrer el patio en primera persona.</p>
 <p>Recoge los cinco sellos dorados en cualquier orden. Si eliges otro destino, conservarás tus sellos y el paseo se detendrá al llegar. La línea verde marca tu camino. El perfil muestra la altitud estimada y ajusta la escala vertical a cada trayecto.</p>
-<p><b>Flechas</b> caminar y girar · <b>WASD</b> moverte · <b>Mayús</b> correr · <b>Arrastrar</b> mirar<br><b>L</b> día, atardecer o noche · <b>C</b> cámara · <b>G</b> paseo automático · <b>M</b> mapa · <b>R</b> volver a la plaza</p>
-<p><b>Acción · E</b> te lleva a un coche y te sube. Si estás al lado, entras directamente. Pulsa de nuevo para cancelar el acercamiento o para bajar una vez parado. Conduce con las flechas o WASD. Mantén ↓ o S para frenar y dar marcha atrás. Espacio frena y C alterna entre exterior y capó. Si el coche se detiene, consulta el obstáculo junto al velocímetro. En el juego puedes circular por San Juan. El trazado verde del plano es peatonal. R te devuelve a la plaza y recoloca los coches.</p>
-<button id="home">Volver a la plaza</button> <button id="again">Reiniciar ruta</button>
-<p id="credit">Casco histórico · Versión 0.12.2 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Obra derivada de MDT02-cob2 2015-2021 <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> <a style="color:inherit" href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> · IGN.<br>Alameda recreada con referencias de Google Street View de noviembre de 2024. Alturas y fachadas aproximadas. Motor gráfico Three.js (MIT).</p>
+<p><b>Flechas</b> caminar y girar · <b>WASD</b> moverte · <b>Mayús</b> correr · <b>Arrastrar</b> mirar<br><b>C</b> cámara · <b>G</b> paseo automático · <b>M</b> mapa · <b>R</b> volver a la plaza</p>
+<p>La luz cambia automáticamente. Cada ciclo dura siete minutos de día y tres de noche. El mapa y las conversaciones pausan el reloj.</p>
+<p><b>Misiones · J</b> abre tus recados. Con <b>Acción · E</b> puedes hablar con los vecinos, recoger espárragos junto a los rombos verdes, vender la maceta a Lola y comprar alfajores. El dinero es ficticio. Si tu navegador lo permite, la mochila se guarda en este dispositivo.</p>
+<p>Si estás lejos de los vecinos y las esparragueras, <b>Acción · E</b> te lleva a un coche y te sube. Si estás al lado, entras directamente. Pulsa de nuevo para cancelar el acercamiento o para bajar una vez parado. Conduce con las flechas o WASD. Mantén ↓ o S para frenar y dar marcha atrás. Espacio frena y C alterna entre exterior y capó. Si el coche se detiene, consulta el obstáculo junto al velocímetro. En el juego puedes circular por San Juan. El trazado verde del plano es peatonal. R te devuelve a la plaza y recoloca los coches.</p>
+<button id="home">Volver a la plaza</button> <button id="again">Reiniciar sellos</button> <button id="resetBag">Vaciar mochila y monedero</button>
+<p id="credit">Casco histórico · Versión 0.17.0 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Obra derivada de MDT02-cob2 2015-2021 <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> <a style="color:inherit" href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> · IGN.<br>Alameda recreada con referencias de Google Street View de noviembre de 2024. Alturas y fachadas aproximadas. Motor gráfico Three.js (MIT).</p>
 </details></section></div>
 <div id="loading">Preparando la Alameda…</div>
 <script>window.onerror=function(m){let e=document.getElementById('loading');if(e&&!e.hidden&&!e.textContent.includes('WebGL'))e.textContent='No se ha podido abrir el juego. '+m}</script>

@@ -1,3 +1,8 @@
+import {inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal} from './misiones.js'
+import {shopFronts,buildErrands} from './recados3d.js'
+import {buildSanJuan,sanJuanRings} from './sanjuan.js'
+import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
+import {victoriaDestination,victoriaPoint,victoriaMap,onVictoria,cruzPavement,buildVictoria} from './victoria.js'
 import {marketPatio,marketPoint,marketHeading,hitsMarketLintel,marketDestination,marketFloor,marketMap,buildMarket} from './mercado.js'
 import {parking,vehicle,traffic,outline,covers,local,drive,collision} from './coches.js'
 import {lighting,lit,windowPane} from './luz.js'
@@ -45,16 +50,23 @@ const eastOf=k=>west+(k%W-1)/2,southOf=k=>north+(floor(k/W)-1)/2
 const inside=(x,z)=>x>=west&&x<=east&&z>=north&&z<=south
 // Half-metre cells. Fill the same even-odd polygon used by both maps.
 const grid=new Uint8Array(W*H).fill(1),solidGrid=new Uint8Array(W*H)
-for(let z=north;z<=south;z+=.5){
- let cuts=[]
- for(let p of streets)for(let i=0;i<p.length;i++){
-  let [x,a]=p[i],[u,b]=p[(i+1)%p.length]
-  if((a>z)!=(b>z))cuts.push(x+(z-a)*(u-x)/(b-a))
+function openPavement(rings){
+ for(let z=north;z<=south;z+=.5){
+  let cuts=[]
+  for(let p of rings)for(let i=0;i<p.length;i++){
+   let [x,a]=p[i],[u,b]=p[(i+1)%p.length]
+   if((a>z)!=(b>z))cuts.push(x+(z-a)*(u-x)/(b-a))
+  }
+  cuts.sort((a,b)=>a-b)
+  for(let i=0;i<cuts.length;i+=2)
+   grid.fill(0,idx(Math.ceil(cuts[i]*2)/2,z),idx(Math.ceil(cuts[i+1]*2)/2,z))
  }
- cuts.sort((a,b)=>a-b)
- for(let i=0;i<cuts.length;i+=2)
-  grid.fill(0,idx(Math.ceil(cuts[i]*2)/2,z),idx(Math.ceil(cuts[i+1]*2)/2,z))
 }
+openPavement(streets)
+openPavement(sanJuanRings)
+// Sumar la franja peatonal hasta la fachada este antes de cerrar las huellas
+// de Catastro y los obstáculos. La calzada de los coches sigue igual.
+openPavement([cruzPavement])
 // La máscara de calles termina en la verja. Abrir únicamente el área pública.
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
@@ -180,8 +192,8 @@ const squares=plazas.map(t=>t[1])
 terrain(plazaTex,0xfff4e3,.034,pavementMask(squares))
 terrain(cobbles,0xffffff,.04,pavementMask(alamedaRoadRings))
 terrain(alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
-terrain(junctionTex,0xffffff,.052,pavementMask(junctionRings))
-const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings])
+terrain(junctionTex,0xffffff,.022,pavementMask(junctionRings))
+const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings])
 lanes.reserve(alamedaPoly,'Paseo elevado')
 lanes.reserve(marketPatio,'Mercado')
 for(let i=0;i<56;i++){let a=i*2.4,r=550+rand()*150;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
@@ -198,7 +210,7 @@ function streetSign(text,x,y,z,a,w){
 }
 // Each cadastral part has its own floor count. Keep courtyards open in
 // the roof mesh, inside walls, camera collision mask and map.
-const styles=new Map(),plazaFronts=[]
+const styles=new Map(),plazaFronts=[],cruzFronts=[]
 const numberPos=[],numberUv=[],numberIdx=[],cablePos=[]
 const numberTex=(()=>{let e=document.createElement('canvas');e.width=640;e.height=64;let c=e.getContext('2d');c.clearRect(0,0,640,64);c.fillStyle='#27231f';c.font='bold 54px Georgia,serif';c.textAlign='center';c.textBaseline='middle';for(let d=0;d<10;d++)c.fillText(d,32+64*d,35);let t=new T.CanvasTexture(e);t.colorSpace=T.SRGBColorSpace;return t})()
 function addHouseNumber(cx,cz,a,u,v,f,text){
@@ -242,6 +254,14 @@ for(let [p,fac,floors,holes,id] of houses){
  tri([x,b,z],[x,top,z],[X,b,Z],wall);tri([X,b,Z],[x,top,z],[X,top,Z],wall)
  if(ring!==p||!fac.includes(i))return
  let cx=(x+X)/2,cz=(z+Z)/2,a=PI+atan2(z-Z,X-x),w=hypot(x-X,z-Z),f=frame(cx,cz,a,0)
+ // Sustituir solo estos alzados. Consumir los mismos números aleatorios
+ // para que las casas del resto del pueblo conserven sus variaciones.
+ const monastery=p===monasteryRing&&i>=4&&i<=7
+ const custom=monastery||id===172&&floors===1||id===194&&i===11||id===40&&i===5
+ if(custom){
+  if(!monastery&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
+  f=()=>{}
+ }
  // Whitewashed cornice and a terracotta tiled eave.
  f(0,top-.16,.11,w+.14,.32,.32,trim)
  f(0,top+.05,.17,w+.34,.15,.62,roof)
@@ -253,7 +273,7 @@ for(let [p,fac,floors,holes,id] of houses){
  for(let j=0;j<n;j++){
  let q=w*((j+.5)/n-.5),y=height(cx+cos(a)*q,cz-sin(a)*q)
  f(q,(y+.52+bottom)/2,.03,w/n,y+.52-bottom,.065,plinth)
- if(cable){let u0=q-w/n/2,u1=q+w/n/2,g=.04;cablePos.push(cx+cos(a)*u0+sin(a)*g,y+3.5,cz-sin(a)*u0+cos(a)*g,cx+cos(a)*u1+sin(a)*g,y+3.5,cz-sin(a)*u1+cos(a)*g)}
+ if(cable&&!custom){let u0=q-w/n/2,u1=q+w/n/2,g=.04;cablePos.push(cx+cos(a)*u0+sin(a)*g,y+3.5,cz-sin(a)*u0+cos(a)*g,cx+cos(a)*u1+sin(a)*g,y+3.5,cz-sin(a)*u1+cos(a)*g)}
  if(rand()<.35)f(q-w/n*.36,y+1.7,.068,.048,3.35,.05,0xe9e6df)
  for(let l=0;l<floors;l++){
  let isDoor=j===entry&&!l
@@ -266,7 +286,8 @@ for(let [p,fac,floors,holes,id] of houses){
   f(q+dw*.34,v-.02,.185,.06,.095,.04,ochre);f(q+dw*.34,v+.08,.178,.085,.032,.036,ochre)
   f(q,y-.19,.18,dw+.2,.6,.38,0xd9d4ca)
   if(rand()<.45){let bars=7;for(let k=0;k<bars;k++)f(q-dw*.42+k*dw*.84/(bars-1),v,.215,.021,dh*.94,.032,iron);for(let k of [-1,1])f(q,v+k*dh*.33,.222,dw*.9,.022,.036,iron)}
-  addHouseNumber(cx,cz,a,q,y+.09+dh+.34,.028,''+(1+floor(rand()*48)))
+  const number=1+floor(rand()*48)
+  if(!custom)addHouseNumber(cx,cz,a,q,y+.09+dh+.34,.028,String(number))
   if(rand()<.48){let lq=q+(rand()<.5?1:-1)*(dw/2+.62),lv=y+3.05;f(lq,lv+.1,.17,.036,.036,.3,iron);f(lq,lv-.17,.31,.17,.04,.17,iron);f(lq,lv-.06,.31,.14,.19,.14,lit(0xffe9b0,'sconce'));f(lq,lv+.055,.31,.18,.04,.18,iron);f(lq,lv+.09,.31,.06,.04,.06,iron)}
  }else{
   let bal=l>0&&rand()<(l===1?.5:.25),h=bal?2.02:1.3,d=bal?1.0:.96,v=l?top-(floors-l)*3.25+1.5:y+1.62,shut=rand()<(bal?.55:.66)
@@ -497,13 +518,18 @@ for(let {p,width} of roads)if(width>=4.5)for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v)
  if(L<14||hypot(x,z)<48)continue
  let a=x+u/2+v/L*(width/2-.55),b=z+v/2-u/L*(width/2-.55)
- if(free(a,b))lamp(a,b)
+ // La farola del monasterio se sitúa junto a la portada.
+ if(free(a,b)&&hypot(a-monasteryLamp[0],b-monasteryLamp[1])>5)lamp(a,b)
 }
 const savedSeed=seed
 const marketTrees=buildMarket({scene,frame,piece,cyl,ball,block,poly,tri,paintTex,height,bench,lamp,crowns:alameda.crowns},houses.find(h=>h[4]===21)[0])
+const victoria=buildVictoria({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns,pavement,cruzFronts})
+const monasteryMeshes=buildMonastery({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns})
+shopFronts({scene,houses,frame,height,box})
+const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing})
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...sanJuan]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -564,12 +590,17 @@ const coins=goals.map(([name,x,z])=>{
  for(let a of [0,PI/4])model(m,unit,0,0,s*.14,.45,.45,.04,0xffef91).rotation.z=a}
  let ring=new T.Mesh(new T.TorusGeometry(1.13,.052,6,36),new T.MeshBasicMaterial({color:0xffc12d}));ring.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,1));ring.position.y=-1.24;root.add(ring)
  return {root,m,ring}})
-const lightingRig=lighting({scene,sun,renderer,height,cx:cxDEM,cz:czDEM,half,points:sources,bulbs,coins,walkers:[hero,...people.map(p=>p.npc)]})
+const bag=inventory()
+const updateErrands=buildErrands({scene,person,model,unit,tube,cone,paintTex,height,bag,hero})
+const residents=[...people,...traders]
+const walkers=residents.map(p=>p.npc)
+const lightingRig=lighting({scene,sun,renderer,height,cx:cxDEM,cz:czDEM,half,points:sources,bulbs,coins,walkers:[hero,...walkers]})
 const {sky}=lightingRig
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},collected=new Set(),goal=-1,via,route=[],toastEnd=0,audio
-let waypoint=null,showGuide=true
+let waypoint=null,showGuide=true,waiting=null
 const destination=()=>boarding?.target||waypoint||goals[goal]
 const spawn=()=>{
+ waiting=null
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
  for(const car of cars)car.reset()
  x=2;z=4;yaw=.36;pitch=first?.04:.154;auto=false;keys={};viewOffset=0
@@ -612,6 +643,7 @@ function refreshGrid(except=null){
 }
 refreshGrid()
 function plan(){
+ if(waypoint||boarding||driving)waiting=null
  goal=goals.findIndex((g,i)=>!collected.has(i))
  via=new Int32Array(W*H);via.fill(-1);if(!destination()){auto=false;return}
  const [,gx,gz]=destination(),start=idx(gx,gz)
@@ -663,13 +695,22 @@ function collect(){
  goals.forEach(([s,a,b],i)=>{if(collected.has(i)||hypot(a-x,b-z)>2.05)return
  collected.add(i);coins[i].root.visible=false;plan();ding();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
  // Check graph proximity too, so a thin wall cannot count as arrival.
- if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<1.25){
+ if(waiting&&hypot(waiting.x-x,waiting.z-z)>2.5)waiting=null
+ if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<(errandAt(waypoint)&&!driving ? .43 : 1.25)){
   let k=idx(x,z)
   for(let i=0;i<3;i++)k=via[k]
   if(k===idx(waypoint[1],waypoint[2])){
-   const name=waypoint[0]
+   const name=waypoint[0],item=errandAt(waypoint)
+   if(item&&!driving){
+    waiting=item
+    if(auto){
+     yaw=hero.m.rotation.y=atan2(item.x-x,item.z-z)
+     pitch=item.npc?(first?.21:.16):(first?.7:.34)
+    }
+   }
    waypoint=null;auto=false;plan()
-   msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
+   if(item&&!driving)msg(item.npc?'Pulsa Hablar para conversar con '+item.name:'Espárrago a tu alcance · Pulsa Recoger')
+   else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
   }
  }
 }
@@ -730,7 +771,7 @@ function leaveCar(){
  if(abs(driving.speed)>.1){msg('Frena antes de bajar.');return}
  refreshGrid()
  const point=door(driving)
- if(!point||[...goals,...places,waypoint].some(p=>p&&!free(p[1],p[2]))){
+ if(!point||[...goals,...places,...patches.map(p=>p.place),waypoint].some(p=>p&&!free(p[1],p[2]))){
   refreshGrid(driving);msg('No hay espacio para bajar o bloqueas el paso. Mueve el coche.');return
  }
  driving.active(false);driving=null
@@ -738,10 +779,75 @@ function leaveCar(){
  keys={};drag=null;viewOffset=0;pitch=first?.04:.154
  plan();setDrivingUI();msg('Coche aparcado · Pulsa Entrar para volver a subir.')
 }
+// Misma selección para el rótulo de Acción y para E. Comprobar la línea
+// de visión con la rejilla sólida (la cuneta no es una calle transitable).
+function inReach(u,v,range){
+ if(hypot(x-u,z-v)>range)return false
+ for(let j=1;j<=10;j++){
+  const a=x+(u-x)*j/10,b=z+(v-z)*j/10
+  if(solidGrid[idx(a,b)]||cars.some(car=>covers(car,a,b,.06)))return false
+ }
+ return true
+}
+function nearby(){
+ for(const p of patches)if(bag.available(p)&&inReach(p.x,p.z,2.4))return p
+ for(const t of traders)if(inReach(t.x,t.z,2.5))return t
+ let best=null,dist=2.35
+ people.forEach(({npc},index)=>{
+  const {x:u,z:v}=npc.m.position
+  if(inReach(u,v,dist)){
+   dist=hypot(u-x,v-z);best={index,street:streetName(u,v),npc}
+  }
+ })
+ return best
+}
+function nextPatch(){
+ const d=p=>hypot(x-p.place[1],z-p.place[2])
+ return patches.filter(p=>bag.available(p)).sort((a,b)=>d(a)-d(b))[0]
+}
+function travel(place){
+ waypoint=place||null;plan()
+ if(driving){mapToggle();return}
+ if(!destination()){journal.menu();return}
+ follow()
+}
+function finish(item){
+ waiting=null
+ if(waypoint===item.place){waypoint=null;plan()}
+ uiTime=-200
+}
+const journal=createJournal({$,bag,nextPatch,travel,finish,ring:ding,
+ progress:()=>({seals:collected.size,driving:!!driving}),
+ pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
+})
+$('resetBag').onclick=()=>{
+ if(!window.confirm('¿Borrar los espárragos, las ventas, el dinero y los alfajores de esta partida?'))return
+ bag.reset();waiting=null
+ if(errandAt(waypoint))selectPlace(null)
+ mapToggle();msg('Mochila y monedero vacíos')
+}
+function harvest(p){
+ if(!bag.pick(p))return
+ waiting=null
+ p.plant.visible=false;ding();cancelApproach()
+ // Encadenar solo el encargo de recolección. Respetar otros destinos.
+ if(!waypoint||patches.some(q=>q.place===waypoint)){
+  waypoint=(bag.count===bunch?buyer:nextPatch()).place;plan()
+ }
+ msg(bag.count===bunch?'¡Maceta completa! Véndesela a Lola en la Plaza de Abastos.':
+  'Espárragos · '+bag.count+' de '+bunch+' · Pulsa G o Paseo automático para seguir',3200)
+ uiTime=-200
+}
 function action(){
- if(open)return
+ if(open||journal.open)return
  if(driving){leaveCar();return}
  if(boarding){cancelApproach();msg('Recorrido cancelado.');return}
+ const item=nearby()
+ if(item){
+  if(item.npc)journal.talk(item)
+  else harvest(item)
+  return
+ }
  const near=nearCar()
  if(near){enterCar(near);return}
  let distance=Infinity
@@ -791,6 +897,7 @@ function driveCamera(y,dt){
  }
 }
 function follow(){
+ waiting=null
  if(driving){msg('Aparca y baja para usar el paseo automático.');return}
  if(boarding){cancelApproach();return}
  if(!destination()){collected.clear();coins.forEach(c=>c.root.visible=true);spawn();plan();msg('Comienza una nueva ruta');return}
@@ -799,7 +906,7 @@ function follow(){
 function mapToggle(){
  if(boarding)cancelApproach()
  open=!open;$('overlay').hidden=!open;keys={};drag=null;clearSearch()
- for(const id of ['tools','atlas','pad','light','pedals'])$(id).inert=open
+ for(const id of ['missions','tools','atlas','pad','pedals'])$(id).inert=open
  if(open){
   $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino.':'Elige una calle o toca el plano'
   drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
@@ -808,13 +915,6 @@ function mapToggle(){
   drawMap(false);hud(performance.now())
  }
 }
-function changeLight(){
- lightingRig.next()
- $('lightName').textContent=lightingRig.name
- $('light').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Atardecer'?'dusk':''
- $('light').title='Cambiar iluminación (L) · '+lightingRig.name
-}
-$('light').onclick=changeLight
 function cameraToggle(){first=!first;pitch=first?.04:.154;viewOffset=0;setDrivingUI()}
 $('walk').onclick=follow;$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
@@ -822,25 +922,36 @@ $('again').onclick=()=>{waypoint=null;collected.clear();spawn();plan();coins.for
 window.onkeydown=e=>{
  let k=e.code
  if(e.repeat){if(!open&&(k.startsWith('Arrow')||k==='Space'))e.preventDefault();return}
+ if(journal.open){
+  if(k==='KeyJ'||k==='Escape'){e.preventDefault();journal.close()}
+  return
+ }
+ if(k==='KeyJ'&&!open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){journal.menu();return}
  if(k==='KeyM'||k==='Escape'){mapToggle();return}
  if(open)return
  if(k.startsWith('Arrow')||k==='Space')e.preventDefault()
  if(k==='KeyE'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){action();return}
- if(k==='KeyL'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)changeLight()
  if(k==='KeyG')follow();if(k==='KeyC')cameraToggle();if(k==='KeyR')spawn()
  if(/^Arrow|^Key[WASD]/.test(k))cancelApproach();keys[k]=true
 }
 window.onkeyup=e=>keys[e.code]=false;window.onblur=()=>{keys={};drag=null}
 let drag=null
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
-canvas.onpointermove=e=>{if(!drag)return;cancelApproach();if(driving)viewOffset-=(e.clientX-drag[0])*.005;else yaw-=(e.clientX-drag[0])*.005;pitch=clamp(pitch+(e.clientY-drag[1])*.004,-.55,.87);drag=[e.clientX,e.clientY]}
+canvas.onpointermove=e=>{if(!drag)return;cancelApproach();if(driving)viewOffset-=(e.clientX-drag[0])*.005;else yaw-=(e.clientX-drag[0])*.005;pitch=clamp(pitch+(e.clientY-drag[1])*.004,driving?-.55:-1.28,.87);drag=[e.clientX,e.clientY]}
 canvas.onpointercancel=canvas.onpointerup=()=>drag=null
 for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
+const arrivalViews=new Map([
+ ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
+ ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
+ [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
+ [monasteryDestination,{aim:monasteryPoint(-3.65,0),first:-.56,third:-.55}]
+])
 function move(dt){
+ if(journal.open)return
  if(driving){
-  drive(driving,dt,keys,p=>collision(p,driving,cars,people,lanes,inside))
+  drive(driving,dt,keys,p=>collision(p,driving,cars,residents,lanes,inside))
   x=driving.x;z=driving.z;yaw=driving.yaw
   if(!drag)viewOffset*=Math.exp(-dt*5)
   collect()
@@ -861,12 +972,16 @@ function move(dt){
  let look=p;for(let i=0;i<10;i++)look=via[look]
  let ahead=eastOf(look),southAhead=southOf(look)
  let incline=atan2(surface(ahead,southAhead)-surface(x,z),max(2,hypot(ahead-x,southAhead-z)))
- // Al llegar al mercado, levantar la vista para enseñar las cerchas.
+ // Al llegar, orientar la cámara hacia el monumento seleccionado.
  const marketView=waypoint===marketDestination&&marketFloor(x,z)!==null
+ const near=waypoint&&hypot(x-waypoint[1],z-waypoint[2])<6
+ const view=near?arrivalViews.get(waypoint):null
  const lift=marketView?(first?.26:.31):!waypoint&&goal===3?.16:0
- pitch+=(clamp((first?.04:.154)-incline-lift,-.55,.87)-pitch)*min(1,dt*4)
+ const targetPitch=view?(first?view.first:view.third):clamp((first?.04:.154)-incline-lift,-.55,.87)
+ pitch+=(targetPitch-pitch)*min(1,dt*4)
  const lookingIn=marketView&&hypot(x-waypoint[1],z-waypoint[2])<5
- let dif=(lookingIn?marketHeading+PI:atan2(eastOf(look)-x,southOf(look)-z))-yaw
+ const [aimX,aimZ]=view?view.aim:[eastOf(look),southOf(look)]
+ let dif=(lookingIn?marketHeading+PI:atan2(aimX-x,aimZ-z))-yaw
  yaw+=atan2(sin(dif),cos(dif))*min(1,dt*6)
  }
  let l=hypot(u,v),speed=auto?5.8:key('ShiftLeft')||key('ShiftRight')?8:4.25
@@ -876,7 +991,8 @@ function move(dt){
  let n=Math.ceil(max(abs(dx),abs(dz))/.24)
  for(let j=0;j<n;j++){if(free(x+dx/n,z))x+=dx/n;if(free(x,z+dz/n))z+=dz/n}
  step+=speed*dt*2.14}
- let dir=atan2(u,v)-hero.m.rotation.y
+ const faceTarget=auto&&arrivalViews.has(waypoint)&&hypot(x-waypoint[1],z-waypoint[2])<2
+ let dir=(faceTarget?yaw:atan2(u,v))-hero.m.rotation.y
  if(l>.001)hero.m.rotation.y+=atan2(sin(dir),cos(dir))*min(1,dt*13)
  hero.pose(step,l>.001?1:0);collect()
 }
@@ -911,7 +1027,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -925,6 +1041,10 @@ large.onclick=e=>{
  const [u,v]=point
  const seal=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
  if(seal){selectPlace(seal);return}
+ const item=[...traders,...patches.filter(p=>bag.available(p))].find(p=>hypot(p.place[1]-u,p.place[2]-v)<3.8)
+ if(item){selectPlace(item.place);return}
+ if(onMonastery(u,v)){selectPlace(monasteryDestination);return}
+ if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  const q=nearest(u,v,8)
  if(q)selectPlace([streetName(...q),...q])
  else $('mapStatus').textContent='Sin paso cercano. Toca una calle o una plaza.'
@@ -968,6 +1088,8 @@ function drawMap(full){
  c.save();c.translate(size/2,h/2);c.scale(scale,scale);c.translate(full?-mapView.x:-x,full?-mapView.z:-z)
  function line(p){c.beginPath();p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b))}
  c.beginPath();for(let p of streets)trace(c,p);c.fillStyle='#fff9e2';c.fill('evenodd')
+ c.beginPath();trace(c,cruzPavement);c.fill()
+ c.beginPath();for(const p of sanJuanRings)trace(c,p);c.fill('evenodd')
  // The shade on the map indicates the number of storeys above ground.
  for(let [p,,floors,holes] of houses){
   if(!full&&hypot(p[0][0]-x,p[0][1]-z)>130)continue
@@ -976,6 +1098,8 @@ function drawMap(full){
   c.fill('evenodd');c.strokeStyle='#b59476';c.lineWidth=.25;c.stroke()
  }
  marketMap(c,full)
+ victoriaMap(c,full)
+ monasteryMap(c,full)
  c.fillStyle='#8c5847';for(let p of monuments.slice(0,3)){line(p);c.fill()}
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
@@ -990,12 +1114,12 @@ function drawMap(full){
  }
  updatePath()
  if(full)itinerary()
- else guide.update(route,showGuide&&!driving)
+ else guide.update(route,showGuide&&!driving&&!waiting)
  if(waypoint&&full){
   c.strokeStyle='#f6aa40';c.lineWidth=full?4.8:2.5
   for(let r of roads)if((r.name||roadAliases[r.id])===waypoint[0]){line(r.p);c.stroke()}
  }
- if(route.length){
+ if(route.length&&(full||!waiting)){
   line(route);c.lineJoin='round';c.lineCap='round'
   c.strokeStyle='#fffcec';c.lineWidth=full?4.6:2.7;c.stroke()
   c.strokeStyle='#00736c';c.lineWidth=full?2.6:1.55;c.stroke()
@@ -1017,6 +1141,15 @@ function drawMap(full){
  c.beginPath();c.arc(a,b,full?5:3.3,0,2*PI);c.fillStyle=collected.has(i)?'#168578':!waypoint&&i===goal?'#ed811c':'#f6bc32';c.fill();c.strokeStyle='#fff';c.lineWidth=1.1;c.stroke()
  if(full){c.fillStyle='#213944';c.font='bold 8px sans-serif';c.lineWidth=2;c.strokeStyle='#fff8dc';let u=a+[7,7,9,-59,8][i],v=b+[2,12,8,-2,2][i];c.strokeText(s,u,v);c.fillText(s,u,v)}
  })
+ for(const item of [...traders,...patches]){
+  if(!item.npc&&!bag.available(item))continue
+  const [,u,v]=item.place
+  if(!full&&hypot(u-x,v-z)>55)continue
+  c.save();c.translate(u,v);c.rotate(PI/4)
+  const r=item.npc?3.1:1.75
+  c.fillStyle=item.npc?'#983854':'#34843e';c.strokeStyle='#fff9e0';c.lineWidth=.85
+  c.fillRect(-r,-r,r*2,r*2);c.strokeRect(-r,-r,r*2,r*2);c.restore()
+ }
  if(waypoint){
   const [,a,b]=waypoint,r=full?6:3.6
   c.save();c.translate(a,b);c.scale(r,r)
@@ -1036,23 +1169,30 @@ function drawMap(full){
  }
  c.translate(x,z);c.rotate(-yaw);c.beginPath();let d=full?7:5;c.moveTo(0,d);c.lineTo(-d*.8,-d);c.lineTo(0,-d*.63);c.lineTo(d*.8,-d);c.closePath();c.fillStyle='#103b50';c.lineWidth=1;c.strokeStyle='white';c.fill();c.stroke();c.restore()
 }
-let lightX=1e3,lightZ=1e3,prev=0,uiTime=-200
+let lightX=1e3,lightZ=1e3,prev=null,uiTime=-200
 let pendingStreet='',streetSince=0
 function hud(t){
  // Avoid flashing the name of a cross street for a single frame.
  let next=streetName(x,z)
  if(next!==pendingStreet){pendingStreet=next;streetSince=t}
  if(t-streetSince>=350||!$('street').innerText)$('street').innerText=next
+ $('clock').textContent=lightingRig.time
+ $('phase').textContent=lightingRig.name
+ $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
  $('count').innerText=collected.size+' / 5';$('walk').innerText=!destination()?'Jugar otra vez':auto?'Detener paseo':'Paseo automático'
- const close=!driving&&!boarding&&nearCar()
+ const item=!driving&&!boarding&&nearby()
+ const close=item||!driving&&!boarding&&nearCar()
+ $('wallet').textContent=bag.count+'/'+bunch+' · '+bag.cash+' €'
+ $('action').classList.toggle('talk',!!item?.npc)
+ $('action').classList.toggle('pick',!!item&&!item.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
- $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':close?'Entrar':'Acción'
- $('task').innerText=destination()?.[0]||'Ruta completada'
+ $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':item?.npc?'Hablar':item?'Recoger':close?'Entrar':'Acción'
+ $('task').innerText=waiting?.place[0]||destination()?.[0]||'Ruta completada'
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   driving.blockedBy+(driving.blocked>0?' · Retrocede':' · Avanza')
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
- $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':!destination()?'Explora libremente':round(routeLength)+' m'
+ $('mode').innerText=driving?gear:boarding?'Hacia el coche':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
+ $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':waiting?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
@@ -1060,11 +1200,22 @@ function hud(t){
 }
 function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,1.35,Math.sqrt(1760000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false)}
 window.onresize=resize;resize()
+let worldTime=0
+// Pausar también al ocultar la pestaña. El primer fotograma al volver
+// establece la nueva referencia de tiempo.
+document.onvisibilitychange=()=>{prev=null}
 function frameLoop(t){
  requestAnimationFrame(frameLoop)
- let dt=min(.08,(t-prev)/1000);prev=t;if(open)return
+ if(open||journal.open||document.hidden){prev=null;return}
+ const elapsed=prev===null?0:max(0,(t-prev)/1000)
+ prev=t
+ // Solo la física limita el paso. La duración del día no depende de los FPS.
+ lightingRig.advance(elapsed)
+ const dt=min(.08,elapsed)
+ worldTime+=dt
  move(dt)
- let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=t/1000
+ let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=worldTime
+ updateErrands(x,z,time)
  hero.m.visible=!first&&!driving
  if(driving)driveCamera(y,dt)
  else{

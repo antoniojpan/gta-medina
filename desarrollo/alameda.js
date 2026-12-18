@@ -386,7 +386,7 @@ export function frontage({scene,height,box,groundFrame,block,cyl,iron},fronts){
    let cadiz=id===118,sweets=id===137,bar=id===95
    const fabric=bar?0x303b37:cadiz?0xefe3ba:sweets?0xeed7b8:0xeae3d5
    const edge=cadiz?blue:bar?0x293832:sweets?0xe5cca0:0x374b64
-   const title=cadiz?'PEÑA CADISTA':sweets?'ALFAJORES':bar?'BAR CÁDIZ':''
+   const title=cadiz?'PEÑA CADISTA':bar?'BAR CÁDIZ':''
    const span=min(8.9,w-.85),u0=id===118?1.5:0
    for(let s of [-1,1]){
     let u=u0+s*span*.25,d=1.97

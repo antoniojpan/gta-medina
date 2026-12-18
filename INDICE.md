@@ -1,17 +1,28 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 17 de diciembre de 2026 · Versión 0.12.2**
+**Estado a 18 de diciembre de 2026 · Versión 0.17.0**
 
-El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden o activar un paseo guiado.
+El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
 
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.12.2 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
-3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara, **L** para alternar día, atardecer y noche y **R** para volver a la Alameda. Pulsa **Acción** o **E** para entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. Al recargar se reinicia la partida.
-4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
+2. Si retomas la versión 0.17.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se reinician los sellos, la posición y los coches. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
+4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
+
+### Método para recrear una calle, una plaza o una fachada
+
+1. **Recupera el estado local.** Revisa `git status --short`, la última entrada de la sección 4 y los pendientes de la sección 5. Comprueba los archivos nuevos sin seguimiento y los cambios locales antes de editar. El último commit puede corresponder a una versión anterior.
+2. **Identifica el lugar desde dos puntos de vista.** Localiza las calles que confluyen y un elemento fijo reconocible en cada foto. Anota el enlace, la fecha de la imagen si se conoce y desde dónde se mira. Usa OSM para entender las conexiones, Catastro para los contornos y el MDT02 para las cotas. Distingue las correcciones de Antonio, lo visible en fotos y las dimensiones estimadas.
+3. **Comprueba la orientación en planta.** En `barrio.json`, cada entrada de `houses` tiene la forma `[p, fac, floors, holes, id]`. La arista `i` une `p[i]` y `p[(i+1)%p.length]`. Compara el centro de esa arista con el centro de la plaza. X aumenta hacia el este y Z hacia el sur. Una fachada situada al este puede mirar al oeste. Comprueba también qué queda a cada lado al mirar desde la calle.
+4. **Modela desde un punto fijo.** Para una fachada toma como origen el centro de la puerta o de la arista. En `frame(x,z,a,y)`, `u` recorre la fachada, `v` es la altura y `d` la distancia hacia fuera. Comprueba que un punto con `d` positivo cae en la calle. Usa `height` en la base de cada elemento apoyado en la pendiente. Para sustituir una fachada genérica conservando la huella, sigue el ejemplo de `custom` en `main.js` y `buildVictoria` en `victoria.js`.
+5. **Verifica lo que se ve y lo que se puede recorrer.** Contrasta dos vistas del juego con las referencias, incluida la vista inversa desde la puerta. Comprueba el mapa, el acceso a pie y, donde proceda, la maniobra en coche. Al trasladar un objeto, prueba en `desarrollo/testtail` tanto la nueva colisión como el paso que queda libre. La rejilla peatonal y la detección de obstáculos de los coches son independientes.
+6. **Deja constancia de lo comprobado.** Sigue la sección 4 para probar y compilar. Guarda las vistas útiles del juego en `desarrollo/referencias/` con lugar y versión. Anota las fuentes, los archivos y aristas afectados, las estimaciones pendientes y cómo repetir la visita. Las pruebas de Node sustituyen el renderizador. Las vistas históricas de Mesa/EGL se hicieron con herramientas temporales externas al repositorio. Para repetir la revisión visual con los archivos del proyecto, abre `Medina.html` en un navegador con WebGL 2.
+
+**Ejemplo de control de orientación.** Busca «Iglesia de la Victoria» con **M** y activa **Paseo automático**. Acércate a la puerta y mira hacia el busto. La [vista desde la iglesia](desarrollo/referencias/plaza-cruz-0.13.1.jpg) muestra la escalinata a la derecha, en el lado este (194, arista 11). El lado norte (187, arista 0) queda despejado detrás del busto. Para esta comprobación usa la versión 0.13.1, que incorpora la corrección de Antonio.
 
 ## 2. Qué archivo tocar
 
@@ -25,9 +36,14 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
 | Alameda y Ayuntamiento | [alameda.js](desarrollo/alameda.js) y [main.js](desarrollo/main.js) | `plazaStone`, `townHall`, `promenade`, `frontage`. Revisa `plazaFronts` y los accesos `gaps` al cambiar la cartografía |
+| Calzada y aceras de San Juan | [sanjuan.js](desarrollo/sanjuan.js) y [main.js](desarrollo/main.js) | `sanJuanRings`, `buildSanJuan`, `kerb`, `wall`, `blue`. Las dos texturas del monasterio se generan aquí. |
 | Plaza de Abastos y entrada de San Juan | [mercado.js](desarrollo/mercado.js) y [main.js](desarrollo/main.js) | `marketPoint`, `marketFloor`, `buildMarket`, `marketMap`, `marketDestination` y edificio 21 |
+| Monasterio de San Cristóbal y Santa Rita | [monjas.js](desarrollo/monjas.js) y [main.js](desarrollo/main.js) | `monasteryRing`, `monasteryPoint`, `buildMonastery`, `monasteryDestination`, `onMonastery`, `monasteryMap` y `arrivalViews` |
+| Iglesia de la Victoria y Plaza de la Cruz | [victoria.js](desarrollo/victoria.js) y [main.js](desarrollo/main.js) | `victoriaPoint`, `buildVictoria`, `cruzFronts`, `victoriaDestination`, `victoriaMap` y `onVictoria`. |
+| Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `inventory`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. La tecla J abre el diario. |
+| Escaparates, esparragueras y personajes de los recados | [recados3d.js](desarrollo/recados3d.js) y [misiones.js](desarrollo/misiones.js) | `shopFronts`, `buildErrands`, `patches`, `traders`. Al desplazar un local revisa también la posición de llegada y la orientación. |
 | Coches, conducción y aparcamiento | [coches.js](desarrollo/coches.js) y [main.js](desarrollo/main.js) | `parking`, `vehicle`, `traffic`, `pavedArea`, `collision`, `drive`, `action`, `enterCar`, `leaveCar`, `refreshGrid` y `driveCamera` |
-| Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `modes`, `skyDome`, `bake`, `illuminate`, `lanternGlow`, `lightingRig` y `changeLight` |
+| Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `stages`, `daySeconds`, `nightSeconds`, `skyDome`, `bake`, `illuminate`, `lanternGlow` y `lightingRig.advance` |
 | Búsqueda, perfil, puntero y flechas | [callejero.js](desarrollo/callejero.js) | `directory`, `searchBox`, `mapPoint`, `profile`, `createGuide`, `createPin` |
 | Misión, recorrido y nombres de calles | [main.js](desarrollo/main.js) | `spawn`, `goals`, `plan`, `move`, `collect`, `streetName`, `labels`, `drawMap` |
 | Interfaz, controles táctiles o créditos | [page.html](desarrollo/page.html) | Plantilla HTML y estilos. Conserva los marcadores `LICENSE_TEXT` y `GAME_SCRIPT` |
@@ -151,7 +167,7 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 
 ### Día, atardecer y noche · 17 de diciembre de 2026 · versión 0.10.0
 
-- **L** o el botón bajo el minimapa cambian la iluminación sin modificar la cámara, la ruta, los sellos ni el paseo automático. Al recargar se vuelve al día.
+- Esta versión usaba la tecla **L** y un botón bajo el minimapa. La versión 0.17.0 sustituyó ambos controles por el ciclo automático.
 - [Comparativa desde dos posiciones de la Alameda](desarrollo/referencias/luz-0.10.jpg). De izquierda a derecha se ven el día, el atardecer y la noche. La segunda fila muestra la plaza desde la fuente, sin el sello de la Alameda. El cielo, la dirección del sol, la luna, las ventanas encendidas y la iluminación monumental son decisiones artísticas. No se han importado datos nuevos.
 - [Implementación de la iluminación](desarrollo/README.md#iluminación). Revisa las luces del Ayuntamiento, el Arco de Belén y Santa María si cambian sus coordenadas. Comprueba los puntos de inserción de los shaders al actualizar Three.js.
 - Se superaron `npm test` y `npm run build`. Los dos HTML son idénticos. Las pruebas incluyen cambios de luz durante los 59 recorridos, teclado y botón, conservación de sellos y comprobaciones del mapa de luz.
@@ -185,6 +201,47 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 - Como decisión de jugabilidad se puede circular por calles peatonales pavimentadas como San Juan. El paseo elevado, el mercado y las escaleras se mantienen para peatones. El viandante de San Juan camina junto a la fachada este. Estas reglas solo se aplican al juego.
 - [barrio.py](desarrollo/barrio.py) completa la franja de Basurto junto a la fachada norte. Se regeneró [barrio.json](desarrollo/barrio.json) y solo cambió `paving`. Las vías que alimentan el relieve se conservaron.
 - Las pruebas incluyen las salidas desde la Alameda, el ensanche de San Juan, el Ayuntamiento, Basurto, 40 vueltas y 700 secuencias de dirección sin ruta prefijada. En las 682 paradas del ensayo se pudo retroceder al menos medio metro en un segundo. Se revisó la escena con Mesa/EGL. Las maniobras simuladas no reproducen todas las combinaciones de entrada y movimiento de peatones.
+
+### Iglesia de la Victoria y Plaza de la Cruz · 17 de diciembre de 2026 · versión 0.13.0
+
+- [La iglesia al atardecer](desarrollo/referencias/victoria-0.13.jpg), [la plazoleta desde la puerta](desarrollo/referencias/plaza-cruz-0.13.jpg) y [la iluminación nocturna](desarrollo/referencias/victoria-noche-0.13.jpg) son vistas del juego. En **M** busca **Iglesia de la Victoria** o toca la cruz del plano y elige **Paseo automático**.
+- El edificio 172 conserva la huella y las colisiones de Catastro. Se han modelado las naves, la portada, la torre girada con campanas, el retablo cerámico y el chapitel. El interior queda cerrado. Frente a la iglesia se han añadido pavimento, seis naranjos, bolardos, un busto y dos fachadas singulares.
+- Referencias exteriores de [Turismo de Medina Sidonia](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/iglesia-victoria), [Guía de Cádiz](https://www.guiadecadiz.com/es/turismo-cultural-detalle/iglesia-victoria-medina) y Street View de mayo de 2014 [junto a la portada](https://www.google.com/maps/@?api=1&map_action=pano&pano=iAMOvnzlGtzVMk6vq9TK2A&heading=248&pitch=2&fov=90) y [junto a la torre](https://www.google.com/maps/@?api=1&map_action=pano&pano=CX_kTyhjtkSsGd8kw1L3hw). Las texturas se generan localmente. Las alturas, la azulejería, el busto y el mobiliario son interpretaciones visuales. Conviene contrastar la distribución actual de la plaza con fotos recientes.
+- `npm test` y `npm run build` superados. Los dos HTML son idénticos. Se comprobaron los 61 destinos, la selección en el plano, la llegada mirando a la iglesia, el acceso a pie y el espacio para el coche en San Juan y San Francisco de Paula. Se revisaron las dos cámaras y los tres ambientes con Three.js sobre Mesa/EGL en un entorno de prueba sin navegador. Queda probar el rendimiento y el encuadre en un móvil real.
+
+### Escalinata de la Plaza de la Cruz · 18 de diciembre de 2026 · versión 0.13.1
+
+- Antonio corrigió la ubicación de la escalinata. Se trasladaron los peldaños, las barandillas, el acceso acristalado y su colisión del lado norte (edificio 187) al este (arista 11 del 194). Se ajustó la altura al terreno y se movió un naranjo para despejar los peldaños. La iglesia conserva su geometría.
+- [Vista desde la iglesia](desarrollo/referencias/plaza-cruz-0.13.1.jpg) y [vista de frente](desarrollo/referencias/escalinata-este-0.13.1.jpg) generadas con Three.js y Mesa/EGL. La vista de la plaza de la versión 0.13.0 muestra la ubicación anterior.
+- La superficie peatonal se extiende hasta la fachada este y se refleja en el plano. Las pruebas verifican la posición de la escalinata, el paso libre al norte y la conexión peatonal de la franja añadida. Queda por contrastar el ancho exacto de la escalera y la posición del naranjo.
+
+### Monjas de Abajo · 18 de diciembre de 2026 · versión 0.14.0
+
+- [Fachada desde San Juan](desarrollo/referencias/monjas-0.14.jpg), [detalle de la portada](desarrollo/referencias/monjas-portada-0.14.jpg) e [iluminación nocturna](desarrollo/referencias/monjas-noche-0.14.jpg). Para repetir la visita busca «Monjas de Abajo» en **M** y elige **Paseo automático**. La torre queda a la izquierda al mirar la portada de frente y Hércules a la derecha.
+- El edificio 19 queda al oeste de San Juan y al sur de Hércules. La arista 7 de su ala de una planta mide unos 27 m. Se mantienen los contornos de Catastro y se recrean el portón con clavos, el tímpano de azulejos, las rejas, el doble arco, el campanario y el retranqueo de la esquina. La visita es exterior. La pintura de la Virgen es un dibujo propio generado en el juego.
+- Referencias de [Turismo de Medina Sidonia](https://www.turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/convento-san-cristobal), [Eventic360](https://www.eventic360.com/convento-de-san-cristobal/) y Street View de mayo de 2014 [frente al portón](https://www.google.com/maps/@?api=1&map_action=pano&pano=7SmqjEk8kUMqiZPutNl1ag&heading=278&pitch=12&fov=90) y [desde el norte](https://www.google.com/maps/@?api=1&map_action=pano&pano=vdzkY4_20QxZgWfufPApNA&heading=179&pitch=28&fov=75). Queda contrastar con imágenes recientes las alturas, la posición exacta del portón y el arbolado.
+- `npm test` y `npm run build` superados. Ambos HTML son idénticos. Se comprobaron los 62 destinos, los alias, la selección en el plano, la orientación al llegar, el paso peatonal por Hércules y el espacio para coches en San Juan. Se revisaron las dos cámaras, ambos sentidos de aproximación y los tres ambientes con Three.js y Mesa/EGL por software. Queda probar el encuadre en un navegador de móvil.
+
+### Pavimento de toda San Juan · 18 de diciembre de 2026 · versión 0.15.0
+
+- Vistas del juego [desde la Alameda hacia el mercado](desarrollo/referencias/san-juan-mercado-0.15.jpg), [desde Herrete hacia la Victoria](desarrollo/referencias/san-juan-victoria-0.15.jpg) y [desde el monasterio al atardecer](desarrollo/referencias/san-juan-atardecer-0.15.jpg).
+- Se han extendido el adoquinado y las baldosas diagonales de las Monjas de Abajo a los 234 m de los tramos OSM [391412814](https://www.openstreetmap.org/way/391412814) y [1323816498](https://www.openstreetmap.org/way/1323816498) del recorte. El ensanche de la portada se conserva. Los anchos de acera y la extensión de las marcas azules se han estimado a partir de las fachadas de Catastro y del mobiliario del juego. Queda contrastarlos sobre el terreno.
+- Al cambiar los bordillos, revisa el acceso al mercado y las bocacalles de Atahona, Hércules, San Francisco de Paula y Herrete. La capa antigua del cruce de Atahona queda por debajo de San Juan. Los mismos polígonos definen la superficie nueva para el mapa, el peatón y el coche.
+- Se revisaron 16 vistas con Three.js y Mesa/EGL. Las pruebas muestrean ambos tramos cada medio metro como máximo, comprueban el paso a pie y en coche y miden la altura de la calzada y de ambas aceras. Pasaron `npm test` y `npm run build`. Los dos HTML son idénticos. Falta la comprobación en móvil real.
+
+### Conversaciones, macetas y alfajores · 18 de diciembre de 2026 · versión 0.16.0
+
+- Abre [Misiones](desarrollo/referencias/misiones-0.16.jpg) con **J**. Se puede empezar sin terminar los sellos. El botón **Acción** y la tecla **E** comparten la detección de peatones, vendedores y plantas. El diario pausa la simulación.
+- Hay ocho [esparragueras](desarrollo/referencias/esparragos-0.16.jpg) junto al camino del castillo. Seis tallos forman una [maceta atada a la mochila](desarrollo/referencias/maceta-0.16.jpg). Cada mata da un tallo hasta que [Lola](desarrollo/referencias/lola-0.16.jpg) compra la maceta en el patio del mercado por 6 €. Cada alfajor cuesta 2 €. Cantidades, precios, personajes y ubicaciones de las plantas son decisiones de juego.
+- Los dos establecimientos son [Nuestra Señora de la Paz](desarrollo/referencias/la-paz-0.16.jpg), en [San Juan, 14](https://www.turismomedinasidonia.es/reposteria), y [Sobrina de las Trejas](desarrollo/referencias/trejas-0.16.jpg), en [Plaza de España, 3](https://lastrejas.com/contacto/). La venta se hace desde la calle. Las fachadas y posiciones de los portales son aproximadas. La versión 0.16.0 usaba la arista 9 de la parcela 158 (corregida en 0.17.0) y el antiguo toldo de alfajores de la arista 3 de la parcela 137. Queda verificar cada portal con panorámicas recientes.
+- Se comprobó el HTML autónomo en Chromium con WebGL 2 por software, incluido el menú y el mapa. Se probaron las operaciones en una simulación con la interfaz de Chromium y se revisaron las escenas con Three.js y Mesa/EGL. Las pruebas cubren 65 destinos, las dos tiendas, la falta de saldo, el guardado y la segunda recolección. Queda probar controles y rendimiento en un móvil real.
+
+### La Paz y ciclo automático de luz · 18 de diciembre de 2026 · versión 0.17.0
+
+- [Nuestra Señora de la Paz desde San Juan](desarrollo/referencias/la-paz-0.17.jpg). Antonio indicó X ≈ −20,2 e Y ≈ 1,8. En San Juan la cota Y se alcanza en Z ≈ −145. Se ha colocado el escaparate en la acera este, en la arista 6 del edificio 170, entre Hércules y la Victoria. Z y la elección de fachada son estimaciones. El punto de llegada es (−20, −145), a distancia de conversación con Carmen. Se ha retirado el local anterior frente al mercado.
+- Vistas desde la Alameda al [amanecer](desarrollo/referencias/amanecer-0.17.jpg), [mediodía](desarrollo/referencias/mediodia-0.17.jpg), [atardecer](desarrollo/referencias/puesta-sol-0.17.jpg) y [de noche](desarrollo/referencias/noche-0.17.jpg). La partida empieza a las 06:00. El día dura siete minutos, la noche tres. El indicador bajo el minimapa es informativo. El mapa, el diario, los diálogos y la pestaña oculta pausan la simulación.
+- HTML autónomo en Chromium con WebGL 2 por software. Se adelantó el reloj de fotogramas para comprobar el indicador [de día](desarrollo/referencias/reloj-dia-0.17.jpg) y [de noche](desarrollo/referencias/reloj-noche-0.17.jpg).
+- Las pruebas cubren la llegada y la compra en la nueva posición, los cambios de hora, las pausas, los faroles y la continuidad de la iluminación. Con la cámara fija y los peatones inmóviles se obtuvieron fotogramas idénticos al inicio y tras 600 segundos simulados en Mesa/EGL. Pasaron `npm test` y `npm run build`. Los HTML son idénticos.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -6,3 +6,4 @@ globalThis.innerWidth=1040;globalThis.innerHeight=640;globalThis.devicePixelRati
 document.getElementById('large').width=1104;ui.large.height=1012
 document.getElementById('mini').width=ui.mini.height=360
 document.getElementById('profile').width=640;ui.profile.height=128
+Object.assign(document.getElementById('journal'),{open:false,showModal(){this.open=true},close(){this.open=false}})

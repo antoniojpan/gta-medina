@@ -107,9 +107,8 @@ assert(!free(165,-115)&&!free(219,-100),'Shortcut through the garden or Villa Vi
 assert(goals[4][1]>0&&goals[4][2]>0,'Castle should be southeast of La Alameda')
 console.log('Meshes',chunks.length,'objects',chunks.reduce((a,m)=>a+m.count,0),goals.map(([n,x,z])=>[n,free(x,z),via[idx(x,z)]]))
 frameLoop(16);assert(ui.altitude.innerText.includes("259,"));console.log('HUD',ui.task.innerText,ui.distance.innerText)
-// Cambio de luz por teclado y pantalla, sin alterar la partida.
-assert.equal(lightingRig.name,'Día')
-assert(!lightingRig.glow.visible)
+// Iluminación automática de la escena.
+assert.equal(lightingRig.name,'Amanecer')
 assert(sources.filter(p=>p.kind==='lantern').length>=8)
 const shader={...T.ShaderLib.lambert,uniforms:{}}
 mat.onBeforeCompile(shader)
@@ -120,25 +119,45 @@ const sampleLight=(u,v,channel)=>{
  return data[4*(floor(((v-czDEM)/(2*half)+.5)*w)*w+floor(((u-cxDEM)/(2*half)+.5)*w))+channel]
 }
 for(const [u,v] of alameda.lamps)assert(sampleLight(u,v,0)>120)
-for(const [u,v] of [[19,52],[130,-82],[176,-134]])assert(sampleLight(u,v,2)>100)
+for(const [u,v] of [[19,52],[130,-82],[176,-134],monasteryPoint(0,0),monasteryPoint(-5.4,-1.46)])assert(sampleLight(u,v,2)>100)
 const morning=sun.position.clone()
 renderer.shadowMap.needsUpdate=false
 onkeydown({code:'KeyL'});onkeyup({code:'KeyL'})
-assert.equal(ui.lightName.textContent,'Atardecer')
-assert(sun.position.x<sun.target.position.x&&lightingRig.glow.visible&&renderer.shadowMap.needsUpdate)
-onkeydown({code:'KeyL',repeat:true})
-mapToggle();onkeydown({code:'KeyL'});mapToggle()
+assert.equal(lightingRig.name,'Amanecer')
+assert.equal(lightingRig.time,'06:00')
+assert(!renderer.shadowMap.needsUpdate)
+lightingRig.advance(90)
+assert.equal(lightingRig.time,'09:00')
+assert.equal(lightingRig.name,'Día')
+assert(!lightingRig.glow.visible&&sun.position.x>sun.target.position.x)
+assert([...bulbs.values()].every(m=>!m.emissiveIntensity))
+lightingRig.advance(295)
 assert.equal(lightingRig.name,'Atardecer')
-ui.light.onclick()
+assert(sun.position.x<sun.target.position.x&&lightingRig.glow.visible&&renderer.shadowMap.needsUpdate)
+assert(shader.uniforms.evening.value>0&&shader.uniforms.evening.value<.46)
+lightingRig.advance(35)
 assert.equal(lightingRig.name,'Noche')
+assert.equal(lightingRig.time,'20:00')
+lightingRig.advance(72)
+assert.equal(lightingRig.time,'00:00')
 assert.equal(shader.uniforms.evening.value,1)
 assert([...bulbs.values()].every(m=>m.emissiveIntensity>0))
 assert(coins[0].m.children[0].material.emissive.r>0)
-ui.light.onclick()
-assert.equal(lightingRig.name,'Día')
-assert(morning.distanceTo(sun.position)<1e-6&&!lightingRig.glow.visible)
-assert([...bulbs.values()].every(m=>!m.emissiveIntensity))
-console.log('Day, sunset, night, lamp pools and monument lighting OK')
+lightingRig.advance(108)
+assert.equal(lightingRig.time,'06:00')
+assert(morning.distanceTo(sun.position)<1e-6)
+// Los 80 ms de la física no limitan el reloj. Los menús y la pestaña oculta lo pausan.
+frameLoop(30016)
+assert.equal(lightingRig.time,'07:00')
+mapToggle();frameLoop(60016);mapToggle();frameLoop(70016)
+journal.menu();frameLoop(90016);journal.close();frameLoop(100016)
+document.hidden=true;frameLoop(140016);document.hidden=false;document.onvisibilitychange();frameLoop(160016)
+assert.equal(lightingRig.time,'07:00')
+frameLoop(730016)
+assert.equal(lightingRig.time,'06:00')
+assert.equal(ui.clock.textContent,'06:00')
+prev=null;uiTime=-200
+console.log('Ciclo automático de 7 + 3 minutos, luces, medianoche y pausas OK')
 for(let fps of [13,20,30,60,120]){
  spawn();collected.clear();plan();follow();let last=0
  for(let i=0;i<fps*210&&auto;i++){move(1/fps);if(collected.size!==last){last=collected.size;console.log(fps,last,Math.round(i/fps))}}
@@ -165,8 +184,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,60)
-for(let term of ['abastos','mercado municipal']){
+assert.equal(places.length,65)
+for(let term of ['abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1)
 }
@@ -187,6 +206,9 @@ large.onclick({clientX:14,clientY:132})
 assert.equal(waypoint,original,'Letterboxed area changed the destination')
 tapMap(196,-155)
 assert.equal(waypoint,original,'Snapped through a building')
+tapMap(-36,-108);assert.equal(waypoint,monasteryDestination)
+tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
+tapMap(...victoriaPoint(0,-14));assert.equal(waypoint,victoriaDestination)
 tapMap(63,-99);assert.equal(waypoint[0],'Calle Atahona')
 assert(hypot(waypoint[1]-63,waypoint[2]+99)<1)
 const stats=profile(ui.profile,route,(a,b)=>altitude+height(a,b))
@@ -205,7 +227,7 @@ function walkThere(place){
  assert.deepEqual(route.at(-1),place.slice(1))
  ui.go.onclick();assert(!open&&auto)
  const current=waypoint,progress=[...collected]
- ui.light.onclick()
+ lightingRig.advance(15)
  assert(waypoint===current&&auto)
  assert.deepEqual([...collected],progress)
  for(let i=0;i<20*180&&auto;i++)move(1/20)
@@ -219,6 +241,14 @@ plan();assert(!destination())
 walkThere(marketDestination)
 assert.equal(streetName(x,z),'Plaza de Abastos')
 assert(pitch<0&&cos(yaw-marketHeading)<-.95)
+walkThere(monasteryDestination)
+assert.equal(streetName(x,z),'Calle San Juan')
+const [gateX,gateZ]=monasteryPoint(0,0)
+assert(pitch<-.38&&cos(yaw-atan2(gateX-x,gateZ-z))>.81)
+walkThere(victoriaDestination)
+assert.equal(streetName(x,z),'Plaza de la Cruz')
+const [portalX,portalZ]=victoriaPoint(0,0)
+assert(pitch<-.35&&cos(yaw-atan2(portalX-x,portalZ-z))>.9)
 walkThere(places.find(([n])=>n==='Calle San Juan'))
 assert(collected.size===5&&!destination())
 for(const place of places){
@@ -337,6 +367,67 @@ for(const [u,v,a,frames,minDistance] of [[0,-40,PI+.23,130,50],[8,45,PI/2,50,12]
 assert.equal(lanes.obstacle({x:2,z:4,yaw:0}),'Paseo elevado')
 assert.equal(lanes.obstacle({x:marketDestination[1],z:marketDestination[2],yaw:0}),'Mercado')
 assert.equal(lanes.obstacle({x:treads[0].u,z:treads[0].v,yaw:0}),'Escalera')
+// San Cristóbal queda al oeste de San Juan y al sur de Hércules.
+assert.deepEqual(monasteryRing[7],[-23.13,-122.93])
+assert.deepEqual(monasteryRing[8],[-19.54,-96.15])
+assert(scene.getObjectByName('Azulejo de las Monjas de Abajo'))
+assert(gateX<monasteryDestination[1]&&gateZ>monasteryRing[7][1])
+for(const p of [[0,-1],[-5.48,2.16],[-2.44,2.04],[3.16,2.17],[-12.6,2.1]])
+ assert(!free(...monasteryPoint(...p)),'Obstáculo sin colisión en San Juan '+p)
+for(const [u,d] of [[0,1],[0,2],[0,3.8],[10,0],[12,-1]]){
+ const q=monasteryPoint(u,d)
+ assert(free(...q)&&via[idx(...q)]>=0,'Acceso cortado en las Monjas de Abajo')
+}
+const [endX,endZ]=monasteryPoint(8,0)
+for(let u=-17;u<11;u+=.25)for(const d of [4.85,5.75,6.6]){
+ const [x,z]=monasteryPoint(u,d),yaw=atan2(endX-gateX,endZ-gateZ)
+ assert(free(x,z)&&lanes.clear({x,z,yaw}),'Paso cortado frente a las Monjas de Abajo')
+}
+console.log('San Cristóbal, acceso desde Hércules y paso por San Juan OK')
+// San Juan. Comprobar el suelo dibujado y el paso por los dos ejes de OSM.
+const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
+function checkSanJuan(x,z,sidewalk=false){
+ const h=height(x,z)
+ down.ray.origin.set(x,h+1,z)
+ const hit=down.intersectObjects(sanJuan,false)[0]
+ assert(hit&&hit.object===sanJuan[sidewalk?1:0],'Pavimento incorrecto en '+[x,z])
+ assert(abs(hit.point.y-h-(sidewalk ? .065 : .046))<.0001,'Desnivel en San Juan '+[x,z])
+}
+const sanJuanWays=roads.filter(r=>r.name==='Calle San Juan')
+assert.deepEqual(sanJuanWays.map(r=>r.id),[391412814,1323816498])
+for(const {p} of sanJuanWays){
+ for(let i=1;i<p.length;i++){
+  const [a,b]=p[i-1],[u,v]=p[i],n=Math.ceil(hypot(u-a,v-b)*2),yaw=atan2(u-a,v-b)
+  for(let k=0;k<n;k++){
+   const t=(k+.5)/n,x=a+t*(u-a),z=b+t*(v-b)
+   checkSanJuan(x,z)
+   assert(free(x,z)&&lanes.clear({x,z,yaw}),'Paso cortado en San Juan '+[x,z])
+  }
+ }
+}
+for(const [x,z] of [[-11,-60],[1,-60],[-20,-114],[-11,-114],[-23.8,-150],[-18.5,-150],[-47.55,-230],[-43.1,-230]])
+ checkSanJuan(x,z,true)
+console.log('Calzada y aceras de San Juan desde la Alameda hasta el límite norte OK')
+// Acceso a la iglesia y gálibo junto a los bolardos de la Plaza de la Cruz.
+assert.deepEqual(cruzFronts.map(front=>front.id).sort((a,b)=>a-b),[40,194])
+// La escalinata está al este, junto a la oficina. Al norte queda paso.
+assert(!free(-11,-183.5))
+assert.equal(lanes.obstacle({x:-11,z:-183.5,yaw:5.35936}),'Escalinata')
+for(const [u,v] of [[-18,-183],[-17.5,-183.5],[-16.5,-184],[-12,-182.5],[-9,-180.5]]){
+ assert(free(u,v)&&via[idx(u,v)]>=0,'Paso peatonal cortado en Plaza de la Cruz')
+}
+assert(scene.getObjectByName('Torre de la Victoria'))
+assert(scene.getObjectByName('Virgen de la Paz'))
+for(const p of [[0,-.8],[4.55,11.86],[7.94,6.35],[4.3,4.85]])assert(!free(...victoriaPoint(...p)))
+for(let i=0;i<=40;i++)assert(free(...victoriaPoint(1.5*i/40,1+10.3*i/40)))
+for(const [u,d,U,D] of [[-2,1.9,10,3.54],[10,3.54,15.2,3.63],[18.8,-1,14.4,13.3]]){
+ const [a,b]=victoriaPoint(u,d),[c,e]=victoriaPoint(U,D)
+ for(let j=0;j<=60;j++){
+  const x=a+(c-a)*j/60,z=b+(e-b)*j/60
+  assert(free(x,z)&&lanes.clear({x,z,yaw:atan2(c-a,e-b)}),'Paso cortado en La Victoria')
+ }
+}
+console.log('La Victoria, Plaza de la Cruz and both street approaches OK')
 // Un patio vacío sigue siendo un hueco. Los polígonos de otras texturas
 // se suman sin que dos capas superpuestas anulen el suelo.
 const testSquare=(a,b)=>[[a,a],[b,a],[b,b],[a,b]]
@@ -422,3 +513,69 @@ resetDrive()
 frameLoop(600)
 assert(hero.m.visible&&!driving&&shader.uniforms.headlamps.value.w===0)
 console.log('5 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
+
+// Jugar los recados desde los botones reales, sin modificar la mochila.
+{
+ const press=code=>onkeydown({code,preventDefault:noop})
+ const choose=term=>{
+  const option=ui.choices.children.find(b=>b.textContent.includes(term))
+  assert(option&&journal.open,'Falta la opción '+term+' en '+ui.chapter.textContent)
+  option.onclick()
+ }
+ function arrive(){
+  assert(auto&&waypoint)
+  const target=errandAt(waypoint)
+  for(let i=0;i<5000&&auto;i++)move(.05)
+  assert(!auto&&!waypoint,'Recorrido incompleto a '+target.place[0])
+  assert.equal(nearby(),target,'No se puede interactuar con '+target.place[0])
+  hud(400)
+  assert.equal(ui.actionText.textContent,target.npc?'Hablar':'Recoger')
+  return target
+ }
+ const memory=new Map()
+ globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}
+ spawn();frameLoop(700)
+ const neighbour=people[0].npc.m.position
+ x=neighbour.x;z=neighbour.z
+ press('KeyE');assert(journal.open&&!boarding);assert.equal(ui.chapter.textContent,'Inés')
+ const previousX=x
+ press('ArrowUp');move(.05);assert.equal(x,previousX)
+ press('Escape');assert(!journal.open)
+ // El punto de referencia de Antonio queda en la calzada, frente a la puerta.
+ x=-20.2;z=-145
+ assert(free(x,z)&&abs(surface(x,z)-1.8)<.05)
+ assert.equal(nearby(),shops[0])
+ const sign=scene.getObjectByName(shops[0].place[0])
+ assert(sign&&sign.position.x>x&&abs(sign.position.z-z)<.5)
+ x=-5;z=-79;assert.notEqual(nearby(),shops[0])
+ travel(shops[0].place);arrive();action()
+ assert(journal.open&&ui.story.textContent.includes('dinero'))
+ assert(!bag.buy()&&!bag.sell()&&!bag.cash)
+ press('Escape')
+ travel(buyer.place);arrive();action()
+ assert(ui.story.textContent.includes('Te faltan'))
+ choose('Buscar espárragos')
+ for(let n=1;n<=bunch;n++){
+  const p=arrive()
+  ui.action.onclick()
+  assert.equal(bag.count,n);assert(!p.plant.visible&&!bag.pick(p))
+  assert.equal(inventory().count,n)
+  if(n<bunch){assert(!bag.sell());follow()}
+ }
+ assert.equal(waypoint,buyer.place)
+ assert(!patches.some(p=>bag.available(p)))
+ follow();arrive();press('KeyE');choose('Vender la maceta')
+ assert.equal(bag.cash,6);assert(!bag.sell()&&bag.sold===1&&bag.count===0)
+ assert(patches.every(p=>bag.available(p)))
+ choose('Sobrina');arrive();action();choose('Comprar un alfajor')
+ assert.equal(bag.cash,4);assert.equal(bag.bought,1)
+ choose('Ver misiones');choose('Comprar alfajores');choose('Nuestra Señora')
+ arrive();action();choose('Comprar un alfajor')
+ assert.equal(bag.cash,2);choose('Pedir otro');choose('Comprar un alfajor')
+ assert.equal(bag.cash,0);assert(!bag.buy());assert.equal(inventory().bought,3)
+ press('Escape');spawn();assert.equal(bag.bought,3)
+ press('KeyJ');choose('Buscar espárragos');arrive();press('KeyE')
+ assert.equal(bag.count,1);assert.equal(bag.sold,1)
+ bag.reset();assert.equal(inventory().bought,0)
+ console.log('Conversación, recolección, maceta, venta, las dos pastelerías, saldo, guardado y repetición OK')
+}

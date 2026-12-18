@@ -21,7 +21,10 @@ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').tr
 export function matches(places,query){
  const words=fold(query).split(/\s+/)
  const result=places.filter(([name])=>words.every(w=>fold(name).includes(w)||
-  (name==='Plaza de Abastos'&&'mercado municipal'.includes(w))))
+  (['Nuestra Señora de la Paz','Sobrina de las Trejas'].includes(name)&&'alfajores pasteleria confiteria'.includes(w))||
+  (name==='Lola · Frutería del mercado'&&'vender maceta esparragos'.includes(w))||
+  (name==='Plaza de Abastos'&&'mercado municipal'.includes(w))||
+  (name==='Monasterio de San Cristóbal y Santa Rita'&&'monjas de abajo convento agustinas'.includes(w))))
  const rank=([name])=>fold(name).replace(/^(calle|el|la) /,'')===fold(query)?0:1
  return result.sort((a,b)=>rank(a)-rank(b))
 }

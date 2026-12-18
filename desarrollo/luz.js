@@ -1,14 +1,29 @@
 import * as T from 'three'
 
-// Paletas artísticas. Dirección en coordenadas del juego (X este, Z sur).
-const modes=[
- {name:'Día',dir:[62,87,-46],sun:0xfff2dc,power:2.45,sky:0xf5f9ff,ground:0xf2efea,fill:1.86,
-  mist:0xd4e6f7,density:.0032,horizon:0xd9edff,mid:0x75baf0,zenith:0x296bb8,cloud:0xfffafa,light:0},
- {name:'Atardecer',dir:[-95,33,-26],sun:0xffad67,power:3.85,sky:0xbacbff,ground:0xffb49a,fill:1.12,
-  mist:0xe9a597,density:.004,horizon:0xffbc83,mid:0xcb8198,zenith:0x434b8a,cloud:0xffcca2,light:.46},
- {name:'Noche',dir:[36,40,99],sun:0xa8caff,power:.4,sky:0x90baff,ground:0x9384b3,fill:.43,
-  mist:0x1d2b50,density:.0048,horizon:0x384771,mid:0x15244a,zenith:0x050b21,cloud:0x7584a3,light:1}
-]
+// Tiempo de juego en segundos. La mañana empieza a las 06:00, la noche a las 20:00.
+export const daySeconds=420,nightSeconds=180,cycle=daySeconds+nightSeconds
+const dawn={sun:0xffcc88,power:2.45,sky:0xffebe1,ground:0xffd5bf,fill:1.32,
+ mist:0xf6cbb5,density:.0039,horizon:0xffcc96,mid:0xd19ba9,zenith:0x626eab,cloud:0xffe6c6,light:.26,night:0,dusk:.77}
+const day={sun:0xfff2dc,power:2.45,sky:0xf5f9ff,ground:0xf2efea,fill:1.86,
+ mist:0xd4e6f7,density:.0032,horizon:0xd9edff,mid:0x75baf0,zenith:0x296bb8,cloud:0xfffafa,light:0,night:0,dusk:0}
+const dusk={sun:0xffad67,power:3.85,sky:0xbacbff,ground:0xffb49a,fill:1.12,
+ mist:0xe9a597,density:.004,horizon:0xffbc83,mid:0xcb8198,zenith:0x434b8a,cloud:0xffcca2,light:.46,night:0,dusk:1}
+const night={sun:0xa8caff,power:.4,sky:0x90baff,ground:0x9384b3,fill:.43,
+ mist:0x1d2b50,density:.0048,horizon:0x384771,mid:0x15244a,zenith:0x050b21,cloud:0x7584a3,light:1,night:1,dusk:0}
+// El cielo trabaja en sRGB y la iluminación de la escena en RGB lineal.
+const skyColors=['horizon','mid','zenith','cloud']
+for(const p of [dawn,day,dusk,night]){
+ for(const k of ['sun','sky','ground','mist'])p[k]=new T.Color(p[k])
+ for(const k of skyColors)p[k]=new T.Color(p[k]).convertLinearToSRGB()
+}
+const stages=[[0,dawn,'Amanecer'],[55,day,'Día'],[daySeconds-65,day,'Atardecer'],
+ [daySeconds,dusk,'Noche'],[daySeconds+35,night,'Noche'],[cycle-30,night,'Noche'],[cycle,dawn]]
+const two=n=>String(n).padStart(2,'0')
+function clock(t){
+ const minutes=Math.floor(t<daySeconds?360+840*t/daySeconds:1200+600*(t-daySeconds)/nightSeconds)%1440
+ return two(Math.floor(minutes/60))+':'+two(minutes%60)
+}
+
 const lamps={lantern:0xffedb2,sconce:0xffde90,shop:0xffcb82,home:0xffb162,curtain:0xe89550}
 export const lit=(color,kind)=>({color,kind})
 export function windowPane(color,x,z){
@@ -19,7 +34,7 @@ export function windowPane(color,x,z){
 
 const skyFragment=`
 varying vec3 dir;
-uniform vec3 horizon,midTone,zenith,cloud,source;
+uniform vec3 horizon,midTone,zenith,cloud,source,moon;
 uniform float night,dusk;
 uniform sampler2D noiseMap;
 void main(){
@@ -27,20 +42,20 @@ void main(){
  float h=max(0.,n.y);
  vec3 c=mix(horizon,midTone,smoothstep(-.05,.34,h));
  c=mix(c,zenith,smoothstep(.22,.91,h));
- float r=length(n-source);
- vec3 glow=mix(vec3(1.,.71,.37),vec3(.39,.61,1.),night);
- c+=glow*(.21+.23*dusk-.12*night)*exp(-r*3.1);
- if(night>.5){
-   // Proyección estereográfica, sin costura al girar la cámara.
+ // El sol se pone por el oeste y la luna aparece por el este.
+ float r=length(n-source),m=length(n-moon);
+ float solar=(1.-night)*smoothstep(-.1,.04,source.y);
+ float lunar=night*smoothstep(-.1,.04,moon.y);
+ c+=vec3(1.,.71,.37)*solar*((.21+.23*dusk)*exp(-r*3.1)+.52*exp(-r*22.));
+ c+=vec3(.39,.61,1.)*lunar*(.09*exp(-m*3.1)+.52*exp(-m*22.));
+ if(night>0.){
    vec2 st=n.xz/(1.+h)*240.;
    float rnd=textureLod(noiseMap,(floor(st)+.5)/256.,0.).r;
    float star=1.-smoothstep(.0,.32,length(fract(st)-.5));
-   c+=vec3(.84,.9,1.)*smoothstep(.955,1.,rnd)*star*smoothstep(.06,.32,h);
+   c+=vec3(.84,.9,1.)*smoothstep(.955,1.,rnd)*star*smoothstep(.06,.32,h)*night;
  }
- float radius=mix(.018,.034,night);
- float disk=1.-smoothstep(radius-.0015,radius+.0015,r);
- c+=glow*.52*exp(-r*22.);
- c=mix(c,mix(vec3(1.,.97,.78),vec3(.95,.97,1.),night),disk);
+ c=mix(c,vec3(1.,.97,.78),solar*(1.-smoothstep(.0165,.0195,r)));
+ c=mix(c,vec3(.95,.97,1.),lunar*(1.-smoothstep(.0325,.0355,m)));
  // Nubes en un plano alto. La misma textura periódica sirve para las estrellas.
  vec2 p=n.xz/max(.08,h+.06)*vec2(.015,.033);
  float f=.52*texture2D(noiseMap,p).r+.27*texture2D(noiseMap,p*2.15).r
@@ -55,7 +70,7 @@ function skyDome(){
  const noise=Uint8Array.from({length:256*256},()=>((seed=Math.imul(seed,1664525)+1013904223)>>>24))
  const tex=new T.DataTexture(noise,256,256,T.RedFormat)
  tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true
- const uniforms={noiseMap:{value:tex},source:{value:new T.Vector3()},night:{value:0},dusk:{value:0}}
+ const uniforms={noiseMap:{value:tex},source:{value:new T.Vector3()},moon:{value:new T.Vector3()},night:{value:0},dusk:{value:0}}
  for(const k of ['horizon','midTone','zenith','cloud'])uniforms[k]={value:new T.Color()}
  return new T.Mesh(new T.SphereGeometry(860,40,22),new T.ShaderMaterial({
   uniforms,side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -88,9 +103,9 @@ function bake(points,height,cx,cz,half){
   else if(kind==='lantern')pool(x,z,9.5,.53,.42)
   else if(kind==='shop')pool(x,z,10.5,.108,.073)
  }
- // Baño de luz en la piedra del Ayuntamiento, el Arco de Belén y Santa María.
+ // Baño de luz en la piedra del Ayuntamiento, el Arco de Belén, las Monjas de Abajo, La Victoria y Santa María.
  for(const u of [-10,-5,0,5,10])pool(19.2+.951*u,52.3-.309*u,6,.12,.08,.92)
- for(const [x,z,r] of [[130,-82,6],[176,-134,14],[180,-151,15],[191,-171,13],[205,-163,14]])
+ for(const [x,z,r] of [[-22,-114,7],[-22,-109,6],[-16,-167,8],[-7,-173,7],[130,-82,6],[176,-134,14],[180,-151,15],[191,-171,13],[205,-163,14]])
   pool(x,z,r,.1,.05,1)
  const tex=new T.DataTexture(data,size,size)
  tex.magFilter=tex.minFilter=T.LinearFilter;tex.needsUpdate=true
@@ -168,40 +183,56 @@ export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coin
  for(const material of materials)illuminate(material,uniforms)
  scene.add(hemi,sky,glow)
  const u=sky.material.uniforms
- let index=0
- function set(i){
-  index=i
-  const p=modes[i]
-  sun.color.setHex(p.sun);sun.intensity=p.power
-  hemi.color.setHex(p.sky);hemi.groundColor.setHex(p.ground);hemi.intensity=p.fill
-  scene.fog.color.setHex(p.mist);scene.fog.density=p.density
-  u.source.value.set(...p.dir).normalize();u.night.value=+(i===2);u.dusk.value=+(i===1)
-  for(const key of ['horizon','zenith','cloud'])u[key].value.setHex(p[key]).convertLinearToSRGB()
-  u.midTone.value.setHex(p.mid).convertLinearToSRGB()
-  evening.value=p.light;glow.visible=p.light>0
-  for(const [kind,m] of bulbs){
-   m.emissive.setHex(lamps[kind]);m.emissiveIntensity=p.light*(kind==='lantern'||kind==='sconce'?2.3:.89)
+ // Reunir materiales una sola vez. La simulación actualiza solo intensidades.
+ const peopleMats=new Set(),coinMats=new Set()
+ for(const {m} of walkers)m.traverse(obj=>{
+  if(obj.material?.isMeshLambertMaterial){obj.receiveShadow=true;peopleMats.add(obj.material)}
+ })
+ for(const {m} of coins)m.traverse(obj=>{if(obj.material?.emissive)coinMats.add(obj.material)})
+ for(const [kind,m] of bulbs)m.emissive.setHex(lamps[kind])
+ let seconds=0,phase,shadowAge=Infinity
+ function advance(elapsed){
+  seconds=(seconds+elapsed)%cycle
+  const i=stages.findIndex(([end])=>seconds<end)
+  const [start,a,name]=stages[i-1],[end,b]=stages[i]
+  phase=name
+  const f=T.MathUtils.smoothstep(seconds,start,end)
+  const mix=k=>T.MathUtils.lerp(a[k],b[k],f)
+  sun.color.lerpColors(a.sun,b.sun,f)
+  hemi.color.lerpColors(a.sky,b.sky,f);hemi.groundColor.lerpColors(a.ground,b.ground,f)
+  hemi.intensity=mix('fill')
+  scene.fog.color.lerpColors(a.mist,b.mist,f);scene.fog.density=mix('density')
+  for(const k of skyColors)u[k==='mid'?'midTone':k].value.lerpColors(a[k],b[k],f)
+  u.night.value=mix('night');u.dusk.value=mix('dusk')
+  // X hacia el este, Z hacia el sur. Cada astro sigue su propio arco.
+  const dayTime=seconds>daySeconds+nightSeconds/2?seconds-cycle:seconds
+  const nightTime=(seconds<daySeconds/2?seconds+cycle:seconds)-daySeconds
+  const arc=Math.PI*dayTime/daySeconds,moonArc=Math.PI*nightTime/nightSeconds
+  u.source.value.set(Math.cos(arc),.14+.82*Math.sin(arc),.53*Math.sin(arc)-.1).normalize()
+  u.moon.value.set(Math.cos(moonArc),.68*Math.sin(moonArc),.72*Math.sin(moonArc)).normalize()
+  // Una sola luz proyecta sombras. Cambia de astro cuando su intensidad
+  // llega a cero durante el crepúsculo, sin arrastrar sombras por el cielo.
+  const edge=Math.min(nightTime,nightSeconds-nightTime)
+  const moonlight=edge>16
+  sun.intensity=mix('power')*T.MathUtils.smoothstep(Math.abs(edge-16),0,16)
+  sun.position.copy(sun.target.position).addScaledVector(moonlight?u.moon.value:u.source.value,116)
+  shadowAge+=elapsed
+  if(shadowAge>=.25){renderer.shadowMap.needsUpdate=true;shadowAge=0}
+  const light=mix('light')
+  if(evening.value!==light){
+   evening.value=light;glow.visible=light>0
+   for(const [kind,m] of bulbs)m.emissiveIntensity=light*(kind==='lantern'||kind==='sconce'?2.3:.89)
+   for(const m of peopleMats)m.emissive.copy(m.color).multiplyScalar(light*light*.135)
+   for(const m of coinMats)m.emissive.copy(m.color).multiplyScalar(light*.76)
   }
-  // Una suave luz de relleno conserva la silueta durante la noche.
-  for(const {m} of walkers)m.traverse(obj=>{
-   if(obj.material?.isMeshLambertMaterial){
-    obj.receiveShadow=true
-    obj.material.emissive.copy(obj.material.color).multiplyScalar(p.light*p.light*.135)
-   }
-  })
-  for(const {m} of coins)m.traverse(obj=>{
-   if(obj.material)obj.material.emissive.copy(obj.material.color).multiplyScalar(p.light*.76)
-  })
-  sun.position.copy(sun.target.position).addScaledVector(u.source.value,116)
-  renderer.shadowMap.needsUpdate=true
  }
- set(0)
- return {sky,glow,get name(){return modes[index].name},next(){set((index+1)%modes.length)},
+ advance(0)
+ return {sky,glow,advance,get name(){return phase},get time(){return clock(seconds)},
   headlights(car){
    if(!car){headlamps.value.w=0;return}
    const s=Math.sin(car.yaw),c=Math.cos(car.yaw)
    headlamps.value.set(car.x+car.nose*s,car.root.position.y+.69,car.z+car.nose*c,1)
    beam.value.set(s,c)
   },
-  follow(x,y,z){sun.target.position.set(x,y,z);sun.position.copy(sun.target.position).addScaledVector(u.source.value,116)}}
+  follow(x,y,z){sun.position.sub(sun.target.position);sun.target.position.set(x,y,z);sun.position.add(sun.target.position)}}
 }

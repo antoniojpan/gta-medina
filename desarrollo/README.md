@@ -1,6 +1,17 @@
 # Medina Sidonia · La ruta de los cinco sellos
 
-Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se reinicia la partida. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
+Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se reinician la ruta de sellos y la posición. La mochila se conserva si el navegador admite almacenamiento local. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
+
+## Misiones y conversaciones
+
+**J** o **Misiones** abre el diario. **E** o **Acción** detecta plantas, comerciantes y viandantes en un radio de unos dos metros y comprueba la línea de visión. En ausencia de esas interacciones se conserva el acercamiento al coche. El paseo **G** se detiene en cada objetivo y la recogida o la transacción requiere una acción del jugador. La venta renueva las plantas. No se exigen sellos para comerciar.
+
+- [misiones.js](misiones.js) define `bunch` (6 espárragos), `sale` (6 €) y `price` (2 €). Al ajustar estas cifras, revisa las pistas de los vecinos, las pruebas y las partidas guardadas. Se debe poder reunir una maceta con las ocho plantas disponibles.
+- `inventory()` guarda en `medina.recados.1` las plantas recogidas, las macetas vendidas y los alfajores comprados. El saldo se deduce de los dos últimos contadores. El almacenamiento depende del origen y del navegador. Los dos HTML abiertos mediante file:// pueden tener partidas independientes. En **M → Controles, reinicio y créditos** se puede vaciar la mochila previa confirmación.
+- En `patches` y `traders`, `place` es el punto de llegada de la ruta sobre la rejilla y `x,z` es la posición visual. Al moverlos verifica que el jugador puede interactuar al llegar y que el punto sigue conectado a la Alameda. [recados3d.js](recados3d.js) dibuja los escaparates, comerciantes, plantas y la maceta en la mochila. En `main.js`, `waiting` mantiene el aviso de interacción hasta actuar o alejarse.
+- En el mapa, los rombos verdes identifican las plantas visibles y los de color granate los tres comerciantes. Busca «alfajores» para ver ambas tiendas o «Lola» para localizar a la compradora.
+
+La corrección de Antonio para Nuestra Señora de la Paz corresponde a X ≈ −20,2 e Y ≈ 1,8. En esta parte de San Juan el relieve da esa altura en Z ≈ −145. El punto de llegada se redondea a (−20, −145) en la rejilla. El escaparate se proyecta sobre la arista 6 del edificio 170, en la acera de los pares. Se puede hablar con Carmen desde las coordenadas de referencia.
 
 ## Callejero interactivo
 
@@ -10,7 +21,7 @@ Pulsa **M** o toca el minimapa. Escribe parte de un nombre, con o sin tildes, y 
 
 El buscador elige un punto transitable cerca del centro del tramo más largo de cada calle. El toque en el mapa busca paso hasta 8 m alrededor, con preferencia por el interior de la calle. Los cinco sellos tienen prioridad en un radio de 6 m. Si no hay paso cercano, se conserva la selección anterior. Las rutas y los desniveles son estimaciones dentro del escenario.
 
-## Geografía de la versión 0.12.2
+## Geografía de la versión 0.17.0
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -34,13 +45,37 @@ La cota de `marketFloor` sigue una rampa desde la verja hasta el pavimento inter
 
 Usa **M** y busca **mercado** o **Abastos** para probar el recorrido. Con **C** puedes comprobar el rótulo desde la calle y la cubierta desde el patio. Las [referencias de la versión 0.12](../INDICE.md) documentan la interpretación del interior.
 
+## Pavimento de San Juan
+
+[sanjuan.js](sanjuan.js) traza seis tramos de acera de sur a norte. En cada uno, `wall` sigue las fachadas y `kerb` sigue el bordillo. Los índices de `blue` marcan los segmentos con franja azul, empezando en cero. Si añades vértices, revisa esos índices. Entre tramos se deja paso a las calles laterales. El acceso al mercado se ajusta a `marketPoint`, el ensanche del monasterio a `monasteryFront` y la plazoleta a `cruzPavement`.
+
+Las dos mallas comparten una trama de 4 m orientada según la fachada del monasterio. Cada triángulo se corta en las líneas y diagonales del MDT02 de 2 m para seguir la pendiente. La calzada queda a 4,6 cm del terreno y las aceras a 6,5 cm. Al cambiar el recorte, revisa la alineación de la rejilla, los extremos de la calle y las pruebas de `checkSanJuan` en `testtail`. Los bordillos son visuales y se pueden cruzar.
+
+## Monjas de Abajo en San Juan
+
+En **M** busca «Monjas de Abajo», «San Cristóbal», «Santa Rita» o «agustinas». También puedes tocar la cruz o el nombre del monasterio en el plano. El paseo se detiene en San Juan. El acceso a la iglesia está cerrado.
+
+[monjas.js](monjas.js) obtiene la orientación de la arista 7 de la parte de una planta del edificio 19 que linda con Hércules. En `monasteryPoint(u,d)` la puerta está en el origen, a 8,55 m de la esquina según la estimación visual. El eje `u` apunta hacia Hércules y `d` cruza San Juan. Los vértices 7 y 8 deben seguir en [−23,13, −122,93] y [−19,54, −96,15] tras una importación o habrá que volver a ajustar el modelo.
+
+En `main.js` se conservan las colisiones de Catastro y se sustituyen los alzados de las aristas 4 a 7 de esa parte. La acera y los adoquines siguen la cota del terreno y mantienen el paso de coches existente. La farola y los árboles tienen huellas propias. Revisa `arrivalViews` para el encuadre del paseo, `matches` en `callejero.js` para los alias y `bake` en `luz.js` para el alumbrado.
+
+## Iglesia de la Victoria y Plaza de la Cruz
+
+Usa **M**, busca **Iglesia de la Victoria** y elige **Paseo automático**. También puedes tocar la iglesia en el plano. El destino queda al fondo de la plazoleta para encuadrar la fachada y la torre. La puerta permanece cerrada. La búsqueda de **Plaza de la Cruz** mantiene el destino independiente en el centro de la plaza.
+
+En [victoria.js](victoria.js), `victoriaPoint(u,d)` sitúa el origen en la puerta. El eje `u` apunta hacia la torre y `d` hacia la plazoleta. La torre sigue su propia alineación. Las losas y los adoquines reutilizan los triángulos del MDT02. Los obstáculos corresponden a los troncos, bolardos, pedestal y escalinata. Las copas y la textura del suelo no restringen la circulación.
+
+Al renovar Catastro, comprueba los vértices 0 a 3 y 4 a 8 del cuerpo de una planta del edificio 172. La oficina con escalinata ocupa la arista 11 del edificio 194, en el lado este. La casa de la cruz ocupa la arista 5 del 40. El edificio 187, al norte, queda sin escalinata. El contorno de las losas se comparte entre el plano, la textura y la rejilla peatonal. En `main.js`, `custom` omite los detalles genéricos de esos alzados, conserva las colisiones originales y mantiene la secuencia aleatoria del barrio. Comprueba con `npm test` las dos calles junto a los bolardos.
+
 ## Iluminación
 
-El botón bajo el minimapa y **L** recorren los tres ambientes de [luz.js](luz.js). El cambio es manual. Cada ambiente modifica el cielo, la niebla, la luz hemisférica, la dirección de las sombras y la intensidad del alumbrado. El sol y la luna siguen direcciones artísticas fijas.
+[luz.js](luz.js) define un ciclo de 600 segundos de juego activo. Desde las 06:00 hasta las 20:00 transcurren 420 segundos y la noche dura los 180 restantes. El indicador bajo el minimapa muestra la hora y la fase. El mapa, las conversaciones, el diario y la pestaña oculta pausan el ciclo. Al recargar se vuelve al amanecer. Volver a la Alameda conserva la hora.
 
+- Ajusta `daySeconds`, `nightSeconds` y los intervalos de `stages` en conjunto. `frameLoop` entrega a `lightingRig.advance` los segundos entre fotogramas antes de aplicar el límite de 80 ms al movimiento.
+- El cielo, la niebla y las luces interpolan cuatro paletas. El sol y la luna describen arcos artísticos independientes. El cambio de astro que proyecta sombra se hace con intensidad directa nula. Las estrellas, los faros, los escaparates y los faroles aparecen y se atenúan progresivamente.
 - `lit` marca los cristales de los faroles, apliques, escaparates y ventanas. `piece` los agrupa por tipo en cajas instanciadas. `windowPane` elige interiores encendidos a partir de las coordenadas, sin alterar la semilla del escenario.
 - `bake` prepara al arrancar una textura RGBA de 1024 × 1024 (4 MiB) con el alcance del alumbrado y la cota del terreno. `illuminate` la consulta en coordenadas del mundo sobre materiales Lambert. La luz local se atenúa con la distancia y con la altura. Es una aproximación que puede atravesar muros delgados. Solo la luz direccional proyecta sombras.
-- `lanternGlow` agrupa los halos en una sola llamada de dibujo y los oculta de día. Las sombras se actualizan al cambiar la iluminación y cuando el jugador se aleja más de 23 m de la referencia anterior.
+- `lanternGlow` agrupa los halos en una sola llamada de dibujo y los oculta de día. La luz se actualiza en cada fotograma. El mapa de sombras se recalcula cada cuarto de segundo y cuando el jugador se aleja más de 23 m de la referencia anterior.
 - Al cambiar de versión de Three.js, revisa `project_vertex` y `opaque_fragment` en el material Lambert. Comprueba en WebGL 2 el cambio de ambiente con el mapa cerrado y el funcionamiento del buscador al escribir la letra L.
 
 ## Conducción
@@ -50,7 +85,7 @@ Los cinco coches del anillo de la Alameda están en `parking` en [coches.js](coc
 - **Maniobras.** La carrocería ocupa unos 3,46 × 1,50 m. El centro del coche debe permanecer en suelo pavimentado y dentro del mapa. Los bordes fijos y las huellas orientadas de otros coches se comprueban con cada avance. Evita usar `free` para el coche porque la rejilla peatonal redondea las posiciones y añade margen de paso. Si la rejilla tapa el centro del vehículo, `updatePath` busca una celda cercana para iniciar la ruta a pie.
 - **Roces.** Si se bloquea el giro, se prueba un avance recto y pequeñas correcciones de dirección a velocidad reducida. Todas pasan por `collision`. Si ninguna cabe, `blocked` guarda el sentido del último impacto y `blockedBy` identifica el obstáculo en pantalla hasta el siguiente desplazamiento. El volante sigue respondiendo en parado.
 - **Acción o E.** En `main.js`, `boarding` guarda un destino temporal si no hay ningún coche al alcance. Se elige el acceso libre más cercano en línea recta y se llega por el grafo peatonal. Acción, las flechas o abrir el mapa cancelan el acercamiento. `driving` apunta al vehículo activo. El marcador y los sellos son independientes.
-- **Circulación.** `traffic` usa los polígonos que dibujan calles, plazas, adoquines de la Alameda y el cruce de San Juan con Atahona. `pavedArea` aplica la regla par-impar en cada capa y se admite la unión de las capas. Al añadir pavimentos, incluye sus anillos en `traffic`. Los ejes de OSM y sus anchuras aproximadas dejaban huecos al maniobrar. Las calles peatonales pavimentadas como San Juan son accesibles en el juego. La plataforma elevada, el mercado y los peldaños quedan reservados al paseo mediante `lanes.reserve`. La línea verde y el perfil son peatonales. El juego no comprueba sentidos únicos ni restricciones de tráfico reales.
+- **Circulación.** `traffic` usa los polígonos que dibujan calles, plazas, adoquines de la Alameda y el cruce de San Juan con Atahona. `pavedArea` aplica la regla par-impar en cada capa y se admite la unión de las capas. Al añadir pavimentos accesibles en coche, incluye sus anillos en `traffic`. Las ampliaciones exclusivamente peatonales, como la franja este de la Plaza de la Cruz, se añaden con `openPavement` y se dibujan en el plano. Los ejes de OSM y sus anchuras aproximadas dejaban huecos al maniobrar. Las calles peatonales pavimentadas como San Juan son accesibles en el juego. La plataforma elevada, el mercado y los peldaños quedan reservados al paseo mediante `lanes.reserve`. La línea verde y el perfil son peatonales. El juego no comprueba sentidos únicos ni restricciones de tráfico reales.
 - **Aparcamiento.** `groundGrid` conserva la geometría fija. `refreshGrid` añade las huellas de los coches aparcados y vuelve a comprobar la conexión con la Alameda. `leaveCar` busca espacio libre y evita dejar inaccesibles destinos del directorio, sellos o la marca elegida. R devuelve coches y jugador al inicio y conserva los sellos. Recargar reinicia la partida.
 - **Luz.** `headlights` en [luz.js](luz.js) orienta el haz delantero con el coche al atardecer y de noche. Las luces de freno y marcha atrás se controlan en el modelo.
 
@@ -64,7 +99,7 @@ La malla tiene 257 × 257 nodos a 2 m entre X = −136 y 376 y Z = −320 y 192.
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `coches.js`, `mercado.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 59 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 65 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 
