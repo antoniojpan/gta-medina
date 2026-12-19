@@ -98,7 +98,9 @@ Para cambios cartográficos se necesita además Shapely 2.1. Desde `desarrollo/`
 
 Para renovar el relieve tras cambiar el origen, el trazado o las anchuras, sigue el [procedimiento de importación](desarrollo/README.md#mantenimiento) después de regenerar el barrio.
 
-La compilación produce dos archivos idénticos en la raíz, `Medina.html` e `index.html`. Los archivos `game.js`, `test.js` y `verify.cjs` son intermediarios generados.
+La compilación produce dos archivos idénticos en la raíz, `Medina.html` e `index.html`. Los archivos `game.js`, `test.js` y `verify.cjs` son intermediarios generados. El protocolo de coordinación entre agentes está en [AGENTS.md](AGENTS.md).
+
+Las cifras y recuentos de las entradas siguientes corresponden a la versión de cada una; el estado vigente es la cabecera de este índice y la última entrada de esta sección.
 
 ### Verificación de la versión 0.3 · 16 de diciembre de 2026
 

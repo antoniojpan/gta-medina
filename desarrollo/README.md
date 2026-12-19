@@ -39,7 +39,7 @@ Los cinco polígonos de `belenPaving` comparten aristas y sirven también para l
 
 [patinete.js](patinete.js) construye el personaje, el vehículo y el circuito de 403 m. Las distancias de `scooter.start` se miden desde el extremo sur de la Alameda. La partida comienza en el metro 267, en San Juan. El movimiento se actualiza en `frameLoop`. Si hay un obstáculo prolongado, el conductor frena y da la vuelta. Las pruebas muestrean la ruta cada 10 cm, simulan una vuelta y comprueban la frenada y el cambio de sentido.
 
-## Geografía de la versión 0.23.0
+## Geografía actual (versión 0.23.1)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -145,7 +145,7 @@ La malla tiene 369 × 369 nodos: 305 × 305 nodos interiores a 2 m entre X = −
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Para modificar el juego usa `main.js`, `belen.js`, `mayor.js`, `patinete.js`, `musulmanes.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 79 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `belen.js`, `mayor.js`, `patinete.js`, `musulmanes.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 79 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 
