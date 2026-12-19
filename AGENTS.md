@@ -22,6 +22,7 @@ Este archivo es el protocolo común para cualquier agente (OpenCode, Codex/ChatG
   ```
 
 - Añade a `desarrollo/testtail` una comprobación del comportamiento nuevo cuando sea posible y guarda vistas en `desarrollo/referencias/` con lugar y versión.
+- **Misiones futuras:** el jugador debe descubrir el destino y la solución preguntando a personajes o hallando pistas en el entorno; no se auto-revelan destinos ni se auto-completan objetivos antes de descubrirlos. Respeta el criterio detallado en `desarrollo/README.md#criterio-obligatorio-para-misiones-futuras-descubrimiento-por-el-jugador`.
 - Registra una entrada fechada en la sección 4 de `INDICE.md` con cambios, fuentes, pruebas ejecutadas y comprobación pendiente.
 
 ## Publicación

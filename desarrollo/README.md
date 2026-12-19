@@ -14,6 +14,18 @@ Las tres misiones actuales están declaradas en `MISSIONS` dentro de [misiones.j
 
 Para añadir una misión nueva basta con un objeto en `MISSIONS` con `id`, `order`, `title`, `zone`, `requires`, `summary`, `reward` y `steps` (`type: 'visit'` con `place` o `point`, más `hint`). El cuaderno la coloca sola, respeta el cupo y reserva una tarjeta «Próximamente» para futuras ampliaciones. El progreso se guarda en `localStorage` con la clave `medina.misiones.1` (`completed` y `progress`), independiente de `medina.recados.1` y `medina.ubicacion.1`. `updateMissions()` se ejecuta en `frameLoop` y avisa de pasos y desbloqueos con el toast y el timbre. La prueba de `testtail` recorre el estado inicial, el bloqueo de la misión 3 hasta completar la 2, el avance por pasos, la persistencia y el reinicio.
 
+### Criterio obligatorio para misiones futuras: descubrimiento por el jugador
+
+Las misiones nuevas no deben entregar el destino ni la solución desde el cuaderno. El jugador tiene que **descubrir dónde ir preguntando o hallando pistas**:
+
+- El cuaderno muestra al principio solo el encargo o rumor inicial, con un objetivo abierto del tipo «Pregunta por el barrio» o «Sigue la pista», nunca la calle, coordenada o solución completa.
+- Las pistas se obtienen **hablando con vecinos y comerciantes** (`E`/`Acción`), leyendo notas, placas, rótulos o carteles, observando el entorno o explorando el mapa. Deben ser comprensibles dentro del juego, sin exigir conocimiento externo.
+- El destino concreto, el marcador y el botón **Ir al objetivo** solo se activan cuando el jugador ha descubierto la pista correspondiente. Antes de eso el cuaderno debe limitarse a describir la investigación en curso.
+- Las pistas descubiertas se guardan en el progreso de la misión (`medina.misiones.1` o la clave que corresponda) para no repetir conversaciones ni perder avances al recargar.
+- Una visita, entrega o interacción no debe completar una misión antes de que su objetivo haya sido descubierto; primero se descubre, después se actúa.
+- Se mantiene el límite de una a tres misiones abiertas a la vez y no se desvelan detalles de misiones bloqueadas.
+- La misión 1 y las tres misiones actuales pueden conservar su ayuda directa actual; este criterio es obligatorio para las misiones que se añadan a partir de ahora.
+
 **E** o **Acción** detecta plantas, comerciantes y viandantes en un radio de unos dos metros y comprueba la línea de visión. En ausencia de esas interacciones se conserva el acercamiento al coche. El paseo **G** se detiene en cada objetivo y la recogida o la transacción requiere una acción del jugador. La venta renueva las plantas. No se exigen sellos para comerciar.
 
 - [misiones.js](misiones.js) define `bunch` (6 espárragos), `sale` (6 €) y `price` (2 €). Al ajustar estas cifras, revisa las pistas de los vecinos, las pruebas y las partidas guardadas. Se debe poder reunir una maceta con las ocho plantas disponibles.

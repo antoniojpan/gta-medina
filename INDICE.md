@@ -380,6 +380,7 @@ Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 2. **Correcciones locales.** Anotar cada discrepancia con calle, cruce, ID OSM, fuente y resultado esperado. Añadir a `testtail` un punto que deba permanecer abierto o cerrado cuando corresponda.
 3. **Relieve.** Contrasta con fotografías o mediciones las pendientes transversales de Altamirano, las escaleras de Atahona y Cilla y la entrada de Santa María. Para corregir un tramo modifica el ajuste en el importador, regenera el recorte y revisa la continuidad del suelo.
 4. **Fachadas.** Continuar el contraste con fotografías de referencia de cada calle (Atahona ya se tomó como modelo en la 0.4), y revisar comercios, rótulos y detalles singulares.
+5. **Misiones futuras.** El jugador debe descubrir el destino y la solución preguntando a los personajes o hallando pistas en el entorno. El cuaderno solo mostrará el encargo inicial y la investigación en curso; el marcador y «Ir al objetivo» aparecerán cuando se descubra la pista. Criterio completo en el [README de desarrollo](desarrollo/README.md#criterio-obligatorio-para-misiones-futuras-descubrimiento-por-el-jugador).
 
 Al terminar una sesión que cambie el juego, actualiza este índice con la fecha, versión, cambios, fuentes nuevas, pruebas ejecutadas y siguiente comprobación pendiente. Distingue lo comprobado en navegador de lo simulado.
 
