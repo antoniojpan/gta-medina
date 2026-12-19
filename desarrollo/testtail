@@ -193,8 +193,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,110)
-for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora']){
+assert.equal(places.length,111)
+for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -234,6 +234,8 @@ tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
 tapMap(...victoriaPoint(0,-14));assert.equal(waypoint,victoriaDestination)
 tapMap(...pabellonDestination.slice(1));assert.equal(waypoint,pabellonDestination)
 assert(arrivalViews.has(pabellonDestination))
+tapMap(...showDestination.slice(1));assert.equal(waypoint,showDestination)
+assert(places.includes(alamoDestination)&&places.includes(showDestination))
 tapMap(-63,-394);assert.equal(waypoint,arcoPastoraDestination)
 tapMap(...arcoPastoraDestination.slice(1));assert.equal(waypoint,arcoPastoraDestination)
 assert(arrivalViews.has(arcoPastoraDestination))
@@ -288,6 +290,11 @@ assert(collected.size===5&&!destination())
 for(const place of places){
  spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
  walkThere(place)
+ if(place===showDestination||place===alamoDestination){
+  assert(first&&pitch<0&&free(x,z))
+  assert.deepEqual([x,z],place.slice(1))
+  assert(abs(yaw-(place===showDestination?1.21:-2.86))<.001)
+ }
  if(place===santiagoDestination||place===santiagoTower){
   assert(first&&pitch<-.3&&free(x,z))
   const [u,v]=arrivalViews.get(place).aim
@@ -607,6 +614,49 @@ for(let i=0;i<60;i++){
 }
 assert(!free(-15.27,-87.56)&&!free(-16.5,-85.35)&&free(-14.6,-84.2))
 console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y cámara bajo los paraguas OK')
+// Desde El Show se ve el vano y se puede subir a pie por los 36 peldaños.
+{
+ const [,u,v]=showDestination,eye=new V(u,surface(u,v)+1.67,v)
+ const target=new V(-63.6,2.4,-395.15),sight=new T.Raycaster(eye,target.clone().sub(eye).normalize(),0,eye.distanceTo(target))
+ assert.equal(sight.intersectObjects(pastoraMeshes,false).length,0,'Vista de la puerta obstruida')
+ const stairs=scene.getObjectByName('Empedrado de la Pastora')
+ const ray=new T.Raycaster(new V(),new V(0,-1,0),0,1.1)
+ assert(stairs&&scene.getObjectByName('Muralla de la Fuente Salada'))
+ for(let i=0;i<36;i++){
+  const d=-18.5+(i+.5)*17.05/36,x=-63.6+d*.568,z=-395.15+d*Math.sqrt(1-.568**2)
+  assert(free(x,z)&&via[idx(x,z)]>=0,'Escalón bloqueado '+i)
+  const y=footHeight(x,z)
+  ray.ray.origin.set(x,y+.4,z)
+  const step=ray.intersectObject(stairs,false)[0]
+  assert(step&&abs(y-step.point.y)<.02,'Apoyo sobre el peldaño '+i)
+ }
+ assert.equal(lanes.obstacle({x:-75,z:-404,yaw:1}),'Escalera')
+ for(const [x,z,name] of [[-85,-416,'Terraza de El Show'],[-75,-416,'Muralla de la Fuente Salada'],[-84,-424,'Fuente Salada']]){
+  assert(!free(x,z));assert.equal(lanes.obstacle({x,z,yaw:1}),name)
+ }
+ const paving=scene.getObjectByName('Álamos · plataforma')
+ assert(paving&&alamoFronts.length>=23&&scene.getObjectByName('Álamos · rodadas'))
+ for(const id of [188035976,228365425]){
+  const {p}=roads.find(r=>r.id===id)
+  for(let i=1;i<p.length;i++){
+   const [a,b]=p[i-1],[c,d]=p[i],n=Math.ceil(hypot(c-a,d-b)/.45)
+   for(let j=0;j<n;j++){
+    const t=(j+.5)/n,x=a+(c-a)*t,z=b+(d-b)*t
+    assert(free(x,z)&&via[idx(x,z)]>=0)
+    for(const yaw of [atan2(c-a,d-b),atan2(a-c,b-d)])assert.equal(lanes.obstacle({x,z,yaw}),'','Obstáculo '+[id,x,z])
+    if(id!==188035976)continue
+    for(const offset of [-3,0,3]){
+     const y=height(x+offset,z)
+     ray.ray.origin.set(x+offset,y+.6,z)
+     const hit=ray.intersectObject(paving,false)[0]
+     assert(hit&&abs(hit.point.y-y-.047)<.001,'Pavimento de Álamo '+[x+offset,z])
+     assert(abs(y-height(x,z))<.46,'Pendiente transversal de Álamo '+[x+offset,z])
+    }
+   }
+  }
+ }
+ console.log('El Show, Fuente Salada, escalinata y tránsito de Álamos y Salada en ambos sentidos OK')
+}
 // Calle Musulmanes: plataforma única, adoquín central y aceras continuas.
 {
  const street=scene.getObjectByName('Calzada de Musulmanes'),walk=scene.getObjectByName('Aceras de Musulmanes')
