@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from collections import defaultdict
 from shapely import Polygon, box, union_all, make_valid, get_parts
 from ruta_pabellon import corridor
+from arco_pastora import arco_area
 
 # ETRS89 / UTM 30N (EPSG:25830), elipsoide GRS80. Serie de Mercator transversa
 # en la zona de Medina. El eje vertical del plano del juego crece hacia el sur.
@@ -51,7 +52,8 @@ def extract(source,origin):
     old_area=box(-107,-273,348,147)
     previous=box(-107,-273,348,340)
     existing=previous.union(box(-254,-314,-16,34))
-    area=existing.union(corridor())
+    current=existing.union(corridor())
+    area=current.union(arco_area())
     raw=[]
     with ZipFile(source) as z, z.open('A.ES.SDGC.BU.11023.buildingpart.gml') as f:
         for _,e in ET.iterparse(f):
@@ -81,8 +83,11 @@ def extract(source,origin):
     if not groups:
         raise ValueError('Sin cobertura en el centro de Medina')
     # Las parcelas ya importadas conservan exactamente su geometría anterior;
-    # solo las claves nuevas se recortan con el área ampliada.
+    # solo las claves nuevas del arco se recortan con el área ampliada.
     existing_groups=grouped(existing)
+    current_groups=grouped(current)
+    for item,polys in current_groups.items():
+        if item not in existing_groups:groups[item]=polys
     for item,polys in existing_groups.items():groups[item]=polys
     def ring(r):
         return [[round(x,2),round(z,2)] for x,z in list(r.coords)[:-1]]
@@ -97,6 +102,10 @@ def extract(source,origin):
     for (key,n),polys in sorted(grouped(previous).items()):
         if pieces(polys):ids.setdefault(key,len(ids))
     for (key,n),polys in sorted(existing_groups.items()):
+        if pieces(polys):ids.setdefault(key,len(ids))
+    # Conservar los IDs ya asignados a la ruta del pabellón antes de añadir
+    # los edificios nuevos del entorno del arco.
+    for (key,n),polys in sorted(current_groups.items()):
         if pieces(polys):ids.setdefault(key,len(ids))
     parts=[]
     for (key,n),polys in sorted(groups.items()):

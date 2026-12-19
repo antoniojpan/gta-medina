@@ -6,6 +6,7 @@ from pathlib import Path
 from math import cos, radians
 from shapely import LineString, Polygon, box
 from ruta_pabellon import corridor, ROUTE_WAY_IDS
+from arco_pastora import arco_area, ARCO_WAY_IDS
 
 def extract(source):
     osm = ET.parse(source)
@@ -23,6 +24,7 @@ def extract(source):
     south = radians(6378137 * (1-.00669437999) / q**1.5)
     base = box(-110, -270, 340, 340).union(box(-251, -315, -20, 32))
     access = corridor()
+    arco = arco_area()
     ways = {}
     for way in osm.findall('way'):
         t = {a.get('k'): a.get('v') for a in way.findall('tag')}
@@ -34,7 +36,8 @@ def extract(source):
         if len(p)<2:
             continue
         line = LineString(p)
-        if not (base.intersects(line) or (way.get('id') in ROUTE_WAY_IDS and access.intersects(line))):
+        if not (base.intersects(line) or (way.get('id') in ROUTE_WAY_IDS and access.intersects(line))
+                or (way.get('id') in ARCO_WAY_IDS and arco.intersects(line))):
             continue
         ways[way.get('id')] = {**{k:t[k] for k in ('name','highway','area','width',
             'building','historic','barrier','tunnel','access','natural','leisure') if k in t}, 'p':p}

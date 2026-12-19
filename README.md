@@ -16,6 +16,8 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
+La versión 0.28.0 incorpora el **Arco de la Pastora** (Puerta de la Salada), con su doble arco de herradura, almenas y el paso escalonado entre Calle Salada y la Plaza de la Pastora. Búscalo en **M** como **Arco de la Pastora** o **Plaza de la Pastora**.
+
 La versión 0.27.0 sustituye la misión 3 por **Visita iglesias**: visitar la iglesia de la Victoria, la iglesia de Santiago el Mayor y la portada de la Iglesia Mayor de Santa María la Coronada. Se desbloquea al completar **El paseo del fotógrafo**. El mapa incluye además el tramo mínimo de calles hasta el **Pabellón Barucio Caropo**; busca **Pabellón** en **M** y elige **Paseo automático**.
 
 La versión 0.26.0 amplía el mapa por el noroeste. Pulsa **M**, busca **Santiago** y elige **Paseo automático** en uno de estos dos destinos.

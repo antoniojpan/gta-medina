@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 19 de diciembre de 2026 · Versión 0.27.0**
+**Estado a 19 de diciembre de 2026 · Versión 0.28.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.27.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.28.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -37,6 +37,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
 | Santiago y su plazuela | [santiago.js](desarrollo/santiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `santiagoTower` y `buildSantiago` |
+| Arco de la Pastora | [arco_pastora.py](desarrollo/arco_pastora.py), [pastora.js](desarrollo/pastora.js) y [main.js](desarrollo/main.js) | `buildPastora`, `arcoPastoraDestination`, `onArco`, `arcoMap`. Vías OSM 1049395484, 1320132838 y 188035973. |
 | Pabellón Barucio Caropo y ruta mínima | [ruta_pabellon.py](desarrollo/ruta_pabellon.py), [importar_osm.py](desarrollo/importar_osm.py), [importar_catastro.py](desarrollo/importar_catastro.py), [barrio.py](desarrollo/barrio.py), [importar_relieve.py](desarrollo/importar_relieve.py) y [main.js](desarrollo/main.js) | `ROUTE`, `PAVILION`, `ROUTE_WAY_IDS`, `corridor`, `pabellonDestination`. Buscar «Pabellón» con M. |
 | Plaza y portada de la Iglesia Mayor | [plazaMayor.js](desarrollo/plazaMayor.js), [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `plazaPoint`, `buildSquare`, `tower`, `mayorFloor`, `mayorView` y `mayorMap`. Buscar «Portada» con M. |
 | Subida a la Iglesia Mayor | [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `buildMayor`, `garden`, `atrio`, `subida` y `belenView`. |
@@ -388,6 +389,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Mapa y llegada.** `mapView` en [callejero.js](desarrollo/callejero.js) pasa a centro (12,5, −379) y escala mínima 672 × 1426. `main.js` añade el destino al buscador y al toque del plano (radio de 6 m), el encuadre de llegada hacia el pabellón, los rótulos «Pabellón», «Paseo de la Feria», «Avenida del Mar» y «Calle Salada», y recoloca la brújula y la barra de escala.
 - **Cartografía resultante.** 194 vías en `centro.json` (173 anteriores intactas más 21 de la ruta), 728 edificios y 1.544 partes en `edificios.json`, 133 tramos y 85 nombres de vía en `barrio.json` (1.536 volúmenes catastrales, 152 anillos interiores) y 108 destinos en el callejero.
 - **Pruebas.** Pasaron `npm test` y `npm run build`. La batería recorre 133 tramos con 48.781 muestras, 108 destinos (incluido el pabellón), 725 edificios y 1.538 cubiertas; comprueba el bloqueo de la misión 3 hasta completar la 2, el orden de las tres iglesias, la persistencia y el reinicio. Quedan pendientes el contraste visual en navegador y móvil real y las capturas de referencia de la nueva ruta.
+
+### Arco de la Pastora · 19 de diciembre de 2026 · versión 0.28.0
+
+- **Street View y fuentes.** Se revisaron panoramas de Google Street View en Plaza de la Pastora (panoids CJIZz2JrWST405eBIZe9EA, NcTwS5Lxh5ERX9K8MUNJaw, tRTXUFB0CiznpkSDrEu8aQ) y la planimetría de Antonio Almagro (Atlas de Arquitectura Almohade) para el doble arco de herradura apuntado, las impostas de mármol, el alfiz incompleto, la hornacina, el remate curvo con tres almenas piramidales y el parche de ladrillo.
+- **Cartografía acotada.** [arco_pastora.py](desarrollo/arco_pastora.py) define el recorte y las 8 vías OSM del conjunto. Se añadieron 8 vías a `centro.json` (202 en total), 5 edificios del Catastro con IDs 728 a 732 (733 edificios y 1.552 partes en `edificios.json`) y 5 tramos en `barrio.json` (138 calles, 86 nombres, 110 destinos, 1.544 volúmenes, 152 anillos interiores). Los identificadores y geometrías anteriores se conservaron intactos.
+- **Modelo y paso.** [pastora.js](desarrollo/pastora.js) construye la puerta con fachadas de sillería, bóveda de cañón, dovelas y jambas, impostas, alfiz, clave, hornacina, remate curvo y almenas, además del lienzo blanco almenado con portón y la Muralla de la Fuente Salada con ventana enrejada. Los peldaños desde Calle Salada, el paso bajo el arco y el acceso a la Plaza de la Pastora son transitables a pie; los pilares y muros tienen colisión. El destino `arcoPastoraDestination` queda en (−57,5, −389) mirando al arco; se añadió el rótulo del mapa y la selección al tocar el arco.
+- **Pruebas.** Pasaron `npm test` y `npm run build`. La batería recorre 138 tramos y comprueba los 110 destinos, el paso por el arco y la plaza, las colisiones y la persistencia existente.
 
 ## 5. Trabajo pendiente y continuidad
 

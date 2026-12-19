@@ -5,6 +5,7 @@ from shapely import Point, LineString, Polygon, box, union_all, get_parts
 from shapely import make_valid, set_precision, prepare
 from shapely.geometry.polygon import orient
 from ruta_pabellon import corridor
+from arco_pastora import arco_area
 
 
 data=json.loads(Path('centro.json').read_text())
@@ -18,7 +19,7 @@ def outline(poly):
 
 bounds=[-310,-1080,335,322]
 # Ampliaciones acotadas: Santiago al noroeste y ruta mínima al pabellón.
-extent=box(-94,-260,335,322).union(box(-236,-302,-30,20)).union(corridor())
+extent=box(-94,-260,335,322).union(box(-236,-302,-30,20)).union(corridor()).union(arco_area())
 # Widths in metres are estimates when the source has no width tag.
 widths=dict(tertiary=7.2,residential=5.7,living_street=4.5,pedestrian=4.6,
             service=4,footway=2.7,path=2.4,steps=2.7)

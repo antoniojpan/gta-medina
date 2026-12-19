@@ -1,4 +1,5 @@
 import {buildSantiago,santiagoRing,santiagoDestination,santiagoTower,onSantiago} from './santiago.js'
+import {buildPastora,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
 import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
@@ -540,10 +541,11 @@ const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tub
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
 const santiagoMeshes=buildSantiago({scene,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,topiary,cobbles},junctionTex)
+const pastoraMeshes=buildPastora({scene,height,piece,unit,box,tube,cone,ball,poly,paintTex})
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...gardens]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...gardens]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -1054,6 +1056,7 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
+ [arcoPastoraDestination,{aim:[-62.6,-394.1],first:-.30,third:-.18}],
  [pabellonDestination,{aim:[-224.5,-1037],first:.03,third:.02}],
  [santiagoDestination,{aim:[-199.4,-272],first:-.34,third:-.18,photo:()=>1.46}],
  [santiagoTower,{aim:[-162,-265],first:-.336,third:-.2,photo:()=>-2.23}],
@@ -1148,7 +1151,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,pabellonDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,pabellonDestination,arcoPastoraDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1167,6 +1170,8 @@ large.onclick=e=>{
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
  if(onSantiago(u,v)){selectPlace(santiagoDestination);return}
  if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}
+ if(hypot(u-arcoPastoraDestination[1],v-arcoPastoraDestination[2])<3){selectPlace(arcoPastoraDestination);return}
+ if(onArco(u,v)){selectPlace(arcoPastoraDestination);return}
  if(onMonastery(u,v)){selectPlace(monasteryDestination);return}
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
@@ -1198,6 +1203,7 @@ function itinerary(){
  $('endLevel').textContent='Llegada · '+metres(stats.end)
 }
 const labels=[
+ ['Arco de la Pastora',-63,-394,0],
  ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],
  ['Avenida del Mar',-150,-545,67],['Calle Salada',-105,-455,64],
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
@@ -1238,6 +1244,7 @@ function drawMap(full){
  marketMap(c,full)
  victoriaMap(c,full)
  monasteryMap(c,full)
+ arcoMap(c,full)
  c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
  mayorMap(c)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5

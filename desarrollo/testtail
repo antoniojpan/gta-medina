@@ -193,8 +193,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,108)
-for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud']){
+assert.equal(places.length,110)
+for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -234,6 +234,13 @@ tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
 tapMap(...victoriaPoint(0,-14));assert.equal(waypoint,victoriaDestination)
 tapMap(...pabellonDestination.slice(1));assert.equal(waypoint,pabellonDestination)
 assert(arrivalViews.has(pabellonDestination))
+tapMap(-63,-394);assert.equal(waypoint,arcoPastoraDestination)
+tapMap(...arcoPastoraDestination.slice(1));assert.equal(waypoint,arcoPastoraDestination)
+assert(arrivalViews.has(arcoPastoraDestination))
+assert(scene.getObjectByName('Arco de la Pastora')&&scene.getObjectByName('Bóveda del Arco de la Pastora'))
+for(const [u,v] of [[-85,-407],[-75,-404],[-66,-398],[-64,-396],[-63.6,-395.15],[-62.6,-394.1],[-60,-391],[-57.5,-389]]){
+ assert(free(u,v)&&via[idx(u,v)]>=0,'Paso del Arco de la Pastora bloqueado en '+[u,v])
+}
 tapMap(63,-99);assert.equal(waypoint[0],'Calle Atahona')
 assert(hypot(waypoint[1]-63,waypoint[2]+99)<1)
 const stats=profile(ui.profile,route,(a,b)=>altitude+height(a,b))
