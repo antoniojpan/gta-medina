@@ -33,7 +33,7 @@ Para ver la **portada de la Iglesia Mayor** desde la plaza, pulsa **M**, busca *
 
 Para ver la **Iglesia Mayor a través de la Puerta de Belén**, abre el mapa con **M**, busca **Vista de Belén** y elige **Paseo automático**. Al llegar, la cámara se coloca en primera persona. Avanza por Cilla para ver la fachada del rosetón.
 
-El vecino del patinete baja por San Juan y da la vuelta por la Alameda, Basurto, Sidón y Atahona. Si sales hacia San Juan al empezar, podrás verlo llegar a la plaza.
+En la **versión 0.30.0** el [vecino del patinete](desarrollo/referencias/patinete-alamo-0.30.0.jpg) lleva barba y bigote de tres días. Sale del [pie del Arco de la Pastora](desarrollo/referencias/patinete-pastora-0.30.0.jpg), recorre Salada, Álamo, Moritos y San Juan, rodea la [Alameda](desarrollo/referencias/patinete-alameda-0.30.0.jpg) y vuelve por las mismas calles. Si esperas en la entrada de San Juan desde la Alameda, lo verás llegar aproximadamente 1 minuto y 50 segundos después de empezar. Repite la vuelta cada 4 minutos y 36 segundos si tiene el paso libre.
 
 La **calle Musulmanes** se ha recreado completa como plataforma única desde el cruce de Arrieros hasta su encuentro con **Calle Alcalá**, con pavimento de adoquín gris, aceras de losas claras, zócalos de sillería, faroles de pared y fachadas singulares. El mapa se ha ampliado hacia el sur e incluye las calles Visigodos, Cartaginenses, Alcalá, Vejer, Cigarra y otras. Busca **Musulmanes** en el mapa (tecla **M**) para llegar al tramo alto y verla cuesta abajo.
 

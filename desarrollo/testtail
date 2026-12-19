@@ -947,31 +947,50 @@ console.log('5 cars, approach, boarding, driving, brakes, reverse, parking, coll
  console.log('Conversación, recolección, maceta, venta, las dos pastelerías, saldo, guardado y repetición OK')
 }
 
-// Circuito real, incluyendo las esquinas de las calles y los coches aparcados.
+// Dos vueltas desde el pie de la Pastora, con paso por ambos lados de la Alameda.
 {
  resetDrive()
- assert(scooter.length>400&&scooter.length<410)
+ const face=scooter.m.getObjectByName('Barba y bigote de tres días')
+ assert(face?.material.map?.isCanvasTexture)
+ face.geometry.computeBoundingBox()
+ assert(face.geometry.boundingBox.min.y>=1.299&&face.geometry.boundingBox.max.z<.25)
+ assert(scooter.length>990&&scooter.length<1020)
+ const origin=scooter.at(0)
+ assert(hypot(origin.x+81,origin.y+409)<1)
+ assert(scooter.at(scooter.length-.01).distanceTo(origin)<.011)
  for(let d=0;d<scooter.length;d+=.1){
   const {x:u,y:v}=scooter.at(d)
-  assert(free(u,v)&&!cars.some(c=>covers(c,u,v,.57)),'Patinete fuera de la calle en '+[u,v])
+  for(const [a,b] of [[0,0],[.35,0],[-.35,0],[0,.35],[0,-.35]])
+   assert(free(u+a,v+b),'Patinete fuera de la calle en '+[u,v])
+  assert(saladaFloor(u,v)===null&&!cars.some(c=>covers(c,u,v,.57)),'Escaleras o coche en '+[u,v])
  }
- const seen=new Set()
- scooter.start(267)
- for(let i=0;i<120*24;i++){
-  scooter.update(1/24,cars,[],2,4)
-  const {x:u,z:v,y:h}=scooter.m.position
-  assert(abs(h-height(u,v))<.25&&free(u,v))
-  if(i%12===0)seen.add(streetName(u,v))
+ const points=[[-87,-400],[-69,-338],[-50,-273],[-37,-207],[-11,-85],
+  [-23,-14],[9,42],[15,2],[-11,-85],[-37,-207],[-50,-273],[-69,-338],[-87,-400],[-81,-409]]
+ scooter.start(0)
+ let prevPos=scooter.m.position.clone()
+ for(let lap=0;lap<2;lap++){
+  let next=0
+  for(let i=0;i<290*24&&next<points.length;i++){
+   scooter.update(1/24,cars,[],2,4)
+   const {x:u,z:v,y:h}=scooter.m.position
+   assert(abs(h-height(u,v))<.1&&free(u,v))
+   assert(prevPos.distanceTo(scooter.m.position)<.18,'Salto al cerrar la vuelta')
+   prevPos.copy(scooter.m.position)
+   const [a,b]=points[next]
+   if(hypot(u-a,v-b)<(next===points.length-1?1.1:2.5))next++
+  }
+  assert.equal(next,points.length,'Falta pasar por '+points[next])
  }
- for(const name of ['Calle San Juan','Calle Atahona','Calle Sidón','Calle Basurto','Plaza de España'])assert(seen.has(name))
- const stop=scooter.at(109)
+ const stop=scooter.at(109),dir=scooter.at(110).sub(stop).normalize()
+ const obstacle={x:stop.x,z:stop.y,yaw:atan2(dir.x,dir.y)}
  scooter.start(102)
- for(let i=0;i<48;i++)scooter.update(1/24,[{x:stop.x,z:stop.y,yaw:PI/2+.2}],[],2,4)
- assert(!covers({x:stop.x,z:stop.y,yaw:PI/2+.2},scooter.m.position.x,scooter.m.position.z,.48))
+ for(let i=0;i<48;i++)scooter.update(1/24,[obstacle],[],2,4)
+ assert(!covers(obstacle,scooter.m.position.x,scooter.m.position.z,.48))
  const stopped=scooter.m.position.clone()
- for(let i=0;i<120;i++)scooter.update(1/24,[{x:stop.x,z:stop.y,yaw:PI/2+.2}],[],2,4)
- assert(scooter.m.position.x<stopped.x-3,'El patinete debe darse la vuelta si sigue el bloqueo')
- console.log('Patinete, cinco calles, circuito completo y frenada OK')
+ for(let i=0;i<120;i++)scooter.update(1/24,[obstacle],[],2,4)
+ const delta=scooter.m.position.clone().sub(stopped)
+ assert(delta.x*dir.x+delta.z*dir.y<-3,'El patinete debe darse la vuelta si sigue el bloqueo')
+ console.log('Patinete, barba corta, dos vueltas Pastora–Alameda, frenada y giro OK')
 }
 
 // La última postura se conserva al recargar; la mochila y los sellos siguen aparte.

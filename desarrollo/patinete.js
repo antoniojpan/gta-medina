@@ -1,13 +1,32 @@
 import * as T from 'three'
 import {covers} from './coches.js'
+import {roads} from './barrio.json'
 const {cos,sin,PI,atan2,hypot,min,max,abs}=Math
-// Circuito por la Alameda, Basurto, Sidón, Atahona y San Juan.
-// Acortar los extremos de cada recta para redondear las esquinas sin invadir las fachadas.
+// Salida al pie del arco. Los dos sentidos se separan en los tramos largos
+// y confluyen en el paso estrecho de la desembocadura de San Juan.
 function circuito(){
- const p=[[5,42],[13.5,42],[20.5,35.5],[22,32.5],[21,26.5],[19.1,24.5],[16.4,8],[14,.5],[12.9,-7.5],[11,-12],[10.5,-19.5],[12.5,-21.5],
-  [51,-29.5],[56.5,-29.5],[60.5,-30.5],[62,-32],[62,-37],[57.5,-54],[45.5,-87],[44.5,-94.5],[41.5,-96.5],
-  [37.5,-96.9],[8,-91],[-7.5,-87.5],[-10,-85],[-8,-83],[-5.5,-72],[-5.5,-66.5],[-3.5,-63],[-2,-57],[-1,-34.5],[-4.5,-32],
-  [-18,-32],[-26,-24],[-24.5,-22.5],[-23.5,-14.5],[-21.5,-12],[-12.5,7],[-10.5,9],[-8.5,15.5],[1,34.5],[4.5,39]].map(q=>new T.Vector2(...q))
+ const way=id=>roads.find(r=>r.id===id).p
+ const reverse=id=>way(id).slice().reverse()
+ const axis=[...way(228365425).slice(-4),...reverse(188035976).slice(1),
+  ...reverse(1323816498),...reverse(391412814).slice(1,-4)]
+ function lane(side){
+  return axis.map(([x,z],i)=>{
+   const [u,v]=axis[max(0,i-1)],[a,b]=axis[min(i+1,axis.length-1)]
+   // La acera oeste se estrecha en San Juan a la altura de Z = −230.
+   const offset=side===1&&z>=-247&&z<=-213 ? -.15 : side*.73
+   const k=offset/hypot(a-u,b-v)
+   return [x-k*(b-v),z+k*(a-u)]
+  })
+ }
+ const p=[[-81,-408.7],[-84,-407.3],[-87.4,-405.6],...lane(1).slice(1),
+  [-7.4,-72],[-6.3,-66],[-4.5,-62],[-2.8,-57],[-1.4,-39],[-1.3,-34.2],
+  [-4.5,-32],[-18,-32],[-26,-24],[-24.5,-22.5],[-23.5,-14.5],[-21.5,-12],
+  [-12.5,7],[-10.5,9],[-8.5,15.5],[1,34.5],[4.5,39],[5,42],[13.5,42],
+  [20.5,35.5],[22,32.5],[21,26.5],[19.1,24.5],[16.4,8],[14,.5],[12.9,-7.5],
+  [11,-12],[10.5,-19.5],[8.6,-25],[5.3,-29.4],[.4,-32.5],[-.3,-38],
+  [-1.4,-57],[-3.1,-62],[-4.6,-66.5],[-5.7,-72],...lane(-1).slice(1).reverse(),
+  [-86,-404.7],[-82,-406],[-79.9,-407.7],[-79.9,-408.7]].map(q=>new T.Vector2(...q))
+ // Redondear las esquinas sin invadir las fachadas.
  const path=new T.CurvePath()
  const trim=(b,c)=>b.clone().lerp(c,min(.4,2.1/b.distanceTo(c)))
  for(let i=0;i<p.length;i++){
@@ -18,6 +37,56 @@ function circuito(){
  const length=path.getLength()
  const at=d=>path.getPoint(((d%length)+length)%length/length)
  return {at,length}
+}
+
+// La barba y el bigote ocupan la propia piel. El punteado no modifica el
+// perfil del mentón y se funde en una sombra al ver al vecino desde lejos.
+function rostro(){
+ const canvas=document.createElement('canvas'),w=canvas.width=1024,h=canvas.height=384
+ const c=canvas.getContext('2d')
+ c.fillStyle='#c48258';c.fillRect(0,0,w,h)
+ let seed=341
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ for(let row=0;row<146;row++){
+  const y=1.30+row/1000
+  for(let col=-246;col<246;col++){
+   const a=abs(col)*2*PI/w
+   // Difuminar el borde del vello en las mejillas y junto a los labios.
+   const fade=d=>max(0,min(1,d))
+   const moustache=fade((.48-a)*10)*fade((y-1.378+.012*a)*160)*fade((1.405-.09*a*a-y)*130)
+   const chin=fade((1.355+.091*min(1,a/1.49)-y)*48)*fade((1.53-a)*8)*
+    max(fade((a-.26)*7),fade((1.358-y)*80))
+   const density=max(chin,moustache)
+   if(!density)continue
+   const x=w/2+col,v=h-1-row
+   if(rand()<density){
+    c.fillStyle=moustache?'#53443776':'#50464657'
+    c.fillRect(x,v,1,1)
+   }
+   if(rand()<density*(moustache ? .18 : .109)){
+    c.fillStyle=rand()<.16?'#d9b49494':'#312c29bc'
+    c.fillRect(x+rand(),v,1+rand()*.45,1.3+rand()*1.25)
+   }
+  }
+ }
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
+ const pos=[],uv=[],tri=[],n=36
+ // Cota, semiancho, fondo y centro de las secciones de la cara.
+ const profile=[[1.30,.025,.03,.146],[1.317,.086,.084,.13],[1.345,.128,.132,.102],
+  [1.385,.159,.157,.082],[1.446,.183,.172,.07],[1.50,.187,.178,.063],
+  [1.563,.17,.165,.058],[1.65,.09,.09,.043]]
+ for(const [j,[y,rx,rz,z]] of profile.entries())for(let i=0;i<=n;i++){
+  const t=(i/n-.5)*2*PI,k=pos.length/3
+  pos.push(rx*sin(t),y,z+rz*cos(t));uv.push(i/n,(y-1.30)*1000/h)
+  if(i&&j)tri.push(k-n-2,k-n-1,k,k-n-2,k,k-1)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.setIndex(tri);g.computeVertexNormals()
+ const face=new T.Mesh(g,new T.MeshLambertMaterial({map}))
+ face.name='Barba y bigote de tres días'
+ return face
 }
 
 // Patinete de tracción trasera, eje local +Z hacia delante. La figura con gorro
@@ -93,22 +162,21 @@ export function buildScooter(scene,height){
  B(0,1.013,-.471,.316,.197,.082,0xa5733e,[.18,0,0])
  rod([-.251,1.28,-.346],[.251,1.28,-.346],.18,0x607583)
  for(let s of [-1,1])rod([.158*s,1.28,-.346],[.195*s,1.28,-.346],.19,shoe)
- O(0,1.265,.01,.242,.112,.23,0xba792b)
+ O(0,1.248,.01,.242,.086,.23,0xba792b)
  B(-.105,1.176,.192,.117,.245,.05,0xca8b32,[.24,0,-.17])
- // Nariz, barba canosa irregular, bigote y gorro de punto.
- O(0,1.459,.066,.192,.199,.18,skin)
- O(0,1.476,-.014,.205,.191,.176,hair)
- O(0,1.349,.155,.184,.171,.128,hair)
- for(let i=-3;i<=3;i++)O(i*.045,1.283+.015*abs(i),.212-.008*i*i,.043,.081+.013*sin(i*13),.057,
-  [0x807264,0xafa595,0x786959,0x887c69][abs(i)])
+ // Gorro, patillas, orejas, cejas y facciones.
+ body.add(rostro())
+ O(0,1.489,-.024,.195,.164,.174,hair)
  for(let s of [-1,1]){
   O(.178*s,1.443,.073,.043,.054,.04,skin)
-  O(.075*s,1.481,.224,.019,.022,.018,ink)
-  B(.077*s,1.521,.224,.086,.024,.021,hair,[0,s*.31,s*.09])
-  O(.061*s,1.38,.255,.079,.034,.045,0xa69886,[0,s*.28,-s*.2])
-  O(.145*s,1.376,.123,.052,.095,.075,0x817264)
+  O(.189*s,1.445,.1,.02,.031,.012,0xb36a48)
+  O(.18*s,1.507,.086,.022,.066,.037,hair)
+  O(.072*s,1.481,.222,.019,.022,.016,ink)
+  O(.068*s,1.488,.236,.005,.005,.004,0xffefd7)
+  B(.077*s,1.519,.221,.079,.017,.016,hair,[0,s*.43,s*.09])
+  O(.021*s,1.368,.236,.026,.004,.004,0x603c31,[0,s*.16,-s*.07])
  }
- O(0,1.426,.251,.047,.048,.058,0xd79169)
+ O(0,1.432,.242,.043,.043,.05,0xd79169)
  O(0,1.613,.015,.213,.143,.209,wool,[-.27,0,0])
  add(tube,0,1.562,.045,.434,.084,.424,0x7d3026,[-.124,0,0])
  B(-.101,1.569,.234,.068,.046,.023,0xd19755,[0,-.45,0])
@@ -150,6 +218,6 @@ export function buildScooter(scene,height){
   m.visible=hypot(x-p.x,z-p.y)<100
  }
  function start(d){distance=d;speed=3.45;sign=1;waiting=turn=0;pose()}
- start(267)
+ start(0)
  return {m,update,start,at,length}
 }

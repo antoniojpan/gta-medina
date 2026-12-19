@@ -65,9 +65,13 @@ En `plazaPoint(s,d)`, `s` avanza por la fachada hacia Belén y `d` hacia la plaz
 
 ## Vecino del patinete
 
-[patinete.js](patinete.js) construye el personaje, el vehículo y el circuito de 403 m. Las distancias de `scooter.start` se miden desde el extremo sur de la Alameda. La partida comienza en el metro 267, en San Juan. El movimiento se actualiza en `frameLoop`. Si hay un obstáculo prolongado, el conductor frena y da la vuelta. Las pruebas muestrean la ruta cada 10 cm, simulan una vuelta y comprueban la frenada y el cambio de sentido.
+[patinete.js](patinete.js) construye el vehículo y el personaje. La función `rostro` crea la mandíbula y dibuja el vello corto directamente sobre la textura de la piel. La semilla fija mantiene el mismo aspecto al recargar la partida.
 
-## Geografía actual (versión 0.29.0)
+El metro cero de `scooter.start` está en el rellano de la Fuente Salada (−80,56, −408,70). La vía pasa por Salada, Álamo, Moritos y San Juan, rodea la Alameda y vuelve a la fuente. `circuito` usa las vías 228365425, 188035976, 1323816498 y 391412814 de [barrio.json](barrio.json) y enlaza las dos bocacalles por Moritos. El circuito mide unos 1.006 m y tarda unos 276 s sin obstáculos. `frameLoop` actualiza el movimiento, incluso lejos de cámara. Ante un bloqueo prolongado, el conductor frena y da la vuelta.
+
+Las pruebas recorren el trazado cada 10 cm, comprueban la holgura lateral, excluyen la escalinata y los coches, simulan dos vueltas consecutivas a 24 fotogramas por segundo y verifican el frenado y el giro. Las vistas de referencia se tomaron en los metros [2](referencias/patinete-pastora-0.30.0.jpg), [55](referencias/patinete-alamo-0.30.0.jpg) y [465](referencias/patinete-alameda-0.30.0.jpg).
+
+## Geografía actual (versión 0.30.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -208,7 +212,7 @@ La malla tiene 767 × 767 nodos, con 703 × 703 nodos interiores a 2 m entre X =
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `santiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 110 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `santiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 111 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 

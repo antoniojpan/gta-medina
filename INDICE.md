@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 19 de diciembre de 2026 · Versión 0.29.0**
+**Estado a 19 de diciembre de 2026 · Versión 0.30.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.29.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.30.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -42,7 +42,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Pabellón Barucio Caropo y ruta mínima | [ruta_pabellon.py](desarrollo/ruta_pabellon.py), [importar_osm.py](desarrollo/importar_osm.py), [importar_catastro.py](desarrollo/importar_catastro.py), [barrio.py](desarrollo/barrio.py), [importar_relieve.py](desarrollo/importar_relieve.py) y [main.js](desarrollo/main.js) | `ROUTE`, `PAVILION`, `ROUTE_WAY_IDS`, `corridor`, `pabellonDestination`. Buscar «Pabellón» con M. |
 | Plaza y portada de la Iglesia Mayor | [plazaMayor.js](desarrollo/plazaMayor.js), [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `plazaPoint`, `buildSquare`, `tower`, `mayorFloor`, `mayorView` y `mayorMap`. Buscar «Portada» con M. |
 | Subida a la Iglesia Mayor | [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `buildMayor`, `garden`, `atrio`, `subida` y `belenView`. |
-| Vecino en patinete | [patinete.js](desarrollo/patinete.js) | `circuito`, `buildScooter` y `scooter.update`. |
+| Vecino en patinete | [patinete.js](desarrollo/patinete.js) | `rostro`, `circuito`, `buildScooter` y `scooter.update`. |
 | Alameda y Ayuntamiento | [alameda.js](desarrollo/alameda.js) y [main.js](desarrollo/main.js) | `plazaStone`, `townHall`, `promenade`, `frontage`. Revisa `plazaFronts` y los accesos `gaps` al cambiar la cartografía |
 | Atahona entre Sidón y San Juan | [atahona.js](desarrollo/atahona.js), [main.js](desarrollo/main.js), [callejero.js](desarrollo/callejero.js) | `exchange`, `houses`, `umbrellas`, `underUmbrellas`. El comando `python3 desarrollo/situar_fotos.py` comprueba los GPS de FOTOS. |
 | Calle Musulmanes hasta Calle Alcalá | [musulmanes.js](desarrollo/musulmanes.js), [main.js](desarrollo/main.js) y [callejero.js](desarrollo/callejero.js) | `musulmanesFront`, `musulmanesPaving`, `buildMusulmanes`, `musulmanesDestination`. Plataforma única, fachadas, rótulo y ampliación sur. |
@@ -405,6 +405,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Fuentes para Salada.** [Ubicación de El Show y terraza](https://cadiz.cosasdecome.es/establecimiento/el-show/), [Fuente Salada de Turismo de Medina Sidonia](https://turismomedinasidonia.es/images/galerias/Patrimonio_etnografico/Fuentes_publicas/Fuente_Salada/fuente_salada1_boton.jpg), [subida al arco desde la fuente](https://www.fascinatingspain.com/media/fascinatingspain/images/2021/09/29/20210929152123297879.jpg) y [muralla desde la calle](https://www.diariodecadiz.es/2018/05/03/ocio/Imagen-Muralla-Fuente-Salada-Sidonia_1241885853_84158552_667x375.jpg).
 - **Fuentes para Álamos.** Fotografías de la reapertura de 2024 en [Portal de Cádiz](https://www.portaldecadiz.com/provinciacadiz/112605-medina-sidonia-reabre-la-calle-alamos-al-transito-peatonal-en-su-primer-tramo) y [Diario de Cádiz](https://www.diariodecadiz.es/janda/consistorio-medina-reabre-trafico-calle_0_2002926620.html). Se tomó el primer tramo como referencia para el resto del firme. Las fachadas, el número de escalones y las posiciones del local y el mobiliario son aproximados.
 - **Comprobaciones.** `npm test` comprueba 111 destinos y 138 tramos, el encuadre, los 36 apoyos de la escalera, los obstáculos y el tránsito en ambos sentidos por Salada y Álamo. `npm run build` y `md5sum` verifican los dos HTML. Vistas de Three.js con Mesa por software. Queda contrastar el encuadre sobre el terreno, probar en móvil físico y comprobar la publicación en GitHub Pages.
+
+### Patinete entre la Pastora y la Alameda · 19 de diciembre de 2026 · versión 0.30.0
+
+- **Personaje.** [Primer plano en Álamo](desarrollo/referencias/patinete-alamo-0.30.0.jpg). Se retiraron los mechones y el bigote volumétricos. La nueva malla de la cara lleva una textura punteada de barba y bigote de tres días.
+- **Recorrido.** El patinete arranca [al pie del arco](desarrollo/referencias/patinete-pastora-0.30.0.jpg) y pasa por Salada, Álamo, Moritos y San Juan. Rodea la [Alameda](desarrollo/referencias/patinete-alameda-0.30.0.jpg), regresa por las mismas calles y gira en el rellano sin subir las escaleras. Son unos 1.006 m por vuelta, unos 4 min 36 s con el paso libre.
+- **Fuentes.** Petición de Antonio y trazados de OpenStreetMap ya presentes en `barrio.json`. Se conservaron los datos cartográficos y los destinos.
+- **Pruebas.** `npm test` comprueba la textura del rostro, el espacio libre cada 10 cm, dos vueltas consecutivas, frenada y giro. Una simulación adicional a 24 Hz con peatones en movimiento y coches aparcados completó cinco vueltas. Compilación con `npm run build` y comparación de los dos HTML con `md5sum`. Vistas de Three.js con Mesa por software. Pendiente comprobar la publicación en GitHub Pages y la apariencia del vello en móvil.
 
 ## 5. Trabajo pendiente y continuidad
 
