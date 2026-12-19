@@ -4,6 +4,7 @@ from pathlib import Path
 from shapely import Point, LineString, Polygon, box, union_all, get_parts
 from shapely import make_valid, set_precision, prepare
 from shapely.geometry.polygon import orient
+from ruta_pabellon import corridor
 
 
 data=json.loads(Path('centro.json').read_text())
@@ -15,8 +16,9 @@ def coords(p):
 def outline(poly):
     return coords(poly.exterior)[:-1]
 
-bounds=[-94,-260,335,322]
-extent=box(*bounds)
+bounds=[-310,-1080,335,322]
+# Ampliaciones acotadas: Santiago al noroeste y ruta mínima al pabellón.
+extent=box(-94,-260,335,322).union(box(-236,-302,-30,20)).union(corridor())
 # Widths in metres are estimates when the source has no width tag.
 widths=dict(tertiary=7.2,residential=5.7,living_street=4.5,pedestrian=4.6,
             service=4,footway=2.7,path=2.4,steps=2.7)
@@ -63,7 +65,8 @@ for key,t in ways.items():
         spaces.append(Polygon(t['p']))
         continue
     width=float(t.get('width',overrides.get(i,widths[kind])))
-    for p in get_parts(LineString(align(i,t['p'])).intersection(extent)):
+    # Recorta con margen para que los extremos queden dentro del pavimento.
+    for p in get_parts(LineString(align(i,t['p'])).intersection(extent.buffer(-.75))):
         if p.length<.05: continue
         roads.append(dict(id=i,name=t.get('name',''),kind=kind,width=width,p=coords(p)))
         spaces.append(p.buffer(width/2,quad_segs=5))
@@ -75,21 +78,24 @@ spaces.extend([plaza,Polygon([(4,39),(23,31),(28.36,49.75),(5.67,57.02),(-1,43)]
 # and western edges are clipped to the facades after the import below.
 spaces.append(Polygon([(-24,-163),(-15,-160),(-5,-100),(11,-35),(10,-26),
                        (-30,-19),(-35,-36),(-10,-45),(-25,-118)]))
+# Aceras entre la traza de Catastro y los ejes de la plazuela y Padre Rivas.
+spaces.append(Polygon([(-204,-279),(-201,-256),(-187,-257),(-161,-258),
+                       (-158.5,-265),(-161,-281),(-199,-281)]))
 # Drop disconnected fragments of peripheral streets that reconnect outside the map.
 walk=next(p for p in get_parts(union_all(spaces).intersection(extent)) if p.contains(Point(0,0)))
 roads=[r for r in roads if walk.covers(LineString(r['p']).interpolate(.5,normalized=True))]
 parks=[t['p'][:-1] for t in ways.values() if t.get('leisure')=='park']
-monuments=[points(i)[:-1] for i in (186301300,186300262,1047701573,186301308)]
+monuments=[points(i)[:-1] for i in (186301300,186300262,1047701573,186301308,334252086)]
 walls=[points(i) for i in (1047701574,1320132829,1320132831)]
 trees=[t['p'] for t in ways.values() if t.get('natural')=='tree_row']
 
 cad=json.loads(Path('edificios.json').read_text())
 if cad['origin']!=data['origin']:
     raise ValueError('Origen distinto. Repite la importación de edificios.')
-# The special 3D models replace all parts of the church and town hall.
+# The special 3D models replace all parts of both churches and the town hall.
 models={k for k,n,p,h in cad['parts']
-        if any(Polygon(p,h).covers(q) for q in (Point(21,59),Point(196,-155)))}
-assert len(models)==2
+        if any(Polygon(p,h).covers(q) for q in (Point(21,59),Point(196,-155),Point(-182,-270)))}
+assert len(models)==3
 # Guarantee a narrow walking lane even where the two sources disagree.
 lanes=union_all([LineString(r['p']).buffer(1.08,quad_segs=4) for r in roads])
 reserved=union_all([lanes,Polygon(monuments[2]),Polygon(monuments[1]),
@@ -125,7 +131,8 @@ near=walk.buffer(2.1)
 prepare(near)
 prepare(occupied)
 parts=[]
-for k,n,part in pieces:
+# Las nuevas fachadas consumen números aleatorios después de las anteriores.
+for k,n,part in sorted(pieces,key=lambda item:item[0]>=519):
     p=orient(part.simplify(.025),1)
     ring=outline(p)
     fac=[]

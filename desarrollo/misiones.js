@@ -78,7 +78,7 @@ export const MISSIONS=[
   id:'postales',order:2,title:'El paseo del fotógrafo',zone:'Belén y la Mayor',
   requires:'recado-lola',
   summary:'Visita dos miradores para descubrir Medina con calma y ver sus encuadres en primera persona.',
-  reward:'Desbloquea la misión 3 · La carta de Calle Alcalá.',
+  reward:'Desbloquea la misión 3 · Visita iglesias.',
   steps:[
    {type:'visit',name:'Vista de Belén',place:'Vista de Belén · Iglesia Mayor',
     hint:'Busca «Vista de Belén» en el mapa (M) y elige Paseo automático.'},
@@ -87,15 +87,17 @@ export const MISSIONS=[
   ]
  },
  {
-  id:'carta-alcala',order:3,title:'La carta de Calle Alcalá',zone:'Musulmanes y Alcalá',
+  id:'visita-iglesias',order:3,title:'Visita iglesias',zone:'Victoria, Santiago y la Mayor',
   requires:'postales',
-  summary:'Lleva una carta por Calle Musulmanes hasta el cruce con Calle Alcalá, en el nuevo tramo sur del mapa.',
-  reward:'Título: Cartero del sur.',
+  summary:'Visita las tres iglesias con modelo propio de Medina Sidonia: la Victoria, Santiago el Mayor y la Mayor de Santa María la Coronada.',
+  reward:'Título: Peregrino de Medina.',
   steps:[
-   {type:'visit',name:'Calle Musulmanes',place:'Calle Musulmanes',
-    hint:'Busca «Musulmanes» en el mapa (M); el paseo te deja en el tramo alto.'},
-   {type:'visit',name:'Cruce de Calle Alcalá',point:[222.5,311],
-    hint:'Sigue Calle Musulmanes cuesta abajo hasta el cruce con Calle Alcalá.'}
+   {type:'visit',name:'Iglesia de la Victoria',place:'Iglesia de la Victoria',
+    hint:'Busca «Iglesia de la Victoria» en el mapa (M) y elige Paseo automático.'},
+   {type:'visit',name:'Iglesia de Santiago el Mayor',place:'Iglesia de Santiago',
+    hint:'Busca «Iglesia de Santiago» en el mapa (M) y elige Paseo automático.'},
+   {type:'visit',name:'Iglesia Mayor de Santa María la Coronada',place:'Portada de la Iglesia Mayor',
+    hint:'Busca «Portada» en el mapa (M) y elige Paseo automático.'}
   ]
  }
 ]

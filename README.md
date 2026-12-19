@@ -16,6 +16,15 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
+La versión 0.27.0 sustituye la misión 3 por **Visita iglesias**: visitar la iglesia de la Victoria, la iglesia de Santiago el Mayor y la portada de la Iglesia Mayor de Santa María la Coronada. Se desbloquea al completar **El paseo del fotógrafo**. El mapa incluye además el tramo mínimo de calles hasta el **Pabellón Barucio Caropo**; busca **Pabellón** en **M** y elige **Paseo automático**.
+
+La versión 0.26.0 amplía el mapa por el noroeste. Pulsa **M**, busca **Santiago** y elige **Paseo automático** en uno de estos dos destinos.
+
+- **Iglesia de Santiago** te sitúa ante la [portada](desarrollo/referencias/santiago-portada-0.26.0.jpg) en la plazuela. [Vista nocturna](desarrollo/referencias/santiago-faroles-0.26.0.jpg).
+- **Campanario de Santiago** te lleva a [la vista desde Herrete](desarrollo/referencias/santiago-herrete-0.26.0.jpg), junto a la esquina de Ortega.
+
+Puedes rodear la iglesia a pie. El interior está cerrado.
+
 Para ver la **portada de la Iglesia Mayor** desde la plaza, pulsa **M**, busca **Portada** y elige **Paseo automático**. La cámara se coloca en primera persona frente a la torre y la escalinata. Puedes subir los trece peldaños hasta la puerta y girarte para ver la plaza. [Vista de día](desarrollo/referencias/mayor-plaza-0.24.0.jpg) · [Vista de noche](desarrollo/referencias/mayor-noche-0.24.0.jpg)
 
 Para ver la **Iglesia Mayor a través de la Puerta de Belén**, abre el mapa con **M**, busca **Vista de Belén** y elige **Paseo automático**. Al llegar, la cámara se coloca en primera persona. Avanza por Cilla para ver la fachada del rosetón.

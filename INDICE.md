@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 19 de diciembre de 2026 · Versión 0.25.0**
+**Estado a 19 de diciembre de 2026 · Versión 0.27.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.25.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.27.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -36,6 +36,8 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
+| Santiago y su plazuela | [santiago.js](desarrollo/santiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `santiagoTower` y `buildSantiago` |
+| Pabellón Barucio Caropo y ruta mínima | [ruta_pabellon.py](desarrollo/ruta_pabellon.py), [importar_osm.py](desarrollo/importar_osm.py), [importar_catastro.py](desarrollo/importar_catastro.py), [barrio.py](desarrollo/barrio.py), [importar_relieve.py](desarrollo/importar_relieve.py) y [main.js](desarrollo/main.js) | `ROUTE`, `PAVILION`, `ROUTE_WAY_IDS`, `corridor`, `pabellonDestination`. Buscar «Pabellón» con M. |
 | Plaza y portada de la Iglesia Mayor | [plazaMayor.js](desarrollo/plazaMayor.js), [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `plazaPoint`, `buildSquare`, `tower`, `mayorFloor`, `mayorView` y `mayorMap`. Buscar «Portada» con M. |
 | Subida a la Iglesia Mayor | [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `buildMayor`, `garden`, `atrio`, `subida` y `belenView`. |
 | Vecino en patinete | [patinete.js](desarrollo/patinete.js) | `circuito`, `buildScooter` y `scooter.update`. |
@@ -64,7 +66,7 @@ La versión 0.1 usaba calles dibujadas a mano. La 0.2 parte de un extracto de Op
 - **Edificios.** La Dirección General del Catastro aporta los contornos y el número de plantas por parte de edificio (INSPIRE BU 11023, agosto de 2026). La escena estima 3,25 m por planta y 35 cm de remate. Las fachadas son recreaciones. Los colores del mapa distinguen las plantas. Consulta las [fuentes y condiciones de uso](desarrollo/README.md#créditos).
 
 - **Coordenadas.** El origen es el centroide de la Alameda, vía OSM `186301296`. En `centro.json`, `origin` guarda primero longitud y después latitud, aproximadamente `[-5.92781642, 36.45658441]`. Las parejas del juego son `[X,Z]` en metros. X crece al este, Z al sur e Y hacia arriba.
-- **Alcance.** El plano jugable abarca X de −94 a 335 y Z de −260 a 134. Se conserva la superficie conectada con la Alameda. Si falta una calle periférica, comprueba el recorte y si su conexión queda fuera del escenario.
+- **Alcance.** El plano jugable abarca X de −236 a 335 y Z de −302 a 322. La extensión noroeste se limita al barrio de Santiago. Se conserva la superficie conectada con la Alameda. Si falta una calle periférica, comprueba el recorte y si su conexión queda fuera del escenario.
 - **Anchuras.** Se usa primero `width` de OSM, después `overrides` por identificador y finalmente `widths` por tipo. El generador ensancha el espacio junto al mercado de San Juan, recorta el pavimento contra los edificios y reserva 1,08 m a cada lado del eje para mantener el paso. Al ensanchar una calle, comprueba que no se abra un atajo a través de una manzana.
 - **Suelo y movimiento.** `paving` contiene el contorno transitable y sus huecos. En JavaScript se importa como `streets`. Alimenta el pavimento, el mapa y la cuadrícula de paso de 0,5 m. Los edificios y otros obstáculos añaden colisiones. El planificador penaliza las pendientes fuertes y caminar junto a los bordes.
 - **Elementos manuales.** Los modelos de los monumentos, los sellos, los rótulos del mapa y parte de la plaza de España tienen coordenadas explícitas. Si cambia el origen, revisa todas estas posiciones. Si amplías el escenario, revisa también `pavementMask`, `terrain` y la escala de `drawMap`.
@@ -371,6 +373,21 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Tres misiones encadenadas.** 1) *El recado de Lola* (seis espárragos y venta de la maceta); 2) *El paseo del fotógrafo* (Vista de Belén y Portada de la Iglesia Mayor), que se desbloquea al completar la 1; 3) *La carta de Calle Alcalá* (Calle Musulmanes hasta el cruce con Calle Alcalá), que se desbloquea **solo** al completar la 2. El botón **Ir al objetivo** marca la ruta y activa el paseo automático.
 - **Persistencia y extensibilidad.** `medina.misiones.1` guarda `completed` y `progress`; las misiones se declaran en `MISSIONS` (`misiones.js`) y el cuaderno se adapta a nuevas entradas. Se conservan los recados rápidos de espárragos, alfajores y tutorial de sellos, y los diálogos existentes.
 - **Pruebas y capturas.** Pasaron `npm test` y `npm run build`; la prueba nueva cubre estado inicial, bloqueo de la 3 hasta completar la 2, avance por pasos, desbloqueo, persistencia y reinicio. Vistas: [cuaderno](desarrollo/referencias/misiones-0.25.0.jpg) y [detalle](desarrollo/referencias/misiones-detalle-0.25.0.jpg), comprobadas en Chromium con WebGL 2 por software; quedan pendientes móvil real y contraste de textos.
+
+### Iglesia de Santiago y ampliación noroeste · 19 de diciembre de 2026 · versión 0.26.0
+
+- **Cartografía.** Se regeneraron los cuatro extractos con OpenStreetMap, Catastro BU 11023 y MDT02 del IGN, hoja 1069-II. Se conservaron los 519 identificadores anteriores y se añadieron 129. Se ampliaron el encuadre y los rótulos del mapa y el firme peatonal de San Juan hasta Moritos.
+- **Exterior.** [Fuentes y criterio de modelado](desarrollo/README.md#iglesia-de-santiago-el-mayor). El edificio 554 se sustituye por la nave, portada de piedra con relieve ecuestre, cruz con faroles, chaflán con rejas y óculos y torre con arcos abiertos y campanas. El interior queda cerrado.
+- **Visita.** En **M**, buscar **Santiago** y elegir el paseo automático a la [portada](desarrollo/referencias/santiago-portada-0.26.0.jpg) o al [campanario desde Herrete](desarrollo/referencias/santiago-herrete-0.26.0.jpg). [Iluminación nocturna](desarrollo/referencias/santiago-faroles-0.26.0.jpg).
+- **Pruebas.** Se ejecutaron `npm test` y `npm run build` y se compararon los dos HTML con `md5sum`. La batería cubre 44.323 muestras de 115 tramos, 98 destinos, los dos encuadres de llegada y las colisiones en torno al templo. Capturas con Three.js y Mesa/EGL. Quedan por contrastar las proporciones de la portada y la fachada de Jesús sobre el terreno, comprobar el rendimiento en móvil y verificar la publicación en Pages.
+
+### Visita iglesias y Pabellón Barucio Caropo · 19 de diciembre de 2026 · versión 0.27.0
+
+- **Misión 3 nueva.** *La carta de Calle Alcalá* se sustituye por **Visita iglesias** (`id: 'visita-iglesias'`, recompensa «Título: Peregrino de Medina.»): visitar en orden la **Iglesia de la Victoria**, la **Iglesia de Santiago** y la **Portada de la Iglesia Mayor**. Sigue bloqueada hasta completar *El paseo del fotógrafo* y conserva el progreso en `medina.misiones.1`. Cada paso usa los destinos ya existentes en el buscador y el botón **Ir al objetivo** lleva al primero. El texto de la recompensa de la misión 2 se actualizó para anunciar *Visita iglesias*.
+- **Ruta mínima al pabellón.** [ruta_pabellon.py](desarrollo/ruta_pabellon.py) fija la ruta OSM de 810 m y 21 vías (Calle Álamo, Calle Salada, Plaza del Punto, Avenida del Mar, Plaza de la Carretilla, Calle Tahivilla, Calle Nuestra Señora de la Salud, Calle San Juan de Dios y Paseo de la Feria) y la huella `PAVILION` (vía OSM 456790792). El destino `pabellonDestination` queda en (−238,5, −1001,5). [importar_osm.py](desarrollo/importar_osm.py) filtra el corredor norte por `ROUTE_WAY_IDS`; [importar_catastro.py](desarrollo/importar_catastro.py) conserva los 648 identificadores anteriores y añade 80 edificios (648 a 727); [barrio.py](desarrollo/barrio.py) recorta las vías con márgenes de 0,75 m y amplía `bounds` a [−310, −1080, 335, 322]; [importar_relieve.py](desarrollo/importar_relieve.py) reencuadra el MDT02 en (16, −380) con semilado 702 (767 × 767 nodos). El pabellón es la parcela catastral 712, de una planta y unos 2.030 m².
+- **Mapa y llegada.** `mapView` en [callejero.js](desarrollo/callejero.js) pasa a centro (12,5, −379) y escala mínima 672 × 1426. `main.js` añade el destino al buscador y al toque del plano (radio de 6 m), el encuadre de llegada hacia el pabellón, los rótulos «Pabellón», «Paseo de la Feria», «Avenida del Mar» y «Calle Salada», y recoloca la brújula y la barra de escala.
+- **Cartografía resultante.** 194 vías en `centro.json` (173 anteriores intactas más 21 de la ruta), 728 edificios y 1.544 partes en `edificios.json`, 133 tramos y 85 nombres de vía en `barrio.json` (1.536 volúmenes catastrales, 152 anillos interiores) y 108 destinos en el callejero.
+- **Pruebas.** Pasaron `npm test` y `npm run build`. La batería recorre 133 tramos con 48.781 muestras, 108 destinos (incluido el pabellón), 725 edificios y 1.538 cubiertas; comprueba el bloqueo de la misión 3 hasta completar la 2, el orden de las tres iglesias, la persistencia y el reinicio. Quedan pendientes el contraste visual en navegador y móvil real y las capturas de referencia de la nueva ruta.
 
 ## 5. Trabajo pendiente y continuidad
 

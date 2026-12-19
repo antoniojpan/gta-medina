@@ -1,3 +1,4 @@
+import {buildSantiago,santiagoRing,santiagoDestination,santiagoTower,onSantiago} from './santiago.js'
 import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
@@ -217,7 +218,12 @@ lanes.reserve(alamedaPoly,'Paseo elevado')
 lanes.reserve(marketPatio,'Mercado')
 const sanJuanLimit='San Juan peatonal'
 lanes.reserve(sanJuanPedestrian,sanJuanLimit)
-for(let i=0;i<56;i++){let a=i*2.4,r=550+rand()*150;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
+// Dejar el horizonte de fondo fuera de la ampliación de Santiago.
+for(let i=0;i<56;i++){
+ let a=i*2.4,r=550+rand()*150
+ if(cos(a)<0&&sin(a)<0)r+=235
+ orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))
+}
 let verts=[],colors=[],uvs=[]
 function tri(a,b,c,k){verts.push(...a,...b,...c);let col=new T.Color(k);for(let i=0;i<3;i++)colors.push(col.r,col.g,col.b)
  let ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2]
@@ -513,11 +519,13 @@ for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,
  cyl(mx,my,mz,.68,.022,0x464842);cyl(mx,my+.012,mz,.52,.014,0x585a53)
 }
 streetSign('ATAHONA',-1.463,height(-1.463,-90.263)+2.55,-90.263,.2,1.45)
+poly(santiagoRing,.47,[],true,'Iglesia de Santiago')
 for(let {id,p,width} of roads)if(width>=4.5&&!musulmanesRoadIds.includes(id))for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v)
  if(L<14||hypot(x,z)<48)continue
  let a=x+u/2+v/L*(width/2-.55),b=z+v/2-u/L*(width/2-.55)
  // La farola del monasterio se sitúa junto a la portada.
+ if(a<-155&&a>-235&&b<-247)continue
  if(free(a,b)&&hypot(a-monasteryLamp[0],b-monasteryLamp[1])>5)lamp(a,b)
 }
 const savedSeed=seed
@@ -531,10 +539,11 @@ const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,bloc
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
+const santiagoMeshes=buildSantiago({scene,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,topiary,cobbles},junctionTex)
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...gardens]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...gardens]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -588,6 +597,7 @@ for(const [u,d,r,angle,shirt] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c],[.4,-
  people.push({npc:person(shirt,0xcf8d62,false),x,z,r,a:angle})
 }
 const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
+const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
 const coins=goals.map(([name,x,z])=>{
  let root=group(scene,x,height(x,z)+1.4,z),m=group(root)
@@ -752,7 +762,7 @@ function collect(){
  collected.add(i);coins[i].root.visible=false;plan();ding();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
  // Check graph proximity too, so a thin wall cannot count as arrival.
  if(waiting&&hypot(waiting.x-x,waiting.z-z)>2.5)waiting=null
- const photo=waypoint===belenView||waypoint===mayorView
+ const photo=arrivalViews.get(waypoint)?.photo
  const arrivalRadius=auto&&photo ? .37 : waypoint&&!driving&&errandAt(waypoint) ? .43 : 1.25
  if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<arrivalRadius){
   let k=idx(x,z)
@@ -763,7 +773,7 @@ function collect(){
     // Repetir el encuadre de la foto con independencia de la celda de llegada.
     x=waypoint[1];z=waypoint[2]
     first=true;setDrivingUI()
-    yaw=hero.m.rotation.y=waypoint===mayorView?1.34:PI-(cam.aspect<1?.631:.456)
+    yaw=hero.m.rotation.y=photo(cam.aspect)
     pitch=arrivalViews.get(waypoint).first
    }
    if(item&&!driving){
@@ -1044,8 +1054,11 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
- [mayorView,{aim:[177,-155.8],first:-.414,third:-.27}],
- [belenView,{aim:[133.45,-87.7],first:-.35,third:-.25}],
+ [pabellonDestination,{aim:[-224.5,-1037],first:.03,third:.02}],
+ [santiagoDestination,{aim:[-199.4,-272],first:-.34,third:-.18,photo:()=>1.46}],
+ [santiagoTower,{aim:[-162,-265],first:-.336,third:-.2,photo:()=>-2.23}],
+ [mayorView,{aim:[177,-155.8],first:-.414,third:-.27,photo:()=>1.34}],
+ [belenView,{aim:[133.45,-87.7],first:-.35,third:-.25,photo:aspect=>PI-(aspect<1?.631:.456)}],
  [atahonaDestination,{aim:[32,-92.9],first:-.09,third:-.025}],
  [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
@@ -1135,7 +1148,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,pabellonDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1151,6 +1164,9 @@ large.onclick=e=>{
  if(seal){selectPlace(seal);return}
  const item=[...traders,...patches.filter(p=>bag.available(p))].find(p=>hypot(p.place[1]-u,p.place[2]-v)<3.8)
  if(item){selectPlace(item.place);return}
+ if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
+ if(onSantiago(u,v)){selectPlace(santiagoDestination);return}
+ if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}
  if(onMonastery(u,v)){selectPlace(monasteryDestination);return}
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
@@ -1182,6 +1198,11 @@ function itinerary(){
  $('endLevel').textContent='Llegada · '+metres(stats.end)
 }
 const labels=[
+ ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],
+ ['Avenida del Mar',-150,-545,67],['Calle Salada',-105,-455,64],
+ ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
+ ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
+ ['San Francisco de Asís',-201,-221,-65],['La Loba',-155,-209,43],
  ['San Juan',-15,-105,80],['Atahona',61,-99,-5],['Victoria',68,-145,37],
  ['Arrieros',104,6,-79],['Basurto',37,-25,-13],['Ganado',65,14,76],
  ['Varos',-52,-73,65],['Hércules',-47,-124,-8],['Sidón',52,-63,73],
@@ -1217,7 +1238,7 @@ function drawMap(full){
  marketMap(c,full)
  victoriaMap(c,full)
  monasteryMap(c,full)
- c.fillStyle='#8c5847';for(let p of monuments.slice(0,3)){line(p);c.fill()}
+ c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
  mayorMap(c)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
@@ -1279,7 +1300,7 @@ function drawMap(full){
   c.restore()
  }
  if(full){
-  c.save();c.translate(320,-237);c.fillStyle='#153f46';c.textAlign='center'
+  c.save();c.translate(300,-1036);c.fillStyle='#153f46';c.textAlign='center'
   c.font='bold 10px sans-serif';c.fillText('N',0,-8)
   line([[0,-5],[-5,10],[0,6],[5,10]]);c.closePath();c.fill()
   c.strokeStyle='#153f46';c.lineWidth=1.5
