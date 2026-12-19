@@ -779,7 +779,7 @@ function setDrivingUI(){
  $('pad').classList.toggle('steer',active)
  $('camera').innerText=active?(first?'Exterior':'Capó'):(first?'3ª persona':'1ª persona')
  $('tips').innerHTML=active?'<kbd>↑ ↓</kbd> Acelerar y retroceder　<kbd>← →</kbd> Girar　<kbd>Espacio</kbd> Frenar':
-  '<kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Correr　<kbd>Arrastra</kbd> Mirar'
+  '<kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Despacio　<kbd>Arrastra</kbd> Mirar'
  uiTime=-200
 }
 function accessible(car,u,v){
@@ -1043,7 +1043,8 @@ function move(dt){
  let dif=(lookingIn?marketHeading+PI:atan2(aimX-x,aimZ-z))-yaw
  yaw+=atan2(sin(dif),cos(dif))*min(1,dt*6)
  }
- let l=hypot(u,v),speed=auto?5.8:key('ShiftLeft')||key('ShiftRight')?8:4.25
+ // Paso rápido por defecto; Mayús reduce la marcha para mirar con calma.
+ let l=hypot(u,v),speed=auto?8:key('ShiftLeft')||key('ShiftRight')?3:7
  if(l>.001&&dt>0){
  let travel=min(dt*speed,auto?l:1),rise=surface(x+u*travel/l,z+v*travel/l)-surface(x,z)
  let d=travel/l*travel/hypot(travel,rise),dx=u*d,dz=v*d

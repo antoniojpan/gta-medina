@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 19 de diciembre de 2026 · Versión 0.23.0**
+**Estado a 19 de diciembre de 2026 · Versión 0.23.1**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.23.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.23.1 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -348,6 +348,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Calle Musulmanes completa.** [musulmanes.js](desarrollo/musulmanes.js) prolonga la plataforma única desde el límite anterior hasta el cruce con **Calle Alcalá** en (223,31, 312,21), con adoquín central, aceras claras, bandas y puntos metálicos, rejillas, tapas, canalones, cables y faroles. El corredor une el entorno de 9 m del primer tramo con 6,4 m del segundo. Las fachadas del tramo sur (254 a 252, 517 a 513, 225, 506 a 500, 499, 445 y 518) se generan de forma determinista con puertas, ventanas, balcones, macetas y faroles a partir de la anchura y las plantas de cada arista.
 - **Referencias.** Las del primer tramo siguen siendo las fotos de prensa de la reforma de 2025-26 enlazadas en el [README de desarrollo](desarrollo/README.md#calle-musulmanes-hasta-calle-alcalá). El tramo nuevo se apoya en OpenStreetMap, el Catastro y el MDT02. Vistas: [inicio del tramo sur](desarrollo/referencias/musulmanes-alcala-subida-0.23.0.jpg), [tramo medio](desarrollo/referencias/musulmanes-alcala-media-0.23.0.jpg) y [vuelta desde el cruce de Alcalá](desarrollo/referencias/musulmanes-alcala-cruce-0.23.0.jpg).
 - **Pruebas.** Pasaron `npm test` y `npm run build`. Se comprobaron los 79 destinos a pie, los 94 tramos de calle, las cubiertas, el pavimento y el paso a pie y en coche por Musulmanes hasta Calle Alcalá, y la restauración de la última posición. Queda pendiente el contraste sobre el terreno del tramo nuevo y la prueba en móvil y WebGL 2.
+
+### Paso rápido y Mayús para ir despacio · 19 de diciembre de 2026 · versión 0.23.1
+
+- Por indicación de Antonio, la velocidad estándar a pie sube de 4,25 a **7 m/s** y **Mayús** deja de acelerar: ahora reduce la marcha a **3 m/s** para mirar con calma. El paseo automático sube de 5,8 a **8 m/s** para seguir siendo más rápido que caminar.
+- Se actualizan las ayudas de [page.html](desarrollo/page.html) y de `setDrivingUI` en [main.js](desarrollo/main.js): «Mayús · Despacio». Una prueba nueva comprueba que el paso normal recorre más del doble que el lento en el mismo tiempo.
+- Pasaron `npm test` y `npm run build`; ambos HTML son idénticos. Queda pendiente comprobar la sensación de velocidad en un móvil real.
 
 ## 5. Trabajo pendiente y continuidad
 

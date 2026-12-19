@@ -172,6 +172,15 @@ onkeydown({code:'ArrowUp',preventDefault:noop})
 for(let i=0;i<20;i++)move(.05)
 onkeyup({code:'ArrowUp'})
 assert(z>oldZ+3)
+// Paso estándar rápido (7 m/s) y Mayús como marcha lenta (3 m/s).
+spawn();keys.ArrowUp=true
+for(let i=0;i<5;i++)move(.05)
+const fastStep=hypot(x-2,z-4)
+spawn();x=2;z=4;yaw=.36;keys={ArrowUp:true,ShiftLeft:true}
+for(let i=0;i<5;i++)move(.05)
+const slowStep=hypot(x-2,z-4)
+assert(fastStep>slowStep*2&&slowStep>0,'Mayús debe reducir la velocidad de paso')
+spawn()
 mapToggle();assert.equal(open,true);mapToggle()
 cameraToggle();assert.equal(first,true);cameraToggle()
 for(let i=0;i<500;i++)move(.05)
