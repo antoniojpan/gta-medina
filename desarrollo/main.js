@@ -1,10 +1,11 @@
 import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
+import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
 import {buildMayor,garden,subida,atrio} from './mayor.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
-import {inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal} from './misiones.js'
+import {inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions} from './misiones.js'
 import {shopFronts,buildErrands} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
 import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
@@ -84,6 +85,8 @@ openPavement([cruzPavement])
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
 function surface(x,z){
+ const landing=mayorFloor(x,z)
+ if(landing!==null)return landing-.045
  const stairs=stairSurface(x,z,height)
  if(stairs!==null)return stairs-.045
  const floor=marketFloor(x,z)
@@ -527,10 +530,11 @@ const atahonaMeshes=buildAtahona({scene,paintTex,height,groundFrame,spacing,box,
 const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,block,piece,ball})
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
+const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...gardens]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...gardens]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -725,7 +729,13 @@ function updatePath(){
  for(let t=0;t<grid.length&&k>=0;t++){
   route.push([eastOf(k),southOf(k)])
   let p=via[k]
-  if(p===k||p<0)break
+  if(p===k){
+   // El último punto de una foto puede caer entre nodos de la rejilla.
+   const [,gx,gz]=destination(),dx=gx-eastOf(k),dz=gz-southOf(k)
+   if(dx||dz){route.push([gx,gz]);routeLength+=hypot(dx,dz,surface(gx,gz)-surface(eastOf(k),southOf(k)))}
+   break
+  }
+  if(p<0)break
   routeLength+=hypot(eastOf(p)-eastOf(k),southOf(p)-southOf(k),levels[p]-levels[k])
   k=p
  }
@@ -742,18 +752,19 @@ function collect(){
  collected.add(i);coins[i].root.visible=false;plan();ding();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
  // Check graph proximity too, so a thin wall cannot count as arrival.
  if(waiting&&hypot(waiting.x-x,waiting.z-z)>2.5)waiting=null
- const arrivalRadius=auto&&waypoint===belenView ? .37 : waypoint&&!driving&&errandAt(waypoint) ? .43 : 1.25
+ const photo=waypoint===belenView||waypoint===mayorView
+ const arrivalRadius=auto&&photo ? .37 : waypoint&&!driving&&errandAt(waypoint) ? .43 : 1.25
  if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<arrivalRadius){
   let k=idx(x,z)
   for(let i=0;i<3;i++)k=via[k]
   if(k===idx(waypoint[1],waypoint[2])){
    const name=waypoint[0],item=errandAt(waypoint)
-   if(waypoint===belenView&&auto&&!driving){
-    // Colocar el ojo en el centro de la última celda para evitar que la
-    // jamba oculte la torre según el sentido de llegada o la tasa de cuadros.
+   if(photo&&auto&&!driving){
+    // Repetir el encuadre de la foto con independencia de la celda de llegada.
     x=waypoint[1];z=waypoint[2]
     first=true;setDrivingUI()
-    yaw=hero.m.rotation.y=PI-(cam.aspect<1?.631:.456);pitch=-.35
+    yaw=hero.m.rotation.y=waypoint===mayorView?1.34:PI-(cam.aspect<1?.631:.456)
+    pitch=arrivalViews.get(waypoint).first
    }
    if(item&&!driving){
     waiting=item
@@ -870,7 +881,43 @@ function finish(item){
  if(waypoint===item.place){waypoint=null;plan()}
  uiTime=-200
 }
-const journal=createJournal({$,bag,nextPatch,travel,finish,ring:ding,
+const missions=missionStore()
+function resolveMissionPlace(place){
+ if(!place)return null
+ if(Array.isArray(place))return place
+ return places.find(p=>p[0]===place)||null
+}
+function missionTarget(m){
+ if(m.id==='recado-lola'){
+  if(bag.sold>0)return null
+  const item=bag.count>=bunch?buyer:nextPatch()
+  return item?.place||null
+ }
+ const i=missions.progress(m.id),step=m.steps&&m.steps[i]
+ if(!step)return null
+ if(Array.isArray(step.point))return [step.name,...step.point]
+ return resolveMissionPlace(step.place)
+}
+function goMission(m){
+ const target=missionTarget(m)
+ if(!target){msg('Esta misión ya está completada.');return}
+ if(driving){waypoint=target;plan();msg('Aparca y baja del coche para seguir la misión a pie.');return}
+ auto=false;travel(target)
+}
+function announceMissions(changes){
+ for(const c of changes){
+  const m=MISSIONS.find(x=>x.id===c.id);if(!m)continue
+  if(c.kind==='step'){
+   const step=m.steps&&m.steps[c.step]
+   ding();msg('Misión '+m.order+' · '+(step?.name||'Objetivo')+' conseguido',3600)
+  }else{
+   const next=MISSIONS.find(x=>x.requires===m.id)
+   ding();msg('¡Misión '+m.order+' completada! '+m.title+(next?' · Nueva misión: '+next.title:' · Todas las misiones completadas'),5200)
+  }
+ }
+ uiTime=-200
+}
+const journal=createJournal({$,bag,missions,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
  progress:()=>({seals:collected.size,driving:!!driving}),
  pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
 })
@@ -997,6 +1044,7 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
+ [mayorView,{aim:[177,-155.8],first:-.414,third:-.27}],
  [belenView,{aim:[133.45,-87.7],first:-.35,third:-.25}],
  [atahonaDestination,{aim:[32,-92.9],first:-.09,third:-.025}],
  [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
@@ -1087,7 +1135,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1120,7 +1168,7 @@ $('guide').onchange=e=>{showGuide=e.target.checked}
 $('go').onclick=()=>{auto=false;mapToggle();follow()}
 $('manual').onclick=()=>{auto=false;mapToggle()}
 function itinerary(){
- const dest=destination(),stats=profile($('profile'),route,(u,v)=>altitude+levels[idx(u,v)])
+ const dest=destination(),stats=profile($('profile'),route,(u,v)=>altitude+surface(u,v))
  $('where').textContent=dest?dest[0]:'Ruta completada'
  $('kind').textContent=driving?'Referencia del recorrido a pie':waypoint?'Destino libre':dest?'Siguiente sello':'Cinco sellos conseguidos'
  $('seals').hidden=!waypoint;$('stats').hidden=!stats;$('go').hidden=!stats||!!driving
@@ -1170,6 +1218,7 @@ function drawMap(full){
  victoriaMap(c,full)
  monasteryMap(c,full)
  c.fillStyle='#8c5847';for(let p of monuments.slice(0,3)){line(p);c.fill()}
+ mayorMap(c)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
  c.strokeStyle='#936948';c.lineWidth=2;for(let p of walls){line(p);c.stroke()}
@@ -1254,6 +1303,7 @@ function hud(t){
  const item=!driving&&!boarding&&nearby()
  const close=item||!driving&&!boarding&&nearCar()
  $('wallet').textContent=bag.count+'/'+bunch+' · '+bag.cash+' €'
+ $('missionCount').textContent=missions.count()+'/'+MISSIONS.length
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('pick',!!item&&!item.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
@@ -1293,6 +1343,8 @@ function frameLoop(t){
  const dt=min(.08,elapsed)
  worldTime+=dt
  move(dt)
+ const mchanges=updateMissions({store:missions,x,z,bag,resolvePlace:resolveMissionPlace})
+ if(mchanges.length)announceMissions(mchanges)
  if(t-saveTime>1000){saveTime=t;savePose()}
  let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=worldTime
  updateErrands(x,z,time)

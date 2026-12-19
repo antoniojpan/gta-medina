@@ -1,6 +1,7 @@
 // Santa María la Mayor. Frente suroeste visto desde la Puerta de Belén.
 // Coordenadas en metros desde el eje de la nave, +v hacia la portada.
 import * as T from 'three'
+import {tower} from './plazaMayor.js'
 import {tiledSurface} from './sanjuan.js'
 const {cos,sin,PI,hypot,atan2}=Math
 const plaster=0xfffdf6,ash=0xa29785,pale=0xd6cbb7,deep=0x665e56,iron=0x343032
@@ -21,7 +22,7 @@ export function buildMayor({frame,piece,block,height,ball,tube,cone,arch}){
  for(const i of [-1,1]){
   f(i*2.9,19.36,-.45,6.45,.42,56,0xa75236,-i*.34)
   f(i*8.6,15.57,-.44,6.64,.42,56,0xbe6949,-i*.28)
-  for(let k=-26;k<28;k+=6){
+  for(let k=-26;k<(i<0?-4:28);k+=6){
    f(11.57*i,6.8,k,1.58,19.3,1.55,ash)
    f(11.57*i,16.34,k,1.9,.26,1.88,pale)
   }
@@ -79,20 +80,20 @@ export function buildMayor({frame,piece,block,height,ball,tube,cone,arch}){
  }
  for(const [h,w,c] of [[6.94,7.08,deep],[7.24,6.84,ash],[7.53,7.39,pale]])f(0,h,28.97,w,.29,1.21,c)
  f(0,9.72,29,.18,2.02,.16,iron);f(0,10.04,29,1.16,.16,.16,iron)
- // Torre en el extremo izquierdo de la fachada. Dos cuerpos y linterna.
- const u=-13.21,v=24.64
- solid(u,v,6.08,6.23,23.64,ash)
+ // La torre nace en el costado de la plaza, detrás del hastial de Belén.
+ const u=-11.5-tower.d,v=tower.s,lift=tower.lift
+ solid(u,v,6.08,6.23,23.64+lift,ash)
  for(const i of [-1,1]){
   f(u+i*2.7,6.97,v+3.16,.5,17.92,.28,pale)
   for(let k=0;k<23;k++)f(u+i*2.72,k*.77-1.42,v+3.32,.56,.739,.17,shades[k%5])
  }
  for(const h of [2.4,9.3])f(u,h,v,6.34,.27,6.59,pale)
  for(const h of [5.4,12.7]){f(u,h,v+3.13,.46,1.44,.21,deep);f(u,h,v+3.26,.17,1.15,.06,iron)}
- for(const h of [15.91,16.34,22.82,23.33,23.73]){
-  f(u,h,v,6.93,.29,7.04,h===16.34||h===23.73?pale:deep)
+ for(const h of [15.91,16.34,15.91+lift,16.34+lift,22.82+lift,23.33+lift,23.73+lift]){
+  f(u,h,v,6.93,.29,7.04,h===16.34||h===23.73+lift?pale:deep)
  }
  for(let j=0;j<4;j++){
-  const [X,Y,Z]=at(u,0,v),side=frame(X,Z,a+j*PI/2,Y)
+  const [X,Y,Z]=at(u,lift,v),side=frame(X,Z,a+j*PI/2,Y)
   for(let i of [-1,1]){
    side(i*2.45,19.55,3.17,.59,6.32,.52,pale)
    for(let k=0;k<8;k++)side(i*2.45,16.86+.76*k,3.43,.61,.725,.15,shades[(j+k)%5])
@@ -101,23 +102,24 @@ export function buildMayor({frame,piece,block,height,ball,tube,cone,arch}){
   }
   arch(side,0,17.35,1.08,2.64,3.37,pale)
   side(0,19.15,3.34,.14,1.55,.16,iron)
-  side(0,18.42,3.39,.92,.78,.26,0x735033)
-  side(0,18.02,3.4,1.21,.17,.34,0x423629)
+  piece(cone,X+sin(a+j*PI/2)*3.49,Y+18.55,Z+cos(a+j*PI/2)*3.49,1.08,1.28,1.08,0x547662)
+  side(0,18.42,3.57,.82,.78,.49,0x52705b)
+  side(0,18.02,3.57,1.21,.17,.56,0x344c3f)
  }
- column(u,24.99,v,4.73,2.62,pale)
+ column(u,24.99+lift,v,4.73,2.62,pale)
  for(let j=0;j<8;j++){
-  const b=j*PI/4,[X,Y,Z]=at(u,0,v)
+  const b=j*PI/4,[X,Y,Z]=at(u,lift,v)
   arch(frame(X,Z,a+b,Y),0,24.06,.5,1.16,2.52,ash)
  }
- column(u,26.42,v,5.48,.31,ash)
+ column(u,26.42+lift,v,5.48,.31,ash)
  for(let k=0;k<9;k++){
   const t=(k+.5)/9
-  column(u,26.6+k*.25,v,4.92*Math.sqrt(1-t*t),.3,k%3===0?0xc1aa88:0xe1ceac)
+  column(u,26.6+lift+k*.25,v,4.92*Math.sqrt(1-t*t),.3,k%3===0?0xc1aa88:0xe1ceac)
  }
- column(u,28.97,v,1.25,.84,pale)
- piece(cone,...at(u,29.79,v),1.52,1.04,1.52,ash)
- sphere(u,30.36,v,.27,pale)
- f(u,31,v,.11,1.55,.11,iron);f(u,31.28,v,.91,.11,.11,iron)
+ column(u,28.97+lift,v,1.25,.84,pale)
+ piece(cone,...at(u,29.79+lift,v),1.52,1.04,1.52,ash)
+ sphere(u,30.36+lift,v,.27,pale)
+ f(u,31.0+lift,v,.11,1.55,.11,iron);f(u,31.28+lift,v,.91,.11,.11,iron)
 }
 
 // El pavimento continúa por la curva de Vicario Martínez y desemboca en la plaza.

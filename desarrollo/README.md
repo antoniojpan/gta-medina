@@ -4,7 +4,17 @@ Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El jue
 
 ## Misiones y conversaciones
 
-**J** o **Misiones** abre el diario. **E** o **Acción** detecta plantas, comerciantes y viandantes en un radio de unos dos metros y comprueba la línea de visión. En ausencia de esas interacciones se conserva el acercamiento al coche. El paseo **G** se detiene en cada objetivo y la recogida o la transacción requiere una acción del jugador. La venta renueva las plantas. No se exigen sellos para comerciar.
+**J** o **Misiones** abre el cuaderno de misiones. La cabecera muestra el informe de progreso (`0/3` completadas, disponibles y bloqueadas), una barra de avance y una tarjeta por misión; las bloqueadas indican qué misión hay que completar antes. Al entrar en una tarjeta disponible se ve el objetivo, la pista y la recompensa, y el botón **Ir al objetivo** marca la ruta y activa el paseo automático. El cupo `MAX_OPEN_MISSIONS = 3` limita cuántas misiones pueden estar abiertas a la vez.
+
+Las tres misiones actuales están declaradas en `MISSIONS` dentro de [misiones.js](misiones.js):
+
+1. **El recado de Lola** (Plaza de Abastos): recoger seis espárragos y vender la maceta a Lola. Se completa al detectar `bag.sold > 0`.
+2. **El paseo del fotógrafo** (Belén y la Mayor): visitar la Vista de Belén y la Portada de la Iglesia Mayor. Se desbloquea al completar la 1.
+3. **La carta de Calle Alcalá** (Musulmanes y Alcalá): visitar Calle Musulmanes y llegar al cruce con Calle Alcalá en (222,5, 311). Se desbloquea solo al completar la 2, nunca antes.
+
+Para añadir una misión nueva basta con un objeto en `MISSIONS` con `id`, `order`, `title`, `zone`, `requires`, `summary`, `reward` y `steps` (`type: 'visit'` con `place` o `point`, más `hint`). El cuaderno la coloca sola, respeta el cupo y reserva una tarjeta «Próximamente» para futuras ampliaciones. El progreso se guarda en `localStorage` con la clave `medina.misiones.1` (`completed` y `progress`), independiente de `medina.recados.1` y `medina.ubicacion.1`. `updateMissions()` se ejecuta en `frameLoop` y avisa de pasos y desbloqueos con el toast y el timbre. La prueba de `testtail` recorre el estado inicial, el bloqueo de la misión 3 hasta completar la 2, el avance por pasos, la persistencia y el reinicio.
+
+**E** o **Acción** detecta plantas, comerciantes y viandantes en un radio de unos dos metros y comprueba la línea de visión. En ausencia de esas interacciones se conserva el acercamiento al coche. El paseo **G** se detiene en cada objetivo y la recogida o la transacción requiere una acción del jugador. La venta renueva las plantas. No se exigen sellos para comerciar.
 
 - [misiones.js](misiones.js) define `bunch` (6 espárragos), `sale` (6 €) y `price` (2 €). Al ajustar estas cifras, revisa las pistas de los vecinos, las pruebas y las partidas guardadas. Se debe poder reunir una maceta con las ocho plantas disponibles.
 - `inventory()` guarda en `medina.recados.1` las plantas recogidas, las macetas vendidas y los alfajores comprados. El saldo se deduce de los dos últimos contadores. El almacenamiento depende del origen y del navegador. Los dos HTML abiertos mediante file:// pueden tener partidas independientes. En **M → Controles, reinicio y créditos** se puede vaciar la mochila previa confirmación.
@@ -33,17 +43,23 @@ En [belen.js](belen.js), `belenPoint(u,d)` sitúa las piezas respecto al centro 
 
 Los cinco polígonos de `belenPaving` comparten aristas y sirven también para los mapas y las zonas de paso. El primero prolonga la textura de [arrieros.js](arrieros.js) con el mismo origen, eje y escala. Los demás orientan las hileras según Victoria y la curva de Cilla. Al mover las jardineras, modifica `planters` y revisa el ajuste local de pendientes en `gradeVictoria`. El pavimento y las cintas se recortan por los mismos triángulos del terreno mediante `tiledSurface` en [sanjuan.js](sanjuan.js).
 
-## Subida a la Mayor y vecino del patinete
+## Iglesia Mayor, plaza y subida por Belén
 
 [mayor.js](mayor.js) recrea la fachada de Santa María y las terrazas de Cilla a partir de `FOTOS/images.jpeg`. La foto sirve para el encuadre y las proporciones. La altura de la torre, el detalle de la portada y los bancales son estimaciones visuales. El origen de la nave sigue en (196, −155). La plaza frente a la puerta se puede recorrer a pie. El encuadre `belenView` se alcanza desde el buscador con «Vista de Belén». El sello baja en primera persona al acercarse para que se vea el rosetón.
 
+[plazaMayor.js](plazaMayor.js) reproduce la otra fachada a partir de `FOTOS/iglesiamayor.jpeg`. Busca «Portada» en **M** y elige **Paseo automático**. La posición de Antonio es (151,9, −161,7), con cota de suelo 38,03 m. En horizontal se usaron 63° verticales, `yaw = 1.34` y `pitch = -.414`. La última celda de la ruta es (152, −161,5). Al llegar se recupera el punto de la foto sin redondear. La altura de la torre y las dimensiones de los huecos, las tallas, las escaleras y el mobiliario se estimaron visualmente.
+
+En `plazaPoint(s,d)`, `s` avanza por la fachada hacia Belén y `d` hacia la plaza. La variable `tower` sitúa el único campanario que comparten ambas vistas. Al cambiarlo contrasta el rosetón desde Belén y la visibilidad de la puerta desde la plaza. `mayorFloor` y `buildSquare` comparten las cotas del rellano y los escalones. `mayorMap` dibuja la torre, el anexo, el muro, la portada y la escalera. Los coches deben poder seguir el eje OSM `1047701572`. El sello de Santa María sigue en (161, −148).
+
+## Vecino del patinete
+
 [patinete.js](patinete.js) construye el personaje, el vehículo y el circuito de 403 m. Las distancias de `scooter.start` se miden desde el extremo sur de la Alameda. La partida comienza en el metro 267, en San Juan. El movimiento se actualiza en `frameLoop`. Si hay un obstáculo prolongado, el conductor frena y da la vuelta. Las pruebas muestrean la ruta cada 10 cm, simulan una vuelta y comprueban la frenada y el cambio de sentido.
 
-## Geografía actual (versión 0.23.1)
+## Geografía actual (versión 0.24.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
-La versión 0.23.0 amplía el recorte sur hasta Z = 322 para incluir **Calle Musulmanes completa hasta Calle Alcalá**. El extracto actual tiene 94 vías con 61 nombres distintos (79 destinos en el buscador) y 517 edificios del Catastro con 1.094 volúmenes y 105 anillos interiores. Los identificadores locales antiguos (0 a 381) se conservan; los edificios nuevos reciben identificadores a partir de 382. Las vías nuevas conectadas son Alcalá, Visigodos, Cartaginenses, Vejer, Cigarra, Pasillo, Benalup, Conil, Trafalgar, Barbate, Fernando Moreno y Avenida de La Janda.
+La versión 0.23.0 amplía el recorte sur hasta Z = 322 para incluir **Calle Musulmanes completa hasta Calle Alcalá**. El extracto actual tiene 94 vías con 61 nombres distintos (80 destinos en el buscador) y 517 edificios del Catastro con 1.094 volúmenes y 105 anillos interiores. Los identificadores locales antiguos (0 a 381) se conservan; los edificios nuevos reciben identificadores a partir de 382. Las vías nuevas conectadas son Alcalá, Visigodos, Cartaginenses, Vejer, Cigarra, Pasillo, Benalup, Conil, Trafalgar, Barbate, Fernando Moreno y Avenida de La Janda.
 
 Las plantas y el número de pisos proceden del conjunto de edificios INSPIRE BU del Catastro. El archivo municipal incluye partes de edificio con distinto número de plantas sobre rasante. El juego conserva ese detalle y los huecos interiores. El mapa usa tonos más oscuros para las partes con más plantas. Los monumentos tienen modelos propios. Las Caballerizas del Duque y los depósitos conservan sus contornos de OpenStreetMap con alturas estimadas.
 
@@ -145,7 +161,7 @@ La malla tiene 369 × 369 nodos: 305 × 305 nodos interiores a 2 m entre X = −
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `belen.js`, `mayor.js`, `patinete.js`, `musulmanes.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 79 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 80 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 

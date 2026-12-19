@@ -63,8 +63,113 @@ export function inventory(){
  }
 }
 
+// Cuaderno de misiones. Las misiones nuevas se añaden a este array y el
+// cuaderno las coloca solas; el cupo evita abrir demasiadas a la vez.
+export const MAX_OPEN_MISSIONS=3
+export const MISSIONS=[
+ {
+  id:'recado-lola',order:1,title:'El recado de Lola',zone:'Plaza de Abastos',
+  summary:'Lola necesita seis espárragos del camino del castillo para su frutería.',
+  reward:'Desbloquea la misión 2 · El paseo del fotógrafo.',
+  steps:[{type:'errand',name:'Espárragos y maceta',
+   hint:'Los espárragos crecen junto al camino del castillo. Cuando reúnas seis, lleva la maceta a Lola, en el patio de la Plaza de Abastos.'}]
+ },
+ {
+  id:'postales',order:2,title:'El paseo del fotógrafo',zone:'Belén y la Mayor',
+  requires:'recado-lola',
+  summary:'Visita dos miradores para descubrir Medina con calma y ver sus encuadres en primera persona.',
+  reward:'Desbloquea la misión 3 · La carta de Calle Alcalá.',
+  steps:[
+   {type:'visit',name:'Vista de Belén',place:'Vista de Belén · Iglesia Mayor',
+    hint:'Busca «Vista de Belén» en el mapa (M) y elige Paseo automático.'},
+   {type:'visit',name:'Portada de la Iglesia Mayor',place:'Portada de la Iglesia Mayor',
+    hint:'Busca «Portada» en el mapa (M) y elige Paseo automático.'}
+  ]
+ },
+ {
+  id:'carta-alcala',order:3,title:'La carta de Calle Alcalá',zone:'Musulmanes y Alcalá',
+  requires:'postales',
+  summary:'Lleva una carta por Calle Musulmanes hasta el cruce con Calle Alcalá, en el nuevo tramo sur del mapa.',
+  reward:'Título: Cartero del sur.',
+  steps:[
+   {type:'visit',name:'Calle Musulmanes',place:'Calle Musulmanes',
+    hint:'Busca «Musulmanes» en el mapa (M); el paseo te deja en el tramo alto.'},
+   {type:'visit',name:'Cruce de Calle Alcalá',point:[222.5,311],
+    hint:'Sigue Calle Musulmanes cuesta abajo hasta el cruce con Calle Alcalá.'}
+  ]
+ }
+]
+const missionKey='medina.misiones.1'
+
+// Progreso persistente e independiente de la mochila y de la posición.
+export function missionStore(){
+ const completed=new Set(),progress={}
+ try{
+  const data=JSON.parse(localStorage.getItem(missionKey))
+  if(data&&data.v===1&&Array.isArray(data.completed)){
+   for(const id of data.completed)if(MISSIONS.some(m=>m.id===id))completed.add(id)
+   if(data.progress&&typeof data.progress==='object')for(const [id,n] of Object.entries(data.progress)){
+    const m=MISSIONS.find(m=>m.id===id)
+    if(m&&m.steps&&Number.isInteger(n)&&n>=0&&n<m.steps.length&&!completed.has(id))progress[id]=n
+   }
+  }
+ }catch{}
+ function save(){try{localStorage.setItem(missionKey,JSON.stringify({v:1,completed:[...completed],progress}))}catch{}}
+ const base=m=>!m.requires||completed.has(m.requires)
+ return {
+  has:id=>completed.has(id),
+  count:()=>MISSIONS.filter(m=>completed.has(m.id)).length,
+  progress:id=>progress[id]||0,
+  unlocked(m){
+   if(completed.has(m.id))return true
+   if(!base(m))return false
+   let open=0
+   for(const q of MISSIONS){
+    if(q===m)return open<MAX_OPEN_MISSIONS
+    if(base(q)&&!completed.has(q.id))open++
+   }
+   return false
+  },
+  setProgress(id,n){
+   const m=MISSIONS.find(m=>m.id===id)
+   if(!m||!m.steps||!Number.isInteger(n)||n<0||n>=m.steps.length)return false
+   progress[id]=n;save();return true
+  },
+  complete(id){
+   if(!MISSIONS.some(m=>m.id===id))return false
+   completed.add(id);delete progress[id];save();return true
+  },
+  reset(){completed.clear();for(const k in progress)delete progress[k];save()}
+ }
+}
+export function missionPoint(step,resolvePlace){
+ if(Array.isArray(step.point))return step.point
+ const p=resolvePlace&&resolvePlace(step.place)
+ return p?[p[1],p[2]]:null
+}
+// Devuelve los cambios para avisar por pantalla. Solo procesa un objetivo
+// por llamada para que una misión recién desbloqueada no se complete sola.
+export function updateMissions({store,x,z,bag,resolvePlace}){
+ if(!store.has('recado-lola')&&bag.sold>0){
+  store.complete('recado-lola')
+  return [{kind:'complete',id:'recado-lola'}]
+ }
+ for(const m of MISSIONS){
+  if(store.has(m.id)||!store.unlocked(m))continue
+  const steps=m.steps||[],i=store.progress(m.id),step=steps[i]
+  if(!step||step.type!=='visit')continue
+  const pt=missionPoint(step,resolvePlace)
+  if(!pt)continue
+  if(Math.hypot(x-pt[0],z-pt[1])<=(step.radius??2.6)){
+   if(i+1>=steps.length){store.complete(m.id);return [{kind:'complete',id:m.id}]}
+   store.setProgress(m.id,i+1);return [{kind:'step',id:m.id,step:i+1}]
+  }
+ }
+ return []
+}
+
 // El diario y los diálogos llaman al mismo planificador que el callejero.
-export function createJournal({$,bag,progress,nextPatch,travel,finish,ring,pause}){
+export function createJournal({$,bag,missions,resolvePlace,goMission,progress,nextPatch,travel,finish,ring,pause}){
  const panel=$('journal')
  function close(){
   panel.close();$('missions').focus({preventScroll:true})
@@ -75,12 +180,18 @@ export function createJournal({$,bag,progress,nextPatch,travel,finish,ring,pause
   $('purse').textContent=bag.count+'/'+bunch+' espárragos   ·   '+bag.cash+' €   ·   '+bag.bought+' alfajor'+(bag.bought===1?'':'es')
   const buttons=$('choices')
   buttons.replaceChildren()
-  for(const [name,fn] of options){
+  for(const [name,fn,opt={}] of options){
    const b=document.createElement('button')
-   b.textContent=name;b.onclick=fn;buttons.append(b)
+   b.textContent=name
+   if(opt.html)b.innerHTML=opt.html
+   if(opt.className)b.className=opt.className
+   if(opt.disabled)b.disabled=true
+   b.onclick=fn;buttons.append(b)
   }
   if(!panel.open)panel.showModal()
-  panel.scrollTop=0;buttons.children[0]?.focus({preventScroll:true})
+  panel.scrollTop=0
+  const first=[...buttons.children].find(b=>!b.disabled)
+  ;(first||buttons.children[0])?.focus({preventScroll:true})
  }
  function route(label,item){
   return [label,()=>{close();travel(item?.place)}]
@@ -89,25 +200,88 @@ export function createJournal({$,bag,progress,nextPatch,travel,finish,ring,pause
   return bag.count===bunch?route('Vender la maceta · Ir a ver a Lola',buyer):
    route('Buscar espárragos · '+bag.count+' de '+bunch,nextPatch())
  }
+ function quickGather(){
+  const item=bag.count===bunch?buyer:nextPatch()
+  close();travel(item?.place)
+ }
  function bakeries(){
   return shops.map(shop=>route(shop.place[0]+' · '+shop.address.replace(', ', ', '),shop))
  }
  function shopList(){
-  show('Misión 2   /   Alfajores de Medina','Elige una pastelería',
+  show('Recado   /   Alfajores de Medina','Elige una pastelería',
    'Cada alfajor cuesta '+price+' €. Te marco el camino hasta el mostrador. Allí pulsa Hablar para comprar.',
    [...bakeries(),['Volver a misiones',menu]])
  }
+ function missionStatus(m){
+  return missions.has(m.id)?'completed':missions.unlocked(m)?'available':'locked'
+ }
+ function missionObjective(m){
+  if(m.id==='recado-lola'){
+   if(bag.sold>0)return {text:'Completada',hint:''}
+   if(bag.count<bunch)return {text:'Recoge espárragos · '+bag.count+'/'+bunch,
+    hint:m.steps[0].hint}
+   return {text:'Vende la maceta a Lola en la Plaza de Abastos',
+    hint:'Entra al mercado por San Juan y busca a Lola en el patio.'}
+  }
+  const i=missions.progress(m.id),step=m.steps&&m.steps[i]
+  if(!step)return {text:'Completada',hint:''}
+  return {text:step.name+(m.steps.length>1?' · paso '+(i+1)+' de '+m.steps.length:''),hint:step.hint||''}
+ }
+ function showMission(m){
+  const status=missionStatus(m),objective=missionObjective(m),lines=[m.summary,'']
+  if(m.steps&&m.steps[0].type==='visit')m.steps.forEach((step,i)=>{
+   const done=missions.has(m.id)||i<missions.progress(m.id)
+   lines.push((done?'✓':'○')+' '+(i+1)+'. '+step.name)
+  })
+  lines.push('Objetivo: '+objective.text)
+  if(objective.hint)lines.push('Pista: '+objective.hint)
+  lines.push('Recompensa: '+m.reward)
+  if(status==='completed')lines.push('','Misión completada.')
+  const options=[]
+  if(status==='available')options.push(['Ir al objetivo',()=>{close();goMission(m)}])
+  options.push(['Volver a misiones',menu])
+  show('Misión '+m.order+' · '+m.zone,m.title,lines.join('\n'),options)
+  const visit=m.steps&&m.steps[0].type==='visit'
+  const stepsDone=visit?(missions.has(m.id)?m.steps.length:missions.progress(m.id))+'/'+m.steps.length:'recado'
+  $('purse').textContent='Estado: '+(status==='completed'?'completada':status==='available'?'disponible':'bloqueada')+
+   '   ·   Progreso: '+stepsDone
+ }
  function menu(){
-  const {seals,driving}=progress()
-  const step=bag.count===bunch?'Lleva la maceta a Lola, en el patio de la Plaza de Abastos.':
-   bag.cash>=price?'Ya puedes comprar alfajores. También puedes volver al camino del castillo para reunir otra maceta.':
-   'Recoge '+bunch+' espárragos en el camino del castillo. Lola te dará '+sale+' € por la maceta en la Plaza de Abastos.'
-  const tasks=[gather(),['Comprar alfajores · '+price+' €',shopList]]
-  if(bag.cash>=price&&bag.count<bunch)tasks.reverse()
-  if(seals<5)tasks.push(route('Tutorial · Los cinco sellos   '+seals+'/5',null))
-  else tasks.push(['Tutorial completado · 5/5 sellos',close])
-  show('Medina Sidonia   /   '+bag.sold+(bag.sold===1?' maceta vendida':' macetas vendidas'),'Misiones',
-   step+(driving?' Al elegir un destino verás la ruta en el mapa.':' Elige un destino para ir a pie con el paseo automático.'),tasks)
+  const {seals}=progress(),total=MISSIONS.length,done=missions.count()
+  const available=MISSIONS.filter(m=>!missions.has(m.id)&&missions.unlocked(m))
+  const locked=MISSIONS.filter(m=>!missions.has(m.id)&&!missions.unlocked(m))
+  const summary=done>=total?
+   '¡Genial! Llevas '+done+' de '+total+' misiones completadas. Próximamente habrá más encargos.':
+   'Llevas '+done+' de '+total+' misiones completadas. '+
+   (available.length===1?'Tienes 1 misión disponible':'Tienes '+available.length+' misiones disponibles')+
+   ' y '+locked.length+' bloqueada'+(locked.length===1?'':'s')+
+   '. Las misiones se desbloquean en orden para no agobiarte.'
+  const tasks=[]
+  for(const m of MISSIONS){
+   const status=missionStatus(m),objective=missionObjective(m)
+   const prev=MISSIONS.find(q=>q.id===m.requires)
+   const detail=status==='completed'?'Completada · '+m.zone:
+    status==='available'?objective.text:
+    prev?'Se desbloquea al completar la misión '+prev.order:'Bloqueada'
+   const label='Misión '+m.order+' · '+m.title+' — '+
+    (status==='completed'?'Completada':status==='available'?'Disponible':'Bloqueada')
+   const html='<span class="mission-num">'+(status==='completed'?'✓':m.order)+'</span>'+
+    '<span class="mission-body"><strong>'+m.title+'</strong><small>'+
+    (status==='locked'?'Bloqueada · ':'')+detail+'</small></span>'
+   tasks.push([label,()=>{if(status!=='locked')showMission(m)},
+    {html,className:'mission-card '+status,disabled:status==='locked'}])
+  }
+  tasks.push(['Próximamente · nuevas misiones',()=>{},
+   {html:'<span class="mission-num">+</span><span class="mission-body"><strong>Próximamente</strong><small>Hueco reservado para nuevas misiones</small></span>',
+    className:'mission-card future',disabled:true}])
+  tasks.push(['Buscar espárragos · '+bag.count+'/'+bunch,quickGather,{className:'mission-quick'}])
+  tasks.push(['Comprar alfajores · '+price+' €',shopList,{className:'mission-quick'}])
+  if(seals<5)tasks.push(['Tutorial · Los cinco sellos · '+seals+'/5',()=>{close();travel(null)},{className:'mission-quick'}])
+  else tasks.push(['Tutorial completado · 5/5 sellos',close,{className:'mission-quick'}])
+  show('Medina Sidonia · Cuaderno de misiones','Misiones',summary,tasks)
+  $('purse').innerHTML='<div class="mission-summary"><span><b>'+done+'/'+total+'</b> misiones completadas</span>'+
+   '<span>'+available.length+' disponible'+(available.length===1?'':'s')+' · '+locked.length+' bloqueada'+(locked.length===1?'':'s')+'</span></div>'+
+   '<div class="mission-bar" aria-hidden="true"><i style="width:'+(total?Math.round(100*done/total):0)+'%"></i></div>'
  }
  function talk(person){
   if(person===buyer){

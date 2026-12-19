@@ -193,8 +193,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,79)
-for(let term of ['vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes']){
+assert.equal(places.length,80)
+for(let term of ['portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1)
 }
@@ -270,6 +270,11 @@ assert(collected.size===5&&!destination())
 for(const place of places){
  spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
  walkThere(place)
+ if(place===mayorView){
+  assert(first&&abs(yaw-1.34)<.001&&abs(pitch+.414)<.001)
+  assert.deepEqual([x,z],[151.9,-161.7])
+  assert(abs(surface(x,z)-38)<.05)
+ }
  if(place===belenView){
   assert(first&&pitch<-.3&&abs(yaw-(PI-.456))<.001)
   assert.equal(x,belenView[1]);assert.equal(z,belenView[2])
@@ -312,6 +317,39 @@ function runKeys(state,frames,fps=20){
 function resetDrive(){
  waypoint=null;collected.clear();coins.forEach(c=>c.root.visible=true);spawn()
 }
+// La foto de la plaza y la de Belén muestran caras distintas de la misma torre.
+import {plazaPoint,tower} from './plazaMayor.js'
+assert(mayorMeshes.every(m=>m.boundingSphere.radius>0))
+for(const p of [[tower.s,tower.d],[11.4,1.3],[16.33,17.39],[19.5,17.92],[31.67,1.25],[6,7.6]]){
+ const [x,z]=plazaPoint(...p)
+ assert(!free(x,z),'Falta una colisión en la plaza de la Mayor '+p)
+}
+for(const s of [10.6,11.4,12.2]){
+ let last=0,count=0
+ for(let j=0;j<=104;j++){
+  const [x,z]=plazaPoint(s,12.7-j*.1),h=footHeight(x,z)
+  assert(free(x,z)&&via[idx(x,z)]>=0,'Escalinata cortada en '+[x,z])
+  if(j)assert(abs(h-last)<.19,'Desnivel en la escalinata de la Mayor')
+  if(h-last>.15&&j)count++
+  last=h
+ }
+ assert.equal(count,13)
+ assert(abs(last-40.65)<.001)
+}
+for(const [s,d] of [[11.4,9],[11.4,4],[29.48,2.1]]){
+ const [x,z]=plazaPoint(s,d)
+ assert(free(x,z)&&!lanes.clear({x,z,yaw:0}),'Paso solo a pie en la Mayor')
+}
+const plazaRoad=roads.find(r=>r.id===1047701572).p
+for(let j=1;j<plazaRoad.length;j++){
+ const [a,b]=plazaRoad[j-1],[u,v]=plazaRoad[j],yaw=atan2(u-a,v-b)
+ for(let i=0;i<=20;i++){
+  const x=a+(u-a)*i/20,z=b+(v-b)*i/20
+  assert(lanes.clear({x,z,yaw}),'Paso en coche cortado en la plaza de la Iglesia Mayor '+[x,z])
+ }
+}
+console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
+
 // Punto de vista de Antonio y paso por Cilla en ambos sentidos.
 import {belenPoint} from './belen.js'
 assert(free(125.1,-75.8)&&abs(surface(125.1,-75.8)-22.81)<.05)
@@ -892,4 +930,63 @@ console.log('5 cars, approach, boarding, driving, brakes, reverse, parking, coll
  mem.set(key,before)
  spawn();assert(!driving)
  console.log('Última posición, orientación, cámara y coche restaurados OK')
+}
+
+// Cuaderno de misiones: tres misiones, progreso, desbloqueo secuencial y cupo.
+{
+ const memory=new Map()
+ globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}
+ bag.reset();missions.reset();spawn();journal.close()
+ const resolve=name=>places.find(p=>p[0]===name)||null
+ assert.equal(MISSIONS.length,3)
+ assert.equal(missions.count(),0)
+ assert(missions.unlocked(MISSIONS[0])&&!missions.unlocked(MISSIONS[1])&&!missions.unlocked(MISSIONS[2]))
+ journal.menu()
+ assert.equal(ui.chapter.textContent,'Misiones')
+ assert(ui.story.textContent.includes('0 de 3'))
+ const card=i=>ui.choices.children.find(b=>b.textContent.includes('Misión '+i+' ·'))
+ assert(card(1)&&card(2)&&card(3))
+ assert(card(2).disabled&&card(3).disabled)
+ assert(ui.choices.children.some(b=>b.textContent.includes('Próximamente')))
+ for(let i=0;i<bunch;i++)assert(bag.pick(patches[i]))
+ assert(bag.sell())
+ let change=updateMissions({store:missions,x:0,z:0,bag,resolvePlace:resolve})
+ assert.equal(change[0].kind,'complete');assert(missions.has('recado-lola'))
+ assert(!missions.has('postales')&&!missions.has('carta-alcala'))
+ assert(missions.unlocked(MISSIONS[1])&&!missions.unlocked(MISSIONS[2]))
+ journal.menu()
+ assert(ui.story.textContent.includes('1 de 3'))
+ assert(!card(2).disabled&&card(3).disabled,'La misión 3 no debe abrirse al completar la 1')
+ card(2).onclick()
+ assert.equal(ui.chapter.textContent,'El paseo del fotógrafo')
+ assert(ui.story.textContent.includes('Vista de Belén')&&ui.story.textContent.includes('Portada'))
+ const go=ui.choices.children.find(b=>b.textContent.includes('Ir al objetivo'))
+ assert(go);go.onclick()
+ assert(!journal.open&&auto&&waypoint&&waypoint[0]==='Vista de Belén · Iglesia Mayor')
+ auto=false
+ const belen=resolve('Vista de Belén · Iglesia Mayor'),portada=resolve('Portada de la Iglesia Mayor')
+ change=updateMissions({store:missions,x:belen[1],z:belen[2],bag,resolvePlace:resolve})
+ assert.equal(change[0].kind,'step');assert.equal(missions.progress('postales'),1);assert(!missions.has('postales'))
+ journal.menu();assert(ui.story.textContent.includes('1 de 3')&&card(3).disabled)
+ change=updateMissions({store:missions,x:portada[1],z:portada[2],bag,resolvePlace:resolve})
+ assert.equal(change[0].kind,'complete');assert(missions.has('postales'));assert(missions.unlocked(MISSIONS[2]))
+ journal.menu();assert(ui.story.textContent.includes('2 de 3'));assert(!card(3).disabled)
+ card(3).onclick();assert(ui.story.textContent.includes('Calle Musulmanes'))
+ const go3=ui.choices.children.find(b=>b.textContent.includes('Ir al objetivo'))
+ go3.onclick();assert(waypoint&&waypoint[0]==='Calle Musulmanes'&&auto)
+ auto=false
+ const mus=resolve('Calle Musulmanes')
+ change=updateMissions({store:missions,x:mus[1],z:mus[2],bag,resolvePlace:resolve})
+ assert.equal(change[0].kind,'step');assert.equal(missions.progress('carta-alcala'),1)
+ change=updateMissions({store:missions,x:222.5,z:311,bag,resolvePlace:resolve})
+ assert.equal(change[0].kind,'complete');assert(missions.has('carta-alcala'));assert.equal(missions.count(),3)
+ journal.menu();assert(ui.story.textContent.includes('3 de 3'))
+ assert(card(1).textContent.includes('Completada'))
+ assert(ui.choices.children.some(b=>b.textContent.includes('Próximamente')))
+ const saved=JSON.parse(memory.get('medina.misiones.1'))
+ assert.deepEqual(saved.completed.sort(),['carta-alcala','postales','recado-lola'])
+ const restored=missionStore();assert.equal(restored.count(),3);assert(restored.unlocked(MISSIONS[2]))
+ missions.reset();assert.equal(missions.count(),0);assert(!missions.unlocked(MISSIONS[1]))
+ journal.close();bag.reset();spawn()
+ console.log('Cuaderno de misiones, 3 misiones y desbloqueo secuencial OK')
 }

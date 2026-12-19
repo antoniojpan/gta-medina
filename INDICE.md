@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 19 de diciembre de 2026 · Versión 0.23.1**
+**Estado a 19 de diciembre de 2026 · Versión 0.25.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.23.1 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.25.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -36,6 +36,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
+| Plaza y portada de la Iglesia Mayor | [plazaMayor.js](desarrollo/plazaMayor.js), [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `plazaPoint`, `buildSquare`, `tower`, `mayorFloor`, `mayorView` y `mayorMap`. Buscar «Portada» con M. |
 | Subida a la Iglesia Mayor | [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `buildMayor`, `garden`, `atrio`, `subida` y `belenView`. |
 | Vecino en patinete | [patinete.js](desarrollo/patinete.js) | `circuito`, `buildScooter` y `scooter.update`. |
 | Alameda y Ayuntamiento | [alameda.js](desarrollo/alameda.js) y [main.js](desarrollo/main.js) | `plazaStone`, `townHall`, `promenade`, `frontage`. Revisa `plazaFronts` y los accesos `gaps` al cambiar la cartografía |
@@ -46,7 +47,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Plaza de Abastos y entrada de San Juan | [mercado.js](desarrollo/mercado.js) y [main.js](desarrollo/main.js) | `marketPoint`, `marketFloor`, `buildMarket`, `marketMap`, `marketDestination` y edificio 21 |
 | Monasterio de San Cristóbal y Santa Rita | [monjas.js](desarrollo/monjas.js) y [main.js](desarrollo/main.js) | `monasteryRing`, `monasteryPoint`, `buildMonastery`, `monasteryDestination`, `onMonastery`, `monasteryMap` y `arrivalViews` |
 | Iglesia de la Victoria y Plaza de la Cruz | [victoria.js](desarrollo/victoria.js) y [main.js](desarrollo/main.js) | `victoriaPoint`, `buildVictoria`, `cruzFronts`, `victoriaDestination`, `victoriaMap` y `onVictoria`. |
-| Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `inventory`, `savePose`, `restorePose`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. La tecla J abre el diario. |
+| Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `MISSIONS`, `missionStore`, `updateMissions`, `inventory`, `savePose`, `restorePose`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. El cuaderno se abre con J. |
 | Escaparates, esparragueras y personajes de los recados | [recados3d.js](desarrollo/recados3d.js) y [misiones.js](desarrollo/misiones.js) | `shopFronts`, `buildErrands`, `patches`, `traders`. Al desplazar un local revisa también la posición de llegada y la orientación. |
 | Coches, conducción y aparcamiento | [coches.js](desarrollo/coches.js) y [main.js](desarrollo/main.js) | `parking`, `vehicle`, `traffic`, `pavedArea`, `collision`, `drive`, `action`, `enterCar`, `leaveCar`, `refreshGrid` y `driveCamera` |
 | Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `stages`, `daySeconds`, `nightSeconds`, `skyDome`, `bake`, `illuminate`, `lanternGlow` y `lightingRig.advance` |
@@ -356,6 +357,20 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - Por indicación de Antonio, la velocidad estándar a pie sube de 4,25 a **7 m/s** y **Mayús** deja de acelerar: ahora reduce la marcha a **3 m/s** para mirar con calma. El paseo automático sube de 5,8 a **8 m/s** para seguir siendo más rápido que caminar.
 - Se actualizan las ayudas de [page.html](desarrollo/page.html) y de `setDrivingUI` en [main.js](desarrollo/main.js): «Mayús · Despacio». Una prueba nueva comprueba que el paso normal recorre más del doble que el lento en el mismo tiempo.
 - Pasaron `npm test` y `npm run build`; ambos HTML son idénticos. Queda pendiente comprobar la sensación de velocidad en un móvil real.
+
+### Portada de la Iglesia Mayor y plaza · 19 de diciembre de 2026 · versión 0.24.0
+
+- **Referencias de Antonio.** `FOTOS/iglesiamayor.jpeg` muestra la portada desde (151,9, −161,7), con suelo a 38,03 m. `FOTOS/images.jpeg` muestra la fachada del rosetón desde Belén. El campanario se ha situado en el lado de la plaza, a la izquierda de la portada. Las alturas, la separación de los contrafuertes y las esculturas son estimaciones visuales. Se conservan el relieve, el contorno cartográfico y el sello de Santa María.
+- **Cómo llegar.** En **M**, buscar **Portada** y elegir **Paseo automático**. Al llegar, `mayorView` coloca la cámara en primera persona en el punto de la foto, con `yaw = 1.34` y `pitch = -.414`. [Antes](desarrollo/referencias/mayor-plaza-0.23.1.jpg) · [Después](desarrollo/referencias/mayor-plaza-0.24.0.jpg) · [De noche](desarrollo/referencias/mayor-noche-0.24.0.jpg) · [Desde la puerta](desarrollo/referencias/mayor-reverse-0.24.0.jpg) · [Belén](desarrollo/referencias/mayor-belen-0.24.0.jpg) · [Cilla](desarrollo/referencias/mayor-cilla-0.24.0.jpg).
+- [plazaMayor.js](desarrollo/plazaMayor.js) construye la portada, los ventanales y la crestería, el anexo, el rellano con reja, la escalinata principal y el paso lateral, el muro de piedra, la farola de cuatro brazos, los macetones y los bolardos. [mayor.js](desarrollo/mayor.js) comparte el campanario con ambas fachadas. [main.js](desarrollo/main.js) incorpora los cambios al mapa, las cotas de paso y el destino fotográfico.
+- Pasaron `npm test` y `npm run build`, con ambos HTML idénticos. Se comprobaron los 80 destinos, los 94 tramos, los 13 escalones centrales, las colisiones y el paso en coche por el eje de la plaza (OSM `1047701572`). Vistas con Three.js y Mesa/EGL por software, texturas de lienzo aproximadas y sin la interfaz HTML. Pendientes el contraste sobre el terreno, la visita en navegador y la prueba en móvil.
+
+### Cuaderno de misiones · 19 de diciembre de 2026 · versión 0.25.0
+
+- **Cuadro informativo.** **J** o **Misiones** abre el cuaderno dentro del diario: cabecera con `X/3 misiones completadas`, barra de progreso, contador de disponibles y bloqueadas en el botón del HUD, tarjetas por misión con estado y detalle de objetivo, pista y recompensa. Las bloqueadas aparecen atenuadas e indican qué misión completar antes. Se reserva una tarjeta «Próximamente» y el cupo `MAX_OPEN_MISSIONS = 3`.
+- **Tres misiones encadenadas.** 1) *El recado de Lola* (seis espárragos y venta de la maceta); 2) *El paseo del fotógrafo* (Vista de Belén y Portada de la Iglesia Mayor), que se desbloquea al completar la 1; 3) *La carta de Calle Alcalá* (Calle Musulmanes hasta el cruce con Calle Alcalá), que se desbloquea **solo** al completar la 2. El botón **Ir al objetivo** marca la ruta y activa el paseo automático.
+- **Persistencia y extensibilidad.** `medina.misiones.1` guarda `completed` y `progress`; las misiones se declaran en `MISSIONS` (`misiones.js`) y el cuaderno se adapta a nuevas entradas. Se conservan los recados rápidos de espárragos, alfajores y tutorial de sellos, y los diálogos existentes.
+- **Pruebas y capturas.** Pasaron `npm test` y `npm run build`; la prueba nueva cubre estado inicial, bloqueo de la 3 hasta completar la 2, avance por pasos, desbloqueo, persistencia y reinicio. Vistas: [cuaderno](desarrollo/referencias/misiones-0.25.0.jpg) y [detalle](desarrollo/referencias/misiones-detalle-0.25.0.jpg), comprobadas en Chromium con WebGL 2 por software; quedan pendientes móvil real y contraste de textos.
 
 ## 5. Trabajo pendiente y continuidad
 

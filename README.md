@@ -2,7 +2,7 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-Pulsa **Misiones** o **J** para elegir un recado. Al acercarte a un vecino, **Acción** o **E** te permite hablar con él. Puedes empezar sin completar el tutorial de los sellos.
+Pulsa **Misiones** o **J** para abrir el **cuaderno de misiones**: muestra cuántas llevas completadas, cuál tienes disponible y cuáles siguen bloqueadas. Solo hay una o dos abiertas a la vez y cada misión completada desbloquea la siguiente. Al acercarte a un vecino, **Acción** o **E** te permite hablar con él. Puedes empezar sin completar el tutorial de los sellos.
 
 1. Busca los rombos verdes junto al camino del castillo. Pulsa **Recoger** o **E** en cada mata. Sigue las flechas o pulsa **G** para caminar hasta la siguiente.
 2. Con seis espárragos completas una maceta. Habla con Lola en la Plaza de Abastos y véndesela por 6 €.
@@ -16,7 +16,9 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
-Para ver la **Iglesia Mayor a través de la Puerta de Belén**, abre el mapa con **M**, busca **Vista de Belén** y elige **Paseo automático**. Al llegar, la cámara se coloca en primera persona. Avanza por Cilla para ver la fachada completa.
+Para ver la **portada de la Iglesia Mayor** desde la plaza, pulsa **M**, busca **Portada** y elige **Paseo automático**. La cámara se coloca en primera persona frente a la torre y la escalinata. Puedes subir los trece peldaños hasta la puerta y girarte para ver la plaza. [Vista de día](desarrollo/referencias/mayor-plaza-0.24.0.jpg) · [Vista de noche](desarrollo/referencias/mayor-noche-0.24.0.jpg)
+
+Para ver la **Iglesia Mayor a través de la Puerta de Belén**, abre el mapa con **M**, busca **Vista de Belén** y elige **Paseo automático**. Al llegar, la cámara se coloca en primera persona. Avanza por Cilla para ver la fachada del rosetón.
 
 El vecino del patinete baja por San Juan y da la vuelta por la Alameda, Basurto, Sidón y Atahona. Si sales hacia San Juan al empezar, podrás verlo llegar a la plaza.
 
