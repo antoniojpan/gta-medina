@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 18 de diciembre de 2026 · Versión 0.19.1**
+**Estado a 19 de diciembre de 2026 · Versión 0.23.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,8 +9,8 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.19.1 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
-3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se reinician los sellos, la posición y los coches. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
+2. Si retomas la versión 0.23.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
 ### Método para recrear una calle, una plaza o una fachada
@@ -22,7 +22,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 5. **Verifica lo que se ve y lo que se puede recorrer.** Contrasta dos vistas del juego con las referencias, incluida la vista inversa desde la puerta. Comprueba el mapa, el acceso a pie y, donde proceda, la maniobra en coche. Al trasladar un objeto, prueba en `desarrollo/testtail` tanto la nueva colisión como el paso que queda libre. La rejilla peatonal y la detección de obstáculos de los coches son independientes.
 6. **Deja constancia de lo comprobado.** Sigue la sección 4 para probar y compilar. Guarda las vistas útiles del juego en `desarrollo/referencias/` con lugar y versión. Anota las fuentes, los archivos y aristas afectados, las estimaciones pendientes y cómo repetir la visita. Las pruebas de Node sustituyen el renderizador. Las vistas históricas de Mesa/EGL se hicieron con herramientas temporales externas al repositorio. Para repetir la revisión visual con los archivos del proyecto, abre `Medina.html` en un navegador con WebGL 2.
 
-**Ejemplo de control de orientación.** Busca «Iglesia de la Victoria» con **M** y activa **Paseo automático**. Acércate a la puerta y mira hacia el busto. La [vista desde la iglesia](desarrollo/referencias/plaza-cruz-0.13.1.jpg) muestra la escalinata a la derecha, en el lado este (194, arista 11). El lado norte (187, arista 0) queda despejado detrás del busto. Para esta comprobación usa la versión 0.13.1, que incorpora la corrección de Antonio.
+**Ejemplo de control de orientación.** Busca «Iglesia de la Victoria» con **M** y activa **Paseo automático**. Acércate a la puerta y mira hacia la plaza. La [vista desde la iglesia](desarrollo/referencias/plaza-cruz-0.19.4.jpg) muestra la escalinata a la derecha, en el lado este (194, arista 11). El lado norte (187, arista 0) queda despejado.
 
 ## 2. Qué archivo tocar
 
@@ -35,14 +35,18 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | El resultado geométrico que consume el juego | [barrio.json](desarrollo/barrio.json) | `roads`, `paving`, `houses`, `plazas`, `monuments`, `walls`, `parks`, `trees`. Se regenera con Python |
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `terrain`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
+| Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
+| Subida a la Iglesia Mayor | [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `buildMayor`, `garden`, `atrio`, `subida` y `belenView`. |
+| Vecino en patinete | [patinete.js](desarrollo/patinete.js) | `circuito`, `buildScooter` y `scooter.update`. |
 | Alameda y Ayuntamiento | [alameda.js](desarrollo/alameda.js) y [main.js](desarrollo/main.js) | `plazaStone`, `townHall`, `promenade`, `frontage`. Revisa `plazaFronts` y los accesos `gaps` al cambiar la cartografía |
 | Atahona entre Sidón y San Juan | [atahona.js](desarrollo/atahona.js), [main.js](desarrollo/main.js), [callejero.js](desarrollo/callejero.js) | `exchange`, `houses`, `umbrellas`, `underUmbrellas`. El comando `python3 desarrollo/situar_fotos.py` comprueba los GPS de FOTOS. |
+| Calle Musulmanes hasta Calle Alcalá | [musulmanes.js](desarrollo/musulmanes.js), [main.js](desarrollo/main.js) y [callejero.js](desarrollo/callejero.js) | `musulmanesFront`, `musulmanesPaving`, `buildMusulmanes`, `musulmanesDestination`. Plataforma única, fachadas, rótulo y ampliación sur. |
 | Arrieros y subida hacia las Caballerizas | [arrieros.js](desarrollo/arrieros.js), [main.js](desarrollo/main.js) y [sanjuan.js](desarrollo/sanjuan.js) | `stepPoint`, `flights`, `stairSurface`, `lowerGround`, `customFront` y `tiledSurface`. Buscar «Caballerizas» con M. |
 | Calzada y aceras de San Juan | [sanjuan.js](desarrollo/sanjuan.js) y [main.js](desarrollo/main.js) | `sanJuanRings`, `buildSanJuan`, `kerb`, `wall`, `blue`. Las dos texturas del monasterio se generan aquí. |
 | Plaza de Abastos y entrada de San Juan | [mercado.js](desarrollo/mercado.js) y [main.js](desarrollo/main.js) | `marketPoint`, `marketFloor`, `buildMarket`, `marketMap`, `marketDestination` y edificio 21 |
 | Monasterio de San Cristóbal y Santa Rita | [monjas.js](desarrollo/monjas.js) y [main.js](desarrollo/main.js) | `monasteryRing`, `monasteryPoint`, `buildMonastery`, `monasteryDestination`, `onMonastery`, `monasteryMap` y `arrivalViews` |
 | Iglesia de la Victoria y Plaza de la Cruz | [victoria.js](desarrollo/victoria.js) y [main.js](desarrollo/main.js) | `victoriaPoint`, `buildVictoria`, `cruzFronts`, `victoriaDestination`, `victoriaMap` y `onVictoria`. |
-| Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `inventory`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. La tecla J abre el diario. |
+| Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `inventory`, `savePose`, `restorePose`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. La tecla J abre el diario. |
 | Escaparates, esparragueras y personajes de los recados | [recados3d.js](desarrollo/recados3d.js) y [misiones.js](desarrollo/misiones.js) | `shopFronts`, `buildErrands`, `patches`, `traders`. Al desplazar un local revisa también la posición de llegada y la orientación. |
 | Coches, conducción y aparcamiento | [coches.js](desarrollo/coches.js) y [main.js](desarrollo/main.js) | `parking`, `vehicle`, `traffic`, `pavedArea`, `collision`, `drive`, `action`, `enterCar`, `leaveCar`, `refreshGrid` y `driveCamera` |
 | Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `stages`, `daySeconds`, `nightSeconds`, `skyDome`, `bake`, `illuminate`, `lanternGlow` y `lightingRig.advance` |
@@ -200,7 +204,7 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 ### Barreras invisibles al conducir · 17 de diciembre de 2026 · versión 0.12.2
 
 - Se reprodujeron paradas en la entrada de San Juan y en la explanada del Ayuntamiento. El coche podía estar sobre el pavimento visible y quedar fuera de la franja calculada a partir del eje de la calle. `traffic` comprueba ahora las mismas capas de pavimento que se dibujan. `collision` sustituye a `fits` e identifica el obstáculo en el indicador de conducción.
-- Como decisión de jugabilidad se puede circular por calles peatonales pavimentadas como San Juan. El paseo elevado, el mercado y las escaleras se mantienen para peatones. El viandante de San Juan camina junto a la fachada este. Estas reglas solo se aplican al juego.
+- La versión 0.12.2 permitía conducir por San Juan. La 0.19.3 corrige esa decisión por indicación de Antonio. El paseo elevado, el mercado y las escaleras se mantienen para peatones. El viandante de San Juan camina junto a la fachada este. Estas reglas solo se aplican al juego.
 - [barrio.py](desarrollo/barrio.py) completa la franja de Basurto junto a la fachada norte. Se regeneró [barrio.json](desarrollo/barrio.json) y solo cambió `paving`. Las vías que alimentan el relieve se conservaron.
 - Las pruebas incluyen las salidas desde la Alameda, el ensanche de San Juan, el Ayuntamiento, Basurto, 40 vueltas y 700 secuencias de dirección sin ruta prefijada. En las 682 paradas del ensayo se pudo retroceder al menos medio metro en un segundo. Se revisó la escena con Mesa/EGL. Las maniobras simuladas no reproducen todas las combinaciones de entrada y movimiento de peatones.
 
@@ -228,7 +232,7 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 
 - Vistas del juego [desde la Alameda hacia el mercado](desarrollo/referencias/san-juan-mercado-0.15.jpg), [desde Herrete hacia la Victoria](desarrollo/referencias/san-juan-victoria-0.15.jpg) y [desde el monasterio al atardecer](desarrollo/referencias/san-juan-atardecer-0.15.jpg).
 - Se han extendido el adoquinado y las baldosas diagonales de las Monjas de Abajo a los 234 m de los tramos OSM [391412814](https://www.openstreetmap.org/way/391412814) y [1323816498](https://www.openstreetmap.org/way/1323816498) del recorte. El ensanche de la portada se conserva. Los anchos de acera y la extensión de las marcas azules se han estimado a partir de las fachadas de Catastro y del mobiliario del juego. Queda contrastarlos sobre el terreno.
-- Al cambiar los bordillos, revisa el acceso al mercado y las bocacalles de Atahona, Hércules, San Francisco de Paula y Herrete. La capa antigua del cruce de Atahona queda por debajo de San Juan. Los mismos polígonos definen la superficie nueva para el mapa, el peatón y el coche.
+- Al cambiar los bordillos, revisa el acceso al mercado y las bocacalles de Atahona, Hércules, San Francisco de Paula y Herrete. La capa antigua del cruce de Atahona queda por debajo de San Juan. La superficie dibujada sigue siendo transitable a pie. Desde la versión 0.19.3 la reserva peatonal excluye a los coches.
 - Se revisaron 16 vistas con Three.js y Mesa/EGL. Las pruebas muestrean ambos tramos cada medio metro como máximo, comprueban el paso a pie y en coche y miden la altura de la calzada y de ambas aceras. Pasaron `npm test` y `npm run build`. Los dos HTML son idénticos. Falta la comprobación en móvil real.
 
 ### Conversaciones, macetas y alfajores · 18 de diciembre de 2026 · versión 0.16.0
@@ -266,9 +270,84 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 
 ### Portón contiguo a Telefónica · 18 de diciembre de 2026 · versión 0.19.1
 
+**Actualización en la versión 0.19.2.** Se conserva la parcela. Las posiciones de los huecos cambian para incluir los dos balcones indicados por Antonio.
+
 Antonio confirmó que al bajar por Atahona, a la izquierda, el portón y la cochera siguen inmediatamente al muro de ladrillo de Telefónica. Esta indicación sustituye la estimación anterior basada en la perspectiva de la foto de las 15:45:07. En `atahona.js`, `brickEnd` es el vértice común (27,63, −92,38) de las parcelas locales 149 y 159. El portón y la cochera ocupan la arista 3 de la 159. Sus centros se estiman a 1,27 y 4,73 m de ese vértice. Se retiró el conjunto de la parcela 158 y se recolocaron la rejilla y la tapa de registro.
 
 Buscar «Paraguas de Atahona» en M. El destino (30, −95,5) mira cuesta abajo. [Portón y cochera](desarrollo/referencias/atahona-portal-0.19.1.jpg) · [Sentido de subida](desarrollo/referencias/atahona-portal-subida-0.19.1.jpg) · [Llegada automática](desarrollo/referencias/atahona-paraguas-llegada-0.19.1.jpg). Vistas de Three.js en Mesa/EGL. Las pruebas verifican la posición de la aldaba y el vado, la selección en el plano y el recorrido automático. Pendiente la comprobación en navegador y móvil.
+
+### Balcones entre Telefónica y el portón · 18 de diciembre de 2026 · versión 0.19.2
+
+Al bajar hacia San Juan, Antonio sitúa dos balcones en el mismo eje vertical justo después del muro de ladrillo de Telefónica. Siguen el portón y la cochera. En `atahona.js` se usa la misma arista 3 de la parcela 159. Desde `brickEnd` los ejes quedan a 1,13 m, 3,42 m y 6,88 m, respectivamente. Son estimaciones, incluida la separación vertical de 3,48 m y el diseño de la forja. Se dejaron libres tres puestos de la fila de paraguas que ocultaba el balcón superior.
+
+Buscar «Paraguas de Atahona» y mirar hacia arriba junto a la fachada. [Vista de los balcones](desarrollo/referencias/atahona-balcones-0.19.2.jpg) · [Llegada automática](desarrollo/referencias/atahona-llegada-0.19.2.jpg) · [Detalle superior](desarrollo/referencias/atahona-balcon-superior-0.19.2.jpg). Vistas de Three.js con Mesa/EGL. Las pruebas comprueban la alineación de los dos pasamanos, la aldaba, el vado y los 67 destinos. Pendiente comprobar la vista en navegador y móvil.
+
+### San Juan peatonal · 19 de diciembre de 2026 · versión 0.19.3
+
+Antonio confirmó que los coches no pueden circular por San Juan. Se aplica a ambos sentidos desde la cabecera de la Alameda hasta el límite norte del juego. En [sanjuan.js](desarrollo/sanjuan.js), `sanJuanPedestrian` sigue las fachadas. La reserva empieza en Z = −37,5 para conservar el giro y los aparcamientos de la Alameda. El indicador avisa al acercarse y permite identificar el motivo de la parada. Para ir al mercado, al monasterio o a la pastelería, aparca y continúa a pie.
+
+Las pruebas recorren los dos ejes a pie y comprueban la exclusión de coches en ambas orientaciones, la entrada marcha atrás, la retirada tras el aviso y el paso por el anillo de la Alameda. Pasaron los 67 destinos, 40 vueltas y 700 secuencias de conducción. Los dos HTML se han recompilado y son idénticos.
+
+### Teaser de prelanzamiento · revisión del 19 de diciembre de 2026 · versión 0.19.3
+
+Se sustituyeron los planos de conducción entre los segundos 24,750 y 30,375. El coche recorre el lado este de la Alameda hacia el norte, desde el Ayuntamiento y junto a Sobrina de las Trejas. La secuencia termina antes de Basurto. Se conservaron el audio y los otros trece planos.
+
+En `Promocion/` están el [teaser Full HD](Promocion/Medina-Sidonia-Teaser.mp4), la [copia ligera en 720p](Promocion/Medina-Sidonia-720p.mp4) y la [portada](Promocion/Medina-Sidonia-Portada.jpg). Son 45 segundos con 15 planos del juego, cámaras cinematográficas, interfaz oculta y música original. El cierre anuncia «Próximamente en tu navegador».
+
+Para actualizarlo, descomprime las [fuentes del montaje](Promocion/Fuentes-teaser-0.19.3.zip) y lee `teaser/LEEME.md`. El renderizado temporal utiliza el motor del juego con EGL y recrea las texturas Canvas con Cairo. Algunos rótulos pueden variar respecto al navegador.
+
+### Doctor Thebussem · 19 de diciembre de 2026 · versión 0.19.4
+
+Por indicación de Antonio, el centro del pedestal está en X = −23,9 y Z = −123,9, en la esquina de San Juan con Hércules. En [sanjuan.js](desarrollo/sanjuan.js), `buildThebussem` calcula la altura con `height`. La orientación hacia San Juan es estimada. Se retiraron el modelo y su colisión de [victoria.js](desarrollo/victoria.js).
+
+Se revisaron las vistas EGL [de frente](desarrollo/referencias/thebussem-0.19.4.jpg), [desde Hércules](desarrollo/referencias/thebussem-hercules-0.19.4.jpg) y [desde la Victoria](desarrollo/referencias/plaza-cruz-0.19.4.jpg). Las pruebas comprueban el paso libre en la plaza, la colisión del pedestal y el acceso por la esquina. La muestra peatonal `monasteryPoint(10,0)` cae en el margen de colisión del pedestal y se desplazó a `monasteryPoint(10,1)`.
+
+### Farola de San Juan junto a Atahona · 19 de diciembre de 2026 · versión 0.19.5
+
+Antonio señaló una farola en la calzada cerca de (−13,6, −98,9). En [main.js](desarrollo/main.js), la farola de (−13,1, −98,4) pasó a `monasteryPoint(-16.48,2.1)`, aproximadamente (−17,72, −98,40). Es una posición estimada en la acera, alineada con los naranjos. Se comprobó la colisión del poste, el paso junto a la fachada y la superficie bajo el foco. Vistas EGL [de día](desarrollo/referencias/farola-atahona-0.19.5.jpg) y [de noche](desarrollo/referencias/farola-atahona-noche-0.19.5.jpg).
+
+### Puerta de Belén · 19 de diciembre de 2026 · versión 0.20.0
+
+Antonio confirmó la [vista desde Arrieros](desarrollo/referencias/belen-aprobada-0.20.0.jpg) basada en `FOTOS/puerta-de-belen-.jpg`. En primera persona, X = 125,1 y Z = −75,8 dan una cota de suelo de 22,81 m y una cámara a 24,48 m. Para repetir el encuadre en 4:3 se usaron `yaw = PI - 0.185`, `pitch = -0.316` y los 63° verticales del juego. La foto carece de datos de focal. La posición, las proporciones y la vegetación son aproximadas. El rosetón de Santa María queda algo más alto y a la izquierda.
+
+[Puerta de Belén](desarrollo/belen.js) sustituye la puerta anterior y los dos últimos tramos de la muralla. Conserva el tercer sello y añade el arco rebajado, el arco cegado, las jardineras, las yucas y el adoquinado de Cilla. La foto queda fuera de los HTML.
+
+Pasaron `npm test` y `npm run build`. Se verificó el cruce en ambos sentidos a pie y en coche, la recogida del sello, los 67 destinos y la igualdad de los HTML. Se revisaron la [vista inversa](desarrollo/referencias/belen-salida-0.20.0.jpg) y la [vista nocturna](desarrollo/referencias/belen-noche-0.20.0.jpg) con Three.js y Mesa/EGL por software, sin interfaz ni sellos visibles.
+
+### Adoquinado de Belén · 19 de diciembre de 2026 · versión 0.20.1
+
+El adoquinado de Arrieros continúa por el cruce con Victoria, junto a las jardineras, y atraviesa el arco hasta la curva de Cilla y la bocacalle de Tintoreros. Los límites siguen las fachadas del Catastro y las piezas del juego. Las hileras giran con la calle y las cintas de piedra clara separan los cambios de dirección. Su ancho de 22 cm es una estimación visual. Se suavizó el relieve junto a las jardineras sin mover la cámara ni el umbral.
+
+Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que los adoquines siguen el relieve. Se revisaron la [subida](desarrollo/referencias/belen-subida-0.20.1.jpg), la [bajada](desarrollo/referencias/belen-bajada-0.20.1.jpg) y la [curva](desarrollo/referencias/belen-curva-0.20.1.jpg) con Three.js y Mesa/EGL por software. Queda pendiente la comprobación en navegador y móvil.
+
+### Iglesia Mayor, patinete y tráiler · 19 de diciembre de 2026 · versión 0.21.0
+
+- [Vista de Belén](desarrollo/referencias/belen-mayor-0.21.0.jpg) y [subida de Cilla](desarrollo/referencias/cilla-mayor-0.21.0.jpg). La referencia es `FOTOS/images.jpeg`. Se estimaron los volúmenes del campanario, la fachada encalada, el rosetón y la disposición de los muretes ajardinados. Para repetir la vista busca «Vista de Belén» en el mapa y activa el paseo automático. En horizontal la cámara termina en primera persona en (128,5, −79), con `yaw = PI - .456` y `pitch = -.35`. El sello del arco conserva el punto de recogida.
+- [Cruce en Atahona](desarrollo/referencias/patinete-0.21.0.jpg). El patinete recorre unos 403 m por San Juan, la Alameda, Basurto, Sidón y Atahona. Una vuelta sin bloqueos tarda unos 115 segundos. Se comprobó el circuito durante seis minutos de simulación y se añadieron pruebas de frenada y giro.
+- [Tráiler Full HD](Promocion/Medina-Sidonia-Teaser.mp4), [720p](Promocion/Medina-Sidonia-720p.mp4) y [fuentes de la versión 0.21.0](Promocion/Fuentes-teaser-0.21.0.zip). El plano `run` empieza en 6,75 s y `arch` en 22,5 s. Se mantienen los 45 s a 24 fps, los créditos y la música, con un timbre y rodadura añadidos al cruce. La portada anterior se conserva.
+- Pasaron `npm test` y `npm run build`, incluidos los 68 destinos, el acceso al atrio y las 40 vueltas en coche. Se revisaron las imágenes con Mesa/EGL por software y se decodificaron las dos películas completas. Queda pendiente comprobar la partida en navegador y móvil.
+
+### Calle Musulmanes completa · 19 de diciembre de 2026 · versión 0.22.0
+
+- [Bajada desde el destino](desarrollo/referencias/musulmanes-bajada-0.22.0.jpg), [subida](desarrollo/referencias/musulmanes-subida-0.22.0.jpg), [acceso por Arrieros](desarrollo/referencias/musulmanes-acceso-0.22.0.jpg) y [noche](desarrollo/referencias/musulmanes-noche-0.22.0.jpg). En **M** busca **Musulmanes** o toca el rótulo del plano. El destino es (109, 119), mirando cuesta abajo hacia (100, 88).
+- [musulmanes.js](desarrollo/musulmanes.js) convierte las dos vías OSM (`186301305` y `370727136`) en una **plataforma única** de 2025-26: adoquín gris central, aceras de losas claras con cortes diagonales, bandas de encuentro y puntos metálicos, rejillas, tapas de registro, canalones, cables, plantas y faroles de pared. El corredor sigue el MDT02 y termina en el límite sur del juego (Z = 134).
+- Se sustituyen las fachadas de 224 (2 plantas, aristas 0, 1, 2, 3 y 13; 1 planta, aristas 0 y 5), 223 (2 plantas, arista 2), 222 (2 plantas, arista 0), 258 (2 plantas, arista 4), 266 (2 plantas, arista 1; 3 plantas, aristas 0 y 3), 257 (aristas 1 y 2), 256 (arista 1) y 255 (arista 1). El 266 lleva zócalo de sillería, huecos altos y estrechos y el rótulo **MUSULMANES**. La otra parte de 223 no se modifica.
+- Las referencias son las fotos de prensa de la reforma (Portal de Cádiz y Tuya Noticias, septiembre de 2025 y 2026; agosto de 2026), enlazadas en el [README de desarrollo](desarrollo/README.md#calle-musulmanes). No se guardan en el repositorio. Colores, despiece y huecos son estimaciones visuales. Queda pendiente el contraste sobre el terreno, en navegador WebGL 2 y en móvil.
+- Pasaron `npm test` y `npm run build`. Las pruebas recorren los ejes cada 25 cm, comprueban las cotas de calzada (5,3 cm) y aceras (5,0 cm), el paso a pie y en coche, el rótulo, los faroles y las fachadas personalizadas; los 68 destinos incluyen la llegada a (109, 119). Las vistas se renderizaron con Three.js y Mesa/EGL por software.
+
+### Última posición guardada · 19 de diciembre de 2026 · versión 0.22.1
+
+- Al abrir de nuevo el juego se retoma la última postura: `x`, `z`, `yaw`, `pitch` y cámara (`first`). Si el jugador estaba al volante se restaura también el coche activo (`mode: 'drive'`, índice, posición y orientación). La clave de `localStorage` es `medina.ubicacion.1`.
+- En [main.js](desarrollo/main.js), `savePose()` escribe cada segundo en `frameLoop`, al ocultar la pestaña y en `pagehide`/`beforeunload`. `restorePose()` se llama al arrancar y valida la postura con `free()`/`nearest()` a pie y con `inside()`/`collision()` en coche; si el almacenamiento falla o el dato es inválido se empieza en la Alameda. **R**, **Volver a la plaza** y **Reiniciar sellos** pasan por `spawn()` y guardan la posición inicial.
+- Los sellos, el reloj y los peatones no se guardan; la mochila sigue en `medina.recados.1`. La ayuda de [page.html](desarrollo/page.html) lo indica.
+- Pasaron `npm test` y `npm run build`. La prueba nueva cubre guardado y restauración a pie, dato corrupto, posición fuera del mapa y restauración del coche. Se comprobó además en Chromium con WebGL 2 por software: moverse, recargar y conservar las mismas coordenadas del HUD. Queda probar el ciclo de cierre real en móvil y con almacenamiento restringido.
+
+### Calle Musulmanes hasta Calle Alcalá · 19 de diciembre de 2026 · versión 0.23.0
+
+- **Cartografía ampliada.** El mapa jugable llega ahora a Z = 322 (antes 134). Se amplió el extracto de OpenStreetMap, el recorte del Catastro y el relieve del IGN: 94 vías, 61 nombres (79 destinos), 517 edificios catastrales, 1.094 volúmenes y 105 anillos interiores. Los identificadores de edificio antiguos (0 a 381) se conservan; los nuevos empiezan en 382. El nuevo relieve usa centro (120, 20) y semilado 304: malla de 369 × 369 nodos. Se actualizó `mapView` en [callejero.js](desarrollo/callejero.js) para encuadrar todo el plano y se añadieron rótulos de las calles nuevas.
+- **Calle Musulmanes completa.** [musulmanes.js](desarrollo/musulmanes.js) prolonga la plataforma única desde el límite anterior hasta el cruce con **Calle Alcalá** en (223,31, 312,21), con adoquín central, aceras claras, bandas y puntos metálicos, rejillas, tapas, canalones, cables y faroles. El corredor une el entorno de 9 m del primer tramo con 6,4 m del segundo. Las fachadas del tramo sur (254 a 252, 517 a 513, 225, 506 a 500, 499, 445 y 518) se generan de forma determinista con puertas, ventanas, balcones, macetas y faroles a partir de la anchura y las plantas de cada arista.
+- **Referencias.** Las del primer tramo siguen siendo las fotos de prensa de la reforma de 2025-26 enlazadas en el [README de desarrollo](desarrollo/README.md#calle-musulmanes-hasta-calle-alcalá). El tramo nuevo se apoya en OpenStreetMap, el Catastro y el MDT02. Vistas: [inicio del tramo sur](desarrollo/referencias/musulmanes-alcala-subida-0.23.0.jpg), [tramo medio](desarrollo/referencias/musulmanes-alcala-media-0.23.0.jpg) y [vuelta desde el cruce de Alcalá](desarrollo/referencias/musulmanes-alcala-cruce-0.23.0.jpg).
+- **Pruebas.** Pasaron `npm test` y `npm run build`. Se comprobaron los 79 destinos a pie, los 94 tramos de calle, las cubiertas, el pavimento y el paso a pie y en coche por Musulmanes hasta Calle Alcalá, y la restauración de la última posición. Queda pendiente el contraste sobre el terreno del tramo nuevo y la prueba en móvil y WebGL 2.
 
 ## 5. Trabajo pendiente y continuidad
 

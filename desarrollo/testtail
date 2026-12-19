@@ -184,8 +184,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,67)
-for(let term of ['telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas']){
+assert.equal(places.length,79)
+for(let term of ['vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1)
 }
@@ -208,6 +208,8 @@ tapMap(196,-155)
 assert.equal(waypoint,original,'Snapped through a building')
 tapMap(45.5,-97);assert.equal(waypoint,atahonaDestination)
 tapMap(30,-95.5);assert.equal(waypoint,umbrellaDestination)
+tapMap(...musulmanesDestination.slice(1));assert.equal(waypoint,musulmanesDestination)
+assert(arrivalViews.has(musulmanesDestination))
 tapMap(103.3,6.6);assert.equal(waypoint,arrierosDestination)
 tapMap(-36,-108);assert.equal(waypoint,monasteryDestination)
 tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
@@ -259,6 +261,10 @@ assert(collected.size===5&&!destination())
 for(const place of places){
  spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
  walkThere(place)
+ if(place===belenView){
+  assert(first&&pitch<-.3&&abs(yaw-(PI-.456))<.001)
+  assert.equal(x,belenView[1]);assert.equal(z,belenView[2])
+ }
  if(place===atahonaDestination||place===umbrellaDestination)
   assert(sin(yaw)<-.68&&cos(yaw)>.08,'Atahona se mira cuesta abajo desde ambas fotos')
 }
@@ -297,6 +303,32 @@ function runKeys(state,frames,fps=20){
 function resetDrive(){
  waypoint=null;collected.clear();coins.forEach(c=>c.root.visible=true);spawn()
 }
+// Punto de vista de Antonio y paso por Cilla en ambos sentidos.
+import {belenPoint} from './belen.js'
+assert(free(125.1,-75.8)&&abs(surface(125.1,-75.8)-22.81)<.05)
+assert(belen.some(m=>m.name==='Puerta de Belén'))
+for(const p of [[164,-139],[167,-138],[170,-136],[173,-134],[174,-132.5],[175,-132]]){
+ assert(free(...p)&&via[idx(...p)]>=0,'Paso cerrado en el atrio de la Mayor')
+}
+assert.equal(lanes.obstacle({x:171,z:-134,yaw:0}),'Atrio de Santa María')
+for(const side of [-1,1]){
+ assert(!free(...belenPoint(1.55*side,0)))
+ const heading=atan2(4.41,-3.73)+(side<0?PI:0)
+ const sx=sin(heading),sz=cos(heading)
+ const [cx,cz]=belenPoint(0,0)
+ resetDrive()
+ first=true;x=cx-3*sx;z=cz-3*sz;yaw=heading
+ runKeys({KeyW:true},30)
+ assert((x-cx)*sx+(z-cz)*sz>2.7&&collected.has(2),'Paso a pie por Belén')
+ const car=cars[0]
+ Object.assign(car,{x:cx-4*sx,z:cz-4*sz,yaw:heading})
+ for(let j=0;j<37;j++){
+  drive(car,.05,{KeyW:true},p=>collision(p,car,cars,residents,lanes,inside))
+  assert(!car.blocked,'Paso en coche por Belén · '+car.blockedBy)
+ }
+ assert((car.x-cx)*sx+(car.z-cz)*sz>3.7)
+}
+first=false
 resetDrive()
 mapToggle();onkeydown({code:'KeyE'});assert(!boarding&&!driving);mapToggle()
 onkeydown({code:'KeyE'});onkeyup({code:'KeyE'});assert(boarding&&auto)
@@ -360,19 +392,38 @@ assert(yaw>startYaw+.2)
 runKeys({Space:true},12)
 runKeys({KeyW:true,KeyD:true},14)
 assert(driving.steer<0)
-// Antes se detenían en mitad del cruce porque el ancho OSM se agotaba
-// al llegar a San Juan. Repetir ambas salidas desde el aparcamiento real.
+// Dos salidas desde el anillo. La carrocería se detiene antes del tramo
+// peatonal y puede retroceder sin quedarse atrapada en la embocadura.
 for(const [i,left,straight] of [[4,0,42],[0,12,98]]){
  resetDrive()
  ;[x,z]=door(cars[i])
  action()
  runKeys({KeyW:true,KeyA:true},left)
- runKeys({KeyW:true},straight)
- assert(z< -38&&driving.speed>8&&!driving.blocked,'Barrera invisible en San Juan')
+ if(i===0){
+  runKeys({KeyW:true},75)
+  assert(!driving.blocked&&driving.speed>0)
+  hud(401);assert.equal(ui.mode.innerText,'San Juan peatonal')
+ }
+ runKeys({KeyW:true},i===0?straight-75:straight)
+ // El coche 4 roza el límite y prosigue hacia el oeste hasta el coche 3.
+ assert.equal(driving.blockedBy,i===4?'Coche':'San Juan peatonal')
+ assert(z< -33&&driving.speed===0&&outline(driving).every(([,v])=>v>=-37.5))
+ if(i===0){hud(402);assert.equal(ui.mode.innerText,'San Juan peatonal · Retrocede')}
+ const stopX=x,stopZ=z
+ runKeys({KeyS:true},20)
+ assert(hypot(x-stopX,z-stopZ)>1&&!driving.blocked)
 }
-// Atravesar el ensanche de San Juan y la explanada del Ayuntamiento,
-// alejados del eje de la calle. Probar también el hueco de Basurto.
-for(const [u,v,a,frames,minDistance] of [[0,-40,PI+.23,130,50],[8,45,PI/2,50,12],[12,-20,PI,18,1.75]]){
+// No se puede entrar dando marcha atrás ni a baja frecuencia de imagen.
+for(const dt of [.08,1/60]){
+ const car={x:1.65,z:-34.21,yaw:.52,speed:0,steer:0,pose:noop}
+ assert(lanes.clear(car))
+ for(let i=0;i<3/dt;i++)drive(car,dt,{KeyS:true},p=>lanes.obstacle(p))
+ assert.equal(car.blockedBy,'San Juan peatonal')
+ assert.equal(car.blocked,-1)
+ assert(outline(car).every(([,v])=>v>=-37.5))
+}
+// Se conserva la maniobra en la explanada del Ayuntamiento y en Basurto.
+for(const [u,v,a,frames,minDistance] of [[8,45,PI/2,50,12],[12,-20,PI,18,1.75]]){
  const c={x:u,z:v,yaw:a,speed:0,steer:0,pose:noop}
  const hit=p=>collision(p,c,cars,people,lanes,inside)
  assert(!hit(c))
@@ -392,38 +443,75 @@ assert(scene.getObjectByName('Azulejo de las Monjas de Abajo'))
 assert(gateX<monasteryDestination[1]&&gateZ>monasteryRing[7][1])
 for(const p of [[0,-1],[-5.48,2.16],[-2.44,2.04],[3.16,2.17],[-12.6,2.1]])
  assert(!free(...monasteryPoint(...p)),'Obstáculo sin colisión en San Juan '+p)
-for(const [u,d] of [[0,1],[0,2],[0,3.8],[10,0],[12,-1]]){
+for(const [u,d] of [[0,1],[0,2],[0,3.8],[10,1],[12,-1]]){
  const q=monasteryPoint(u,d)
  assert(free(...q)&&via[idx(...q)]>=0,'Acceso cortado en las Monjas de Abajo')
 }
 const [endX,endZ]=monasteryPoint(8,0)
 for(let u=-17;u<11;u+=.25)for(const d of [4.85,5.75,6.6]){
  const [x,z]=monasteryPoint(u,d),yaw=atan2(endX-gateX,endZ-gateZ)
- assert(free(x,z)&&lanes.clear({x,z,yaw}),'Paso cortado frente a las Monjas de Abajo')
+ assert(free(x,z)&&!lanes.clear({x,z,yaw}),'Paso solo a pie frente a las Monjas de Abajo')
 }
 console.log('San Cristóbal, acceso desde Hércules y paso por San Juan OK')
 // San Juan. Comprobar el suelo dibujado y el paso por los dos ejes de OSM.
 const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
-// La aldaba y la señal de vado deben estar en la primera fachada tras
-// Telefónica. Comprobar las piezas que se dibujan, además del destino.
+// Belén. Probar los triángulos renderizados, incluidos los dos cortes
+// que tenía el adoquinado y el rincón al pie de las jardineras.
 {
- const matrix=new T.Matrix4(),color=new T.Color()
+ const road=scene.getObjectByName('Adoquines de Belén')
+ const border=scene.getObjectByName('Cintas de piedra de Belén')
+ assert(road&&border&&road.material.map===arrierosMeshes[0].material.map)
+ for(const mesh of [road,border]){
+  const {position,uv}=mesh.geometry.attributes
+  assert(uv.array.every(Number.isFinite))
+  for(let i=0;i<position.count;i+=3){
+   let x=0,z=0,y=0
+   for(let j=i;j<i+3;j++){x+=position.getX(j)/3;z+=position.getZ(j)/3;y+=position.getY(j)/3}
+   const lifts=mesh===road?[.049]:[.06,.064,.067]
+   assert(lifts.some(h=>abs(y-height(x,z)-h)<.0001),'Desnivel en el adoquinado de Belén '+[x,z])
+  }
+ }
+ function stone(x,z){
+  const h=height(x,z)
+  down.ray.origin.set(x,h+1,z)
+  const hit=down.intersectObject(road,false)[0]
+  assert(hit&&abs(hit.point.y-h-.049)<.0001,'Faltan adoquines en '+[x,z])
+ }
+ for(const p of [[125.1,-75.8],[125.44,-85.5],[127.9,-83.9],[130.48,-83.9],[123.54,-77.04],[134.3,-86.1]])stone(...p)
+ // Los extremos se recortan en las bocacalles, antes del centro del cruce.
+ for(const [id,from,to,enter,leave] of [[188035967,4,7,2,0],[334246699,0,7,2.45,0],[1047707303,0,3,0,2]]){
+  const points=roads.find(r=>r.id===id).p
+  for(let i=from;i<to;i++){
+   const [ax,az]=points[i],[bx,bz]=points[i+1],dx=bx-ax,dz=bz-az,L=hypot(dx,dz)
+   const start=i===from?enter:0,end=i===to-1?L-leave:L
+   for(let k=start;k<end;k+=.2)for(const d of [-.38,0,.38])stone(ax+(k*dx-d*dz)/L,az+(k*dz+d*dx)/L)
+  }
+ }
+ console.log('Pavimento continuo de Arrieros, Victoria y Cilla OK')
+}
+// En la fachada contigua a Telefónica, comprobar en la geometría los dos
+// pasamanos superpuestos, la aldaba del portón y el vado de la cochera.
+{
+ const matrix=new T.Matrix4(),color=new T.Color(),rails=[]
  let portal=false,garage=false
  for(const m of chunks){
   if(!m.isInstancedMesh||!m.instanceColor)continue
   const ring=m.geometry.type==='TorusGeometry'
-  if(!ring&&m.geometry!==tube)continue
+  if(!ring&&m.geometry!==tube&&m.geometry!==unit)continue
+  if(hypot(m.boundingSphere.center.x-25,m.boundingSphere.center.z+92)>m.boundingSphere.radius+6)continue
   for(let i=0;i<m.count;i++){
    m.getMatrixAt(i,matrix)
-   const [u,,v]=matrix.elements.slice(12,15)
-   if(ring&&hypot(u-26.52,v+92.43)<.25)portal=true
-   if(!ring&&hypot(u-22.94,v+91.7)<.25){
+   const e=matrix.elements,u=e[12],y=e[13],v=e[14]
+   if(m.geometry===unit&&hypot(u-26.44,v+92.56)<.08&&abs(hypot(e[0],e[2])-1.596)<.01)rails.push(y)
+   if(ring&&hypot(u-24.42,v+92.01)<.25)portal=true
+   if(m.geometry===tube&&hypot(u-20.83,v+91.28)<.25){
     m.getColorAt(i,color)
     if(color.getHex()===0xbe2f29)garage=true
    }
   }
  }
- assert(portal&&garage,'En Atahona el portón y la cochera van pegados a Telefónica')
+ assert(rails.length===2&&abs(rails[1]-rails[0])>3,'Faltan los dos balcones de Atahona')
+ assert(portal&&garage,'Tras los balcones de Atahona van el portón y la cochera')
 }
 // Las fachadas flanquean los 42 m de Atahona. Ni la nueva acera de
 // Sidón ni los recipientes deben interrumpir el eje transitable.
@@ -434,7 +522,9 @@ for(let i=-14;i<=154;i++){
  assert(hit&&abs(hit.point.y-h-.054)<.0001,'Falta adoquín en Atahona '+x)
  for(const dir of [-1,1]){
   const yaw=atan2(dir,-dir*.2)
-  assert(free(x,z)&&lanes.clear({x,z,yaw}),'Paso cortado en Atahona '+x)
+  assert(free(x,z),'Paso a pie cortado en Atahona '+x)
+  if(x>=-2)assert(lanes.clear({x,z,yaw}),'Paso cortado en Atahona '+x)
+  if(x===-3.5)assert.equal(lanes.obstacle({x,z,yaw}),'San Juan peatonal')
  }
 }
 for(const [x,z] of [[41.18,-94.19],[42.07,-90.18],[42.394,-90.21]]){
@@ -446,12 +536,76 @@ for(let i=0;i<60;i++){
 }
 assert(!free(-15.27,-87.56)&&!free(-16.5,-85.35)&&free(-14.6,-84.2))
 console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y cámara bajo los paraguas OK')
+// Calle Musulmanes: plataforma única, adoquín central y aceras continuas.
+{
+ const street=scene.getObjectByName('Calzada de Musulmanes'),walk=scene.getObjectByName('Aceras de Musulmanes')
+ assert(street&&walk&&street.material.map&&walk.material.map)
+ assert.notEqual(street.material.map,walk.material.map)
+ for(const [mesh,lift] of [[street,.053],[walk,.05]]){
+  const {position,uv}=mesh.geometry.attributes
+  assert(position.count>300&&uv.array.every(Number.isFinite))
+  for(let i=0;i<position.count;i++){
+   const x=position.getX(i),y=position.getY(i),z=position.getZ(i)
+   assert(abs(y-height(x,z)-lift)<1e-4,'Desnivel en Musulmanes '+[x,z,y])
+  }
+ }
+ const ray=new T.Raycaster(new V(),new V(0,-1,0),0,1.2)
+ const hit=(mesh,x,z,lift)=>{
+  ray.ray.origin.set(x,height(x,z)+.6,z)
+  const h=ray.intersectObject(mesh,false)[0]
+  return h&&abs(h.point.y-height(x,z)-lift)<1e-4
+ }
+ const ways=roads.filter(r=>musulmanesRoadIds.includes(r.id))
+ assert.equal(ways.length,2)
+ let checked=0
+ for(const {p} of ways)for(let i=1;i<p.length;i++){
+  const [a,b]=p[i-1],[c,d]=p[i],L=hypot(c-a,d-b),n=Math.ceil(L/.25),yaw=atan2(c-a,d-b)
+  for(let k=0;k<n;k++){
+   const t=(k+.5)/n,x=a+(c-a)*t,z=b+(d-b)*t
+   if(z>311)continue
+   assert(hit(street,x,z,.053),'Falta adoquín en Musulmanes '+[x,z])
+   assert(free(x,z)&&via[idx(x,z)]>=0,'Paso cortado en Musulmanes '+[x,z])
+   if(z>87.5)assert(lanes.clear({x,z,yaw}),'Atasco en Musulmanes '+[x,z])
+   checked++
+  }
+ }
+ assert(checked>900)
+ for(const [x,z] of [[93,89],[96,95],[101,100],[107,105],[108,110],[112,115],[105,120],[108,125],[112.5,136],[117.5,145],[124,155],[128.5,165],[134,175],[137.5,185],[142,195],[145,205],[149,215],[152,225],[156,235],[159,245],[163,255],[167,265],[177,275],[187.5,285],[198,295],[206,305],[211.5,310]]){
+  assert(hit(walk,x,z,.05),'Falta acera en Musulmanes '+[x,z])
+ }
+ const alcala=roads.find(r=>r.id===1049110847)
+ const end=ways[1].p.at(-1)
+ assert(hypot(end[0]-alcala.p[0][0],end[1]-alcala.p[0][1])<.02,'Musulmanes debe terminar en Calle Alcalá')
+ assert(hit(street,end[0]-.8,end[1]-.8,.053),'Falta el encuentro con Calle Alcalá')
+ const [dx,dz]=musulmanesDestination.slice(1)
+ assert(free(dx,dz)&&streetName(dx,dz)==='Calle Musulmanes')
+ const sign=scene.getObjectByName('Rótulo de Musulmanes')
+ assert(sign)
+ const signLamps=sources.filter(p=>p.kind==='sconce'&&p.x>85&&p.x<232&&p.z>80&&p.z<318)
+ assert(signLamps.length>=40,'Faltan faroles de pared en Musulmanes')
+ const fronts=houses.filter(h=>h[0].some((_,i)=>musulmanesFront(h[4],h[2],i,h[0],h[1])))
+ assert(fronts.length>=32,'Fachadas de Musulmanes incompletas')
+ const west223=houses.find(h=>h[4]===223&&h[2]===2&&h[0].length===11)
+ assert(west223&&!musulmanesFront(223,2,2,west223[0],west223[1]),'No tocar la Medianera oeste de 223')
+ console.log('Calle Musulmanes hasta Calle Alcalá: plataforma única, fachadas, faroles y paso a pie y en coche OK')
+}
 function checkSanJuan(x,z,sidewalk=false){
  const h=height(x,z)
  down.ray.origin.set(x,h+1,z)
  const hit=down.intersectObjects(sanJuan,false)[0]
  assert(hit&&hit.object===sanJuan[sidewalk?1:0],'Pavimento incorrecto en '+[x,z])
  assert(abs(hit.point.y-h-(sidewalk ? .065 : .046))<.0001,'Desnivel en San Juan '+[x,z])
+}
+// Comprobar la posición del foco real, además de la colisión del poste.
+{
+ const lamps=sources.filter(p=>p.kind==='lantern'&&hypot(p.x+13.6,p.z+98.9)<5)
+ assert.equal(lamps.length,1)
+ const [{x,z}]=lamps
+ checkSanJuan(x,z,true)
+ assert(!free(x,z)&&solidGrid[idx(x,z)])
+ for(const [u,v] of [[-13.6,-98.9],[-13.1,-98.4],monasteryPoint(-16.48,1)]){
+  assert(free(u,v)&&via[idx(u,v)]>=0,'Paso cerrado junto a la farola de San Juan')
+ }
 }
 const sanJuanWays=roads.filter(r=>r.name==='Calle San Juan')
 assert.deepEqual(sanJuanWays.map(r=>r.id),[391412814,1323816498])
@@ -461,7 +615,9 @@ for(const {p} of sanJuanWays){
   for(let k=0;k<n;k++){
    const t=(k+.5)/n,x=a+t*(u-a),z=b+t*(v-b)
    checkSanJuan(x,z)
-   assert(free(x,z)&&lanes.clear({x,z,yaw}),'Paso cortado en San Juan '+[x,z])
+   assert(free(x,z),'Paso a pie cortado en San Juan '+[x,z])
+   if(z<=-37.5)for(const angle of [yaw,yaw+PI])
+    assert.equal(lanes.obstacle({x,z,yaw:angle}),'San Juan peatonal','Tráfico en San Juan '+[x,z])
   }
  }
 }
@@ -478,13 +634,23 @@ for(const [u,v] of [[-18,-183],[-17.5,-183.5],[-16.5,-184],[-12,-182.5],[-9,-180
 }
 assert(scene.getObjectByName('Torre de la Victoria'))
 assert(scene.getObjectByName('Virgen de la Paz'))
-for(const p of [[0,-.8],[4.55,11.86],[7.94,6.35],[4.3,4.85]])assert(!free(...victoriaPoint(...p)))
+// El pedestal del Doctor Thebussem se trasladó de la plaza a San Juan.
+const oldBust=victoriaPoint(4.55,11.86)
+assert(free(...oldBust)&&via[idx(...oldBust)]>=0)
+assert(!free(-23.9,-123.9)&&solidGrid[idx(-23.9,-123.9)])
+assert.equal(lanes.obstacle({x:-23.9,z:-123.9,yaw:0}),'San Juan peatonal')
+for(const [u,v] of [[-22.5,-124],[-24,-125.5],[-23,-126]]){
+ assert(free(u,v)&&via[idx(u,v)]>=0,'Paso cortado junto al Doctor Thebussem')
+}
+for(const p of [[0,-.8],[7.94,6.35],[4.3,4.85]])assert(!free(...victoriaPoint(...p)))
 for(let i=0;i<=40;i++)assert(free(...victoriaPoint(1.5*i/40,1+10.3*i/40)))
 for(const [u,d,U,D] of [[-2,1.9,10,3.54],[10,3.54,15.2,3.63],[18.8,-1,14.4,13.3]]){
  const [a,b]=victoriaPoint(u,d),[c,e]=victoriaPoint(U,D)
  for(let j=0;j<=60;j++){
   const x=a+(c-a)*j/60,z=b+(e-b)*j/60
-  assert(free(x,z)&&lanes.clear({x,z,yaw:atan2(c-a,e-b)}),'Paso cortado en La Victoria')
+  assert(free(x,z),'Paso a pie cortado en La Victoria')
+  const obstacle=lanes.obstacle({x,z,yaw:atan2(c-a,e-b)})
+  assert(!obstacle||obstacle==='San Juan peatonal','Paso cortado en La Victoria '+[x,z])
  }
 }
 console.log('La Victoria, Plaza de la Cruz and both street approaches OK')
@@ -658,4 +824,63 @@ console.log('5 cars, approach, boarding, driving, brakes, reverse, parking, coll
  assert.equal(bag.count,1);assert.equal(bag.sold,1)
  bag.reset();assert.equal(inventory().bought,0)
  console.log('Conversación, recolección, maceta, venta, las dos pastelerías, saldo, guardado y repetición OK')
+}
+
+// Circuito real, incluyendo las esquinas de las calles y los coches aparcados.
+{
+ resetDrive()
+ assert(scooter.length>400&&scooter.length<410)
+ for(let d=0;d<scooter.length;d+=.1){
+  const {x:u,y:v}=scooter.at(d)
+  assert(free(u,v)&&!cars.some(c=>covers(c,u,v,.57)),'Patinete fuera de la calle en '+[u,v])
+ }
+ const seen=new Set()
+ scooter.start(267)
+ for(let i=0;i<120*24;i++){
+  scooter.update(1/24,cars,[],2,4)
+  const {x:u,z:v,y:h}=scooter.m.position
+  assert(abs(h-height(u,v))<.25&&free(u,v))
+  if(i%12===0)seen.add(streetName(u,v))
+ }
+ for(const name of ['Calle San Juan','Calle Atahona','Calle Sidón','Calle Basurto','Plaza de España'])assert(seen.has(name))
+ const stop=scooter.at(109)
+ scooter.start(102)
+ for(let i=0;i<48;i++)scooter.update(1/24,[{x:stop.x,z:stop.y,yaw:PI/2+.2}],[],2,4)
+ assert(!covers({x:stop.x,z:stop.y,yaw:PI/2+.2},scooter.m.position.x,scooter.m.position.z,.48))
+ const stopped=scooter.m.position.clone()
+ for(let i=0;i<120;i++)scooter.update(1/24,[{x:stop.x,z:stop.y,yaw:PI/2+.2}],[],2,4)
+ assert(scooter.m.position.x<stopped.x-3,'El patinete debe darse la vuelta si sigue el bloqueo')
+ console.log('Patinete, cinco calles, circuito completo y frenada OK')
+}
+
+// La última postura se conserva al recargar; la mochila y los sellos siguen aparte.
+{
+ const mem=new Map(),key='medina.ubicacion.1'
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ resetDrive()
+ x=104.5;z=103.5;yaw=.4;pitch=-.1;first=true;savePose()
+ assert.equal(JSON.parse(mem.get(key)).mode,'walk')
+ x=2;z=4;yaw=0;pitch=0;first=false
+ assert(restorePose())
+ assert.equal(x,104.5);assert.equal(z,103.5);assert.equal(yaw,.4);assert.equal(pitch,-.1);assert(first)
+ assert(!driving&&!auto&&free(x,z))
+ mem.set(key,'{mal');x=7;z=8;assert(!restorePose()&&x===7&&z===8)
+ mem.set(key,JSON.stringify({v:1,mode:'walk',x:196,z:-155,yaw:0,pitch:0,first:false}))
+ assert(!restorePose()&&x===7&&z===8)
+ resetDrive()
+ const car=cars[2]
+ Object.assign(car,{x:103,z:97,yaw:.3})
+ driving=car;x=car.x;z=car.z;yaw=car.yaw;first=true;pitch=.05
+ car.active(true);refreshGrid(car);savePose()
+ const saved=JSON.parse(mem.get(key))
+ assert.equal(saved.mode,'drive');assert.equal(saved.car,2)
+ spawn()
+ assert(!mem.get(key).includes('"drive"'))
+ mem.set(key,JSON.stringify(saved));const before=mem.get(key)
+ assert(restorePose())
+ assert.equal(driving,car);assert.equal(x,103);assert.equal(z,97);assert(abs(car.yaw-.3)<1e-3)
+ assert(first&&pitch>=.05&&ui.camera.innerText==='Exterior')
+ mem.set(key,before)
+ spawn();assert(!driving)
+ console.log('Última posición, orientación, cámara y coche restaurados OK')
 }

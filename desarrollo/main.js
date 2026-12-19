@@ -1,8 +1,12 @@
+import {buildScooter} from './patinete.js'
+import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
+import {buildMayor,garden,subida,atrio} from './mayor.js'
+import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
 import {inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal} from './misiones.js'
 import {shopFronts,buildErrands} from './recados3d.js'
-import {buildSanJuan,sanJuanRings} from './sanjuan.js'
+import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
 import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
 import {victoriaDestination,victoriaPoint,victoriaMap,onVictoria,cruzPavement,buildVictoria} from './victoria.js'
 import {marketPatio,marketPoint,marketHeading,hitsMarketLintel,marketDestination,marketFloor,marketMap,buildMarket} from './mercado.js'
@@ -38,10 +42,12 @@ function gridCoord(d){
  const t=clamp(d,-half,half)
  return clamp(margin+(t+half)/spacing+(d-t)/outerStep,0,size-1)
 }
-lowerGround((x,z,limit)=>{
+function limitElevation(x,z,limit){
  const k=gridCoord(x-cxDEM)+size*gridCoord(z-czDEM)
  elevations[k]=min(elevations[k],limit)
-},spacing)
+}
+lowerGround(limitElevation,spacing)
+gradeVictoria(limitElevation,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
@@ -70,7 +76,7 @@ function openPavement(rings){
 }
 openPavement(streets)
 openPavement(sanJuanRings)
-for(const ring of [...arrierosRings,...atahonaPaving])openPavement([ring])
+for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving])openPavement([ring])
 // Sumar la franja peatonal hasta la fachada este antes de cerrar las huellas
 // de Catastro y los obstáculos. La calzada de los coches sigue igual.
 openPavement([cruzPavement])
@@ -202,9 +208,12 @@ terrain(plazaTex,0xfff4e3,.034,pavementMask(squares))
 terrain(cobbles,0xffffff,.04,pavementMask(alamedaRoadRings))
 terrain(alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
 terrain(junctionTex,0xffffff,.022,pavementMask(junctionRings))
-const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]]])
+const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]],belenPaving,subida,musulmanesPaving])
+lanes.reserve(atrio,'Atrio de Santa María')
 lanes.reserve(alamedaPoly,'Paseo elevado')
 lanes.reserve(marketPatio,'Mercado')
+const sanJuanLimit='San Juan peatonal'
+lanes.reserve(sanJuanPedestrian,sanJuanLimit)
 for(let i=0;i<56;i++){let a=i*2.4,r=550+rand()*150;orb(110+r*cos(a),-48,-80+r*sin(a),120+rand()*100,65+rand()*85,140,pick([0x648671,0x79916a,0x6d8d85]))}
 let verts=[],colors=[],uvs=[]
 function tri(a,b,c,k){verts.push(...a,...b,...c);let col=new T.Color(k);for(let i=0;i<3;i++)colors.push(col.r,col.g,col.b)
@@ -269,9 +278,10 @@ for(let [p,fac,floors,holes,id] of houses){
  const monastery=p===monasteryRing&&i>=4&&i<=7
  const arrieros=customFront(id,floors,i)
  const atahona=atahonaFront(id,floors,i)
- const custom=atahona||arrieros||monastery||id===172&&floors===1||id===194&&i===11||id===40&&i===5
+ const musulmanes=musulmanesFront(id,floors,i,p,fac)
+ const custom=atahona||arrieros||monastery||musulmanes||id===172&&floors===1||id===194&&i===11||id===40&&i===5
  if(custom){
-  if(!atahona&&!arrieros&&!monastery&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
+  if(!atahona&&!arrieros&&!monastery&&!musulmanes&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
   f=()=>{}
  }
  // Whitewashed cornice and a terracotta tiled eave.
@@ -346,18 +356,6 @@ function arch(f,u,v,r,h,d,color,open=false){
  if(!open)f(u+r*cos(a)*.5,v+h+r*sin(a)*.5,d-.23,r*abs(cos(a))+.09,r*sin(a),.18,0x443336)}
 }
 townHall({scene,height,frame,block,box,piece,ball,cream,iron})
-// Stone gate with a real passage
-{
- let x=130.25,z=-81.9,a=-1.145,f=frame(x,z,a)
- for(let i of [-1,1]){
-  f(2.94*i,2.52,0,1.94,7.65,2.16,0xba8d62)
-  block(x+2.94*i*cos(a),z-2.94*i*sin(a),1.94,2.16,a)
-  for(let j=0;j<8;j++)f(i*2.7,j*.74+.28,0,1.3,.68,2.36,j%3?stone:0xc9a67c)}
- for(let j=-15;j<=15;j++){let u=j*.13,y=2.54+Math.sqrt(max(0,2**2-u*u));f(u,(6.4+y)/2,0,.135,6.4-y,2.15,stone)}
- for(let i of [-1,1])arch(f,0,-.7,1.96,3.24,1.15*i,0xd7b68a,true)
- f(0,6.56,0,8.2,.35,2.6,0xb8784a);f(0,7.2,0,2.2,1.1,1,cream);f(0,7.87,0,2.6,.28,1.4,clay)
- f(0,5.64,1.2,1.32,1.54,.16,cream);f(0,5.64,1.3,.89,1.13,.14,0x356893)
-}
 // Stone treads follow only the segments tagged as stairs.
 const treads=[]
 for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId)for(let j=1;j<p.length;j++){
@@ -371,7 +369,7 @@ for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId)for(let j=1;j
   let rise=abs(height(u+dx/(2*n),v+dz/(2*n))-height(u-dx/(2*n),v-dz/(2*n)))
   let across=height(u+cos(run)*w/2,v-sin(run)*w/2)-height(u-cos(run)*w/2,v+sin(run)*w/2)
   let roll=atan2(across,w),top=height(u,v)+rise/2+.06
-  box(u,top-.29,v,hypot(w,across),.58,depth+.012,stone,run,0,roll)
+  box(u,top-.29,v,hypot(w,across),.58,depth+.012,(x>135&&x<171&&z< -85&&z> -106)?0xb2a89a:stone,run,0,roll)
   treads.push({u,v,sa:sin(run),ca:cos(run),width:w/2,depth:depth/2+.006,
    offset:-.29*sin(roll),slope:across/w,y:top-.29+.29/cos(roll)})
  }
@@ -388,27 +386,10 @@ function footHeight(x,z){
  }
  return y
 }
-// Church of Santa Maria, campanile and rose window
-{
- let x=196,z=-155,a=-.755,y=height(x,z),base=frame(x,z,a,y)
- let f=(u,v,t,w,h,d,c,r)=>base(u,v,t*1.35,w,h,d*1.35,c,r)
- function solid(u,v,w,d,h,c){f(u,h/2-5,v,w,h+10,d,c);block(x+u*cos(a)+1.35*v*sin(a),z-u*sin(a)+1.35*v*cos(a),w,1.35*d,a)}
- solid(0,0,23,42,12,0xd5b182);solid(0,0,11,42.4,16,0xe2be8b)
- for(let i of [-1,1]){f(3*i,16.9,0,6.8,.46,43,clay,-i*.34);f(8.7*i,12.75,0,6.74,.39,43,clay,-i*.26)
- for(let k=-19;k<=19;k+=6)f(11.6*i,1.3,k,2,22.6,1.45,stone)}
- // The portal opens onto the lower end of the church, below the centre of the nave.
- let threshold=height(x+21.64*1.35*sin(a),z+21.64*1.35*cos(a))-y
- arch(f,0,threshold-.6,2.35,5.4,21.64,0xa47749)
- for(let i=0;i<24;i++){let b=PI*i/12;f(2.07*cos(b),11.5+2.07*sin(b),21.57,.48,.56,.55,stone,b);f(cos(b),11.5+sin(b),21.4,2,.56,.3,ink,b);f(cos(b),11.5+sin(b),21.77,2,.079,.13,cream,b)}
- solid(-14,-6,7.2,5.4,25,0xcba278)
- for(let v of [13,19,25])f(-14,v,-6,8,.6,6,cream)
- for(let i of [-1,1]){arch(f,-14,20,1.41,2,-6+2.82*i,cream);f(-14+i*3.69,21.87,-6,.32,3.7,2.7,ink)}
- f(-14,26.8,-6,5.8,3.36,4.3,stone)
- piece(cone,x-14*cos(a)-8.1*sin(a),y+31,z+14*sin(a)-8.1*cos(a),7,6,7,0x367373)
- f(-14,34,-6,.19,2.85,.19,iron);f(-14,34.41,-6,1.55,.18,.19,iron)
-}
+buildMayor({frame,piece,block,height,ball,tube,cone,arch})
 // City wall at Belén and the two mapped lines of the castle ruins.
 for(let [index,p] of walls.entries())for(let j=1;j<p.length;j++){
+ if(index===0&&j>=3)continue // buildBelen prolonga la muralla desde walls[0][2].
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v),n=Math.ceil(L/4),a=atan2(-v,u)
  for(let k=0;k<n;k++){
   let X=x+u*(k+.5)/n,Z=z+v*(k+.5)/n,y=height(X,Z),h=index?1.3+rand()*2.9:6.1
@@ -509,7 +490,7 @@ seed=2550461774 // La vegetación exterior mantiene su distribución anterior.
 }
 const alameda=paseo.finish()
 frontage({scene,height,box,groundFrame,block,cyl,iron},plazaFronts)
-for(let [x,z] of [[144,-99],[149,-110],[164,-116],[168,-108],[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!free(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
+for(let [x,z] of [[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!free(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
 // Plaza del cruce de Calle San Juan con Calle Atahona.
 topiary(-15.27,-87.56,.94)
 topiary(-15.3,-90.4,1.0)
@@ -518,7 +499,10 @@ bench(-16.5,-85.35,PI/2)
 bench(-17.85,-90.1,PI/2)
 bench(-18.85,-95.8,PI/2)
 lamp(-13.65,-83.53)
-lamp(-13.1,-98.4)
+// En la acera de las Monjas de Abajo, alineada con los naranjos.
+const atahonaLamp=monasteryPoint(-16.48,2.1)
+lamp(...atahonaLamp)
+block(...atahonaLamp,.30,.30,0,'Farola')
 box(-13.1,height(-13.1,-82.6)+.48,-82.6,.36,.92,.36,0x3a3f3f)
 box(-13.1,height(-13.1,-82.6)+.97,-82.6,.42,.07,.42,0x222625)
 for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,-88.9]]){
@@ -526,7 +510,7 @@ for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,
  cyl(mx,my,mz,.68,.022,0x464842);cyl(mx,my+.012,mz,.52,.014,0x585a53)
 }
 streetSign('ATAHONA',-1.463,height(-1.463,-90.263)+2.55,-90.263,.2,1.45)
-for(let {p,width} of roads)if(width>=4.5)for(let j=1;j<p.length;j++){
+for(let {id,p,width} of roads)if(width>=4.5&&!musulmanesRoadIds.includes(id))for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v)
  if(L<14||hypot(x,z)<48)continue
  let a=x+u/2+v/L*(width/2-.55),b=z+v/2-u/L*(width/2-.55)
@@ -540,10 +524,13 @@ const monasteryMeshes=buildMonastery({scene,frame,piece,cyl,ball,block,paintTex,
 shopFronts({scene,houses,frame,height,box})
 const arrierosMeshes=buildArrieros({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,cyl,poly,treads,lanes,tri})
 const atahonaMeshes=buildAtahona({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,block})
-const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing})
+const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,block,piece,ball})
+const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
+const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
+const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...gardens]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -596,6 +583,7 @@ for(const [u,d,r,angle,shirt] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c],[.4,-
  const [x,z]=marketPoint(u,d)
  people.push({npc:person(shirt,0xcf8d62,false),x,z,r,a:angle})
 }
+const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
 const coins=goals.map(([name,x,z])=>{
  let root=group(scene,x,height(x,z)+1.4,z),m=group(root)
@@ -606,13 +594,57 @@ const coins=goals.map(([name,x,z])=>{
  return {root,m,ring}})
 const bag=inventory()
 const updateErrands=buildErrands({scene,person,model,unit,tube,cone,paintTex,height,bag,hero})
-const residents=[...people,...traders]
+const scooter=buildScooter(scene,height)
+const residents=[...people,...traders,{npc:scooter}]
 const walkers=residents.map(p=>p.npc)
 const lightingRig=lighting({scene,sun,renderer,height,cx:cxDEM,cz:czDEM,half,points:sources,bulbs,coins,walkers:[hero,...walkers]})
 const {sky}=lightingRig
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},collected=new Set(),goal=-1,via,route=[],toastEnd=0,audio
 let waypoint=null,showGuide=true,waiting=null
 const destination=()=>boarding?.target||waypoint||goals[goal]
+// La última postura se guarda en el navegador para retomar la partida.
+const poseKey='medina.ubicacion.1'
+function savePose(){
+ try{
+  if(driving&&cars.includes(driving))localStorage.setItem(poseKey,JSON.stringify({
+   v:1,mode:'drive',car:cars.indexOf(driving),x:+driving.x.toFixed(3),z:+driving.z.toFixed(3),
+   yaw:+driving.yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}))
+  else localStorage.setItem(poseKey,JSON.stringify({
+   v:1,mode:'walk',x:+x.toFixed(3),z:+z.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}))
+ }catch{} // El almacenamiento local puede estar desactivado.
+}
+function restorePose(){
+ let data
+ try{data=JSON.parse(localStorage.getItem(poseKey))}catch{return false}
+ if(!data||data.v!==1)return false
+ const num=v=>typeof v==='number'&&Number.isFinite(v),savedFirst=!!data.first
+ if(data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
+  const car=Number.isInteger(data.car)?cars[data.car]:null
+  if(car&&inside(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inside)){
+   for(const other of cars)other.reset()
+   Object.assign(car,{x:data.x,z:data.z,yaw:data.yaw})
+   driving=car;boarding=null;auto=false;keys={};drag=null;viewOffset=0;shoulder=null;waiting=null
+   x=car.x;z=car.z;yaw=car.yaw;first=savedFirst
+   pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-.55,.87)
+   car.active(true);refreshGrid(car);plan();setDrivingUI()
+   return true
+  }
+ }
+ if(!num(data.x)||!num(data.z))return false
+ let px=data.x,pz=data.z
+ if(!inside(px,pz)||!free(px,pz)){
+  const q=nearest(px,pz,4)
+  if(!q)return false
+  px=q[0];pz=q[1]
+ }
+ if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
+ for(const car of cars)car.reset()
+ x=px;z=pz;yaw=num(data.yaw)?data.yaw:.36;first=savedFirst
+ pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-1.28,.87)
+ auto=false;keys={};drag=null;viewOffset=0;step=0;waiting=null
+ refreshGrid();plan();setDrivingUI();hero.m.rotation.y=yaw
+ return true
+}
 const spawn=()=>{
  waiting=null
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
@@ -623,7 +655,7 @@ const spawn=()=>{
   const q=nearest(waypoint[1],waypoint[2],4)
   waypoint=q?[waypoint[0],...q]:null
  }
- plan()
+ plan();savePose()
 }
 // Cost in units of 5 cm. Prefer the interior of a street to skimming walls.
 // Dial's algorithm uses cyclic buckets, with an extra cost of up to 12 for steep edges.
@@ -710,11 +742,19 @@ function collect(){
  collected.add(i);coins[i].root.visible=false;plan();ding();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
  // Check graph proximity too, so a thin wall cannot count as arrival.
  if(waiting&&hypot(waiting.x-x,waiting.z-z)>2.5)waiting=null
- if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<(errandAt(waypoint)&&!driving ? .43 : 1.25)){
+ const arrivalRadius=auto&&waypoint===belenView ? .37 : waypoint&&!driving&&errandAt(waypoint) ? .43 : 1.25
+ if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<arrivalRadius){
   let k=idx(x,z)
   for(let i=0;i<3;i++)k=via[k]
   if(k===idx(waypoint[1],waypoint[2])){
    const name=waypoint[0],item=errandAt(waypoint)
+   if(waypoint===belenView&&auto&&!driving){
+    // Colocar el ojo en el centro de la última celda para evitar que la
+    // jamba oculte la torre según el sentido de llegada o la tasa de cuadros.
+    x=waypoint[1];z=waypoint[2]
+    first=true;setDrivingUI()
+    yaw=hero.m.rotation.y=PI-(cam.aspect<1?.631:.456);pitch=-.35
+   }
    if(item&&!driving){
     waiting=item
     if(auto){
@@ -957,13 +997,15 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
+ [belenView,{aim:[133.45,-87.7],first:-.35,third:-.25}],
  [atahonaDestination,{aim:[32,-92.9],first:-.09,third:-.025}],
  [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
  ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
  ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
- [monasteryDestination,{aim:monasteryPoint(-3.65,0),first:-.56,third:-.55}]
+ [monasteryDestination,{aim:[monasteryPoint(-3.65,0)[0],monasteryPoint(-3.65,0)[1]],first:-.56,third:-.55}],
+ [musulmanesDestination,{aim:[100,88],first:.09,third:.08}]
 ])
 function move(dt){
  if(journal.open)return
@@ -1044,7 +1086,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1064,6 +1106,7 @@ large.onclick=e=>{
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
  for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
+ if(hypot(u-musulmanesDestination[1],v-musulmanesDestination[2])<2.8){selectPlace(musulmanesDestination);return}
  const q=nearest(u,v,8)
  if(q)selectPlace([streetName(...q),...q])
  else $('mapStatus').textContent='Sin paso cercano. Toca una calle o una plaza.'
@@ -1099,7 +1142,11 @@ const labels=[
  ['Paseo de las Civilizaciones',186,10,-78],['Maripérez',-11,84,0],
  ['Álvaro Garrido',-65,4,52],['La Loba',-83,-135,58],['Altamirano',55,-184,51],
  ['Herrete',-67,-217,26],['Dr. Thebussem',-8,-221,53],['Comedias',141,-20,78],
- ['Plateros',164,-239,-49],['P. Iglesias',28,114,77],['Romanos',120,110,-29]
+ ['Plateros',164,-239,-49],['P. Iglesias',28,114,77],['Romanos',120,110,-29],
+ ['Musulmanes',104.7,108.8,-64],['Alcalá',247,303,-18],['Visigodos',171,175,-32],
+ ['Cartaginenses',199,239,-17],['Cigarra',32,226,46],['Vejer',-18,286,5],
+ ['Pasillo',97,234,-5],['Benalup',-41,199,48],['Conil',-96,195,8],
+ ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126]
 ]
 function drawMap(full){
  let map=full?large:mini,c=map.getContext('2d'),size=map.width,h=map.height,scale=full?mapView.scale(size,h):size/100
@@ -1109,7 +1156,7 @@ function drawMap(full){
  c.beginPath();for(let p of streets)trace(c,p);c.fillStyle='#fff9e2';c.fill('evenodd')
  c.beginPath();trace(c,cruzPavement);c.fill()
  c.beginPath();for(const p of sanJuanRings)trace(c,p);c.fill('evenodd')
- for(const ring of [...arrierosRings,...atahonaPaving]){c.beginPath();trace(c,ring);c.fill()}
+ for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving]){c.beginPath();trace(c,ring);c.fill()}
  // The shade on the map indicates the number of storeys above ground.
  for(let [p,,floors,holes] of houses){
   if(!full&&hypot(p[0][0]-x,p[0][1]-z)>130)continue
@@ -1192,7 +1239,7 @@ function drawMap(full){
  }
  c.translate(x,z);c.rotate(-yaw);c.beginPath();let d=full?7:5;c.moveTo(0,d);c.lineTo(-d*.8,-d);c.lineTo(0,-d*.63);c.lineTo(d*.8,-d);c.closePath();c.fillStyle='#103b50';c.lineWidth=1;c.strokeStyle='white';c.fill();c.stroke();c.restore()
 }
-let lightX=1e3,lightZ=1e3,prev=null,uiTime=-200
+let lightX=1e3,lightZ=1e3,prev=null,uiTime=-200,saveTime=0
 let pendingStreet='',streetSince=0
 function hud(t){
  // Avoid flashing the name of a cross street for a single frame.
@@ -1214,6 +1261,11 @@ function hud(t){
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   driving.blockedBy+(driving.blocked>0?' · Retrocede':' · Avanza')
+ else if(driving&&abs(driving.speed)>.1){
+  // Avisar antes de que el coche toque el límite, también marcha atrás.
+  const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
+  if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
+ }
  $('mode').innerText=driving?gear:boarding?'Hacia el coche':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':waiting?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
@@ -1226,7 +1278,10 @@ window.onresize=resize;resize()
 let worldTime=0
 // Pausar también al ocultar la pestaña. El primer fotograma al volver
 // establece la nueva referencia de tiempo.
-document.onvisibilitychange=()=>{prev=null}
+document.onvisibilitychange=()=>{prev=null;if(document.hidden)savePose()}
+if(typeof window.addEventListener==='function'){
+ window.addEventListener('pagehide',savePose);window.addEventListener('beforeunload',savePose)
+}
 function frameLoop(t){
  requestAnimationFrame(frameLoop)
  if(open||journal.open||document.hidden){prev=null;return}
@@ -1237,6 +1292,7 @@ function frameLoop(t){
  const dt=min(.08,elapsed)
  worldTime+=dt
  move(dt)
+ if(t-saveTime>1000){saveTime=t;savePose()}
  let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=worldTime
  updateErrands(x,z,time)
  hero.m.visible=!first&&!driving
@@ -1268,12 +1324,19 @@ function frameLoop(t){
  if(hypot(x-lightX,z-lightZ)>23){lightX=x;lightZ=z;lightingRig.follow(x,y,z);renderer.shadowMap.needsUpdate=true
  for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;m.visible=hypot(p.x-x,p.z-z)<130+r}}
  coins.forEach(({m,ring},i)=>{m.rotation.y=time*2.1;m.position.y=.2*sin(time*3+i);ring.scale.setScalar(1+sin(time*4)*.11)})
+ // Dejar libre la línea de visión entre la puerta y la Mayor. El aro
+ // del sello sigue en su sitio y se conserva la distancia de recogida.
+ const clearView=first&&!driving?clamp((6-hypot(x-belenView[1],z-belenView[2]))/3,0,1):0
+ coins[2].m.position.y-=clearView*.87
+ coins[2].m.scale.setScalar(1-.65*clearView)
  people.forEach(({npc,x,z,r,a,offset=0},i)=>{
  const phase=time*1.14/r+i*2.1+offset,d=sin(phase)*r,u=x+sin(a)*d,v=z+cos(a)*d
  // Al llegar a un coche, invertir la marcha en el mismo punto de la acera.
  if(cars.some(car=>covers(car,u,v,.28))){people[i].offset=offset+PI-2*phase;return}
  npc.m.rotation.y=a+(cos(phase)<0?PI:0);npc.place(u,v);npc.pose(time*4.2+i,.7)})
+ scooter.update(dt,cars,people,x,z)
  if(t-uiTime>100){drawMap(false);hud(t);uiTime=t}
  renderer.render(scene,cam);$('loading').hidden=true
 }
+restorePose()
 requestAnimationFrame(frameLoop)

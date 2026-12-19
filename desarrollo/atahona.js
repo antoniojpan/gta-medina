@@ -8,8 +8,8 @@ const white=0xfffdf7,blue=0x46586b,iron=0x232429,wood=0x51362b,ochre=0xd39a39
 // por perspectiva. El teléfono no guardó las fracciones GPS en estas copias.
 const sidon=[40.11,-94.86],salvochea=[38.72,-98.47],axis=atan2(1,5)
 // Al bajar, la arista 2 de Telefónica (149) termina donde empieza
-// el portón de la 159. Ambas fachadas comparten este vértice de Catastro.
-const brickEnd=[27.63,-92.38],lowerStart=[14.82,-89.84]
+// la fachada de los dos balcones de la 159. Ambas fachadas comparten este vértice de Catastro.
+const brickEnd=[27.63,-92.38],lowerStart=[14.82,-89.84],balconyOffset=1.13
 const centre=x=>-88.82-.2*x
 export const atahonaDestination=['Calle Atahona',45.5,-97]
 export const umbrellaDestination=['Paraguas de Atahona',30,-95.5]
@@ -80,6 +80,8 @@ function umbrellas({scene,height,paintTex,box,piece,tube}){
   box(x,y+.054,z,4.3,.011,.011,iron,axis+PI/2)
   for(let j=-1;j<=1;j++){
    const u=x+j*sin(axis)*1.14,v=z+j*cos(axis)*1.14
+   // Dejar libre el vuelo del balcón superior y su línea de visión.
+   if(j===1&&abs(u-(brickEnd[0]-balconyOffset*cos(axis)))<1.38)continue
    const h=y-.1*(1-abs(j)),a=axis+PI/8+.047*sin(i*1.7+j)
    m.position.set(u,h,v);m.rotation.set(.067*cos(i+j),a,.078*sin(i-j));m.updateMatrix()
    cloth.setMatrixAt(index++,m.matrix)
@@ -90,6 +92,7 @@ function umbrellas({scene,height,paintTex,box,piece,tube}){
    piece(tube,u+.124*cos(b),h-.764,v-.124*sin(b),.023,.068,.023,0x604731)
   }
  }
+ cloth.count=index
  cloth.castShadow=cloth.receiveShadow=true;cloth.computeBoundingSphere();scene.add(cloth)
  return cloth
 }
@@ -130,7 +133,7 @@ function paving(ctx){
    g.fillRect(i*l,j*l,l-2,l-2)
   }
  },1)
- for(const [x,z,r] of [[40.98,-96.51,.335],[40.17,-97.27,.28],[25.65,-93.95,.297]]){
+ for(const [x,z,r] of [[40.98,-96.51,.335],[40.17,-97.27,.28],[23.54,-93.53,.297]]){
   const a=atan2(height(x+.27,z)-height(x-.27,z),.54)
   for(const [w,h,col] of [[r,.066,0x443d38],[r*.89,.076,0x716253],[r*.71,.083,0x554b41],[r*.32,.09,0x776a5c]])
    piece(tube,x,height(x,z)+h,z,w*2,.021,w*2,col,0,0,a)
@@ -138,7 +141,7 @@ function paving(ctx){
   for(let j=0;j<12;j++)f(r*.63*cos(j*PI/6),.102,r*.63*sin(j*PI/6),.032,.012,.033,0x302d28)
  }
  {
-  const f=groundFrame(26.36,centre(26.36),axis,.24)
+  const f=groundFrame(24.25,centre(24.25),axis,.24)
   f(0,.064,0,.39,.028,.38,0x756351);f(0,.082,0,.31,.017,.32,iron)
   for(let i=-4;i<=4;i++)f(.034*i,.091,0,.015,.005,.32,0x928979)
  }
@@ -367,10 +370,39 @@ function houses(ctx){
   f(u,y+.73,.13,.109,1.471,.116,blue)
   for(let v of [1.35,2.4,4.7])f(u,y+v,.131,.132,.045,.135,iron)
  }
- // Primeros dos huecos tras el ladrillo, sin ventanas ni otra casa entre ambos edificios.
+ // Dos balcones en el mismo eje entre el muro de Telefónica y el portón.
+ // Los dos pisos comparten carpintería y forja. El vuelo deja paso a pie de calle.
+ function balcony(f,u,y){
+  const w=1.54
+  f(u,y-.104,.207,1.72,.126,.476,0xd3cbbc)
+  f(u,y-.029,.235,1.79,.066,.542,white)
+  f(u,y+1.065,.047,1.33,2.185,.08,0xcac1b2)
+  f(u,y+1.057,.087,1.222,2.116,.053,0x443630)
+  for(const sign of [-1,1]){
+   const k=u+sign*.293
+   f(k,y+1.061,.12,.559,2.045,.04,0xe9e1d3)
+   f(k,y+1.238,.146,.463,1.552,.021,windowPane(0x43505a,k,y))
+   for(const v of [.96,1.5])f(k,y+v,.161,.484,.033,.026,white)
+   f(k,y+.25,.153,.44,.309,.031,0xcfc6b6)
+   // Retornos laterales de la barandilla.
+   for(const d of [.15,.28,.41])f(u+sign*w/2,y+.5,d,.028,1,.028,iron)
+   for(const v of [.087,.91,1])f(u+sign*w/2,y+v,.212,.037,.036,.425,iron)
+  }
+  grille(f,u,y+.5,w,1,true)
+  f(u,y+1,.408,w+.056,.043,.052,iron)
+  for(const sign of [-1,1])for(const v of [.31,.69]){
+   const [x,z]=f.point(u+sign*.115,.427)
+   piece(handle,x,y+v,z,1.45,1.45,1.45,iron,f.angle)
+  }
+  f(u,y+2.202,.089,1.51,.086,.221,white)
+ }
+
  const middle=face(ctx,brickEnd,lowerStart)
  render(middle,13.06,1.135,13.28)
- const portal=1.27,garage=portal+3.46,gy=middle.floor(garage)
+ const bay=balconyOffset,portal=3.42,garage=portal+3.46,gy=middle.floor(garage)
+ const sill=middle.floor(bay)+.73
+ balcony(middle,bay,sill)
+ balcony(middle,bay,sill+3.48)
  door(middle,portal,1.327,2.84,true)
  middle(garage,gy+1.41,.054,3.54,3.36,.1,white)
  middle(garage,gy+1.303,.123,3.1,3.16,.053,iron)
@@ -392,11 +424,11 @@ function houses(ctx){
   middle.disc(garage+j*1.61,gy+3.038,.171,.296,.092,white)
   middle(garage+j*1.61,gy+2.945,.158,.58,.256,.127,white)
  }
- for(const u of [7.77,11.86])window(middle,u,middle.floor(u)+1.43,1.14,1.39,false,true)
- door(middle,9.81,1.12,2.52)
- for(const u of [portal,7.77,11.86])window(middle,u,9.76,1.04,1.57,true)
- for(const u of [2.61,6.91,8.82,10.89,12.76])plant(middle,u)
- lamp(middle,10.61)
+ for(const u of [9.78,12.41])window(middle,u,middle.floor(u)+1.43,1.14,1.39,false,true)
+ door(middle,11.1,1.04,2.52)
+ for(const u of [portal,9.78,12.36])window(middle,u,9.76,1.04,1.57,true)
+ for(const u of [2.15,portal+1.34,8.99,11.78])plant(middle,u)
+ lamp(middle,10.45)
 
  const lower=face(ctx,lowerStart,[3.63,-87.62])
  render(lower,11.41,1.06,14.24)

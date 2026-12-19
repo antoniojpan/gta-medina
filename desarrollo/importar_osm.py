@@ -20,7 +20,7 @@ def extract(source):
     q = 1 - .00669437999 * (1 - cos(phi)**2)
     east = radians(6378137 * cos(phi) / q**.5)
     south = radians(6378137 * (1-.00669437999) / q**1.5)
-    area = box(-110, -270, 339, 143)
+    area = box(-110, -270, 340, 340)
     ways = {}
     for way in osm.findall('way'):
         t = {a.get('k'): a.get('v') for a in way.findall('tag')}

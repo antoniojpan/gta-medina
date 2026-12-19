@@ -8,13 +8,19 @@ Pulsa **Misiones** o **J** para elegir un recado. Al acercarte a un vecino, **Ac
 2. Con seis espárragos completas una maceta. Habla con Lola en la Plaza de Abastos y véndesela por 6 €.
 3. Ve a Nuestra Señora de la Paz en San Juan o a Sobrina de las Trejas en la Plaza de España. Habla con la persona de la puerta para comprar alfajores a 2 € cada uno.
 
-El dinero es ficticio. La mochila, las ventas y las compras se guardan en el navegador cuando está disponible el almacenamiento local. En el mapa puedes reiniciar los sellos y vaciar la mochila por separado.
+El dinero es ficticio. La mochila, las ventas y las compras se guardan en el navegador cuando está disponible el almacenamiento local. Al recargar, el juego retoma la última posición, orientación y cámara (también el coche si ibas conduciendo). En el mapa puedes reiniciar los sellos y vaciar la mochila por separado.
 
 Pulsa **Acción** o **E** para subir a un coche cuando estés fuera del alcance de los personajes y las plantas. Si estás lejos, el personaje se acerca primero. Conduce con las flechas o WASD, mantén ↓ o S para frenar y retroceder y usa Espacio para detenerte. Con el coche parado, pulsa **Bajar** o **E**. La tecla **C** cambia entre la cámara exterior y la vista desde el capó.
 
-El indicador identifica qué frena el coche. Puedes conducir por San Juan en el juego. La plataforma de la Alameda, el mercado y las escaleras se recorren a pie.
+El indicador identifica qué frena el coche. San Juan es peatonal en ambos sentidos. Para recorrerla, aparca y baja del coche. La plataforma de la Alameda, el mercado y las escaleras se recorren a pie.
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
+
+Para ver la **Iglesia Mayor a través de la Puerta de Belén**, abre el mapa con **M**, busca **Vista de Belén** y elige **Paseo automático**. Al llegar, la cámara se coloca en primera persona. Avanza por Cilla para ver la fachada completa.
+
+El vecino del patinete baja por San Juan y da la vuelta por la Alameda, Basurto, Sidón y Atahona. Si sales hacia San Juan al empezar, podrás verlo llegar a la plaza.
+
+La **calle Musulmanes** se ha recreado completa como plataforma única desde el cruce de Arrieros hasta su encuentro con **Calle Alcalá**, con pavimento de adoquín gris, aceras de losas claras, zócalos de sillería, faroles de pared y fachadas singulares. El mapa se ha ampliado hacia el sur e incluye las calles Visigodos, Cartaginenses, Alcalá, Vejer, Cigarra y otras. Busca **Musulmanes** en el mapa (tecla **M**) para llegar al tramo alto y verla cuesta abajo.
 
 Para entrar en la **Plaza de Abastos**, busca **Abastos** en el mapa y elige **Paseo automático**. El acceso está en la calle San Juan. Pulsa **C** para ver el patio en primera persona.
 

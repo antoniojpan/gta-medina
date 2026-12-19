@@ -48,6 +48,14 @@ const road=west.concat(east.reverse())
 const walks=sides.map(({kerb,wall})=>kerb.concat(wall.slice().reverse()))
 export const sanJuanRings=[road,...walks]
 
+// El pavimento entra en el anillo rodado de la Alameda. La reserva empieza
+// tras los aparcamientos de la cabecera y cierra las bocacalles de fachada
+// a fachada. En la Plaza de la Cruz se sigue el borde oeste de la plazoleta.
+const westFront=[[-10.5,-37.5],...marketSide.wall.slice(1),...hercules.wall,...herrete.wall]
+const eastFront=[[8.44,-37.5],...alameda.wall,...atahona.wall,atahona.kerb.at(-1),
+ plaza[4],plaza[3],plaza[2],...victoria.wall]
+export const sanJuanPedestrian=westFront.concat(eastFront.reverse())
+
 // Cortar cada triángulo por las líneas de la malla MDT02, incluidas sus
 // diagonales. Así cada pieza descansa en un único plano del terreno.
 function slices(poly,axis,step){
@@ -72,9 +80,12 @@ function slices(poly,axis,step){
  return parts
 }
 
-export function tiledSurface({scene,height,spacing},rings,map,lift,[ox,oz],[dx,dz]){
+// En los giros se pueden especificar la cota y la orientación por polígono.
+export function tiledSurface({scene,height,spacing},rings,map,lift,origin,axis){
+  const uvAt=typeof origin==='function'?origin:null
   const positions=[],uv=[]
-  for(const ring of rings){
+  for(const [index,ring] of rings.entries()){
+   const offset=typeof lift==='function'?lift(index):lift
    const faces=T.ShapeUtils.triangulateShape(ring.map(p=>new T.Vector2(...p)),[])
    for(const face of faces)
     for(const row of slices(face.map(i=>ring[i]),p=>p[1],spacing))
@@ -84,8 +95,12 @@ export function tiledSurface({scene,height,spacing},rings,map,lift,[ox,oz],[dx,d
         const a=part[0],b=part[i-1],c=part[i]
         if((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<1e-10)continue
         for(const [x,z] of [a,c,b]){
-         positions.push(x,height(x,z)+lift,z)
-         uv.push(((x-ox)*dx+(z-oz)*dz)/4,((x-ox)*dz-(z-oz)*dx)/4)
+         positions.push(x,height(x,z)+offset,z)
+         if(uvAt)uv.push(...uvAt(index,x,z))
+         else{
+          const [ox,oz]=origin,[dx,dz]=axis
+          uv.push(((x-ox)*dx+(z-oz)*dz)/4,((x-ox)*dz-(z-oz)*dx)/4)
+         }
         }
        }
       }
@@ -99,7 +114,22 @@ export function tiledSurface({scene,height,spacing},rings,map,lift,[ox,oz],[dx,d
   return m
  }
 
-export function buildSanJuan({scene,paintTex,height,groundFrame,spacing}){
+// Doctor Thebussem, en la acera de la esquina de las Monjas de Abajo.
+// La placa y el rostro miran hacia la calzada de San Juan (eje local −d).
+function buildThebussem({height,frame,block,piece,ball}){
+ const bx=-23.9,bz=-123.9,angle=-1.2,by=height(bx,bz),b=frame(bx,bz,angle,by)
+ block(bx,bz,.88,.79,angle,'Pedestal')
+ for(let [v,w,h,col] of [[.13,.91,.26,0x877568],[.34,.74,.18,0x73554a],[1.06,.61,1.32,0x966d5c],[1.76,.75,.11,0x634f46]])b(0,v,0,w,h,w*.85,col)
+ b(0,1.23,-.27,.41,.32,.034,0x534539)
+ for(let i=0;i<4;i++)b(0,1.3-i*.05,-.29,i?.22:.34,.014,.009,0xc9a879)
+ for(const [v,d,w,h,l,col] of [[1.99,0,.4,.235,.215,0x3e4941],[2.21,0,.144,.22,.134,0x546055],[2.42,-.036,.176,.244,.191,0x617163],[2.54,.009,.181,.159,.18,0x414c44],[2.4,-.215,.041,.067,.042,0x687768]]){
+  piece(ball,bx+Math.sin(angle)*d,by+v,bz+cos(angle)*d,w,h,l,col,angle)
+ }
+}
+
+export function buildSanJuan(ctx){
+ const {scene,paintTex,height,groundFrame,spacing}=ctx
+ buildThebussem(ctx)
  const pavement=paintTex(512,c=>{
   c.fillStyle='#ded9ca';c.fillRect(0,0,512,512)
   c.translate(256,256);c.rotate(PI/4)

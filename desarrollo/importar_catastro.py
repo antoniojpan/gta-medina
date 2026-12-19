@@ -45,8 +45,11 @@ def local_plane(lon,lat):
 
 def extract(source,origin):
     to_local=local_plane(*origin)
-    area=box(-107,-273,348,147)
-    groups=defaultdict(list)
+    # El área antigua conserva sus identificadores locales; el resto se añade
+    # después para no romper las referencias de los modelos existentes.
+    old_area=box(-107,-273,348,147)
+    area=box(-107,-273,348,340)
+    raw=[]
     with ZipFile(source) as z, z.open('A.ES.SDGC.BU.11023.buildingpart.gml') as f:
         for _,e in ET.iterparse(f):
             if not e.tag.endswith('}BuildingPart'):
@@ -64,19 +67,30 @@ def extract(source,origin):
                             rings.append([to_local(u,v) for u,v in zip(vals,vals)])
                         poly=Polygon(rings[0],rings[1:])
                         if area.intersects(poly):
-                            groups[key,floors].append(make_valid(poly).intersection(area))
+                            raw.append((key,floors,make_valid(poly)))
             e.clear()
+    def grouped(within):
+        groups=defaultdict(list)
+        for key,n,poly in raw:
+            if within.intersects(poly):groups[key,n].append(poly.intersection(within))
+        return groups
+    groups=grouped(area)
     if not groups:
         raise ValueError('Sin cobertura en el centro de Medina')
     def ring(r):
         return [[round(x,2),round(z,2)] for x,z in list(r.coords)[:-1]]
+    old_groups=grouped(old_area)
+    def pieces(polys):
+        return [p for p in get_parts(union_all(polys)) if p.area>=.5 and p.geom_type=='Polygon']
+    old_ids={}
+    for (key,n),polys in sorted(old_groups.items()):
+        if pieces(polys):old_ids.setdefault(key,len(old_ids))
+    ids=dict(old_ids)
     parts=[]
-    ids={}
     for (key,n),polys in sorted(groups.items()):
-        for p in get_parts(union_all(polys)):
-            if p.area<.5 or p.geom_type!='Polygon':
-                continue
-            parts.append([ids.setdefault(key,len(ids)),n,ring(p.exterior),[ring(r) for r in p.interiors]])
+        for p in pieces(polys):
+            if key not in ids:ids[key]=len(ids)
+            parts.append([ids[key],n,ring(p.exterior),[ring(r) for r in p.interiors]])
     return dict(source='Dirección General del Catastro · INSPIRE BU 11023',origin=origin,parts=parts)
 
 if __name__=='__main__':

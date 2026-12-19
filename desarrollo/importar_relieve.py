@@ -13,8 +13,8 @@ from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates
 from importar_catastro import local_plane, utm30
 
 # Ejes del núcleo de 512 m y del margen de paisaje. Comparten la primera fila de borde.
-CENTER = (120, -64)
-HALF = 256
+CENTER = (120, 20)
+HALF = 304
 STEP = 2
 MARGIN = 32
 OUTER_STEP = 8

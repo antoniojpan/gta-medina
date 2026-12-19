@@ -4,3 +4,5 @@ desarrollo/node_modules/
 desarrollo/game.js
 desarrollo/test.js
 desarrollo/verify.cjs
+
+__pycache__/

@@ -63,6 +63,7 @@ const east=[[101.36,32.31],[103.81,21.44],[107.47,10.28],stepPoint(start+.28,3.2
  stepPoint(start+.28,-3),[111.22,5.11],[112.62,-3.22],[112.75,-3.63],[111.65,-21.4]]
 const left=west.map(([x,z])=>[x+1,z])
 const right=[[100.1,34.4],[101.29,26.6],[102.26,21.2],[103.77,14.25],[105.52,4.2],[107.31,-4.8],[109.24,-14.7],[110,-19.9]]
+export const arrierosEnd=[left.at(-1),right.at(-1)],arrierosOrigin=[104,8],arrierosAxis=[.983,.183]
 const join=(a,b)=>a.concat(b.slice().reverse())
 const entry=[[121.14,11.7],[122.16,6.82],[122.81,5.52],[126.07,6.02],[135.3,5.74],[136,10],[130.46,14],[127.9,17.2],[122,17.5]]
 export const arrierosRings=[join(left,right),join(left,west),join(right,east),lower,upper,entry]
@@ -119,7 +120,7 @@ function paving(ctx){
   g(0,.081,0,.52,.008,.26,0x262525)
   for(let j=-5;j<=5;j++)g(j*.045,.089,0,.024,.01,.27,0x716b5c)
  }
- const [street,a,b]=arrierosRings,origin=[104,8],axis=[.983,.183]
+ const [street,a,b]=arrierosRings,origin=arrierosOrigin,axis=arrierosAxis
  return [tiledSurface(ctx,[street,entry],tiles(false),.049,origin,axis),
   tiledSurface(ctx,[a,b],tiles(true),.07,origin,axis)]
 }

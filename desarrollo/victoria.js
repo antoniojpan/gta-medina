@@ -12,7 +12,6 @@ export const victoriaDestination=['Iglesia de la Victoria',...victoriaPoint(1.5,
 const apron=[[-4.3,3.8],[-2.5,15.9],[9,15.5],[12,13.4],[14.1,5.6],[8,5.28],[-1,3.86]]
 export const cruzPavement=apron.map(p=>victoriaPoint(...p))
 const trees=[[-1.85,5.55],[-.48,14.05],[7.94,6.35],[11.65,6.55],[7.2,10.42],[10.8,10.58]]
-const bust=[4.55,11.86]
 const [mapX,mapZ]=victoriaPoint(0,-14)
 export function onVictoria(x,z){
  const u=cos(angle)*(x-x0)-sin(angle)*(z-z0),d=sin(angle)*(x-x0)+cos(angle)*(z-z0)
@@ -322,15 +321,6 @@ export function buildVictoria(ctx){
   block(x,z,.14,.14,angle,'Bolardo')
   cyl(x,h+.46,z,.132,.79,iron);cyl(x,h+.18,z,.19,.24,iron)
   cyl(x,h+.79,z,.158,.057,0xaaa79a);piece(ball,x,h+.88,z,.09,.09,.09,iron)
- }
- // Busto sobre pedestal, mirando hacia la iglesia.
- const [bx,bz]=pt(...bust),by=height(bx,bz),b=frame(bx,bz,angle,by)
- block(bx,bz,.88,.79,angle,'Pedestal')
- for(let [v,w,h,col] of [[.13,.91,.26,0x877568],[.34,.74,.18,0x73554a],[1.06,.61,1.32,0x966d5c],[1.76,.75,.11,0x634f46]])b(0,v,0,w,h,w*.85,col)
- b(0,1.23,-.27,.41,.32,.034,0x534539)
- for(let i=0;i<4;i++)b(0,1.3-i*.05,-.29,i?.22:.34,.014,.009,0xc9a879)
- for(const [v,d,w,h,l,col] of [[1.99,0,.4,.235,.215,0x3e4941],[2.21,0,.144,.22,.134,0x546055],[2.42,-.036,.176,.244,.191,0x617163],[2.54,.009,.181,.159,.18,0x414c44],[2.4,-.215,.041,.067,.042,0x687768]]){
-  piece(ball,...xyz(local(bx,bz,angle)(0,d),by+v),w,h,l,col,angle)
  }
  // Frente de la antigua oficina y casa de la cruz al otro lado de San Juan.
  for(const {id,cx,cz,a,w,top,f} of ctx.cruzFronts){

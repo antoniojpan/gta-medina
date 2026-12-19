@@ -1,7 +1,7 @@
 import * as T from 'three'
 
 const {min,max,hypot}=Math
-export const mapView={x:120,z:-63,scale:(w,h)=>min(w/452,h/414)}
+export const mapView={x:120,z:31,scale:(w,h)=>min(w/452,h/602)}
 
 // Account for object-fit: contain, including the empty bands on narrow screens.
 export function mapPoint(canvas,clientX,clientY){

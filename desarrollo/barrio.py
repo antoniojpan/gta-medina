@@ -15,7 +15,7 @@ def coords(p):
 def outline(poly):
     return coords(poly.exterior)[:-1]
 
-bounds=[-94,-260,335,134]
+bounds=[-94,-260,335,322]
 extent=box(*bounds)
 # Widths in metres are estimates when the source has no width tag.
 widths=dict(tertiary=7.2,residential=5.7,living_street=4.5,pedestrian=4.6,
