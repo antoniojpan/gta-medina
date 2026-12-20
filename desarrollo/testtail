@@ -1,3 +1,4 @@
+import {saladaPoint} from './pastora.js'
 const assert=require('node:assert/strict')
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
 assert.deepEqual(relief.origin,require('./centro.json').origin)
@@ -193,8 +194,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,114)
-for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','calle alamos','calle alamo']){
+assert.equal(places.length,116)
+for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -272,7 +273,10 @@ tapMap(-143.14,-473.96);assert.equal(waypoint,moeveView)
  }
  console.log('Plaza del Punto, dos vueltas por velocidad y frecuencia, accesos y Moeve OK')
 }
-tapMap(...showDestination.slice(1));assert.equal(waypoint,showDestination)
+for(const dest of [showDestination,saladaView,fuenteDestination]){
+ tapMap(...dest.slice(1));assert.equal(waypoint,dest)
+}
+tapMap(-106,-419);assert.equal(waypoint,showDestination)
 assert(places.includes(alamoDestination)&&places.includes(showDestination))
 tapMap(-63,-394);assert.equal(waypoint,arcoPastoraDestination)
 tapMap(...arcoPastoraDestination.slice(1));assert.equal(waypoint,arcoPastoraDestination)
@@ -328,10 +332,15 @@ assert(collected.size===5&&!destination())
 for(const place of places){
  spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
  walkThere(place)
- if(place===showDestination||place===alamoDestination){
+ if(place===showDestination||place===saladaView){
+  assert(first&&free(x,z))
+  assert.deepEqual([x,z],place.slice(1))
+  assert(abs(yaw-(place===showDestination?-.74:-2.62))<.001)
+ }
+ if(place===fuenteDestination||place===alamoDestination){
   assert(first&&pitch<0&&free(x,z))
   assert.deepEqual([x,z],place.slice(1))
-  assert(abs(yaw-(place===showDestination?1.21:-2.86))<.001)
+  assert(abs(yaw-(place===fuenteDestination?1.21:-2.86))<.001)
  }
  if(place===santiagoDestination||place===santiagoTower){
   assert(first&&pitch<-.3&&free(x,z))
@@ -656,9 +665,41 @@ for(let i=0;i<60;i++){
 }
 assert(!free(-15.27,-87.56)&&!free(-16.5,-85.35)&&free(-14.6,-84.2))
 console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y cámara bajo los paraguas OK')
-// Desde El Show se ve el vano y se puede subir a pie por los dos tramos de la escalinata.
+// El Show, junto al último cubo de muralla. Probar también el espacio liberado
+// en el antiguo emplazamiento y la conexión entre ambas aceras.
 {
- const [,u,v]=showDestination,eye=new V(u,surface(u,v)+1.67,v)
+ const terrace=scene.getObjectByName('Terraza de El Show')
+ const stripe=scene.getObjectByName('Paso de El Show')
+ assert(terrace&&stripe)
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
+ for(const p of [[-85,-416],[-84.2,-415.3],[-86.8,-417.8],[-81.6,-415.3]]){
+  assert(free(...p)&&via[idx(...p)]>=0,'Mesas antiguas en '+p)
+  assert.notEqual(lanes.obstacle({x:p[0],z:p[1],yaw:1}),'Terraza de El Show')
+ }
+ for(const s of [2.2,5.4,8.6])for(const t of [6.92,8.82]){
+  const [x,z]=saladaPoint(s,t)
+  assert(!free(x,z))
+  assert.equal(lanes.obstacle({x,z,yaw:-.72}),'Terraza de El Show')
+ }
+ for(const [id,i,u] of [[679,6,.4],[680,0,-2.51],[680,0,2.53]]){
+  const front=alamoFronts.find(b=>b.id===id&&b.i===i)
+  const {cx,cz,a}=front,x=cx+u*cos(a)+.55*sin(a),z=cz-u*sin(a)+.55*cos(a)
+  assert(!free(x,z)&&!lanes.clear({x,z,yaw:a}))
+ }
+ for(let t=-4.5;t<=8.4;t+=.25){
+  const [x,z]=saladaPoint(0,t),y=footHeight(x,z)
+  assert(free(x,z)&&via[idx(x,z)]>=0,'Cruce de Salada cerrado '+t)
+  if(t>4.9||t===0){
+   down.ray.origin.set(x,y+.6,z)
+   const hit=down.intersectObject(t===0?stripe:terrace,false)[0]
+   assert(hit&&abs(hit.point.y-y)<.025,'Cota del paso o terraza '+[t,x,z,y,hit?.point.y])
+  }
+ }
+ console.log('El Show frente al torreón, mesas, cruce y antigua terraza despejada OK')
+}
+// Desde la Fuente Salada se ve el vano y se puede subir a pie por los dos tramos de la escalinata.
+{
+ const [,u,v]=fuenteDestination,eye=new V(u,surface(u,v)+1.67,v)
  const target=new V(-63.6,2.4,-395.15),sight=new T.Raycaster(eye,target.clone().sub(eye).normalize(),0,eye.distanceTo(target))
  assert.equal(sight.intersectObjects(pastoraMeshes,false).length,0,'Vista de la puerta obstruida')
  const stairs=scene.getObjectByName('Empedrado de la Pastora')
@@ -689,7 +730,7 @@ console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y
  }
  assert(scene.getObjectByName('Dovelas de la Pastora')&&scene.getObjectByName('Losas de la terraza'))
  assert.equal(lanes.obstacle({x:-75,z:-404,yaw:1}),'Escalera')
- for(const [x,z,name] of [[-85,-416,'Terraza de El Show'],[-75,-416,'Muralla de la Fuente Salada'],[-84,-424,'Fuente Salada']]){
+ for(const [x,z,name] of [[-75,-416,'Muralla de la Fuente Salada'],[-84,-424,'Fuente Salada']]){
   assert(!free(x,z));assert.equal(lanes.obstacle({x,z,yaw:1}),name)
  }
  const paving=scene.getObjectByName('Álamos · plataforma')

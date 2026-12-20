@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 20 de diciembre de 2026 · Versión 0.32.0**
+**Estado a 20 de diciembre de 2026 · Versión 0.32.1**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.32.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.32.1 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -38,7 +38,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
 | Santiago y su plazuela | [santiago.js](desarrollo/santiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `santiagoTower` y `buildSantiago` |
 | Arco de la Pastora | [arco_pastora.py](desarrollo/arco_pastora.py), [pastora.js](desarrollo/pastora.js) y [main.js](desarrollo/main.js) | `buildPastora`, `arcoPastoraDestination`, `onArco`, `arcoMap`. Vías OSM 1049395484, 1320132838 y 188035973. |
-| El Show, Fuente Salada y Álamos | [pastora.js](desarrollo/pastora.js), [alamo.js](desarrollo/alamo.js), [main.js](desarrollo/main.js) | `showDestination`, `saladaFloor`, `buildSalada`, `gradeAlamo`, `alamoFront`, `buildAlamo`. Vías 188035976 y 228365425. |
+| El Show, Fuente Salada y Álamos | [pastora.js](desarrollo/pastora.js), [alamo.js](desarrollo/alamo.js), [main.js](desarrollo/main.js) | `showDestination`, `fuenteDestination`, `saladaView`, `showFront`, `showPavement`, `saladaFloor`, `buildSalada`, `gradeAlamo`, `alamoFront`, `buildAlamo`. Vías 188035976 y 228365425. |
 | Pabellón Barucio Caropo y ruta mínima | [ruta_pabellon.py](desarrollo/ruta_pabellon.py), [importar_osm.py](desarrollo/importar_osm.py), [importar_catastro.py](desarrollo/importar_catastro.py), [barrio.py](desarrollo/barrio.py), [importar_relieve.py](desarrollo/importar_relieve.py) y [main.js](desarrollo/main.js) | `ROUTE`, `PAVILION`, `ROUTE_WAY_IDS`, `corridor`, `pabellonDestination`. Buscar «Pabellón» con M. |
 | Plaza y portada de la Iglesia Mayor | [plazaMayor.js](desarrollo/plazaMayor.js), [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `plazaPoint`, `buildSquare`, `tower`, `mayorFloor`, `mayorView` y `mayorMap`. Buscar «Portada» con M. |
 | Subida a la Iglesia Mayor | [mayor.js](desarrollo/mayor.js) y [main.js](desarrollo/main.js) | `buildMayor`, `garden`, `atrio`, `subida` y `belenView`. |
@@ -425,6 +425,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Fuentes.** Fotos de Antonio `FOTOS/rotondaelpunto.jpg` y `FOTOS/moeve.jpg`. La primera se tomó en 36°27′39,4″ N, 5°55′44,8″ O. [OpenStreetMap](https://www.openstreetmap.org/#map=19/36.4608/-5.92921) aporta los nueve arcos, cuatro accesos, el monumento 10574981643 y la estación 839474229, con tienda 228365429 y cubierta 228365428. Se usó el extracto local de la ampliación norte. [Otra referencia del togado](https://kirandulasok-a-costa-del-sol-rol.hu/wp-content/uploads/2022/05/18-05-14-Medina-Sidonia.pdf#page=2). Street View no se pudo abrir.
 - **Cambios.** [Vista anterior](desarrollo/referencias/punto-antes-0.32.0.jpg) y [nueva vista](desarrollo/referencias/punto-foto-0.32.0.jpg) desde las coordenadas de Antonio. Gradas de piedra, cuatro columnas y togado, [Moeve](desarrollo/referencias/punto-moeve-0.32.0.jpg), rampas, fachadas, palmeras, cruces peatonales y tres coches. El plano y las colisiones comparten el nuevo contorno. Los 21 tramos complementarios se cargan al iniciar sin regenerar la cartografía. La altura de la fuente, los frentes y el mobiliario son estimaciones visuales.
 - **Verificación.** `npm test` comprueba 159 tramos, 114 destinos, 8 coches y el carril de la estación. Se simulan dos vueltas por combinación de 4, 7 y 10 m/s con 30 y 60 imágenes por segundo. `npm run build` y `md5sum` comprueban los dos HTML. Vistas de Three.js con Mesa por software. Pendiente contrastar las caras no visibles en las fotos con panorámicas y probar en móvil físico.
+
+### El Show de Tapas frente al torreón de la Fuente Salada · 20 de diciembre de 2026 · versión 0.32.1
+
+- **Referencias.** Antonio aportó `FOTOS/showtapas.png`, captura de Street View de noviembre de 2024 tomada hacia El Punto. La ubicación se contrastó con [El Show](https://www.openstreetmap.org/node/4793996021), el [paso peatonal](https://www.openstreetmap.org/node/10574981652), la vía 228365425, la muralla 188035973 y las parcelas del Catastro. La estación mantiene el aspecto actual de `moeve.jpg`. Los originales quedan fuera del juego.
+- **Modelo.** [Antes](desarrollo/referencias/show-antes-0.32.1.jpg) y [después](desarrollo/referencias/show-salada-0.32.1.jpg) con idéntica cámara, 49° verticales y 76 cm sobre la vista a pie. En `alamo.js` se sustituye el bar de la parcela 674 por una vivienda y se modelan las carpinterías, veladores y farol en las aristas 680/0 y 679/6. En `pastora.js` las [seis mesas](desarrollo/referencias/show-mesas-0.32.1.jpg) pasan al otro lado de Salada, junto al torreón. Se añaden aceras, bordillos, adoquines y paso de peatones. Se corrige la altura del muro y se retira de `punto.js` el volumen que lo atravesaba.
+- **Visita.** En el mapa, «Salada hacia El Punto» reproduce la [bajada](desarrollo/referencias/show-juego-0.32.1.jpg). «El Show de Tapas» mira a la [fachada](desarrollo/referencias/show-fachada-0.32.1.jpg). «Fuente Salada» mantiene la vista hacia la puerta. [Vista hacia el arco](desarrollo/referencias/show-arco-0.32.1.jpg).
+- **Verificación.** `npm test` comprueba los 116 destinos, las mesas y veladores, el espacio libre en la ubicación anterior, la continuidad del paso y los apoyos sobre las losas, además de los dos sentidos de Salada. `npm run build` y `md5sum` para los dos HTML. Vistas con Three.js y Mesa. Pendiente medir el ancho exacto del local y el desnivel de la terraza, y comprobar en móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -23,7 +23,7 @@ export function matches(places,query){
  const result=places.filter(([name])=>words.every(w=>fold(name).includes(w)||
   (name==='Plaza del Punto'&&['rotonda','glorieta','togado','el'].includes(w))||
   (name==='Calle Álamo'&&w==='alamos')||
-  (name==='El Show de Tapas'&&['fuente','salada'].includes(w))||
+  (name==='El Show de Tapas'&&['terraza','mesas'].includes(w))||
   (['Nuestra Señora de la Paz','Sobrina de las Trejas'].includes(name)&&'alfajores pasteleria confiteria'.includes(w))||
   (name==='Lola · Frutería del mercado'&&'vender maceta esparragos'.includes(w))||
   (name==='Calle Atahona'&&'telefonica'.includes(w))||

@@ -1,6 +1,6 @@
 import {buildSantiago,santiagoRing,santiagoDestination,santiagoTower,onSantiago} from './santiago.js'
 import {buildAlamo,alamoDestination,gradeAlamo,alamoRoof,alamoPaving,alamoFront} from './alamo.js'
-import {buildPastora,gradePastora,saladaFloor,saladaPaving,pastoraHouses,showDestination,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
+import {buildPastora,gradePastora,saladaFloor,saladaPaving,pastoraHouses,showDestination,saladaView,fuenteDestination,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
 import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
@@ -1077,7 +1077,9 @@ const arrivalViews=new Map([
  [puntoView,{aim:[-125.2,-467.85],first:-.07,third:-.04,photo:()=>-.54}],
  [moeveView,{aim:[-143.14,-473.96],first:-.065,third:-.03,photo:()=>-1.14}],
  [alamoDestination,{aim:[-74,-356],first:-.06,third:-.025,photo:()=>-2.86}],
- [showDestination,{aim:[-63.6,-395.15],first:-.245,third:-.18,photo:aspect=>aspect<1?1:1.21}],
+ [showDestination,{aim:[-106,-419],first:-.14,third:-.11,photo:()=>-.74}],
+ [saladaView,{aim:[-105,-433],first:.055,third:.08,photo:()=>-2.62}],
+ [fuenteDestination,{aim:[-63.6,-395.15],first:-.245,third:-.18,photo:aspect=>aspect<1?1:1.21}],
  [arcoPastoraDestination,{aim:[-62.6,-394.1],first:-.15,third:-.11}],
  [pabellonDestination,{aim:[-224.5,-1037],first:.03,third:.02}],
  [santiagoDestination,{aim:[-199.4,-272],first:-.34,third:-.18,photo:()=>1.46}],
@@ -1175,7 +1177,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1197,7 +1199,9 @@ large.onclick=e=>{
  if(hypot(u+143.14,v+473.96)<7||hypot(u-moeveView[1],v-moeveView[2])<3){selectPlace(moeveView);return}
  if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}
  if(hypot(u-arcoPastoraDestination[1],v-arcoPastoraDestination[2])<3){selectPlace(arcoPastoraDestination);return}
- if(hypot(u-showDestination[1],v-showDestination[2])<4){selectPlace(showDestination);return}
+ if(hypot(u-saladaView[1],v-saladaView[2])<1.6){selectPlace(saladaView);return}
+ if(hypot(u-fuenteDestination[1],v-fuenteDestination[2])<2){selectPlace(fuenteDestination);return}
+ if(hypot(u-showDestination[1],v-showDestination[2])<5||hypot(u+106,v+419)<6.5){selectPlace(showDestination);return}
  if(onArco(u,v)){selectPlace(arcoPastoraDestination);return}
  if(onMonastery(u,v)){selectPlace(monasteryDestination);return}
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
@@ -1230,7 +1234,7 @@ function itinerary(){
  $('endLevel').textContent='Llegada · '+metres(stats.end)
 }
 const labels=[
- ['Arco de la Pastora',-57,-393,0],['Álamos',-67,-332,71],['El Show',-89,-414,51],
+ ['Arco de la Pastora',-57,-393,0],['Álamos',-67,-332,71],['El Show',-106,-419,41],
  ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],
  ['Avenida del Mar',-150,-545,67],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],

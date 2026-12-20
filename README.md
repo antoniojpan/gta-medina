@@ -16,9 +16,11 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
-**Versión 0.32.0 · Plaza del Punto.** Pulsa **M**, busca **Rotonda** y elige **Paseo automático** para ver la [fuente y el togado](desarrollo/referencias/punto-foto-0.32.0.jpg) desde la avenida de Pascual Cervera. Busca **Moeve** para ver [la estación](desarrollo/referencias/punto-moeve-0.32.0.jpg) desde la avenida del Mar. Hay tres coches disponibles en la zona. Se puede rodear la plaza y pasar bajo la marquesina.
+**Versión 0.32.1 · El Show de Tapas.** Con **M** y **Paseo automático**, elige **Salada hacia El Punto** para ver el [bar a la izquierda y la terraza junto a la muralla](desarrollo/referencias/show-juego-0.32.1.jpg). El destino **El Show de Tapas** mira a la [fachada](desarrollo/referencias/show-fachada-0.32.1.jpg) desde el borde de la terraza. **Fuente Salada** conserva la vista hacia el arco.
 
-En la versión **0.31.0**, pulsa **M**, busca **El Show de Tapas** y elige **Paseo automático**. Desde la [terraza](desarrollo/referencias/pastora-terraza-0.31.0.jpg), sube los cinco peldaños hasta la [Fuente Salada](desarrollo/referencias/pastora-fuente-0.31.0.jpg). La [escalinata del Arco de la Pastora](desarrollo/referencias/pastora-salada-0.31.0.jpg) gira hacia la casa blanca. Puedes subir por cualquiera de los lados y cruzar el arco hasta la plaza.
+**Plaza del Punto.** Pulsa **M**, busca **Rotonda** y elige **Paseo automático** para ver la [fuente y el togado](desarrollo/referencias/punto-foto-0.32.0.jpg) desde la avenida de Pascual Cervera. Busca **Moeve** para ver [la estación](desarrollo/referencias/punto-moeve-0.32.0.jpg) desde la avenida del Mar. Hay tres coches disponibles en la zona. Se puede rodear la plaza y pasar bajo la marquesina.
+
+Desde [las mesas](desarrollo/referencias/show-mesas-0.32.1.jpg), sigue junto a la muralla y sube los cinco peldaños hasta la [Fuente Salada](desarrollo/referencias/pastora-fuente-0.31.0.jpg). La [escalinata del Arco de la Pastora](desarrollo/referencias/pastora-salada-0.31.0.jpg) gira hacia la casa blanca. Puedes subir por cualquiera de los lados y cruzar el arco hasta la plaza.
 
 Busca **Álamo** o **Álamos** para recorrer la [calle adoquinada](desarrollo/referencias/alamos-jumesa-0.29.0.jpg) hacia Salada.
 

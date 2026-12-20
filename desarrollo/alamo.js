@@ -26,7 +26,7 @@ export function gradeAlamo(adjust,height,step){
  }
 }
 export function alamoFront(id,n,i){
- return (id===71&&i===0||id===681&&i===3||id===674&&i===4||id===640&&i===0||id===641&&i===3||
+ return (id===71&&i===0||id===681&&i===3||id===674&&i===4||id===679&&i===6||id===680&&i===0||id===640&&i===0||id===641&&i===3||
   id===642&&n===3||id===643&&i===4||id===644||id===645||id>=713&&id<=718||
   id===721&&i!==4||id===722&&i===9||id===723||id===724||id===725||id===726&&i===10)
 }
@@ -66,7 +66,10 @@ export function buildAlamo(ctx,fronts){
  paving('Álamos · estacionamiento',blue,null,.058,0x366990)
  paving('Álamos · pasos',white,null,.059,0xf3efe4)
  paving('Álamos · borde',gold,null,.059,0xe3ab30)
- for(const front of fronts)facade(ctx,front)
+ for(const front of fronts){
+  if(front.id===679||front.id===680)showFront(ctx,front)
+  else facade(ctx,front)
+ }
  // Portones retranqueados entre medianeras en los dos huecos sin calle transversal.
  for(const [[x,z],[u,v]] of [[[-56.22,-314],[-58.07,-318.85]],[[-64.49,-339.28],[-67.95,-349.02]]]){
   const a=PI+atan2(z-v,u-x),w=hypot(u-x,v-z)
@@ -108,13 +111,13 @@ export function alamoRoof(id,n,p,fac,height,top){
 const white=0xfffdf7,iron=0x20232a,wood=0x502f1d,sand=0xc99149
 function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
  const {height,streetSign,piece,cone,tube}=ctx
- const show=id===674,shop=id===645
+ const shop=id===645
 
- const bays=Math.max(1,Math.round(w/(show?3.3:3))),pitch=w/bays
+ const bays=Math.max(1,Math.round(w/3)),pitch=w/bays
  const base=(u,d)=>[cx+u*cos(a)+d*sin(a),cz-u*sin(a)+d*cos(a)]
  const point=(u,y,d)=>{const [x,z]=base(u,d);return [x,y,z]}
  const plank=(u,y,d,b,h,c)=>f(u,y,d,b,h,.04,c)
- const trim=id===642||id===640?sand:show?0x967454:id%3===0?0x777470:0x55585a
+ const trim=id===642||id===640?sand:id%3===0?0x777470:0x55585a
  const band=shop?0xf9eed2:trim
  const row=(u,y,d,width,h,count,color)=>{
   for(let k=0;k<=count;k++)f(u+width*(k/count-.5),y,d,.028,h,.028,color)
@@ -151,11 +154,11 @@ function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
   const u=(j+.5)*pitch-w/2,y=height(...base(u,0))
   const wide=Math.min(1.38,pitch-.61),door=j===Math.floor(bays/2)
   f(u,y-.19,.04,pitch+.01,1.61,.093,trim)
-  if(door||shop||show){
-   const b=show||shop?pitch-.45:wide+.08
-   f(u,y+1.41,.092,b+.32,2.95,.19,show?0xc1aa86:band)
+  if(door||shop){
+   const b=shop?pitch-.45:wide+.08
+   f(u,y+1.41,.092,b+.32,2.95,.19,band)
    plank(u,y+1.37,.204,b,2.81,door?wood:0x252120)
-   if(door&&!show&&!shop){
+   if(door&&!shop){
     for(let k of [-1,1])for(let dy of [.56,1.67,2.41]){
      plank(u+k*b*.24,y+dy,.239,b*.4,dy===.56?.83:.44,0x714b32)
      plank(u+k*b*.24,y+dy,.262,b*.34,dy===.56?.71:.36,wood)
@@ -170,7 +173,7 @@ function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
     f(u,y+2.66,.35,b+.27,.14,.67,iron)
    }
   }else{
-   const h=id%2?1.88:2.16
+   const h=id===674?1.17:id%2?1.88:2.16
    f(u,y+1.56,.08,wide+.28,h+.24,.17,id===640?sand:white)
    glazing(u,y+1.56,wide,h,.17)
    rail(u,y+1.53-h/2,wide+.11,.39,h+.11)
@@ -179,7 +182,7 @@ function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
   for(let l=1;l<floors;l++){
    const sill=top-(floors-l)*3.27+.06
    const gallery=(id===642||id===640||id===714&&j===1||id===725&&j===0)&&l===1
-   const balcony=show||shop||gallery||(id+j+l)%3!==0
+   const balcony=id!==674&&(shop||gallery||(id+j+l)%3!==0)
    const b=gallery?Math.min(pitch-.28,1.95):wide
    glazing(u,sill+1.23,b,2.15,gallery?.69:.092)
    const d=gallery?.87:balcony?.62:.35
@@ -192,28 +195,26 @@ function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
      f(u+k*b*.27,sill+1.28,.813,.057,2.27,.05,white)
     }
    }
-   if(!shop&&!show)rail(u,sill+.105,b+.28,d,balcony?1.04:2.29)
+   if(!shop)rail(u,sill+.105,b+.28,d,balcony?1.04:2.29)
   }
  }
  const y=height(cx,cz)
- if(shop||show){
+ if(shop){
   const level=top-3.19
   f(0,level,.43,w+.11,.19,.91,white)
   rail(0,level+.11,w-.08,.84,1.02)
-  f(0,y+3.13,.14,show?4.52:w,.66,.28,iron)
-  streetSign(show?'EL SHOW':'JUMESA',...point(0,y+3.13,.292),a,show?2.45:2.35,'#f1d588')
-  if(shop){
-   const x=w*.31
-   f(x,y+3.36,.82,.16,.56,1.31,iron)
-   for(let k of [-1,1])streetSign('JUMESA',...point(x+k*.088,y+3.36,.82),a+k*PI/2,1.23,'#f8d67c')
-  }
+  f(0,y+3.13,.14,w,.66,.28,iron)
+  streetSign('JUMESA',...point(0,y+3.13,.292),a,2.35,'#f1d588')
+  const x=w*.31
+  f(x,y+3.36,.82,.16,.56,1.31,iron)
+  for(let k of [-1,1])streetSign('JUMESA',...point(x+k*.088,y+3.36,.82),a+k*PI/2,1.23,'#f8d67c')
  }
- if(id===643||id===717||show){
+ if(id===643||id===717||id===674){
   const x=-w*.34,h=height(...base(x,0))+2.91
   f(x,h,.118,1.72,.44,.17,white)
-  streetSign(show?'SALADA':'ÁLAMOS',...point(x,h,.211),a,1.55)
+  streetSign(id===674?'SALADA':'ÁLAMOS',...point(x,h,.211),a,1.55)
  }
- if(id%2===0&&w>5)light(w/2-.36,height(...base(w/2-.36,0))+3.47)
+ if(id!==674&&id%2===0&&w>5)light(w/2-.36,height(...base(w/2-.36,0))+3.47)
  if(id===641||id===718&&i===15||id===724){
   const u=w*.29
   for(let j=0;j<7;j++)f(u+(j-3)*.33,y+2.91,.37,.331,.065,.8,j%2?0x2d4239:0x32493f)
@@ -222,5 +223,106 @@ function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
  for(const s of [-1,1]){
   const u=s*(w/2-.12),low=height(...base(u,0))
   piece(tube,...point(u,(top+low)/2,.118),.087,top-low,.087,0x99958b)
+ }
+}
+
+// Salada, bajando al Punto. En los dos paños u aumenta hacia el paso de cebra.
+// El giro de la medianera se conserva también en el zócalo y las cornisas.
+function showFront(ctx,{cx,cz,a,w,top,id,f}){
+ const {height,streetSign,piece,cone,block}=ctx
+ const at=(u,d)=>[cx+u*cos(a)+d*sin(a),cz-u*sin(a)+d*cos(a)]
+ const point=(u,y,d)=>{const [x,z]=at(u,d);return [x,y,z]}
+ const ground=u=>height(...at(u,.4))
+ const jade=0x75b7aa,deep=0x437a72,ivory=0xfffbee,stone=0xcfc3ac
+ const lower=id===679,y=ground(0),line=y+3.26
+ f(0,(top+y-1)/2,.022,w,top-y+1,.054,ivory)
+ for(const [h,b,d,c] of [[top,.18,.43,white],[top-.19,.11,.31,stone],[top-.32,.13,.24,ivory],
+  [line,.13,.23,white],[line-.12,.056,.17,stone]]){
+  f(0,h,d/2,w+.044,b,d,c)
+ }
+ for(let j=0;j<20;j++){
+  const u=w*((j+.5)/20-.5)
+  f(u,ground(u)-.12,.071,w/20+.01,1.08,.104,0xe2dbca)
+ }
+ for(const s of [-1,1]){
+  const u=s*(w/2-.16)
+  f(u,line+1.66,.092,.29,3.38,.14,white)
+  f(u,top+.23,.09,.38,.45,.35,ivory)
+  f(u,top+.48,.09,.48,.083,.46,stone)
+  piece(cone,...point(u,top+.68,.09),.26,.37,.26,white)
+ }
+ // Huecos verticales, antepechos de obra y contraventanas de madera.
+ for(let j=-1;j<=1;j++){
+  const u=j*w*.31,h=top-1.82
+  f(u,h,.073,1.27,2.25,.12,white)
+  f(u,h,.138,1.02,2.07,.062,windowPane(0x44372e,cx+u,cz))
+  for(let k of [-1,1]){
+   f(u+k*.419,h,.196,.167,2.06,.08,0x80604b)
+   for(let l=0;l<9;l++)f(u+k*.419,h+.84-l*.205,.24,.14,.026,.018,wood)
+  }
+  f(u,h,.193,.038,2,.036,wood)
+  f(u,h-1.02,.198,1.31,.11,.37,stone)
+  if(j===0){
+   f(u,h-1.1,.33,1.88,.18,.71,white)
+   for(let k=-6;k<=6;k++)f(u+k*.139,h-.58,.66,.024,.91,.025,iron)
+   for(let m of [-.96,-.27,-.11])f(u,h+m,.66,1.76,.04,.043,iron)
+   for(let s of [-1,1])f(u+s*.84,h-.11,.35,.038,.045,.66,iron)
+  }
+ }
+ for(const [u,door] of (lower?[[-2.15,true],[.37,false],[2.53,false]]:[[-2.51,false],[.03,true],[2.53,false]])){
+  const b=door?1.38:1.16,base=ground(u),bottom=base+(door?.06:.93),head=line-.58
+  const h=head-bottom,t=(head+bottom)/2
+  f(u,t,.134,b+.25,h+.15,.14,jade)
+  f(u,t,.213,b+.055,h,.052,deep)
+  for(const s of [-1,1]){
+   f(u+s*b*.245,t,.251,b*.452,h-.085,.027,lit(0x253332,'shop'))
+   f(u+s*b*.245,t-.26,.272,b*.445,.037,.026,jade)
+   if(door){
+    f(u+s*b*.245,bottom+.29,.277,b*.461,.5,.041,jade)
+    f(u+s*.095,bottom+1.12,.31,.033,.42,.057,0xcca357)
+   }
+  }
+  f(u,head-.33,.274,b,.05,.024,jade)
+  f(u,head+.091,.201,b+.4,.088,.36,white)
+  f(u,bottom-.039,.228,b+.23,.102,.41,stone)
+  if(!door)f(u,bottom+.31,.296,b+.09,.051,.041,iron)
+ }
+ const sign=(u,v,d,b,label)=>{
+  f(u,v,d,b,.44,.066,jade)
+  streetSign(label,...point(u,v,d+.04),a,b*.91,'#fffdf1')
+ }
+ if(lower)sign(-2.15,line-.306,.28,1.58,'SALADA 3')
+ else sign(.03,line-.306,.28,2.38,'EL SHOW DE TAPAS')
+ // Carta enmarcada, farol de brazo y mesas altas pegadas al paramento.
+ for(let u of lower?[-.82]:[-1.27,1.29]){
+  const h=ground(u)+1.62
+  f(u,h,.135,.577,.87,.086,deep)
+  f(u,h,.186,.51,.8,.026,ivory)
+  for(let j=0;j<8;j++)f(u,h+.29-j*.081,.204,j%3?.369:.257,.016,.009,j%3?0x967965:deep)
+ }
+ if(lower){
+  const u=-.98
+  f(u,line+.44,.49,.077,.055,.94,iron)
+  f(u,line+.29,.24,.057,.43,.059,iron)
+  f(u,line+.36,.51,.054,.051,.65,iron,-.29)
+  f(u,line+.79,.92,.3,.49,.3,lit(0xffe6ae,'sconce'))
+  for(let i of [-1,1]){
+   f(u,line+.79+.246*i,.92,.39,.066,.39,iron)
+   for(let j of [-1,1])f(u+.144*i,line+.79,.92+.144*j,.033,.47,.033,iron)
+  }
+  piece(cone,...point(u,line+1.18,.92),.55,.24,.55,iron)
+ }
+ for(const u of lower?[.4]:[-2.51,2.53]){
+  const h=ground(u),color=u>1?jade:0x9d3e35
+  f(u,h+1.145,.455,1.42,.067,.69,0xb58052)
+  for(const s of [-1,1]){
+   const x=u+s*.55
+   f(x,h+.56,.61,.05,1.14,.049,iron)
+   f(x,h+.26,.402,.051,.05,.51,iron)
+   f(u+s*.273,h+.78,.77,.37,.056,.365,color)
+   for(const i of [-1,1])for(const j of [-1,1])
+    f(u+s*.273+i*.155,h+.38,.77+j*.15,.034,.79,.035,color)
+  }
+  block(...at(u,.55),1.43,.88,a,'Velador de El Show')
  }
 }

@@ -191,9 +191,98 @@ const lowerRun=(lowerEnd-lowerStart)/lowerCount,lowerRise=(landing-low)/lowerCou
 const lowerRing=[[-1.53,lowerStart],[7,lowerStart],[7,lowerEnd],[-1.53,lowerEnd]].map(p=>at(...p))
 const square=[[-108,-438],[-94,-435],[-78,-423],[-68,-410],[-64,-398],[-68,-390],[-78,-386],[-91,-392],[-99,-410],[-108,-420]]
 const upper=[[-66.4,-391.4],[-62,-398.3],[-59.7,-396.1],[-54.9,-389.9],[-60.1,-385.9]]
-export const saladaPaving=[square,stairRing,lowerRing,upper]
-export const showDestination=['El Show de Tapas',-89,-414]
+// Eje de Calle Salada. El origen es el paso de peatones OSM 10574981652.
+// s sube hacia el arco, t cruza la calzada hacia el torreón.
+const az=atan2(-4.8,5.46),cs=cos(az),sn=sin(az)
+export const saladaPoint=(s,t)=>[-105.82+cs*s-sn*t,-426.48-sn*s-cs*t]
+const st=pts=>pts.map(p=>saladaPoint(...p))
+const offset=s=>s<0?Math.max(0,(-s-7.2)*.081):Math.min(0,(7.3-s)*.183,(16.1-s)*.412-1.6)
+const along=(s,t)=>saladaPoint(s,t+offset(s))
+const strip=(a,b,l,r)=>{
+ const ss=[a,...[-7.2,0,7.3,16.1].filter(s=>s>a&&s<b),b]
+ return [...ss.map(s=>along(s,l)),...ss.reverse().map(s=>along(s,r))]
+}
+const paving=strip(-12,26,-3.55,3.55)
+const walkWest=strip(-12,26,-6.84,-3.55)
+const walkEast=strip(-12,26,3.55,5.9)
+const apron=st([[-3.4,4.8],[0,4.8],[20,1.33],[20,12.7],[-2.2,12.7],[-3.4,6.1]])
+const rim=n=>st([[-2-n,5.52-n],[13.7,5.52-n],[13.7,12.5],[-2-n,12.5]])
+const terrace=rim(0)
+const showWalk=[paving,walkWest,walkEast,apron,terrace]
+const terraceLevel=(s,t)=>-7.74+.045*s+.006*t
+const terraceUV=(x,z)=>[(x+105.82)*cs-(z+426.48)*sn,-(x+105.82)*sn-(z+426.48)*cs]
+function showPavement(ctx,meshes,slabs){
+ const {paintTex,frame,block,height,piece,tube}=ctx
+ const grey=paintTex(512,c=>{
+  c.fillStyle='#665f59';c.fillRect(0,0,512,512)
+  let seed=79
+  for(let j=0;j<32;j++)for(let i=-1;i<17;i++){
+   const x=i*32+(j%2)*16,y=j*16
+   seed=seed*16807%2147483647
+   c.fillStyle='hsl(32 5% '+(43+seed%17)+'%)'
+   c.beginPath();c.roundRect(x+.74,y+.73,30.52,14.54,2.2);c.fill()
+   c.fillStyle='#ffffff2d';c.fillRect(x+2,y+1.4,28,1.3)
+   c.fillStyle='#261e1b31';c.fillRect(x+2,y+13,28,1.3)
+  }
+ },1)
+ function pave(name,rings,texture,lift,tint,level=height){
+  const m=tiledSurface({...ctx,height:level},rings,texture,lift,(i,x,z)=>terraceUV(x,z).map(v=>v/3.2))
+  m.name=name;m.material.color.setHex(tint);meshes.push(m)
+ }
+ pave('Adoquines de Salada',[paving],grey,.053,0xf2f1ee)
+ pave('Explanada del torreón',[apron],slabs,.049,0xeee4d6)
+ pave('Aceras de Salada',[walkWest,walkEast],grey,.067,0xe5c7aa)
+ const kerbs=[],paint=[]
+ for(const sign of [-1,1]){
+  const t=sign*3.55
+  kerbs.push(strip(-12,26,t-.095,t+.095))
+  if(sign<0)paint.push(strip(1.7,18,t+.1,t+.17))
+ }
+ pave('Bordillos de Salada',kerbs,slabs,.083,0xf1ead9)
+ pave('Línea de Salada',paint,null,.059,0xe4b84e)
+ const crossing=[]
+ for(let i=-3;i<=3;i++)crossing.push(strip(-1.51,1.51,.94*i-.26,.94*i+.26))
+ pave('Paso de El Show',crossing,null,.064,0xfffcf6)
+ // La terraza baja en dos peldaños hacia el paso de peatones y la acera.
+ const level=(x,z)=>terraceLevel(...terraceUV(x,z))
+ pave('Terraza de El Show',[terrace,rim(.34),rim(.68)],slabs,i=>-.16*i,0xfff9eb,level)
+ for(const i of [1,2]){
+  const ext=i*.34
+  for(const [s,t,l,a] of [[5.85-ext/2,5.52-ext,15.7+ext,az],[-2-ext,9-ext/2,6.98+ext,az+PI/2]]){
+   const f=frame(...saladaPoint(s,t),a,terraceLevel(s,t)-i*.16)
+   f(0,-.17,0,l,.34,.09,0xb6a48b,a===az?.045:.006)
+  }
+ }
+ for(const [s,t,l,d,a] of [[5.85,5.52,15.7,.16,az],[-2,9,6.96,.14,az+PI/2],[13.7,9,6.96,.14,az+PI/2]]){
+  const [x,z]=saladaPoint(s,t),f=frame(x,z,a,terraceLevel(s,t))
+  f(0,-.52,0,l,1.04,d,0xc6b399,a===az?.045:.006)
+  f(0,-.046,0,l+.025,.092,d+.08,0xfff6df,a===az?.045:.006)
+ }
+ // Señal azul junto al paso de cebra. La cara mira a los que vienen del arco.
+ const [x,z]=along(-1.83,4.13),y=height(x,z),f=frame(x,z,az+PI/2,y)
+ piece(tube,x,y+1.26,z,.064,2.51,.064,0x646764)
+ block(x,z,.1,.1,az,'Paso de peatones')
+ f(0,2.44,0,.81,.81,.061,0xfbf9ed)
+ f(0,2.44,.038,.752,.752,.025,0x24639a)
+ for(let i=0;i<17;i++)f(0,2.18+i*.033,.056,.654-i*.038,.036,.012,0xfefdfa)
+ for(let i=-2;i<=2;i++)f(i*.104,2.225,.07,.063,.034,.02,0x273440)
+ f(0,2.47,.07,.076,.076,.019,0x273440)
+ f(0,2.369,.07,.061,.146,.019,0x273440,-.25)
+ for(let s of [-1,1])f(s*.047,2.286,.073,.028,.13,.02,0x273440,s*.69)
+}
+export const saladaPaving=[square,stairRing,lowerRing,upper,...showWalk]
+export const showDestination=['El Show de Tapas',-99,-427]
+export const saladaView=['Salada hacia El Punto',-91.5,-409.5]
+export const fuenteDestination=['Fuente Salada',-89,-414]
 export function saladaFloor(x,z,tread=false){
+ if(x<-86&&x>-111&&z<-415&&z>-439){
+  const [s,t]=terraceUV(x,z)
+  const edge=Math.max(0,-2-s,5.52-t)
+  if(edge<=.680001&&s<=13.700001&&t<=12.500001){
+   const step=Math.max(0,edge/.34-1e-8)
+   return terraceLevel(s,t)-.16*(tread?Math.ceil(step):step)
+  }
+ }
  if(x<-90||x>-59||z<-422||z>-385)return null
  const [u,d]=local(x,z)
  if(u<left||d>end)return null
@@ -207,6 +296,13 @@ export function saladaFloor(x,z,tread=false){
  return tread?landing+Math.min(steps,Math.floor((q-start)/run)+1)*rise+.006:ramp(q)
 }
 export function gradePastora(adjust,height,spacing){
+ // Retirar solo la tierra que sobresaldría entre las losas junto al torreón.
+ for(let x=-110;x<=-84;x+=spacing)for(let z=-440;z<=-416;z+=spacing){
+  const [s,t]=terraceUV(x,z)
+  if(s>=-4&&s<=16.3&&t>3.1&&t<15){
+   adjust(x,z,Math.min(height(x,z),terraceLevel(s,t)-(t<7?.47:.12)-Math.min(.32,Math.max(0,-2-s)*.47)))
+  }
+ }
  for(let x=-96;x<=-58;x+=spacing)for(let z=-430;z<=-384;z+=spacing){
   const [u,d]=local(x,z)
   if(d>end+1.45||u<left-2||u>18)continue
@@ -273,6 +369,7 @@ function buildSalada(ctx,meshes,rubble,merlon){
    c.fillRect(i*512/6+.65,j*64+.65,512/6-1.3,62.7)
   }
  },1)
+ showPavement(ctx,meshes,slabs)
  const pad=[[-3.4,-41],[9.4,-41],[10,-28],[10.9,-22],[13,-13],[16.4,-1.45],[-3.4,-1.45]].map(p=>at(...p))
  const surface=tiledSurface(ctx,[square,upper],stones,i=>i ? .043 : .038,[-90,-407],[UX,UZ])
  const tiles=tiledSurface(ctx,[pad],slabs,.042,[-90,-407],[UX,UZ])
@@ -327,7 +424,9 @@ function buildSalada(ctx,meshes,rubble,merlon){
  const A=arcoWall[14],B=arcoWall[15]
  const between=f=>[A[0]+f*(B[0]-A[0]),A[1]+f*(B[1]-A[1])]
  wall.splice(15,0,between(.56),between(.82),between(.96))
- slab(wall,[5.93,4.7,3.8,2.4,1.22,2.94,2.94,2.94,2.94,2.94,2.94,2.94,2.94,2.94,1.18,2.38,4.32,5.77,5.88,5.92])
+ // El lienzo sube antes de la primera almena. El cubo final queda más bajo.
+ wall.splice(12,0,[-96.5,-434.7])
+ slab(wall,[5.93,4.7,3.8,2.4,1.22,2.94,2.94,.51,.51,.51,.51,.51,2.94,2.94,2.94,1.18,2.38,4.32,5.77,5.88,5.92])
  const localBox=frame(CX,CZ,YAW,0)
  const rect=(u,v,d,e)=>[[u,d],[v,d],[v,e],[u,e]].map(p=>at(...p))
  // Un único vano de rejería entre dos pilares con caperuza (fotos 1, 2 y 3).
@@ -476,7 +575,7 @@ function buildSalada(ctx,meshes,rubble,merlon){
   for(const u of [-.74,.74])f(u,.2,0,.24,.53,.49,0xf5ebda)
   block(x,z,1.77,.51,a,'Banco de Salada')
  }
- bench(-79.25,-419.92,angle);bench(-96.4,-432.1,angle)
+ bench(-79.25,-419.92,angle)
  // Banco y atril inclinado en el rellano, dejando libre el paso del patinete.
  bench(...at(1.48,-22.65),YAW)
  const [px,pz]=at(3.21,-22.66),lectern=frame(px,pz,YAW)
@@ -493,18 +592,19 @@ function buildSalada(ctx,meshes,rubble,merlon){
   piece(tube,x,y+.482*s,z,.426*s,.07*s,.426*s,cream)
   for(let j=-1;j<=1;j++)piece(ctx.ball,x+j*.093*s,y+(.856-.12*Math.abs(j))*s,z,.165*s,.39*s,.198*s,j?0x435936:0x344829)
  }
- const shade=new T.ConeGeometry(.5,.4,8,1,true)
  const colors=[0x67998a,0x497e83,0x262b2c,0xeee8da,0xb37830,0x94afa3]
- for(const [i,x] of [-86.8,-84.2,-81.6].entries())for(const z of [-417.8,-415.3]){
-  const y=height(x,z),f=frame(x,z,-.38,y)
-  block(x,z,1.75,.91,-.38,'Terraza de El Show')
+ // En la foto de noviembre no hay parasoles desplegados. El pasillo frente
+ // a los pilones queda despejado hasta los escalones de la Pastora.
+ for(const [i,s] of [2.2,5.4,8.6].entries())for(const t of [6.92,8.82]){
+  const [x,z]=saladaPoint(s,t),y=terraceLevel(s,t),f=frame(x,z,az,y)
+  block(x,z,1.83,.91,az,'Terraza de El Show')
   piece(tube,x,y+.413,z,.092,.77,.092,iron)
   f(0,.095,0,.5,.065,.51,iron)
   f(0,.82,0,.96,.072,.84,0x714832)
   f(0,.78,0,.92,.032,.8,iron)
   planter(x,z,y+.86,.239)
   for(const k of [-1,1]){
-   const seat=colors[i*2+(k>0?1:0)]
+   const seat=colors[(i*2+(k>0?1:0)+(t>8?2:0))%colors.length]
    f(k*.693,.48,0,.412,.058,.451,seat)
    for(const s of [-1,1]){
     f(k*.88,.475,s*.185,.035,.94,.037,seat)
@@ -514,18 +614,10 @@ function buildSalada(ctx,meshes,rubble,merlon){
    f(k*.88,.945,0,.04,.05,.403,seat)
    f(k*.88,.774,0,.04,.29,.26,seat)
   }
-  if(z<-417&&i!==1){
-   piece(tube,x,y+1.49,z,.045,2.95,.045,iron)
-   piece(shade,x,y+2.67,z,2.52,1.08,2.52,0xfffaec)
-   for(let j=0;j<8;j++){
-    const a=PI*j/4
-    piece(tube,x+.62*sin(a),y+2.638,z+.62*cos(a),.019,1.33,.019,iron,a,1.907)
-   }
-  }
  }
- for(const u of [7.6,8.85,10.1]){
-  const [x,z]=at(u,-27)
-  planter(x,z,height(x,z),.94);block(x,z,.44,.44,YAW,'Maceta de la terraza')
+ for(const s of [-1.4,11.3]){
+  const [x,z]=saladaPoint(s,6)
+  planter(x,z,terraceLevel(s,6),.94);block(x,z,.44,.44,az,'Maceta de la terraza')
  }
  mesh(walls,'Muralla de la Fuente Salada',rubble,0xfff5e1)
  mesh(caps,'Coronación de Salada',rubble,0xcbbb9b)
