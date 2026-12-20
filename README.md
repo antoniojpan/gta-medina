@@ -2,7 +2,11 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.34.0 · El álbum de Tridonia.** Puedes completar 40 misiones. A los tres encargos principales y las doce historias de los vecinos se suman 25 aventuras con 100 preguntas del antiguo Tridonia. La partida anterior conserva sus avances.
+**Versión 0.35.0 · Calzadas y aceras.** Pulsa **M** y busca **Varos** para ver el adoquinado y las rejillas junto al bordillo. Sigue por **Hércules** para recorrer una calle a un solo nivel o conduce por la **avenida del Mar** para ver cómo las aceras siguen la pendiente. Los materiales y anchos sin referencia fotográfica son aproximados.
+
+[Varos antes](desarrollo/referencias/varos-antes-0.34.0.jpg) · [Varos ahora](desarrollo/referencias/varos-0.35.0.jpg) · [Cruce con La Loba](desarrollo/referencias/la-loba-hercules-0.35.0.jpg) · [Avenida del Mar](desarrollo/referencias/avenida-del-mar-0.35.0.jpg)
+
+**El álbum de Tridonia.** Puedes completar 40 misiones. A los tres encargos principales y las doce historias de los vecinos se suman 25 aventuras con 100 preguntas del antiguo Tridonia. La partida anterior conserva sus avances.
 
 **Para empezar**, busca a Inés en la Alameda y pregúntale por la casa con dos direcciones. También puedes acercarte a cualquier persona con **?** dorado y pulsar **E** o **Hablar**. Una **T** señala las conversaciones de Tridonia. Un **!** verde indica que la persona tiene una pista para una misión activa.
 

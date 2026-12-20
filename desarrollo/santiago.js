@@ -7,6 +7,10 @@ const {cos,sin,PI,hypot,atan2}=Math
 const a=.037,X=-199.08,Z=-263.53,Y=-13,C=cos(a),S=sin(a)
 const at=(u,d)=>[X+C*u+S*d,Z-S*u+C*d]
 const wall=[[0,0],[17.84,0],[17.84,3.15],[36.3,3.15],[40,-.55],[40,-5.7],[38.35,-9.6],[38.35,-16.3],[0,-16.3]]
+const apron=[[-218,-263],[-205,-279],[-197,-279],[-197,-266],[-179,-266],[-179,-258],[-200,-258],[-211,-257]]
+const approach=[[-184,-260],[-162,-262],[-161,-284],[-156,-284],[-154.9,-264],[-147,-256],[-149,-252],[-164,-254],[-184,-254]]
+const pavement=[[17.4,1.2],[17.4,4.12],[36.72,4.12],[40.84,-.16],[40.84,-5.7],[38,-6],[29,-2],[18,-2]]
+export const santiagoPaving=[apron,approach,pavement.map(p=>at(...p))]
 export const santiagoRing=wall.map(p=>at(...p))
 export const santiagoDestination=['Iglesia de Santiago',-210.5,-273.3]
 export const santiagoTower=['Campanario de Santiago',-151.5,-254.6]
@@ -330,16 +334,13 @@ export function buildSantiago(ctx,pavers){
  // Empedrado hasta el borde de la plaza y adoquines de la bocacalle.
  const streetMap=ctx.cobbles.clone()
  streetMap.repeat.set(1,1)
- const apron=[[-218,-263],[-205,-279],[-197,-279],[-197,-266],[-179,-266],[-179,-258],[-200,-258],[-211,-257]]
- const approach=[[-184,-260],[-162,-262],[-161,-284],[-156,-284],[-154.9,-264],[-147,-256],[-149,-252],[-164,-254],[-184,-254]]
  const forecourt=tiledSurface(ctx,[apron],streetMap,.043,[X,Z],[C,-S])
  forecourt.material.color.setHex(0xf6e6cb)
  const roadway=tiledSurface(ctx,[approach],streetMap,.045,[X,Z],[C,-S])
  roadway.material.color.setHex(0xc3beba)
  parts.push(forecourt,roadway)
- const pavement=[[17.4,1.2],[17.4,4.12],[36.72,4.12],[40.84,-.16],[40.84,-5.7],[38,-6],[29,-2],[18,-2]]
  const curb=[[28.7,4.12],[36.72,4.12],[40.84,-.16],[40.84,-2.3],[40.73,-2.3],[40.73,-.21],[36.67,4.01],[28.7,4.01]]
- const sidewalk=tiledSurface(ctx,[pavement.map(p=>at(...p))],pavers,.05,[X,Z],[C,-S])
+ const sidewalk=tiledSurface(ctx,[santiagoPaving[2]],pavers,.05,[X,Z],[C,-S])
  const edge=tiledSurface(ctx,[curb.map(p=>at(...p))],null,.061,[X,Z],[C,-S])
  edge.material.color.setHex(0xe4aa37)
  parts.push(sidewalk,edge)

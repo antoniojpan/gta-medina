@@ -80,6 +80,35 @@ assert(free(1,-60)&&streetName(1,-60)==='Calle San Juan','Market frontage inacce
 assert(free(-11.3,-85.4)&&free(-6,-88)&&free(-1,-88.6)&&free(2,-88.6),'Cruce San Juan-Atahona bloqueado')
 assert.equal(streetName(2,-88.6),'Calle Atahona')
 assert(!free(27,-122)&&free(35,-108),'Check blind end of Fermín Salvochea')
+// Las calzadas se cortan por los planos del MDT. Comprobar la cota en el
+// interior de los triángulos, además de los dos márgenes de calles reales.
+{
+ const levels={fondo:.009,plaza:.034,paseo:.042,anillo:.04,cruce:.022,asfalto:.045,
+  piedra:.045,compartida:.045,losa:.045,albero:.045,acera:.099,bordillo:.103,rigola:.05,rejilla:.054}
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
+ const mesh=name=>scene.getObjectByName('Pavimento · '+name)
+ let triangles=0
+ for(const [name,lift] of Object.entries(levels)){
+  const {position:p,uv}=mesh(name).geometry.attributes
+  assert(p.count>0&&uv.count===p.count)
+  for(let i=0;i<p.count;i+=3){
+   const avg=f=>(p[f](i)+p[f](i+1)+p[f](i+2))/3
+   const x=avg('getX'),z=avg('getZ')
+   assert(abs(avg('getY')-height(x,z)-lift)<.00015,'Desnivel de '+name+' en '+[x,z])
+   triangles++
+  }
+ }
+ for(const [name,x,z] of [['piedra',-60,-87],['acera',-61.35,-86.35],['acera',-57.75,-88.09],
+   ['piedra',-78,-128],['acera',-80.23,-126.87],['acera',-76.22,-128.91],
+   ['asfalto',-155,-584.6],['acera',-157.62,-583.14],['acera',-152.38,-586.06],
+   ['compartida',-34,-126.14],['losa',-34.27,-127.62],['compartida',31,-23.8],
+   ['acera',-53.85,-83.12],['acera',199.852,172.262]]){
+  down.ray.origin.set(x,height(x,z)+1,z)
+  const hit=down.intersectObject(mesh(name),false)[0]
+  assert(hit&&abs(hit.point.y-footHeight(x,z))<.0002,'Apoyo sobre '+name+' en '+[x,z])
+ }
+ console.log(triangles,'triángulos de pavimento, aceras de Varos, La Loba, Tartesos, avenida del Mar y plataforma única OK')
+}
 let samples=0
 // Check the full centreline of each segment, except the outermost boundary cell.
 for(let {id,name,p,kind} of roads){
@@ -88,6 +117,7 @@ for(let {id,name,p,kind} of roads){
   for(let i=0;i<=n;i++){
    let u=a+dx*i/n,v=b+dz*i/n
    if(min(u-west,east-u,v-north,south-v)<.5)continue
+   assert(!kerbRise(u,v),'Acera sobre el eje de '+id+' en '+[u,v])
    assert(free(u,v)&&via[idx(u,v)]>=0,`${id} ${name} blocked at ${u}, ${v}`)
    if(i>0){
     const dh=abs(height(u,v)-height(u-dx/n,v-dz/n))
@@ -900,7 +930,7 @@ for(let s=0;s<14;s+=.2)assert(!free(...stepPoint(s,0)),'Pasamanos sin colisión'
 assert(lanes.clear({x:103.3,z:6.6,yaw:2.96}))
 assert.equal(lanes.obstacle({x:110,z:9,yaw:1.43}),'Escalera')
 console.log('Arrieros, pasamanos, dos pasos y enlace con Tartesos OK')
-console.log('Open junctions, paving masks, market, stairs and promenade OK')
+console.log('Open junctions, paving contours, market, stairs and promenade OK')
 
 // Reproducir la salida del coche blanco junto al murete a distintas frecuencias.
 for(const fps of [20,30,60,120]){

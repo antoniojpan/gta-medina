@@ -1,3 +1,5 @@
+import {buildStreets,kerbRise,infill} from './calzadas.js'
+import {junctionRings,alamedaRoadRings} from './anillos.js'
 import {buildSantiago,santiagoRing,santiagoDestination,santiagoTower,onSantiago} from './santiago.js'
 import {buildAlamo,alamoDestination,gradeAlamo,alamoRoof,alamoPaving,alamoFront} from './alamo.js'
 import {buildPastora,gradePastora,saladaFloor,saladaPaving,pastoraHouses,showDestination,saladaView,fuenteDestination,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
@@ -87,6 +89,7 @@ function openPavement(rings){
  }
 }
 openPavement(streets)
+openPavement(infill)
 openPavement(sanJuanRings)
 for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving,puntoPaving,...puntoWalk])openPavement([ring])
 // Sumar la franja peatonal hasta la fachada este antes de cerrar las huellas
@@ -161,7 +164,6 @@ function paving(plaza){
  },1)
 }
 const pathTex=paving(false),plazaTex=paving(true)
-const junctionRings=[[[-4.41,-89.7],[-8.65,-108.0],[-21.0,-108.0],[-21.0,-107.04],[-19.54,-96.15],[-17.26,-83.86],[-10.95,-50.44],[6.88,-54.55],[3.28,-58.91],[-0.51,-72.79],[-3.73,-86.07],[3.07,-87.51],[16.0,-90.08],[16.0,-93.85]]]
 const junctionTex=(()=>paintTex(512,c=>{
  c.fillStyle='#7c807b';c.fillRect(0,0,512,512)
  let y=0,row=0
@@ -181,7 +183,6 @@ const junctionTex=(()=>paintTex(512,c=>{
  for(let i=0;i<26;i++){let px=rand()*512,py=rand()*512,r=16+rand()*44;c.fillStyle='#3f423e18';c.beginPath();c.ellipse(px,py,r,r*.65,rand()*3,0,6.3);c.fill()}
 },1))()
 const alamedaPoly=plazas.find(([n])=>n==='La Alameda')[1]
-const alamedaRoadRings=[[[-0.62,38.18],[0.31,38.89],[2.83,40.4],[2.26,40.98],[1.79,41.8],[1.56,42.71],[1.64,43.92],[7.24,56.46],[6.91,56.58],[7.0,56.78],[7.47,57.58],[8.34,58.35],[9.49,58.85],[12.19,67.15],[11.83,67.63],[11.35,68.8],[11.35,70.0],[12.61,70.0],[15.83,81.99],[-30.89,80.7],[-30.91,79.78],[-34.53,79.7],[-35.27,79.78],[-35.97,80.05],[-36.57,80.49],[-37.03,81.07],[-37.15,81.34],[-37.11,82.02],[-37.35,83.27],[-37.1,83.92],[-36.66,84.52],[-36.08,84.98],[-35.4,85.29],[-34.67,85.4],[17.07,86.6],[17.55,87.91],[17.76,87.92],[18.61,90.8],[19.33,92.43],[19.97,93.12],[20.76,93.62],[21.66,93.91],[22.6,93.95],[23.51,93.74],[24.35,93.31],[25.04,92.67],[25.54,91.88],[25.83,90.98],[25.87,90.04],[25.66,89.13],[21.75,78.22],[30.49,75.66],[34.91,91.77],[35.14,92.31],[35.5,92.77],[35.97,93.13],[36.51,93.35],[37.09,93.42],[37.68,93.34],[38.22,93.11],[38.68,92.75],[39.04,92.28],[39.26,91.74],[39.33,91.16],[39.25,90.57],[34.22,72.26],[33.95,71.67],[33.51,71.17],[32.74,70.73],[32.06,70.62],[31.42,70.7],[20.27,73.96],[18.29,68.28],[17.81,67.38],[17.06,66.63],[15.7,65.98],[13.02,57.71],[13.47,57.03],[13.83,56.01],[13.88,54.97],[13.62,53.96],[8.42,41.71],[9.4,41.65],[10.58,41.34],[20.04,37.9],[21.16,37.37],[22.73,36.1],[23.57,35.17],[24.21,34.09],[24.98,32.23],[25.24,30.53],[13.26,-18.64],[14.12,-18.84],[13.36,-22.08],[11.98,-21.76],[11.72,-22.89],[12.37,-22.84],[13.15,-22.99],[13.08,-23.3],[12.92,-23.26],[12.68,-24.28],[12.12,-24.17],[11.17,-27.96],[10.68,-28.85],[8.92,-31.49],[8.05,-32.53],[6.98,-33.37],[4.08,-35.18],[2.47,-35.9],[-0.78,-36.84],[-1.91,-37.06],[-3.07,-37.07],[-4.2,-36.87],[-16.58,-33.62],[-18.0,-33.06],[-19.24,-32.18],[-23.18,-28.63],[-24.05,-27.68],[-24.71,-26.56],[-26.57,-22.53],[-26.96,-21.43],[-27.15,-20.28],[-27.12,-19.11],[-26.6,-14.68],[-1.92,36.49],[-1.42,37.31]],[[-21.02,-19.82],[-19.11,-24.03],[-15.03,-27.68],[-2.58,-30.95],[0.83,-29.97],[3.81,-28.08],[5.59,-25.41],[7.0,-22.3],[19.16,29.43],[19.05,30.65],[18.63,31.52],[18.03,32.08],[8.43,35.59],[5.65,34.97],[3.48,33.61],[-20.33,-14.07]]]
 const cobbles=plazaStone(paintTex,true),alamedaPlazaTex=plazaStone(paintTex,false)
 seed=2483112215 // Mantener las variaciones de fachada de la versión 0.8.
 const plasterTex=(()=>{let e=document.createElement('canvas');e.width=e.height=256;let c=e.getContext('2d');let s=9137,r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296);c.fillStyle='#ffffff';c.fillRect(0,0,256,256)
@@ -201,30 +202,16 @@ function groundMesh(border){
  return g
 }
 const pavement=groundMesh(0)
-function terrain(tex,color,lift,alphaMap=null){
- if(tex)tex.repeat.set(half*2/5,half*2/5)
- const m=new T.Mesh(tex?pavement:groundMesh(margin),new T.MeshLambertMaterial({map:tex,color,alphaMap,alphaTest:alphaMap ? .5 : 0}))
- m.position.y=lift;m.receiveShadow=true;scene.add(m)
-}
-// Draw the actual pedestrian surface on the hillside, including the plaza outlines.
 function trace(c,p){
  c.moveTo(...p[0]);for(let j=1;j<p.length;j++)c.lineTo(...p[j]);c.closePath()
 }
-function pavementMask(rings){
- return paintTex(2048,c=>{
- c.fillStyle='black';c.fillRect(0,0,2048,2048)
- c.scale(1024/half,1024/half);c.translate(half-cxDEM,half-czDEM)
- c.fillStyle='white';c.beginPath();for(let p of rings)trace(c,p);c.fill('evenodd')
- },1)
-}
-terrain(null,0x97a563,-.08)
-terrain(pathTex,0xfff0da,0,pavementMask(streets))
+const land=new T.Mesh(groundMesh(margin),new T.MeshLambertMaterial({color:0x97a563}))
+land.position.y=-.08;land.receiveShadow=true;scene.add(land)
 const squares=plazas.map(t=>t[1])
-terrain(plazaTex,0xfff4e3,.034,pavementMask(squares))
-terrain(cobbles,0xffffff,.04,pavementMask(alamedaRoadRings))
-terrain(alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
-terrain(junctionTex,0xffffff,.022,pavementMask(junctionRings))
-const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]],belenPaving,subida,musulmanesPaving,[puntoPaving]])
+const streetMeshes=buildStreets({scene,height,spacing,paintTex},{
+ fondo:pathTex,plaza:plazaTex,paseo:alamedaPlazaTex,anillo:cobbles,cruce:junctionTex
+})
+const lanes=traffic([streets,infill,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]],belenPaving,subida,musulmanesPaving,[puntoPaving]])
 lanes.reserve(atrio,'Atrio de Santa María')
 lanes.reserve(alamedaPoly,'Paseo elevado')
 lanes.reserve(marketPatio,'Mercado')
@@ -402,7 +389,7 @@ for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId&&id!==1049395
 }
 // Feet land on the stone while the camera follows the continuous terrain.
 function footHeight(x,z){
- let y=saladaFloor(x,z,true)??surface(x,z)+.045
+ let y=saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
  for(let t of treads){
   let dx=x-t.u,dz=z-t.v
   if(abs(dx)>t.width+t.depth+.3||abs(dz)>t.width+t.depth+.3)continue
@@ -563,7 +550,7 @@ const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,pol
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens]
+const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -613,7 +600,7 @@ function person(shirt,skin,player){
   shadow.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,.44).applyAxisAngle(new V(0,1,0),-m.rotation.y))
  },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
 }
-const cars=[...parking,...puntoParking].map(space=>vehicle(scene,space,height))
+const cars=[...parking,...puntoParking].map(space=>vehicle(scene,space,(x,z)=>height(x,z)+kerbRise(x,z)))
 const groundGrid=grid.slice()
 let driving=null,boarding=null,viewOffset=0,shoulder=0
 function parkObstacles(except){
@@ -1322,6 +1309,7 @@ function drawMap(full){
  c.save();c.translate(size/2,h/2);c.scale(scale,scale);c.translate(full?-mapView.x:-x,full?-mapView.z:-z)
  function line(p){c.beginPath();p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b))}
  c.beginPath();for(let p of streets)trace(c,p);c.fillStyle='#fff9e2';c.fill('evenodd')
+ c.beginPath();for(const p of infill)if(full||hypot(p[0][0]-x,p[0][1]-z)<160)trace(c,p);c.fill('evenodd')
  c.beginPath();trace(c,cruzPavement);c.fill()
  c.beginPath();for(const p of sanJuanRings)trace(c,p);c.fill('evenodd')
  for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving,puntoPaving,...puntoWalk]){c.beginPath();trace(c,ring);c.fill()}

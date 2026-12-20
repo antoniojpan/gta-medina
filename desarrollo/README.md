@@ -4,7 +4,7 @@ Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El jue
 
 ## Misiones y conversaciones
 
-**Versión 0.34.0.** El cuaderno (**J**) reúne 40 misiones. Las tres principales son consecutivas. Las doce historias de [historias.js](historias.js) se descubren independientemente. Las 25 de [tridonia.js](tridonia.js) usan 100 filas de [preguntas.js](preguntas.js) y forman seis colecciones de cuatro encargos más un desenlace. La primera aventura de cada serie está disponible desde la primera conversación con el grupo adecuado. El límite es de tres misiones activas, incluida la principal en curso.
+El cuaderno (**J**) reúne 40 misiones. Las tres principales son consecutivas. Las doce historias de [historias.js](historias.js) se descubren independientemente. Las 25 de [tridonia.js](tridonia.js) usan 100 filas de [preguntas.js](preguntas.js) y forman seis colecciones de cuatro encargos más un desenlace. La primera aventura de cada serie está disponible desde la primera conversación con el grupo adecuado. El límite es de tres misiones activas, incluida la principal en curso.
 
 Consulta la [guía del álbum y del banco de Tridonia](TRIDONIA.md) antes de incorporar otra zona. Contiene la relación entre filas, personajes y destinos, la reserva de 291 entradas clasificada por escenario, las recompensas, las comprobaciones y la compatibilidad con partidas previas. [Cuatro vistas del diario en la Alameda](referencias/alameda-tridonia-0.34.0.html).
 
@@ -77,7 +77,7 @@ El metro cero de `scooter.start` está en el rellano de la Fuente Salada (−80,
 
 Las pruebas recorren el trazado cada 10 cm, comprueban la holgura lateral, excluyen la escalinata y los coches, simulan dos vueltas consecutivas a 24 fotogramas por segundo y verifican el frenado y el giro. Las vistas de referencia se tomaron en los metros [2](referencias/patinete-pastora-0.30.0.jpg), [55](referencias/patinete-alamo-0.30.0.jpg) y [465](referencias/patinete-alameda-0.30.0.jpg).
 
-## Geografía actual (versión 0.34.0)
+## Geografía actual (versión 0.35.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -86,6 +86,29 @@ La zona jugable une el recorte anterior (X de −94 a 335, Z de −260 a 322), l
 Las plantas y el número de pisos proceden del conjunto de edificios INSPIRE BU del Catastro. El archivo municipal incluye partes de edificio con distinto número de plantas sobre rasante. El juego conserva ese detalle y los huecos interiores. El mapa usa tonos más oscuros para las partes con más plantas. Los monumentos tienen modelos propios. Las Caballerizas del Duque y los depósitos conservan sus contornos de OpenStreetMap con alturas estimadas.
 
 Se asignan 3,25 m por planta más un remate de 35 cm, con cubierta horizontal sobre la cota más alta del contorno. Las fachadas, los huecos de ventanas y puertas, las cubiertas y el mobiliario son recreaciones. La franja peatonal se calcula a partir de las anchuras de referencia y se recorta contra las fachadas. El paseo usa una cuadrícula de medio metro. La distancia indicada suma las longitudes de los tramos en tres dimensiones.
+
+## Calzadas y aceras
+
+[calzadas.py](calzadas.py) deriva [calzadas.json](calzadas.json) del pavimento y las fachadas de `barrio.json`, los ramales del Punto y los polígonos de cada escena. Los 159 ejes suman 9,856 km en planta. Las zonas de San Juan, Arrieros, Belén, Santiago, Santa María, Salada, Álamo, El Punto, Atahona, Musulmanes y la Alameda conservan sus tratamientos locales. Para añadir una escena, exporta su contorno y añádelo a `special` en el generador. [anillos.js](anillos.js) comparte el anillo de la Alameda y el cruce de Atahona con el plano y el tráfico.
+
+**Criterios de modelado**
+
+- Los anchos importados incluyen las aceras. En `profile` se asigna adoquín al casco, asfalto a los accesos y varias calles exteriores, losas a los pasos y albero a los caminos. Las vías peatonales y de coexistencia llevan adoquines con márgenes enrasados. Los acabados, medidas y sumideros genéricos son estimaciones visuales. Para corregir una calle con una foto, usa el ID de la vía y contrasta sus extremos, porque un ID puede estar recortado en varios tramos.
+- La sección rodada parte de márgenes de 82 o 89 cm. Se ajusta independientemente a cada lado según el espacio disponible, reservando un paso central de 2,46 m donde cabe. Su unión precede al trazado de los bordillos para dejar libres los cruces. Se excluyen del acerado elevado los accesos peatonales y las escaleras. El cierre de huecos estrechos respeta las plantas edificadas. Los 546 remates forman parte de la malla, los mapas y las zonas de paso.
+- [calzadas.js](calzadas.js) usa `tiledSurface` para recortar las superficies por las celdas y diagonales del MDT02. Cada paño de hasta 20 m orienta sus juntas con el segmento más cercano. La calzada queda a 45 mm sobre el terreno y la acera a 99 mm. La rigola mide 23,5 cm de ancho y el bordillo 15,5 cm. El desnivel de 54 mm se aplica a los pies y a las ruedas mediante `kerbRise`. La cámara y el perfil de la ruta usan la pendiente continua. Las aceras genéricas se pueden pisar con el coche. Las reservas peatonales anteriores siguen vigentes.
+- Se han sustituido cinco máscaras de toda la ladera por geometría acotada al pavimento. El render de comparación de Varos pasó de 6.621.179 a 2.149.801 triángulos enviados en esa vista. Este recuento no mide la velocidad de fotogramas de un teléfono.
+
+**Reproducción.** Con las dependencias de Node instaladas y Shapely 2.1, ejecuta `python3 calzadas.py` desde esta carpeta cuando cambien los contornos, los ejes o las fachadas. El generador comprueba la cobertura de cada eje y que el acerado elevado no lo cruce. Para jugar y compilar basta el JSON incluido. Ejecuta `npm test && npm run build && md5sum ../Medina.html ../index.html`. Las pruebas comparan la altura de los triángulos con el terreno y lanzan rayos sobre los márgenes de las calles de control.
+
+**Vistas de control** en primera persona, renderizadas con Mesa sin interfaz. Las coordenadas son X y Z en metros. El giro está en radianes desde +Z hacia +X.
+
+| Vista | X | Z | Giro |
+|---|---:|---:|---:|
+| Varos [antes](referencias/varos-antes-0.34.0.jpg), [ahora](referencias/varos-0.35.0.jpg) y [de noche](referencias/varos-noche-0.35.0.jpg) | −60 | −87 | 0,45 |
+| [La Loba hacia Hércules](referencias/la-loba-hercules-0.35.0.jpg), cámara elevada 2,4 m | −78 | −128 | 0,47 |
+| [Hércules](referencias/hercules-0.35.0.jpg) | −34 | −126,14 | −1,39 |
+| [Avenida del Mar](referencias/avenida-del-mar-0.35.0.jpg) | −155 | −584,6 | 0,51 |
+| [Tartesos](referencias/tartesos-0.35.0.jpg) | 199 | 161,4 | 0,49 |
 
 ## Iglesia de Santiago el Mayor
 
@@ -238,7 +261,8 @@ Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extract
 2. `edificios.json` contiene el recorte local del Catastro. Para renovarlo descarga [Medina Sidonia, código 11023](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/11/11023-MEDINA%20SIDONIA/A.ES.SDGC.BU.11023.zip) y ejecuta `python3 importar_catastro.py /ruta/A.ES.SDGC.BU.11023.zip`. Repite este paso si cambia el origen de la Alameda. El importador lee solo `buildingpart.gml`, descarta partes con cero plantas sobre rasante y agrupa las restantes por edificio y número de plantas. Transforma EPSG:25830 al plano local y recorta la zona con margen. Conserva los 648 identificadores anteriores (0 a 647) y asigna los nuevos a partir de 648; la ampliación actual hasta el pabellón añade 80 edificios (648 a 727).
 3. Ejecuta `python3 barrio.py` para regenerar `barrio.json`. En `houses` cada registro contiene el anillo exterior, los índices de lados con fachada, las plantas, los anillos interiores y el identificador local. Los identificadores negativos corresponden a vías de OpenStreetMap. El polígono `paving` alimenta el pavimento, las colisiones y el mapa.
 4. Si cambian el origen o los ejes o anchuras de las calles, regenera `relieve.json` después de `barrio.json`. Descarga la [hoja 1069-II del IGN](https://centrodedescargas.cnig.es/CentroDescargas/detalleArchivo?sec=11275646) y usa Python 3.11 o posterior con NumPy, SciPy, Pillow y Shapely 2.1. Ejecuta `python3 importar_relieve.py /ruta/MDT02-ETRS89-HU30-1069-2-COB2.tif`. El importador guarda el nombre y la suma SHA-256 del GeoTIFF. Conserva el original fuera del repositorio.
-5. Ejecuta pruebas y compilación. Verifica también en el navegador los dos pasos cubiertos y las calles estrechas. Si los edificios o las vías cambian, contrasta de nuevo el extremo de Fermín Salvochea, las escaleras de Atahona y el frente del mercado en San Juan.
+5. Regenera el pavimento con `python3 calzadas.py` según [Calzadas y aceras](#calzadas-y-aceras).
+6. Ejecuta pruebas y compilación. Verifica también en el navegador los dos pasos cubiertos y las calles estrechas. Si los edificios o las vías cambian, contrasta de nuevo el extremo de Fermín Salvochea, las escaleras de Atahona y el frente del mercado en San Juan.
 
 ## Créditos
 
