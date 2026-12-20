@@ -16,7 +16,9 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
-En la versión **0.29.0**, pulsa **M**, busca **El Show de Tapas** y elige **Paseo automático**. Llegarás a la [vista del Arco de la Pastora](desarrollo/referencias/pastora-el-show-0.29.0.jpg) desde el borde de la terraza. Mira a la izquierda para ver la [Fuente Salada y las almenas](desarrollo/referencias/muralla-salada-0.29.0.jpg) o sube hasta la plaza. Busca **Álamo** o **Álamos** para recorrer la [calle adoquinada](desarrollo/referencias/alamos-jumesa-0.29.0.jpg) hacia Salada.
+En la versión **0.31.0**, pulsa **M**, busca **El Show de Tapas** y elige **Paseo automático**. Desde la [terraza](desarrollo/referencias/pastora-terraza-0.31.0.jpg), sube los cinco peldaños hasta la [Fuente Salada](desarrollo/referencias/pastora-fuente-0.31.0.jpg). La [escalinata del Arco de la Pastora](desarrollo/referencias/pastora-salada-0.31.0.jpg) gira hacia la casa blanca. Puedes subir por cualquiera de los lados y cruzar el arco hasta la plaza.
+
+Busca **Álamo** o **Álamos** para recorrer la [calle adoquinada](desarrollo/referencias/alamos-jumesa-0.29.0.jpg) hacia Salada.
 
 La versión 0.28.0 incorpora el **Arco de la Pastora** (Puerta de la Salada), con su doble arco de herradura, almenas y el paso escalonado entre Calle Salada y la Plaza de la Pastora. Búscalo en **M** como **Arco de la Pastora** o **Plaza de la Pastora**.
 

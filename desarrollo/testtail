@@ -614,7 +614,7 @@ for(let i=0;i<60;i++){
 }
 assert(!free(-15.27,-87.56)&&!free(-16.5,-85.35)&&free(-14.6,-84.2))
 console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y cámara bajo los paraguas OK')
-// Desde El Show se ve el vano y se puede subir a pie por los 36 peldaños.
+// Desde El Show se ve el vano y se puede subir a pie por los dos tramos de la escalinata.
 {
  const [,u,v]=showDestination,eye=new V(u,surface(u,v)+1.67,v)
  const target=new V(-63.6,2.4,-395.15),sight=new T.Raycaster(eye,target.clone().sub(eye).normalize(),0,eye.distanceTo(target))
@@ -622,14 +622,30 @@ console.log('Atahona y Sidón, adoquines, contenedores, paso en ambos sentidos y
  const stairs=scene.getObjectByName('Empedrado de la Pastora')
  const ray=new T.Raycaster(new V(),new V(0,-1,0),0,1.1)
  assert(stairs&&scene.getObjectByName('Muralla de la Fuente Salada'))
- for(let i=0;i<36;i++){
-  const d=-18.5+(i+.5)*17.05/36,x=-63.6+d*.568,z=-395.15+d*Math.sqrt(1-.568**2)
-  assert(free(x,z)&&via[idx(x,z)]>=0,'Escalón bloqueado '+i)
-  const y=footHeight(x,z)
+ const saladaAt=(u,d)=>[-63.6+d*.568-u*Math.sqrt(1-.568**2),-395.15+d*Math.sqrt(1-.568**2)+u*.568]
+ const checkStep=(u,d,y)=>{
+  const [x,z]=saladaAt(u,d)
+  assert(free(x,z)&&via[idx(x,z)]>=0,'Escalón bloqueado '+[u,d])
+  assert(abs(footHeight(x,z)-y)<.02,'Desnivel de apoyo '+[u,d,y,footHeight(x,z)])
+  assert(height(x,z)+.042<y,'Terreno sobre el peldaño '+[u,d])
   ray.ray.origin.set(x,y+.4,z)
   const step=ray.intersectObject(stairs,false)[0]
-  assert(step&&abs(y-step.point.y)<.02,'Apoyo sobre el peldaño '+i)
+  assert(step&&abs(y-step.point.y)<.02,'Malla de la escalera '+[u,d])
  }
+ for(let i=0;i<24;i++){
+  const r=17.05*(1-(i+.5)/24),y=-5.32*(1-(i+1)/24)
+  checkStep(0,-1.45-r,y)
+  // Dos cambios de dirección en la misma huella hasta llegar a la casa.
+  if(r>2.5){
+   checkStep(1.6+.44*r,-1.45-.9475*r,y)
+   checkStep(1.6+.695*r,-1.45-.4475*r,y)
+  }
+ }
+ for(let i=0;i<5;i++){
+  const [x,z]=saladaAt(2,-26+(i+.5)*.54)
+  assert(free(x,z)&&abs(footHeight(x,z)-(-6.14+.164*(i+1)))<.01)
+ }
+ assert(scene.getObjectByName('Dovelas de la Pastora')&&scene.getObjectByName('Losas de la terraza'))
  assert.equal(lanes.obstacle({x:-75,z:-404,yaw:1}),'Escalera')
  for(const [x,z,name] of [[-85,-416,'Terraza de El Show'],[-75,-416,'Muralla de la Fuente Salada'],[-84,-424,'Fuente Salada']]){
   assert(!free(x,z));assert.equal(lanes.obstacle({x,z,yaw:1}),name)

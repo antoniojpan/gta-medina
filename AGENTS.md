@@ -27,6 +27,8 @@ Este archivo es el protocolo común para cualquier agente (OpenCode, Codex/ChatG
 
 ## Publicación
 
+- Antonio autoriza publicar en `antoniojpan/gta-medina`, rama `main`, los cambios terminados y probados de cada encargo. Hazlo al terminar, sin esperar otra petición. Al retomar el proyecto, comprueba primero si queda una entrega pendiente y si ya llegó al remoto para evitar duplicados.
 - Haz commits pequeños y con el mensaje de versión (`Versión X.Y.Z: resumen`). No mezcles trabajo ajeno sin confirmarlo.
 - Publica con `git push origin main`; GitHub Pages sirve `index.html` en https://antoniojpan.github.io/gta-medina/. Si el push se rechaza, integra primero el remoto con `git pull --rebase origin main` y vuelve a probar; no uses `--force`.
-- Comprueba la versión publicada en la URL tras el despliegue.
+- Si la terminal carece de red o `.git` es de solo lectura, utiliza el conector de GitHub cuando esté disponible. Comprueba la base de `main`, conserva los cambios remotos y publica juntos los archivos de cada entrega, incluidos los dos HTML idénticos y las referencias. Evita publicar versiones parciales.
+- Verifica que el commit está en `main` y comprueba la versión en la URL tras el despliegue. Al responder, indica el commit remoto y el estado de Pages. Si algo falla, especifica qué queda pendiente, conserva los cambios y reintenta la publicación al recuperar el acceso.

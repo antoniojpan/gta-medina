@@ -98,7 +98,7 @@ export function buildAlamo(ctx,fronts){
 
 // El fondo de las manzanas del este está en otra cota, sobre la calle.
 export function alamoRoof(id,n,p,fac,height,top){
- if(id===726)return n===2?5.82:6.47
+ if(id===726)return n===2?3.37:5.54
  if(id<643||id>645&&id<721||id>725)return top
  const front=fac.filter(i=>alamoFront(id,n,i))
  if(!front.length)return top
@@ -109,7 +109,7 @@ const white=0xfffdf7,iron=0x20232a,wood=0x502f1d,sand=0xc99149
 function facade(ctx,{cx,cz,a,w,top,id,floors,i,f}){
  const {height,streetSign,piece,cone,tube}=ctx
  const show=id===674,shop=id===645
- if(id===726)floors=3
+
  const bays=Math.max(1,Math.round(w/(show?3.3:3))),pitch=w/bays
  const base=(u,d)=>[cx+u*cos(a)+d*sin(a),cz-u*sin(a)+d*cos(a)]
  const point=(u,y,d)=>{const [x,z]=base(u,d);return [x,y,z]}

@@ -47,12 +47,13 @@ function gridCoord(d){
  const t=clamp(d,-half,half)
  return clamp(margin+(t+half)/spacing+(d-t)/outerStep,0,size-1)
 }
+const elevationIndex=(x,z)=>gridCoord(x-cxDEM)+size*gridCoord(z-czDEM)
 function limitElevation(x,z,limit){
- const k=gridCoord(x-cxDEM)+size*gridCoord(z-czDEM)
+ const k=elevationIndex(x,z)
  elevations[k]=min(elevations[k],limit)
 }
 lowerGround(limitElevation,spacing)
-gradePastora(limitElevation)
+gradePastora((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeAlamo(limitElevation,height,spacing)
 gradeVictoria(limitElevation,spacing)
 function height(x,z){

@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 19 de diciembre de 2026 · Versión 0.30.0**
+**Estado a 20 de diciembre de 2026 · Versión 0.31.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.30.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.31.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -412,6 +412,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Recorrido.** El patinete arranca [al pie del arco](desarrollo/referencias/patinete-pastora-0.30.0.jpg) y pasa por Salada, Álamo, Moritos y San Juan. Rodea la [Alameda](desarrollo/referencias/patinete-alameda-0.30.0.jpg), regresa por las mismas calles y gira en el rellano sin subir las escaleras. Son unos 1.006 m por vuelta, unos 4 min 36 s con el paso libre.
 - **Fuentes.** Petición de Antonio y trazados de OpenStreetMap ya presentes en `barrio.json`. Se conservaron los datos cartográficos y los destinos.
 - **Pruebas.** `npm test` comprueba la textura del rostro, el espacio libre cada 10 cm, dos vueltas consecutivas, frenada y giro. Una simulación adicional a 24 Hz con peatones en movimiento y coches aparcados completó cinco vueltas. Compilación con `npm run build` y comparación de los dos HTML con `md5sum`. Vistas de Three.js con Mesa por software. Pendiente comprobar la publicación en GitHub Pages y la apariencia del vello en móvil.
+
+### Arco de la Pastora desde Salada · 20 de diciembre de 2026 · versión 0.31.0
+
+- **Referencias.** Antonio aportó cinco imágenes en `FOTOS/`. Las fotos `arcopastora1.jpeg`, `arcopastora2.jpeg` y `arcopastora3.jpeg` muestran la [puerta y la casa](desarrollo/referencias/pastora-salada-0.31.0.jpg), la [fuente](desarrollo/referencias/pastora-fuente-0.31.0.jpg) y el [giro de los escalones](desarrollo/referencias/pastora-escalinata-0.31.0.jpg). Las fotos `arcopastora4.jpeg` y `arcopastora5.jpeg` muestran [las mesas](desarrollo/referencias/pastora-mesas-0.31.0.jpg) y el [desnivel de la terraza](desarrollo/referencias/pastora-terraza-0.31.0.jpg). Se conservaron los originales fuera del juego.
+- **Modelo.** Se estrechó el vano, se rehizo la bóveda con dovelas radiales y se ajustaron las almenas, el paño enrejado y la casa blanca de Salada. El empedrado gira hasta la fachada. Se separó el tramo que sube desde El Show al rellano de los caños. Las proporciones y el recuento de 24 y 5 peldaños son estimaciones visuales.
+- **Pruebas.** `npm test` comprueba la altura y la malla de los peldaños por el centro y en los dos cambios de dirección, la subida inferior, el paso a la plaza, 111 destinos y dos vueltas del patinete. `npm run build` y `md5sum` comprueban la generación de los dos HTML idénticos. Vistas de Three.js con Mesa por software y texturas de lienzo aproximadas. Queda probar en móvil físico y comprobar la publicación en GitHub Pages.
 
 ## 5. Trabajo pendiente y continuidad
 
