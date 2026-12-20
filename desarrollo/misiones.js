@@ -1,3 +1,4 @@
+import {stories} from './historias.js'
 // Cada destino se sitúa en una celda transitable. La esparraguera crece en
 // la cuneta contigua. El jugador puede recogerla sin salir del camino.
 export const bunch=6,sale=6,price=2
@@ -101,47 +102,68 @@ export const MISSIONS=[
   ]
  }
 ]
+for(const m of stories){
+ m.order=MISSIONS.length+1
+ for(const step of m.steps)if(step.type==='ask')step.place=traders.find(t=>t.name===step.person).place[0]
+ MISSIONS.push(m)
+}
 const missionKey='medina.misiones.1'
 
 // Progreso persistente e independiente de la mochila y de la posición.
 export function missionStore(){
- const completed=new Set(),progress={}
+ const completed=new Set(),progress={},heard=new Set(),active=new Set()
+ const find=id=>MISSIONS.find(m=>m.id===id)
+ const openMain=m=>!m.question&&!completed.has(m.id)&&(!m.requires||completed.has(m.requires))
+ const slots=()=>MAX_OPEN_MISSIONS-MISSIONS.filter(openMain).length-active.size
  try{
   const data=JSON.parse(localStorage.getItem(missionKey))
   if(data&&data.v===1&&Array.isArray(data.completed)){
-   for(const id of data.completed)if(MISSIONS.some(m=>m.id===id))completed.add(id)
+   for(const id of data.completed)if(find(id))completed.add(id)
+   if(Array.isArray(data.heard))for(const id of data.heard){
+    if(find(id)?.question&&!completed.has(id))heard.add(id)
+   }
+   if(Array.isArray(data.active))for(const id of data.active){
+    if(heard.has(id)&&slots()>0)active.add(id)
+   }
    if(data.progress&&typeof data.progress==='object')for(const [id,n] of Object.entries(data.progress)){
-    const m=MISSIONS.find(m=>m.id===id)
-    if(m&&m.steps&&Number.isInteger(n)&&n>=0&&n<m.steps.length&&!completed.has(id))progress[id]=n
+    const m=find(id)
+    if(m&&(heard.has(id)||openMain(m))&&Number.isInteger(n)&&n>=0&&n<m.steps.length)progress[id]=n
    }
   }
  }catch{}
- function save(){try{localStorage.setItem(missionKey,JSON.stringify({v:1,completed:[...completed],progress}))}catch{}}
- const base=m=>!m.requires||completed.has(m.requires)
+ function save(){
+  try{localStorage.setItem(missionKey,JSON.stringify({v:1,completed:[...completed],progress,heard:[...heard],active:[...active]}))}catch{}
+ }
  return {
   has:id=>completed.has(id),
-  count:()=>MISSIONS.filter(m=>completed.has(m.id)).length,
+  count:()=>completed.size,
   progress:id=>progress[id]||0,
-  unlocked(m){
-   if(completed.has(m.id))return true
-   if(!base(m))return false
-   let open=0
-   for(const q of MISSIONS){
-    if(q===m)return open<MAX_OPEN_MISSIONS
-    if(base(q)&&!completed.has(q.id))open++
-   }
-   return false
+  unlocked:m=>completed.has(m.id)||openMain(m)||active.has(m.id),
+  heard:id=>heard.has(id),
+  slots,
+  hear(id){
+   if(!find(id)?.question||completed.has(id)||heard.has(id))return false
+   heard.add(id);save();return true
+  },
+  start(id){
+   if(!heard.has(id)||active.has(id)||slots()<=0)return false
+   active.add(id);save();return true
+  },
+  pause(id){
+   if(!active.delete(id))return false
+   save();return true
   },
   setProgress(id,n){
-   const m=MISSIONS.find(m=>m.id===id)
-   if(!m||!m.steps||!Number.isInteger(n)||n<0||n>=m.steps.length)return false
+   const m=find(id)
+   if(!m||completed.has(id)||!this.unlocked(m)||!Number.isInteger(n)||n<0||n>=m.steps.length)return false
    progress[id]=n;save();return true
   },
   complete(id){
-   if(!MISSIONS.some(m=>m.id===id))return false
-   completed.add(id);delete progress[id];save();return true
+   const m=find(id)
+   if(!m||completed.has(id)||!this.unlocked(m)||this.progress(id)!==m.steps.length-1)return false
+   completed.add(id);active.delete(id);heard.delete(id);delete progress[id];save();return true
   },
-  reset(){completed.clear();for(const k in progress)delete progress[k];save()}
+  reset(){completed.clear();heard.clear();active.clear();for(const k in progress)delete progress[k];save()}
  }
 }
 export function missionPoint(step,resolvePlace){
@@ -215,7 +237,84 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
    [...bakeries(),['Volver a misiones',menu]])
  }
  function missionStatus(m){
-  return missions.has(m.id)?'completed':missions.unlocked(m)?'available':'locked'
+  if(missions.has(m.id))return 'completed'
+  if(missions.unlocked(m))return 'available'
+  return missions.heard(m.id)?'saved':'locked'
+ }
+ function current(m){return m.steps[missions.progress(m.id)]}
+ function objective(m){
+  const step=current(m)
+  return step.type==='ask'?'Habla con '+step.person+' · '+step.place:'Investiga en '+step.place
+ }
+ function showStory(m){
+  const done=missions.has(m.id),active=!done&&missions.unlocked(m)
+  const n=done?m.steps.length:missions.progress(m.id)+1
+  const lines=[m.summary],options=[]
+  if(done)lines.push(m.ending,'Recuerdo · '+m.reward)
+  else{
+   lines.push(...m.steps.slice(0,n).map((s,i)=>(i+1)+'. '+s.hint))
+   lines.push(objective(m)+' · Pulsa '+(current(m).type==='ask'?'Hablar':'Investigar')+' al llegar.')
+   if(active){
+    options.push(['Ir al objetivo',()=>{close();goMission(m)}],
+     ['Dejar para después',()=>{finish({place:resolvePlace(current(m).place)});missions.pause(m.id);menu()}])
+   }else if(missions.slots()>0){
+    options.push([n>1?'Retomar la misión':'Aceptar la misión',()=>{if(missions.start(m.id))ring();showStory(m)}])
+   }else lines.push('Ya tienes tres misiones en curso. Esta pista queda anotada. Termina una o déjala para después en el cuaderno.')
+  }
+  options.push(['Volver a misiones',menu])
+  show(done?'Historia resuelta':active?'En curso · Pista '+n:'Rumor anotado',m.title,lines.join('\n\n'),options)
+ }
+ function advance(m,step){
+  if(missionStatus(m)!=='available'||current(m)!==step)return
+  const next=missions.progress(m.id)+1
+  const person=traders.find(t=>t.name===step.person)
+  finish(person||{place:resolvePlace(step.place)})
+  ring()
+  if(next===m.steps.length){
+   missions.complete(m.id)
+   show('Misión completada · '+m.title,m.reward,m.ending,
+    [...(person?questions(person):[]),['Ver misiones',menu],['Seguir paseando',close]])
+  }else{
+   missions.setProgress(m.id,next)
+   show((step.person||step.place)+' · Nueva pista',m.title,current(m).hint,
+    [['Ir al objetivo',()=>{close();goMission(m)}],['Repasar las pistas',()=>showStory(m)],
+     ...(person?[['Seguir hablando con '+person.name,()=>talk(person)]]:[]),['Seguir paseando',close]])
+  }
+ }
+ function investigate(clues){
+  if(clues.length===1)return inspect(clues[0])
+  show('Pistas en este lugar','¿Qué quieres investigar?','Tienes varias historias abiertas aquí.',
+   clues.map(m=>[m.title,()=>inspect(m)]))
+ }
+ function inspect(m,retry=false){
+  if(missionStatus(m)!=='available'||current(m).type!=='inspect')return
+  const step=current(m)
+  const options=step.options.map((label,i)=>[label,()=>i===step.correct?advance(m,step):inspect(m,true)])
+  show('Investigar · '+step.place,m.title,step.text+(retry?'\n\n'+step.retry:''),
+   [...options,['Volver a mirar',close],['Repasar las pistas',()=>showStory(m)]])
+ }
+ function questions(person){
+  const source=person.name??person.index%3
+  const name=person.name??neighbours[person.index%neighbours.length][0]
+  const options=[]
+  for(const m of stories){
+   const step=current(m)
+   if(missionStatus(m)==='available'&&step.type==='ask'&&step.person===name){
+    options.push([step.action,()=>advance(m,step),{className:'lead'}])
+   }
+  }
+  for(const m of stories){
+   if(m.source!==source||missionStatus(m)!=='locked')continue
+   options.push([m.question,()=>{
+    missions.hear(m.id)
+    const accept=missions.slots()>0
+    show(name+' · Rumor anotado',m.title,m.summary+'\n\n'+current(m).hint+
+     (accept?'':'\n\nYa tienes tres misiones en curso. La pista queda en el cuaderno.'),
+     [...(accept?[['Aceptar la misión',()=>{if(missions.start(m.id))ring();showStory(m)}]]:[]),
+      ['Seguir hablando con '+name,()=>talk(person)],['Ver misiones',menu]])
+   },{className:'question'}])
+  }
+  return options
  }
  function missionObjective(m){
   if(m.id==='recado-lola'){
@@ -250,51 +349,45 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
  }
  function menu(){
   const {seals}=progress(),total=MISSIONS.length,done=missions.count()
-  const available=MISSIONS.filter(m=>!missions.has(m.id)&&missions.unlocked(m))
-  const locked=MISSIONS.filter(m=>!missions.has(m.id)&&!missions.unlocked(m))
-  const summary=done>=total?
-   '¡Genial! Llevas '+done+' de '+total+' misiones completadas. Próximamente habrá más encargos.':
-   'Llevas '+done+' de '+total+' misiones completadas. '+
-   (available.length===1?'Tienes 1 misión disponible':'Tienes '+available.length+' misiones disponibles')+
-   ' y '+locked.length+' bloqueada'+(locked.length===1?'':'s')+
-   '. Las misiones se desbloquean en orden para no agobiarte.'
+  const hidden=stories.filter(m=>missionStatus(m)==='locked').length
+  const available=MISSIONS.filter(m=>missionStatus(m)==='available').length
+  const summary='Llevas '+done+' de '+total+' misiones completadas. '+(hidden?
+   'Habla con distintos vecinos y comerciantes. Te quedan '+hidden+(hidden===1?' historia por descubrir.':' historias por descubrir.'):
+   done===total?'¡Has resuelto todas las historias de Medina!':'Has descubierto todas las historias del barrio.')
   const tasks=[]
-  for(const m of MISSIONS){
-   const status=missionStatus(m),objective=missionObjective(m)
+  for(const status of ['available','saved','locked','completed'])for(const m of MISSIONS){
+   if(missionStatus(m)!==status||(m.question&&status==='locked'))continue
    const prev=MISSIONS.find(q=>q.id===m.requires)
-   const detail=status==='completed'?'Completada · '+m.zone:
-    status==='available'?objective.text:
-    prev?'Se desbloquea al completar la misión '+prev.order:'Bloqueada'
-   const label='Misión '+m.order+' · '+m.title+' — '+
-    (status==='completed'?'Completada':status==='available'?'Disponible':'Bloqueada')
-   const html='<span class="mission-num">'+(status==='completed'?'✓':m.order)+'</span>'+
-    '<span class="mission-body"><strong>'+m.title+'</strong><small>'+
-    (status==='locked'?'Bloqueada · ':'')+detail+'</small></span>'
-   tasks.push([label,()=>{if(status!=='locked')showMission(m)},
+   const detail=status==='completed'?'Completada · '+(m.question?m.reward:m.zone):
+    status==='saved'?'Para después · '+objective(m):
+    status==='available'?(m.question?objective(m):missionObjective(m).text):
+    'Bloqueada · Completa la misión '+prev.order
+   const label='Misión '+m.order+' · '+m.title+' — '+detail
+   const html='<span class="mission-num">'+(status==='completed'?'✓':m.question?'?':m.order)+'</span>'+
+    '<span class="mission-body"><strong>'+m.title+'</strong><small>'+detail+'</small></span>'
+   tasks.push([label,()=>{if(status!=='locked')m.question?showStory(m):showMission(m)},
     {html,className:'mission-card '+status,disabled:status==='locked'}])
   }
-  tasks.push(['Próximamente · nuevas misiones',()=>{},
-   {html:'<span class="mission-num">+</span><span class="mission-body"><strong>Próximamente</strong><small>Hueco reservado para nuevas misiones</small></span>',
-    className:'mission-card future',disabled:true}])
   tasks.push(['Buscar espárragos · '+bag.count+'/'+bunch,quickGather,{className:'mission-quick'}])
   tasks.push(['Comprar alfajores · '+price+' €',shopList,{className:'mission-quick'}])
   if(seals<5)tasks.push(['Tutorial · Los cinco sellos · '+seals+'/5',()=>{close();travel(null)},{className:'mission-quick'}])
   else tasks.push(['Tutorial completado · 5/5 sellos',close,{className:'mission-quick'}])
   show('Medina Sidonia · Cuaderno de misiones','Misiones',summary,tasks)
   $('purse').innerHTML='<div class="mission-summary"><span><b>'+done+'/'+total+'</b> misiones completadas</span>'+
-   '<span>'+available.length+' disponible'+(available.length===1?'':'s')+' · '+locked.length+' bloqueada'+(locked.length===1?'':'s')+'</span></div>'+
+   '<span>'+available+'/'+MAX_OPEN_MISSIONS+' en curso</span></div>'+
    '<div class="mission-bar" aria-hidden="true"><i style="width:'+(total?Math.round(100*done/total):0)+'%"></i></div>'
  }
  function talk(person){
+  const topics=questions(person)
   if(person===buyer){
    const full=bag.count===bunch,left=bunch-bag.count
    show('Plaza de Abastos   /   Frutería','Lola',full?
     '¡Qué buena maceta! Te doy '+sale+' € por los '+bunch+' espárragos. ¿Hacemos trato?':
     'Te compro la maceta entera por '+sale+' €. '+(left===1?'Te falta un espárrago.':'Te faltan '+left+' espárragos.')+' Búscalos junto al camino del castillo.',
-    [full?['Vender la maceta   +'+sale+' €',()=>{
+    [...topics,full?['Vender la maceta   +'+sale+' €',()=>{
      if(!bag.sell())return
      finish(buyer);ring()
-     show('Misión 1 completada   /   +'+sale+' €','¡Maceta vendida!',
+     show('Venta   /   +'+sale+' €','¡Maceta vendida!',
       'Gracias, me vienen de maravilla para el revuelto. Si te apetece un alfajor, ¿a qué pastelería vas a ir?',bakeries())
     }]:gather(),['Preguntar por los alfajores',shopList]])
   }else if(shops.includes(person)){
@@ -302,18 +395,18 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
    show(person.place[0],person.name,canBuy?
     '¡Buenas! Son '+price+' € por alfajor. ¿Te envuelvo uno?':
     'El alfajor cuesta '+price+' €. Si necesitas dinero, Lola compra macetas de espárragos en la Plaza de Abastos.',
-    [canBuy?['Comprar un alfajor   −'+price+' €',()=>{
+    [...topics,canBuy?['Comprar un alfajor   −'+price+' €',()=>{
      if(!bag.buy())return
      finish(person);ring()
-     show('Misión 2 completada   /   −'+price+' €','¡Que lo disfrutes!',
+     show('Compra   /   −'+price+' €','¡Que lo disfrutes!',
       'Te llevas un alfajor de '+person.place[0]+'. Te quedan '+bag.cash+' €.',
       [...(bag.cash>=price?[['Pedir otro',()=>talk(person)]]:[]),['Ver misiones',menu]])
     }]:gather(),['Preguntar por la otra pastelería',shopList]])
   }else{
    const [name,hint]=neighbours[person.index%neighbours.length]
-   show('Conversación   /   '+person.street,name,hint,[gather(),['¿Dónde venden alfajores?',shopList],['Ver misiones',menu]])
+   show('Conversación   /   '+person.street,name,hint,[...topics,gather(),['¿Dónde venden alfajores?',shopList],['Ver misiones',menu]])
   }
  }
  $('missions').onclick=menu;$('dismiss').onclick=close
- return {menu,talk,close,get open(){return !!panel.open}}
+ return {menu,talk,investigate,close,get open(){return !!panel.open}}
 }

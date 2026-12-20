@@ -2,7 +2,13 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-Pulsa **Misiones** o **J** para abrir el **cuaderno de misiones**: muestra cuántas llevas completadas, cuál tienes disponible y cuáles siguen bloqueadas. Solo hay una o dos abiertas a la vez y cada misión completada desbloquea la siguiente. Al acercarte a un vecino, **Acción** o **E** te permite hablar con él. Puedes empezar sin completar el tutorial de los sellos.
+**Versión 0.33.0 · Las preguntas de Medina.** Hay 15 misiones. Las tres originales se desbloquean en orden. Las otras doce empiezan cuando haces preguntas a la gente del pueblo. Puedes descubrirlas desde el primer paseo, incluso sin sellos.
+
+Acércate a un vecino, a Lola, a Carmen o a Rafael y pulsa **E** o **Hablar**. Prueba a preguntarle a Carmen por la carta que huele a anís. Cada respuesta te da una pista. A veces tendrás que hablar con otra persona y otras veces verás **Investigar** al llegar al lugar indicado. Si te equivocas puedes volver a mirar y probar otra vez.
+
+Abre **Misiones** con **J**. Puedes llevar tres misiones a la vez. Si prefieres seguir otra historia, pulsa **Dejar para después**. El cuaderno conserva los rumores, las pistas que has conseguido y los recuerdos de las historias resueltas.
+
+**Espárragos y alfajores**
 
 1. Busca los rombos verdes junto al camino del castillo. Pulsa **Recoger** o **E** en cada mata. Sigue las flechas o pulsa **G** para caminar hasta la siguiente.
 2. Con seis espárragos completas una maceta. Habla con Lola en la Plaza de Abastos y véndesela por 6 €.
@@ -16,7 +22,7 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
-**Versión 0.32.1 · El Show de Tapas.** Con **M** y **Paseo automático**, elige **Salada hacia El Punto** para ver el [bar a la izquierda y la terraza junto a la muralla](desarrollo/referencias/show-juego-0.32.1.jpg). El destino **El Show de Tapas** mira a la [fachada](desarrollo/referencias/show-fachada-0.32.1.jpg) desde el borde de la terraza. **Fuente Salada** conserva la vista hacia el arco.
+**El Show de Tapas.** Con **M** y **Paseo automático**, elige **Salada hacia El Punto** para ver el [bar a la izquierda y la terraza junto a la muralla](desarrollo/referencias/show-juego-0.32.1.jpg). El destino **El Show de Tapas** mira a la [fachada](desarrollo/referencias/show-fachada-0.32.1.jpg) desde el borde de la terraza. **Fuente Salada** conserva la vista hacia el arco.
 
 **Plaza del Punto.** Pulsa **M**, busca **Rotonda** y elige **Paseo automático** para ver la [fuente y el togado](desarrollo/referencias/punto-foto-0.32.0.jpg) desde la avenida de Pascual Cervera. Busca **Moeve** para ver [la estación](desarrollo/referencias/punto-moeve-0.32.0.jpg) desde la avenida del Mar. Hay tres coches disponibles en la zona. Se puede rodear la plaza y pasar bajo la marquesina.
 

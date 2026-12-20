@@ -1,15 +1,15 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 20 de diciembre de 2026 · Versión 0.32.1**
+**Estado a 20 de diciembre de 2026 · Versión 0.33.0**
 
-El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
+El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, descubrir doce historias preguntando a los vecinos y comerciantes, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
 
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.32.1 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.33.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -51,6 +51,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Plaza de Abastos y entrada de San Juan | [mercado.js](desarrollo/mercado.js) y [main.js](desarrollo/main.js) | `marketPoint`, `marketFloor`, `buildMarket`, `marketMap`, `marketDestination` y edificio 21 |
 | Monasterio de San Cristóbal y Santa Rita | [monjas.js](desarrollo/monjas.js) y [main.js](desarrollo/main.js) | `monasteryRing`, `monasteryPoint`, `buildMonastery`, `monasteryDestination`, `onMonastery`, `monasteryMap` y `arrivalViews` |
 | Iglesia de la Victoria y Plaza de la Cruz | [victoria.js](desarrollo/victoria.js) y [main.js](desarrollo/main.js) | `victoriaPoint`, `buildVictoria`, `cruzFronts`, `victoriaDestination`, `victoriaMap` y `onVictoria`. |
+| Historias que nacen de preguntas | [historias.js](desarrollo/historias.js), [misiones.js](desarrollo/misiones.js) y [main.js](desarrollo/main.js) | `stories`, `questions`, `ask`, `inspect`, `advance`, `investigations`. Mantén los identificadores y el orden de las pistas para conservar el progreso. |
 | Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `MISSIONS`, `missionStore`, `updateMissions`, `inventory`, `savePose`, `restorePose`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. El cuaderno se abre con J. |
 | Escaparates, esparragueras y personajes de los recados | [recados3d.js](desarrollo/recados3d.js) y [misiones.js](desarrollo/misiones.js) | `shopFronts`, `buildErrands`, `patches`, `traders`. Al desplazar un local revisa también la posición de llegada y la orientación. |
 | Plaza del Punto y estación Moeve | [punto.js](desarrollo/punto.js) | `puntoRoads`, `gradePunto`, `puntoPaving`, `buildPunto`, `puntoParking` y `puntoMap` |
@@ -432,6 +433,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Modelo.** [Antes](desarrollo/referencias/show-antes-0.32.1.jpg) y [después](desarrollo/referencias/show-salada-0.32.1.jpg) con idéntica cámara, 49° verticales y 76 cm sobre la vista a pie. En `alamo.js` se sustituye el bar de la parcela 674 por una vivienda y se modelan las carpinterías, veladores y farol en las aristas 680/0 y 679/6. En `pastora.js` las [seis mesas](desarrollo/referencias/show-mesas-0.32.1.jpg) pasan al otro lado de Salada, junto al torreón. Se añaden aceras, bordillos, adoquines y paso de peatones. Se corrige la altura del muro y se retira de `punto.js` el volumen que lo atravesaba.
 - **Visita.** En el mapa, «Salada hacia El Punto» reproduce la [bajada](desarrollo/referencias/show-juego-0.32.1.jpg). «El Show de Tapas» mira a la [fachada](desarrollo/referencias/show-fachada-0.32.1.jpg). «Fuente Salada» mantiene la vista hacia la puerta. [Vista hacia el arco](desarrollo/referencias/show-arco-0.32.1.jpg).
 - **Verificación.** `npm test` comprueba los 116 destinos, las mesas y veladores, el espacio libre en la ubicación anterior, la continuidad del paso y los apoyos sobre las losas, además de los dos sentidos de Salada. `npm run build` y `md5sum` para los dos HTML. Vistas con Three.js y Mesa. Pendiente medir el ancho exacto del local y el desnivel de la terraza, y comprobar en móvil físico.
+
+### Doce historias que empiezan al preguntar · 20 de diciembre de 2026 · versión 0.33.0
+
+- **Encargo y fuentes.** Antonio pidió que las preguntas dieran lugar a muchas misiones. Los diálogos son de ficción y utilizan los comerciantes, las calles y los elementos ya modelados en el juego. No ha cambiado la cartografía.
+- **Partida.** Seis historias nacen al preguntar a viandantes y seis en los tres comercios. Hay 13 intervenciones con comerciantes y 14 investigaciones en los 27 pasos. El cuaderno guarda rumores aunque las tres plazas estén ocupadas y permite dejar una historia para después. Solo ofrece la ruta a la pista actual de una misión aceptada. Las tres misiones anteriores siguen disponibles en orden.
+- **Comprobación.** `npm test` simula los diálogos, las rutas de las doce historias, la selección de dos pistas en El Punto, el guardado, los errores y los reintentos. `npm run build` y `md5sum` verifican los dos HTML idénticos. [Diálogo con Carmen y primera pista en San Juan](desarrollo/referencias/san-juan-preguntas-0.33.0.html), vistas estáticas obtenidas del diario con Node. Chromium local no pudo inicializarse en el entorno de pruebas. Queda probar el flujo completo en WebGL 2 y en móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>San Juan · Conversación con Carmen · 0.33.0</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
+:root{color:#fff7dc;font:15px system-ui,sans-serif;--gold:#ffcf70;--navy:#122b34ef}
+body{margin:0;background:#163848;overflow:hidden}
+button{color:inherit;font:inherit;font-size:14px;font-weight:650;cursor:pointer;background:var(--navy);border:1px solid #fff4;box-shadow:0 4px 15px #1c182624;border-radius:12px;padding:12px 18px;transition:background .16s}
+small{display:block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2.1px;text-transform:uppercase}
+h1,h2{font:normal 30px Georgia,serif;margin:3px 0 11px;letter-spacing:-.7px}
+.id-journal{width:min(500px,94vw);padding:24px;color:inherit;border:1px solid #fff4;border-top:4px solid var(--gold);border-radius:18px;background:#102e38;box-shadow:0 20px 60px #031f2866;max-height:92dvh;overflow:auto;touch-action:pan-y}
+.id-journal *{touch-action:pan-y}.id-journal::backdrop{background:#091e2870;backdrop-filter:blur(2px)}
+.id-journal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.id-journal small{line-height:1.55;letter-spacing:1.55px}
+.id-dismiss{font-size:23px;padding:1px 9px 4px;box-shadow:none;border-radius:50%}
+.id-story{color:#e1eeec;line-height:1.48;margin:9px 0 16px;white-space:pre-line}
+.id-purse{font-size:13px;font-variant-numeric:tabular-nums;border-block:1px solid #fff2;padding:11px 0;color:#a6e6cf;font-weight:650;white-space:pre-wrap}
+.id-choices{display:grid;gap:8px;margin-top:18px}.id-choices button{text-align:left;line-height:1.33;box-shadow:none;background:#204651;padding:13px 15px}
+.id-choices button:first-child{background:var(--gold);color:#122b34}.id-choices button:hover{filter:brightness(1.13)}
+.id-choices button:focus-visible,.id-dismiss:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.id-choices .question,.id-choices .lead{display:flex;align-items:center;gap:12px}
+.id-choices .question::before,.id-choices .lead::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#102e38;color:var(--gold);font-weight:800}
+.id-choices .lead::before{content:"→";color:#91e5d4}
+.id-choices .lead,.id-choices .lead:first-child{color:#12332f;background:#91e5d4}
+ .id-journal{padding:16px}.id-journal h2{font-size:25px}.id-story{font-size:14px}
+
+body{overflow:auto;padding:3vw 1vw}*{touch-action:auto}
+main{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px}
+.id-journal{max-height:none;overflow:visible}
+body>p{text-align:center;margin:0 0 2em}button{cursor:default}
+</style><body>
+<p>San Juan · Versión 0.33.0 · Vistas estáticas del diálogo y la primera pista</p>
+<main><section class="id-journal"><header><small>Nuestra Señora de la Paz</small><button disabled class="id-dismiss">×</button></header><h2>Carmen</h2><p class="id-story">El alfajor cuesta 2 €. Si necesitas dinero, Lola compra macetas de espárragos en la Plaza de Abastos.</p><div class="id-purse">0/6 espárragos   ·   0 €   ·   0 alfajores</div><div class="id-choices"><button disabled class="question">¿Por qué huele a anís esa carta?</button>
+<button disabled class="question">¿Qué haces recortando cartón?</button>
+<button disabled class="">Buscar espárragos · 0 de 6</button>
+<button disabled class="">Preguntar por la otra pastelería</button></div></section>
+<section class="id-journal"><header><small>Carmen · Rumor anotado</small><button disabled class="id-dismiss">×</button></header><h2>La carta de anís</h2><p class="id-story">Alguien me ha enviado una receta sin cantidades. En vez de firma lleva una huella de azúcar.
+
+Rafael usa ese mismo papel para envolver. Pregúntale si conoce la receta.</p><div class="id-purse">0/6 espárragos   ·   0 €   ·   0 alfajores</div><div class="id-choices"><button disabled class="">Aceptar la misión</button>
+<button disabled class="">Seguir hablando con Carmen</button>
+<button disabled class="">Ver misiones</button></div></section></main></body></html>

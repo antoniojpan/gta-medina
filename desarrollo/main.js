@@ -805,6 +805,7 @@ function collect(){
    }
    waypoint=null;auto=false;plan()
    if(item&&!driving)msg(item.npc?'Pulsa Hablar para conversar con '+item.name:'Espárrago a tu alcance · Pulsa Recoger')
+   else if(!driving&&investigations().length)msg('Pulsa Investigar para seguir la pista')
    else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
   }
  }
@@ -917,7 +918,19 @@ function resolveMissionPlace(place){
  if(Array.isArray(place))return place
  return places.find(p=>p[0]===place)||null
 }
+function investigations(){
+ const clues=[]
+ for(const m of MISSIONS){
+  if(!m.question||missions.has(m.id)||!missions.unlocked(m))continue
+  const step=m.steps[missions.progress(m.id)]
+  if(step.type!=='inspect')continue
+  const target=resolveMissionPlace(step.place)
+  if(target&&inReach(target[1],target[2],2.6))clues.push(m)
+ }
+ return clues
+}
 function missionTarget(m){
+ if(!missions.unlocked(m)||missions.has(m.id))return null
  if(m.id==='recado-lola'){
   if(bag.sold>0)return null
   const item=bag.count>=bunch?buyer:nextPatch()
@@ -938,11 +951,11 @@ function announceMissions(changes){
  for(const c of changes){
   const m=MISSIONS.find(x=>x.id===c.id);if(!m)continue
   if(c.kind==='step'){
-   const step=m.steps&&m.steps[c.step]
-   ding();msg('Misión '+m.order+' · '+(step?.name||'Objetivo')+' conseguido',3600)
+   const step=m.steps[c.step]
+   ding();msg('Misión '+m.order+' · Ahora visita '+step.name,3600)
   }else{
    const next=MISSIONS.find(x=>x.requires===m.id)
-   ding();msg('¡Misión '+m.order+' completada! '+m.title+(next?' · Nueva misión: '+next.title:' · Todas las misiones completadas'),5200)
+   ding();msg('¡Misión '+m.order+' completada! '+m.title+(next?' · Nueva misión: '+next.title:missions.count()===MISSIONS.length?' · Todas las misiones completadas':''),5200)
   }
  }
  uiTime=-200
@@ -973,6 +986,8 @@ function action(){
  if(open||journal.open)return
  if(driving){leaveCar();return}
  if(boarding){cancelApproach();msg('Recorrido cancelado.');return}
+ const clues=investigations()
+ if(clues.length){journal.investigate(clues);return}
  const item=nearby()
  if(item){
   if(item.npc)journal.talk(item)
@@ -1360,15 +1375,17 @@ function hud(t){
  $('phase').textContent=lightingRig.name
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
  $('count').innerText=collected.size+' / 5';$('walk').innerText=!destination()?'Jugar otra vez':auto?'Detener paseo':'Paseo automático'
- const item=!driving&&!boarding&&nearby()
- const close=item||!driving&&!boarding&&nearCar()
+ const clue=!driving&&!boarding&&investigations()[0]
+ const item=!clue&&!driving&&!boarding&&nearby()
+ const close=clue||item||!driving&&!boarding&&nearCar()
  $('wallet').textContent=bag.count+'/'+bunch+' · '+bag.cash+' €'
  $('missionCount').textContent=missions.count()+'/'+MISSIONS.length
+ $('action').classList.toggle('inspect',!!clue)
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('pick',!!item&&!item.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
- $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':item?.npc?'Hablar':item?'Recoger':close?'Entrar':'Acción'
- $('task').innerText=waiting?.place[0]||destination()?.[0]||'Ruta completada'
+ $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':clue?'Investigar':item?.npc?'Hablar':item?'Recoger':close?'Entrar':'Acción'
+ $('task').innerText=clue?.title||waiting?.place[0]||destination()?.[0]||'Ruta completada'
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   driving.blockedBy+(driving.blocked>0?' · Retrocede':' · Avanza')
@@ -1377,8 +1394,8 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
- $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':waiting?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
+ $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
+ $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||waiting?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'

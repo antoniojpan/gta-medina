@@ -1130,16 +1130,16 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}
  bag.reset();missions.reset();spawn();journal.close()
  const resolve=name=>places.find(p=>p[0]===name)||null
- assert.equal(MISSIONS.length,3)
+ assert.equal(MISSIONS.length,15)
  assert.equal(missions.count(),0)
  assert(missions.unlocked(MISSIONS[0])&&!missions.unlocked(MISSIONS[1])&&!missions.unlocked(MISSIONS[2]))
  journal.menu()
  assert.equal(ui.chapter.textContent,'Misiones')
- assert(ui.story.textContent.includes('0 de 3'))
+ assert(ui.story.textContent.includes('0 de 15'))
  const card=i=>ui.choices.children.find(b=>b.textContent.includes('Misión '+i+' ·'))
  assert(card(1)&&card(2)&&card(3))
  assert(card(2).disabled&&card(3).disabled)
- assert(ui.choices.children.some(b=>b.textContent.includes('Próximamente')))
+ assert(!card(4)&&ui.story.textContent.includes('12 historias'))
  for(let i=0;i<bunch;i++)assert(bag.pick(patches[i]))
  assert(bag.sell())
  let change=updateMissions({store:missions,x:0,z:0,bag,resolvePlace:resolve})
@@ -1147,7 +1147,7 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  assert(!missions.has('postales')&&!missions.has('visita-iglesias'))
  assert(missions.unlocked(MISSIONS[1])&&!missions.unlocked(MISSIONS[2]))
  journal.menu()
- assert(ui.story.textContent.includes('1 de 3'))
+ assert(ui.story.textContent.includes('1 de 15'))
  assert(!card(2).disabled&&card(3).disabled,'La misión 3 no debe abrirse al completar la 1')
  card(2).onclick()
  assert.equal(ui.chapter.textContent,'El paseo del fotógrafo')
@@ -1159,10 +1159,10 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  const belen=resolve('Vista de Belén · Iglesia Mayor'),portada=resolve('Portada de la Iglesia Mayor')
  change=updateMissions({store:missions,x:belen[1],z:belen[2],bag,resolvePlace:resolve})
  assert.equal(change[0].kind,'step');assert.equal(missions.progress('postales'),1);assert(!missions.has('postales'))
- journal.menu();assert(ui.story.textContent.includes('1 de 3')&&card(3).disabled)
+ journal.menu();assert(ui.story.textContent.includes('1 de 15')&&card(3).disabled)
  change=updateMissions({store:missions,x:portada[1],z:portada[2],bag,resolvePlace:resolve})
  assert.equal(change[0].kind,'complete');assert(missions.has('postales'));assert(missions.unlocked(MISSIONS[2]))
- journal.menu();assert(ui.story.textContent.includes('2 de 3'));assert(!card(3).disabled)
+ journal.menu();assert(ui.story.textContent.includes('2 de 15'));assert(!card(3).disabled)
  card(3).onclick()
  assert.equal(ui.chapter.textContent,'Visita iglesias')
  assert(ui.story.textContent.includes('Iglesia de la Victoria')&&
@@ -1181,13 +1181,102 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  assert.equal(change[0].kind,'step');assert.equal(missions.progress('visita-iglesias'),2)
  change=updateMissions({store:missions,x:mayor[1],z:mayor[2],bag,resolvePlace:resolve})
  assert.equal(change[0].kind,'complete');assert(missions.has('visita-iglesias'));assert.equal(missions.count(),3)
- journal.menu();assert(ui.story.textContent.includes('3 de 3'))
+ journal.menu();assert(ui.story.textContent.includes('3 de 15'))
  assert(card(1).textContent.includes('Completada'))
- assert(ui.choices.children.some(b=>b.textContent.includes('Próximamente')))
+ assert(!card(4)&&ui.story.textContent.includes('12 historias'))
  const saved=JSON.parse(memory.get('medina.misiones.1'))
  assert.deepEqual(saved.completed.sort(),['postales','recado-lola','visita-iglesias'])
  const restored=missionStore();assert.equal(restored.count(),3);assert(restored.unlocked(MISSIONS[2]))
  missions.reset();assert.equal(missions.count(),0);assert(!missions.unlocked(MISSIONS[1]))
  journal.close();bag.reset();spawn()
- console.log('Cuaderno de misiones, 3 misiones y desbloqueo secuencial OK')
+ console.log('Cuaderno de misiones, 3 misiones principales y desbloqueo secuencial OK')
+}
+
+// Preguntas, rumores guardados y rutas con interacción explícita.
+{
+ const key='medina.misiones.1',memory=new Map([[key,JSON.stringify({v:1,completed:['recado-lola'],progress:{postales:1}})]])
+ globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}
+ const legacy=missionStore()
+ assert(legacy.has('recado-lola')&&legacy.progress('postales')===1)
+ const stories=MISSIONS.filter(m=>m.question)
+ assert.equal(stories.length,12);assert(people.length>=3)
+ const option=term=>ui.choices.children.find(b=>!b.disabled&&b.textContent.includes(term))
+ function choose(term){
+  assert(journal.open&&option(term),'Falta '+term+' en '+ui.chapter.textContent)
+  option(term).onclick()
+ }
+ function meet(m){
+  const person=traders.find(t=>t.name===m.source)
+  if(person){x=person.place[1];z=person.place[2]}
+  else {const p=people[m.source].npc.m.position;x=p.x;z=p.z}
+  action();choose(m.question)
+ }
+ missions.reset();spawn()
+ for(const m of stories){
+  assert(!missionTarget(m)&&!missions.complete(m.id)&&!missions.start(m.id))
+  for(const s of m.steps){
+   const p=resolveMissionPlace(s.place);assert(p,s.place)
+   x=p[1];z=p[2];assert(!investigations().length)
+   assert.deepEqual(updateMissions({store:missions,x,z,bag,resolvePlace:resolveMissionPlace}),[])
+  }
+ }
+ for(const m of stories.slice(0,2)){meet(m);choose('Aceptar la misión');journal.close()}
+ meet(stories[2]);assert(!option('Aceptar la misión')&&missionStore().heard(stories[2].id))
+ assert.equal(missions.slots(),0)
+ choose('Ver misiones');choose(stories[2].title);assert(!option('Ir al objetivo'))
+ choose('Volver a misiones');choose(stories[0].title);choose('Dejar para después')
+ choose(stories[2].title);choose('Aceptar la misión');journal.close()
+ assert(!missionTarget(stories[0])&&missionStore().unlocked(stories[2]))
+ missions.reset();spawn()
+ for(const m of stories){
+  meet(m)
+  assert(!missionTarget(m)&&!option('Ir al objetivo'))
+  choose('Aceptar la misión')
+  for(let i=0;i<m.steps.length;i++){
+   const step=m.steps[i],target=resolveMissionPlace(step.place)
+   const restored=missionStore()
+   assert(restored.unlocked(m)&&restored.progress(m.id)===i)
+   journal.menu();choose(m.title)
+   assert(ui.story.textContent.includes(step.hint))
+   for(const future of m.steps.slice(i+1))assert(!ui.story.textContent.includes(future.hint))
+   choose('Ir al objetivo');assert(auto&&waypoint===target)
+   for(let j=0;j<8000&&auto;j++)move(.05)
+   assert(!auto&&!waypoint,'No se llega a '+step.place)
+   assert.deepEqual(updateMissions({store:missions,x,z,bag,resolvePlace:resolveMissionPlace}),[])
+   assert(!missions.has(m.id)&&missions.progress(m.id)===i)
+   hud(700)
+   if(step.type==='ask'){
+    assert.equal(ui.actionText.textContent,'Hablar')
+    action();choose(step.action)
+    if(i===0&&m.id==='cometa'){
+     choose('Seguir hablando con Carmen')
+     choose('¿Por qué huele a anís')
+     assert(missionStore().heard('sello')&&missions.progress(m.id)===1)
+     missions.reset();journal.close();meet(m);choose('Aceptar la misión')
+     x=target[1];z=target[2];journal.close();action();choose(step.action)
+    }
+   }else{
+    assert.equal(ui.actionText.textContent,'Investigar')
+    action();choose(step.options[(step.correct+1)%step.options.length])
+    assert(!missions.has(m.id)&&missions.progress(m.id)===i&&ui.story.textContent.includes(step.retry))
+    choose('Volver a mirar');action();choose(step.options[step.correct])
+   }
+  }
+  assert(missions.has(m.id)&&missionStore().has(m.id)&&!missionTarget(m))
+  assert.equal(ui.chapter.textContent,m.reward)
+  journal.close()
+ }
+ assert.equal(missions.count(),12)
+ missions.reset()
+ for(const id of ['postal','retrato']){
+  missions.hear(id);missions.start(id)
+ }
+ missions.setProgress('postal',1)
+ ;[,x,z]=puntoView
+ action();choose('Cuatro columnas');choose('Moeve')
+ assert.equal(missions.progress('retrato'),1)
+ assert.equal(investigations()[0].id,'postal')
+ journal.close()
+ missions.reset();spawn();assert.equal(missionStore().count(),0)
+ console.log('12 historias jugadas con preguntas, pistas, cupo, guardado, rutas a pie, errores y desenlaces OK')
 }
