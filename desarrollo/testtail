@@ -193,8 +193,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,111)
-for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','calle alamos','calle alamo']){
+assert.equal(places.length,114)
+for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -234,6 +234,44 @@ tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
 tapMap(...victoriaPoint(0,-14));assert.equal(waypoint,victoriaDestination)
 tapMap(...pabellonDestination.slice(1));assert.equal(waypoint,pabellonDestination)
 assert(arrivalViews.has(pabellonDestination))
+tapMap(-125.2,-467.85);assert.equal(waypoint,puntoView)
+tapMap(-143.14,-473.96);assert.equal(waypoint,moeveView)
+{
+ assert.equal(new Set(roads.map(r=>r.id)).size,new Set(baseRoads.map(r=>r.id)).size+puntoRoads.length)
+ assert(scene.getObjectByName('Togado del Punto')&&scene.getObjectByName('Tienda Moeve'))
+ assert(!free(-125.2,-467.85)&&!free(-151,-478))
+ assert.equal(lanes.obstacle({x:-125.2,z:-467.85,yaw:0}),'Fuente del Punto')
+ const asphalt=scene.getObjectByName('Calzada del Punto')
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
+ for(let i=0;i<96;i++){
+  const a=i*PI/48,u=-125.2+11.4*sin(a),v=-467.85+11.4*cos(a)
+  assert(free(u,v)&&via[idx(u,v)]>=0)
+  down.ray.origin.set(u,height(u,v)+1,v)
+  assert(abs(down.intersectObject(asphalt)[0].point.y-height(u,v)-.026)<1e-4)
+ }
+ // El carril de servicio ha de pasar entre la tienda y los surtidores.
+ for(const r of puntoRoads)for(let k=1;k<r.p.length;k++){
+  const [u,v]=r.p[k-1],du=r.p[k][0]-u,dv=r.p[k][1]-v
+  for(let i=0;i<=40;i++){
+   const car={x:u+du*i/40,z:v+dv*i/40,yaw:atan2(du,dv)}
+   assert(!collision(car,null,cars,[],lanes,inside),'Acceso del Punto bloqueado en '+r.id)
+  }
+ }
+ for(const fps of [30,60])for(const speed of [4,7,10]){
+  const car={x:-125.2,z:-456.45,yaw:PI/2,speed:0,steer:0,pose:noop}
+  let a=0
+  for(let tick=0;tick<fps*60&&a<4*PI;tick++){
+   const phi=atan2(car.x+125.2,car.z+467.85),d=phi-a
+   a+=atan2(sin(d),cos(d))
+   const delta=atan2(-125.2+11.4*sin(phi+.39)-car.x,-467.85+11.4*cos(phi+.39)-car.z)-car.yaw
+   const angle=atan2(sin(delta),cos(delta))
+   drive(car,1/fps,{KeyW:car.speed<speed,KeyA:angle>.035,KeyD:angle<-.035},p=>collision(p,null,cars,[],lanes,inside))
+   assert(!car.blocked,car.blockedBy)
+  }
+  assert(a>=4*PI)
+ }
+ console.log('Plaza del Punto, dos vueltas por velocidad y frecuencia, accesos y Moeve OK')
+}
 tapMap(...showDestination.slice(1));assert.equal(waypoint,showDestination)
 assert(places.includes(alamoDestination)&&places.includes(showDestination))
 tapMap(-63,-394);assert.equal(waypoint,arcoPastoraDestination)
@@ -306,6 +344,10 @@ for(const place of places){
   assert.deepEqual([x,z],[151.9,-161.7])
   assert(abs(surface(x,z)-38)<.05)
  }
+ if(place===puntoView||place===moeveView){
+  assert(first&&abs(yaw-arrivalViews.get(place).photo())<.001)
+  assert.equal(x,place[1]);assert.equal(z,place[2])
+ }
  if(place===belenView){
   assert(first&&pitch<-.3&&abs(yaw-(PI-.456))<.001)
   assert.equal(x,belenView[1]);assert.equal(z,belenView[2])
@@ -337,9 +379,9 @@ frameLoop(395)
 assert(hypot(cam.position.x-x,cam.position.z-z)>4.4)
 
 // El coche es un obstáculo al aparcar, pero deja libre su ubicación anterior.
-assert.equal(cars.length,5)
+assert.equal(cars.length,8)
 assert(cars.slice(0,3).every(car=>cos(car.yaw)<-.95))
-assert(cars.slice(3).every(car=>sin(car.yaw)<-.8))
+assert(cars.slice(3,5).every(car=>sin(car.yaw)<-.8))
 function runKeys(state,frames,fps=20){
  keys=state
  for(let j=0;j<frames;j++)move(1/fps)
@@ -843,7 +885,7 @@ const loop=[
  [9,42],[17.7,39.2],[21.5,35],[21.65,30.7],[19.25,21],[14.1,-.5]
 ]
 let laps=0
-for(const [i,car] of cars.entries()){
+for(const [i,car] of cars.slice(0,parking.length).entries()){
  resetDrive()
  ;[x,z]=door(car)
  action()
@@ -868,7 +910,7 @@ console.log(laps,'laps around the Alameda, side contacts and pedestrian clearanc
 // Pulsaciones independientes del trazado, para detectar barreras invisibles
 // y comprobar que el coche puede salir marcha atrás de cada contacto.
 let inputSeed=4242,stops=0
-for(const car of cars){
+for(const car of cars.slice(0,parking.length)){
  resetDrive()
  const hit=p=>collision(p,car,cars,people,lanes,inside)
  for(let i=0;i<140;i++){
@@ -895,7 +937,7 @@ console.log('700 independent steering sequences, reverse after',stops,'stops OK'
 resetDrive()
 frameLoop(600)
 assert(hero.m.visible&&!driving&&shader.uniforms.headlamps.value.w===0)
-console.log('5 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
+console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
 
 // Jugar los recados desde los botones reales, sin modificar la mochila.
 {

@@ -20,8 +20,11 @@ import {plazaStone,townHall,promenade,frontage} from './alameda.js'
 import * as T from 'three'
 import {mapView,mapPoint,roadAliases,directory,searchBox,profile,createGuide,createPin} from './callejero.js'
 import relief from './relieve.json'
-import {houses as rawHouses,roads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
-const houses=pastoraHouses(rawHouses)
+import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,puntoView,moeveView,puntoMap} from './punto.js'
+import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
+const roads=[...baseRoads,...puntoRoads]
+// La huella 683 es una pequeña instalación en el anillo, no una casa.
+const houses=pastoraHouses(rawHouses).filter(h=>h[4]!==683)
 const $=s=>document.getElementById(s),{sin,cos,hypot,PI,abs,round,floor,max,min,atan2}=Math,clamp=(n,a,b)=>min(b,max(a,n)), V=T.Vector3
 let seed=7307; const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[floor(rand()*a.length)]
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(63,1,.09,1150)
@@ -55,6 +58,7 @@ function limitElevation(x,z,limit){
 lowerGround(limitElevation,spacing)
 gradePastora((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeAlamo(limitElevation,height,spacing)
+gradePunto((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeVictoria(limitElevation,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
@@ -84,7 +88,7 @@ function openPavement(rings){
 }
 openPavement(streets)
 openPavement(sanJuanRings)
-for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving])openPavement([ring])
+for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving,puntoPaving,...puntoWalk])openPavement([ring])
 // Sumar la franja peatonal hasta la fachada este antes de cerrar las huellas
 // de Catastro y los obstáculos. La calzada de los coches sigue igual.
 openPavement([cruzPavement])
@@ -220,7 +224,7 @@ terrain(plazaTex,0xfff4e3,.034,pavementMask(squares))
 terrain(cobbles,0xffffff,.04,pavementMask(alamedaRoadRings))
 terrain(alamedaPlazaTex,0xffffff,.042,pavementMask([alamedaPoly]))
 terrain(junctionTex,0xffffff,.022,pavementMask(junctionRings))
-const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]],belenPaving,subida,musulmanesPaving])
+const lanes=traffic([streets,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]],belenPaving,subida,musulmanesPaving,[puntoPaving]])
 lanes.reserve(atrio,'Atrio de Santa María')
 lanes.reserve(alamedaPoly,'Paseo elevado')
 lanes.reserve(marketPatio,'Mercado')
@@ -533,12 +537,12 @@ for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,
 }
 streetSign('ATAHONA',-1.463,height(-1.463,-90.263)+2.55,-90.263,.2,1.45)
 poly(santiagoRing,.47,[],true,'Iglesia de Santiago')
-for(let {id,p,width} of roads)if(width>=4.5&&id!==188035976&&!musulmanesRoadIds.includes(id))for(let j=1;j<p.length;j++){
+for(let {id,p,width} of baseRoads)if(width>=4.5&&id!==188035976&&!musulmanesRoadIds.includes(id))for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v)
  if(L<14||hypot(x,z)<48)continue
  let a=x+u/2+v/L*(width/2-.55),b=z+v/2-u/L*(width/2-.55)
  // La farola del monasterio se sitúa junto a la portada.
- if(a<-155&&a>-235&&b<-247)continue
+ if(a<-155&&a>-235&&b<-247||b<-432&&b>-505&&a<-95&&a>-170)continue
  if(free(a,b)&&hypot(a-monasteryLamp[0],b-monasteryLamp[1])>5)lamp(a,b)
 }
 const savedSeed=seed
@@ -555,10 +559,11 @@ const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,pai
 const santiagoMeshes=buildSantiago({scene,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,topiary,cobbles},junctionTex)
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
+const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 flush()
 seed=savedSeed
-const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...gardens]
+const chunks=[alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -593,7 +598,7 @@ function person(shirt,skin,player){
   shadow.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,.44).applyAxisAngle(new V(0,1,0),-m.rotation.y))
  },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
 }
-const cars=parking.map(space=>vehicle(scene,space,height))
+const cars=[...parking,...puntoParking].map(space=>vehicle(scene,space,height))
 const groundGrid=grid.slice()
 let driving=null,boarding=null,viewOffset=0,shoulder=0
 function parkObstacles(except){
@@ -1069,6 +1074,8 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
+ [puntoView,{aim:[-125.2,-467.85],first:-.07,third:-.04,photo:()=>-.54}],
+ [moeveView,{aim:[-143.14,-473.96],first:-.065,third:-.03,photo:()=>-1.14}],
  [alamoDestination,{aim:[-74,-356],first:-.06,third:-.025,photo:()=>-2.86}],
  [showDestination,{aim:[-63.6,-395.15],first:-.245,third:-.18,photo:aspect=>aspect<1?1:1.21}],
  [arcoPastoraDestination,{aim:[-62.6,-394.1],first:-.15,third:-.11}],
@@ -1137,6 +1144,8 @@ function move(dt){
 }
 const mini=$('mini'),large=$('large')
 function streetName(x,z){
+ if(hypot(x+125.2,z+467.85)<14.4)return puntoView[0]
+ if(hypot(x+143.14,z+473.96)<6.3)return moeveView[0]
  if(marketFloor(x,z)!==null)return marketDestination[0]
  let closest=Infinity,name=''
  for(let [label,p] of plazas){
@@ -1166,7 +1175,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,pabellonDestination,arcoPastoraDestination,showDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1184,6 +1193,8 @@ large.onclick=e=>{
  if(item){selectPlace(item.place);return}
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
  if(onSantiago(u,v)){selectPlace(santiagoDestination);return}
+ if(hypot(u+125.2,v+467.85)<8||hypot(u-puntoView[1],v-puntoView[2])<3){selectPlace(puntoView);return}
+ if(hypot(u+143.14,v+473.96)<7||hypot(u-moeveView[1],v-moeveView[2])<3){selectPlace(moeveView);return}
  if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}
  if(hypot(u-arcoPastoraDestination[1],v-arcoPastoraDestination[2])<3){selectPlace(arcoPastoraDestination);return}
  if(hypot(u-showDestination[1],v-showDestination[2])<4){selectPlace(showDestination);return}
@@ -1221,7 +1232,7 @@ function itinerary(){
 const labels=[
  ['Arco de la Pastora',-57,-393,0],['Álamos',-67,-332,71],['El Show',-89,-414,51],
  ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],
- ['Avenida del Mar',-150,-545,67],['Calle Salada',-105,-455,64],
+ ['Avenida del Mar',-150,-545,67],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
  ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
  ['San Francisco de Asís',-201,-221,-65],['La Loba',-155,-209,43],
@@ -1248,7 +1259,7 @@ function drawMap(full){
  c.beginPath();for(let p of streets)trace(c,p);c.fillStyle='#fff9e2';c.fill('evenodd')
  c.beginPath();trace(c,cruzPavement);c.fill()
  c.beginPath();for(const p of sanJuanRings)trace(c,p);c.fill('evenodd')
- for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving]){c.beginPath();trace(c,ring);c.fill()}
+ for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving,puntoPaving,...puntoWalk]){c.beginPath();trace(c,ring);c.fill()}
  // The shade on the map indicates the number of storeys above ground.
  for(let [p,,floors,holes] of houses){
   if(!full&&hypot(p[0][0]-x,p[0][1]-z)>130)continue
@@ -1261,6 +1272,7 @@ function drawMap(full){
  victoriaMap(c,full)
  monasteryMap(c,full)
  arcoMap(c,full)
+ puntoMap(c)
  c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
  mayorMap(c)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5

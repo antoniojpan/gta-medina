@@ -16,6 +16,8 @@ El indicador identifica qué frena el coche. San Juan es peatonal en ambos senti
 
 Pulsa **M** para buscar una calle o marcar un punto en el plano. Puedes consultar el perfil del trayecto, seguir las flechas a pie o activar el paseo automático.
 
+**Versión 0.32.0 · Plaza del Punto.** Pulsa **M**, busca **Rotonda** y elige **Paseo automático** para ver la [fuente y el togado](desarrollo/referencias/punto-foto-0.32.0.jpg) desde la avenida de Pascual Cervera. Busca **Moeve** para ver [la estación](desarrollo/referencias/punto-moeve-0.32.0.jpg) desde la avenida del Mar. Hay tres coches disponibles en la zona. Se puede rodear la plaza y pasar bajo la marquesina.
+
 En la versión **0.31.0**, pulsa **M**, busca **El Show de Tapas** y elige **Paseo automático**. Desde la [terraza](desarrollo/referencias/pastora-terraza-0.31.0.jpg), sube los cinco peldaños hasta la [Fuente Salada](desarrollo/referencias/pastora-fuente-0.31.0.jpg). La [escalinata del Arco de la Pastora](desarrollo/referencias/pastora-salada-0.31.0.jpg) gira hacia la casa blanca. Puedes subir por cualquiera de los lados y cruzar el arco hasta la plaza.
 
 Busca **Álamo** o **Álamos** para recorrer la [calle adoquinada](desarrollo/referencias/alamos-jumesa-0.29.0.jpg) hacia Salada.

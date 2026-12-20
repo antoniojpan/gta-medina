@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 20 de diciembre de 2026 · Versión 0.31.0**
+**Estado a 20 de diciembre de 2026 · Versión 0.32.0**
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, hablar con los vecinos, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +9,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.31.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.32.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -53,6 +53,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Iglesia de la Victoria y Plaza de la Cruz | [victoria.js](desarrollo/victoria.js) y [main.js](desarrollo/main.js) | `victoriaPoint`, `buildVictoria`, `cruzFronts`, `victoriaDestination`, `victoriaMap` y `onVictoria`. |
 | Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `MISSIONS`, `missionStore`, `updateMissions`, `inventory`, `savePose`, `restorePose`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. El cuaderno se abre con J. |
 | Escaparates, esparragueras y personajes de los recados | [recados3d.js](desarrollo/recados3d.js) y [misiones.js](desarrollo/misiones.js) | `shopFronts`, `buildErrands`, `patches`, `traders`. Al desplazar un local revisa también la posición de llegada y la orientación. |
+| Plaza del Punto y estación Moeve | [punto.js](desarrollo/punto.js) | `puntoRoads`, `gradePunto`, `puntoPaving`, `buildPunto`, `puntoParking` y `puntoMap` |
 | Coches, conducción y aparcamiento | [coches.js](desarrollo/coches.js) y [main.js](desarrollo/main.js) | `parking`, `vehicle`, `traffic`, `pavedArea`, `collision`, `drive`, `action`, `enterCar`, `leaveCar`, `refreshGrid` y `driveCamera` |
 | Cielo, luces y sombras | [luz.js](desarrollo/luz.js) y [main.js](desarrollo/main.js) | `stages`, `daySeconds`, `nightSeconds`, `skyDome`, `bake`, `illuminate`, `lanternGlow` y `lightingRig.advance` |
 | Búsqueda, perfil, puntero y flechas | [callejero.js](desarrollo/callejero.js) | `directory`, `searchBox`, `mapPoint`, `profile`, `createGuide`, `createPin` |
@@ -418,6 +419,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Referencias.** Antonio aportó cinco imágenes en `FOTOS/`. Las fotos `arcopastora1.jpeg`, `arcopastora2.jpeg` y `arcopastora3.jpeg` muestran la [puerta y la casa](desarrollo/referencias/pastora-salada-0.31.0.jpg), la [fuente](desarrollo/referencias/pastora-fuente-0.31.0.jpg) y el [giro de los escalones](desarrollo/referencias/pastora-escalinata-0.31.0.jpg). Las fotos `arcopastora4.jpeg` y `arcopastora5.jpeg` muestran [las mesas](desarrollo/referencias/pastora-mesas-0.31.0.jpg) y el [desnivel de la terraza](desarrollo/referencias/pastora-terraza-0.31.0.jpg). Se conservaron los originales fuera del juego.
 - **Modelo.** Se estrechó el vano, se rehizo la bóveda con dovelas radiales y se ajustaron las almenas, el paño enrejado y la casa blanca de Salada. El empedrado gira hasta la fachada. Se separó el tramo que sube desde El Show al rellano de los caños. Las proporciones y el recuento de 24 y 5 peldaños son estimaciones visuales.
 - **Pruebas.** `npm test` comprueba la altura y la malla de los peldaños por el centro y en los dos cambios de dirección, la subida inferior, el paso a la plaza, 111 destinos y dos vueltas del patinete. `npm run build` y `md5sum` comprueban la generación de los dos HTML idénticos. Vistas de Three.js con Mesa por software y texturas de lienzo aproximadas. Queda probar en móvil físico y comprobar la publicación en GitHub Pages.
+
+### Plaza del Punto y gasolinera Moeve · 20 de diciembre de 2026 · versión 0.32.0
+
+- **Fuentes.** Fotos de Antonio `FOTOS/rotondaelpunto.jpg` y `FOTOS/moeve.jpg`. La primera se tomó en 36°27′39,4″ N, 5°55′44,8″ O. [OpenStreetMap](https://www.openstreetmap.org/#map=19/36.4608/-5.92921) aporta los nueve arcos, cuatro accesos, el monumento 10574981643 y la estación 839474229, con tienda 228365429 y cubierta 228365428. Se usó el extracto local de la ampliación norte. [Otra referencia del togado](https://kirandulasok-a-costa-del-sol-rol.hu/wp-content/uploads/2022/05/18-05-14-Medina-Sidonia.pdf#page=2). Street View no se pudo abrir.
+- **Cambios.** [Vista anterior](desarrollo/referencias/punto-antes-0.32.0.jpg) y [nueva vista](desarrollo/referencias/punto-foto-0.32.0.jpg) desde las coordenadas de Antonio. Gradas de piedra, cuatro columnas y togado, [Moeve](desarrollo/referencias/punto-moeve-0.32.0.jpg), rampas, fachadas, palmeras, cruces peatonales y tres coches. El plano y las colisiones comparten el nuevo contorno. Los 21 tramos complementarios se cargan al iniciar sin regenerar la cartografía. La altura de la fuente, los frentes y el mobiliario son estimaciones visuales.
+- **Verificación.** `npm test` comprueba 159 tramos, 114 destinos, 8 coches y el carril de la estación. Se simulan dos vueltas por combinación de 4, 7 y 10 m/s con 30 y 60 imágenes por segundo. `npm run build` y `md5sum` comprueban los dos HTML. Vistas de Three.js con Mesa por software. Pendiente contrastar las caras no visibles en las fotos con panorámicas y probar en móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

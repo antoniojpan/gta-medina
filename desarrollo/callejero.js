@@ -21,6 +21,7 @@ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').tr
 export function matches(places,query){
  const words=fold(query).split(/\s+/)
  const result=places.filter(([name])=>words.every(w=>fold(name).includes(w)||
+  (name==='Plaza del Punto'&&['rotonda','glorieta','togado','el'].includes(w))||
   (name==='Calle Álamo'&&w==='alamos')||
   (name==='El Show de Tapas'&&['fuente','salada'].includes(w))||
   (['Nuestra Señora de la Paz','Sobrina de las Trejas'].includes(name)&&'alfajores pasteleria confiteria'.includes(w))||

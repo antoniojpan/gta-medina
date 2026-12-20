@@ -105,7 +105,7 @@ function bake(points,height,cx,cz,half){
  }
  // Baño de luz en la piedra del Ayuntamiento, el Arco de Belén, las Monjas de Abajo, La Victoria y Santa María.
  for(const u of [-10,-5,0,5,10])pool(19.2+.951*u,52.3-.309*u,6,.12,.08,.92)
- for(const [x,z,r] of [[-22,-114,7],[-22,-109,6],[-16,-167,8],[-7,-173,7],[130,-82,6],[176,-134,14],[180,-151,15],[191,-171,13],[205,-163,14]])
+ for(const [x,z,r] of [[-125.2,-467.85,9],[-22,-114,7],[-22,-109,6],[-16,-167,8],[-7,-173,7],[130,-82,6],[176,-134,14],[180,-151,15],[191,-171,13],[205,-163,14]])
   pool(x,z,r,.1,.05,1)
  const tex=new T.DataTexture(data,size,size)
  tex.magFilter=tex.minFilter=T.LinearFilter;tex.needsUpdate=true
