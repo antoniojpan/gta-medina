@@ -1,6 +1,8 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 20 de diciembre de 2026 · Versión 0.35.0**
+**Estado a 20 de diciembre de 2026 · Versión 0.36.0**
+
+**Cerro del Castillo** · [Registro local, referencias y pasos para continuar](desarrollo/CASTILLO.md)
 
 El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, completar 40 misiones y reunir las 100 respuestas del álbum de Tridonia, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
@@ -9,7 +11,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.35.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa Varos, el cruce de La Loba y el rendimiento en móvil real. Si cambias los ejes o las zonas pavimentadas, regenera también `calzadas.json`.
+2. Si retomas la versión 0.36.0, lee el [cuaderno del castillo](desarrollo/CASTILLO.md) y comprueba la última entrega en GitHub. Con nuevas fotografías, prioriza el perfil del lienzo oeste tras la reparación y el trazado de las pasarelas. Revisa también el rendimiento en móvil real. Si cambias los ejes o las zonas pavimentadas, regenera `calzadas.json` según el README de desarrollo.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -36,6 +38,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Las calzadas, las aceras y las rigolas | [calzadas.py](desarrollo/calzadas.py), [calzadas.js](desarrollo/calzadas.js) y [anillos.js](desarrollo/anillos.js) | `profile`, `special`, `buildStreets`, `kerbRise`. Sigue [el procedimiento de regeneración](desarrollo/README.md#calzadas-y-aceras). |
 | El recorte de terreno | [importar_relieve.py](desarrollo/importar_relieve.py) y [relieve.json](desarrollo/relieve.json) | `extract`, `fit_streets`, malla y cota de referencia |
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `streetMeshes`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
+| Cerro del Castillo | [castillo.js](desarrollo/castillo.js), [fabricaCastillo.js](desarrollo/fabricaCastillo.js) y [cuaderno](desarrollo/CASTILLO.md) | `gradeCastle`, `fortifications`, `water`, `walkways`, `castleViews` y `stonework`. |
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
 | Santiago y su plazuela | [santiago.js](desarrollo/santiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `santiagoTower` y `buildSantiago` |
 | Arco de la Pastora | [arco_pastora.py](desarrollo/arco_pastora.py), [pastora.js](desarrollo/pastora.js) y [main.js](desarrollo/main.js) | `buildPastora`, `arcoPastoraDestination`, `onArco`, `arcoMap`. Vías OSM 1049395484, 1320132838 y 188035973. |
@@ -453,6 +456,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Fuentes.** Ejes de OpenStreetMap, huellas del Catastro en `barrio.json`, ramales de `punto.js`, relieve MDT02 y escenas ya modeladas. No se han regenerado los extractos originales ni cambiado sus identificadores. Se estiman los materiales y anchuras sin documentar.
 - **Cambios.** Pavimentos recortados por fachada y pendiente, plataformas peatonales enrasadas, bordillos, rigolas y rejillas. Se cierran 546 huecos entre calles y fachadas. Pies y ruedas se apoyan sobre las aceras. [Varos antes](desarrollo/referencias/varos-antes-0.34.0.jpg) y [después](desarrollo/referencias/varos-0.35.0.jpg). [Vistas y procedimiento](desarrollo/README.md#calzadas-y-aceras).
 - **Pruebas.** `python3 calzadas.py` valida la cobertura de los 159 tramos. `npm test` comprueba 50.472 puntos, 390.540 triángulos de pavimento, los 116 destinos, la conducción y las 40 misiones. `npm run build` y `md5sum` comprueban los dos HTML idénticos. Vistas de día y noche en Mesa. Queda por contrastar con fotografías cada sección estimada y medir el rendimiento en móvil físico.
+
+### Ruinas y visita del Cerro del Castillo · 20 de diciembre de 2026 · versión 0.36.0
+
+- **Fuentes.** [Turismo de Medina Sidonia](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-historico/castillo), sus fotografías, la descripción del castellum de Montañés y Loza, el anuncio de reparación de 2024, el MDT02 y la geometría de OpenStreetMap ya incluida. El [cuaderno de trabajo](desarrollo/CASTILLO.md) recoge los enlaces y las estimaciones. Se mantienen los identificadores originales.
+- **Modelo.** [Antes](desarrollo/referencias/castillo-acceso-antes-0.35.0.jpg) y [después](desarrollo/referencias/castillo-acceso-0.36.0.jpg) desde el mismo acceso. [Planta](desarrollo/referencias/castillo-planta-0.36.0.jpg) y [vista elevada](desarrollo/referencias/castillo-conjunto-0.36.0.jpg). El foso se integra en el terreno. Se distinguen sillería, tapial y mampostería, dos series de depósitos, aljibes, torres huecas, hornacina y vegetación. La entrada norte queda abierta.
+- **Visita.** Las pasarelas siguen el camino existente y añaden un ramal al mirador. Cinco atriles y cinco [destinos](desarrollo/README.md#cerro-del-castillo) con encuadre en primera persona. El mapa y el minimapa muestran el recinto, los depósitos y el recorrido. Se conservan el quinto sello, las ocho esparragueras y los guardados.
+- **Validación.** `npm test` supera 50.472 puntos de 159 tramos, los 121 destinos, 1.110 celdas y 36 triángulos de pasarela, el foso, las colisiones, las matas, la conducción y las 40 misiones. `npm run build` y `md5sum` dan dos HTML idénticos. Comprobación visual en Mesa a 1280 × 720. Pendiente cotejar las medidas interiores, el trazado superior y el estado de la torre oeste con fotos fechadas después de las obras, además de probar en móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

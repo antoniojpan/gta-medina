@@ -2,7 +2,11 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.35.0 · Calzadas y aceras.** Pulsa **M** y busca **Varos** para ver el adoquinado y las rejillas junto al bordillo. Sigue por **Hércules** para recorrer una calle a un solo nivel o conduce por la **avenida del Mar** para ver cómo las aceras siguen la pendiente. Los materiales y anchos sin referencia fotográfica son aproximados.
+**Versión 0.36.0 · El Cerro del Castillo.** Pulsa **M**, busca **Cisternas** y elige **Paseo automático**. Desde la pasarela se ven los depósitos romanos, el tapial y el arco de la muralla oeste. También puedes buscar **Foso**, **Mirador del Cerro**, **Muralla oeste** o **Torres del castillo**. El quinto sello sigue junto al desvío de subida.
+
+[Entrada antes](desarrollo/referencias/castillo-acceso-antes-0.35.0.jpg) · [Entrada ahora](desarrollo/referencias/castillo-acceso-0.36.0.jpg) · [Vista del conjunto](desarrollo/referencias/castillo-conjunto-0.36.0.jpg) · [Cisternas](desarrollo/referencias/castillo-cisternas-0.36.0.jpg) · [Fuentes y límites de la recreación](desarrollo/CASTILLO.md)
+
+**Calzadas y aceras.** Pulsa **M** y busca **Varos** para ver el adoquinado y las rejillas junto al bordillo. Sigue por **Hércules** para recorrer una calle a un solo nivel o conduce por la **avenida del Mar** para ver cómo las aceras siguen la pendiente. Los materiales y anchos sin referencia fotográfica son aproximados.
 
 [Varos antes](desarrollo/referencias/varos-antes-0.34.0.jpg) · [Varos ahora](desarrollo/referencias/varos-0.35.0.jpg) · [Cruce con La Loba](desarrollo/referencias/la-loba-hercules-0.35.0.jpg) · [Avenida del Mar](desarrollo/referencias/avenida-del-mar-0.35.0.jpg)
 

@@ -55,6 +55,22 @@ Pulsa **M** o toca el minimapa. Escribe parte de un nombre, con o sin tildes, y 
 
 El buscador elige un punto transitable cerca del centro del tramo más largo de cada calle. El toque en el mapa busca paso hasta 8 m alrededor, con preferencia por el interior de la calle. Los cinco sellos tienen prioridad en un radio de 6 m. Si no hay paso cercano, se conserva la selección anterior. Las rutas y los desniveles son estimaciones dentro del escenario.
 
+## Cerro del Castillo
+
+En **M**, busca **castillo** y selecciona una de las cinco vistas. **Paseo automático** termina en primera persona. Para recorrerlo a mano, entra por el norte, sigue los giros de la pasarela y toma el ramal tras el quinto sello para subir a las cisternas y al mirador. Si sigues por la parte baja llegarás a la muralla oeste y a las torres del sur.
+
+| Destino | X | Z | Qué buscar |
+|---|---:|---:|---|
+| [Foso del castillo](referencias/castillo-foso-0.36.0.jpg) | 264 | 44,5 | Corte en V y sillares marcados |
+| [Cisternas y aljibes del castillo](referencias/castillo-cisternas-0.36.0.jpg) | 276 | 79,5 | Tabiques, mortero y tapial |
+| [Mirador del Cerro del Castillo](referencias/castillo-mirador-0.36.0.jpg) | 282,5 | 55 | Recodo de entrada y caserío |
+| [Muralla oeste del castillo](referencias/castillo-oeste-0.36.0.jpg) | 273,5 | 93,5 | Hornacina con arco y lienzo roto |
+| [Torres del castillo](referencias/castillo-torres-0.36.0.jpg) | 289,5 | 110 | Torre hueca y sillería del recinto romano |
+
+[Cuaderno del castillo](CASTILLO.md) con fuentes, medidas de referencia, límites, capturas y pasos para retomar la escena. El MDT02 y la huella de OpenStreetMap fijan el emplazamiento. Las coronas, los restos interiores, los paneles y la conexión superior son estimaciones visuales y adaptaciones para la visita. El aspecto final del tramo afectado por las lluvias de 2024 deberá contrastarse con fotografías actuales.
+
+El módulo [castillo.js](castillo.js) define el vaciado local del terreno, las construcciones, los dos mapas y la visita. [fabricaCastillo.js](fabricaCastillo.js) genera las mallas y texturas. Cambiar solo el volumen no modifica los ejes de `barrio.json`. Si se modifica el camino, aplicar el procedimiento de cartografía de este documento. Mantener el acceso a las ocho esparragueras y al sello de **El castillo**, en (271, 78).
+
 ## Puerta de Belén
 
 En [belen.js](belen.js), `belenPoint(u,d)` sitúa las piezas respecto al centro del paso (130,25, −81,90). El eje de la muralla pasa por `walls[0][2]` y el sentido positivo de `d` apunta hacia Arrieros. Si se regenera el trazado hay que revisar ese vértice, la orientación y los dos segmentos que omite el bucle de murallas en `main.js`. Los 2,55 m entre jambas y la flecha de 0,56 m son estimaciones visuales. Las pruebas en `testtail` recorren Cilla en ambos sentidos y comprueban las colisiones y el sello.
@@ -77,11 +93,11 @@ El metro cero de `scooter.start` está en el rellano de la Fuente Salada (−80,
 
 Las pruebas recorren el trazado cada 10 cm, comprueban la holgura lateral, excluyen la escalinata y los coches, simulan dos vueltas consecutivas a 24 fotogramas por segundo y verifican el frenado y el giro. Las vistas de referencia se tomaron en los metros [2](referencias/patinete-pastora-0.30.0.jpg), [55](referencias/patinete-alamo-0.30.0.jpg) y [465](referencias/patinete-alameda-0.30.0.jpg).
 
-## Geografía actual (versión 0.35.0)
+## Geografía actual (versión 0.36.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
-La zona jugable une el recorte anterior (X de −94 a 335, Z de −260 a 322), la ampliación de Santiago (X de −236 a −30, Z de −302 a 20), el corredor mínimo hasta el Pabellón Barucio Caropo (hasta Z = −1080) y el entorno del Arco de la Pastora. Los límites declarados son X de −310 a 335 y Z de −1080 a 322. Conserva la red conectada con la Alameda, el enlace de Musulmanes con Alcalá y el paso del arco entre Calle Salada y la Plaza de la Pastora. Hay 159 tramos, 88 nombres de vía y 116 destinos. De los 733 edificios del Catastro (1.552 partes), 728 generan volúmenes automáticos. Ayuntamiento, Santa María y Santiago tienen modelos propios y la fuente sustituye el volumen 727. El modelo del Punto sustituye el volumen 683. La escena verifica 1.544 cubiertas, incluidas las auxiliares, y 152 anillos interiores.
+La zona jugable une el recorte anterior (X de −94 a 335, Z de −260 a 322), la ampliación de Santiago (X de −236 a −30, Z de −302 a 20), el corredor mínimo hasta el Pabellón Barucio Caropo (hasta Z = −1080) y el entorno del Arco de la Pastora. Los límites declarados son X de −310 a 335 y Z de −1080 a 322. Conserva la red conectada con la Alameda, el enlace de Musulmanes con Alcalá y el paso del arco entre Calle Salada y la Plaza de la Pastora. Hay 159 tramos, 88 nombres de vía y 121 destinos. De los 733 edificios del Catastro (1.552 partes), 728 generan volúmenes automáticos. Ayuntamiento, Santa María y Santiago tienen modelos propios y la fuente sustituye el volumen 727. El modelo del Punto sustituye el volumen 683. La escena verifica 1.544 cubiertas, incluidas las auxiliares, y 152 anillos interiores.
 
 Las plantas y el número de pisos proceden del conjunto de edificios INSPIRE BU del Catastro. El archivo municipal incluye partes de edificio con distinto número de plantas sobre rasante. El juego conserva ese detalle y los huecos interiores. El mapa usa tonos más oscuros para las partes con más plantas. Los monumentos tienen modelos propios. Las Caballerizas del Duque y los depósitos conservan sus contornos de OpenStreetMap con alturas estimadas.
 
@@ -253,7 +269,7 @@ La malla tiene 767 × 767 nodos, con 703 × 703 nodos interiores a 2 m entre X =
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `punto.js`, `santiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `historias.js`, `tridonia.js`, `preguntas.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 116 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `castillo.js`, `fabricaCastillo.js`, `punto.js`, `santiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `historias.js`, `tridonia.js`, `preguntas.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 121 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 

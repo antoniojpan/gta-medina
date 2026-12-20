@@ -1,3 +1,4 @@
+import {buildCastle,gradeCastle,castleViews} from './castillo.js'
 import {buildStreets,kerbRise,infill} from './calzadas.js'
 import {junctionRings,alamedaRoadRings} from './anillos.js'
 import {buildSantiago,santiagoRing,santiagoDestination,santiagoTower,onSantiago} from './santiago.js'
@@ -62,6 +63,7 @@ gradePastora((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeAlamo(limitElevation,height,spacing)
 gradePunto((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeVictoria(limitElevation,spacing)
+gradeCastle(limitElevation,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
@@ -98,7 +100,10 @@ openPavement([cruzPavement])
 // La máscara de calles termina en la verja. Abrir únicamente el área pública.
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
+let castle
 function surface(x,z){
+ const deck=castle?.floor(x,z)
+ if(deck!=null)return deck-.045
  const salada=saladaFloor(x,z)
  if(salada!==null)return salada-.045
  const landing=mayorFloor(x,z)
@@ -400,16 +405,19 @@ function footHeight(x,z){
  return y
 }
 buildMayor({frame,piece,block,height,ball,tube,cone,arch})
-// City wall at Belén and the two mapped lines of the castle ruins.
-for(let [index,p] of walls.entries())for(let j=1;j<p.length;j++){
- if(index===0&&j>=3)continue // buildBelen prolonga la muralla desde walls[0][2].
- let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v),n=Math.ceil(L/4),a=atan2(-v,u)
+// buildBelen prolonga la muralla a partir de walls[0][2].
+for(let j=1;j<=2;j++){
+ const p=walls[0],[x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v),n=Math.ceil(L/4),a=atan2(-v,u)
  for(let k=0;k<n;k++){
-  let X=x+u*(k+.5)/n,Z=z+v*(k+.5)/n,y=height(X,Z),h=index?1.3+rand()*2.9:6.1
-  box(X,y+h/2-1.6,Z,L/n+.12,h+3.2,1.35,index&&k%2?0xb68b67:stone,a)
+  const X=x+u*(k+.5)/n,Z=z+v*(k+.5)/n
+  box(X,height(X,Z)+1.45,Z,L/n+.12,9.3,1.35,stone,a)
   block(X,Z,L/n,1.35,a)
  }
- if(index===1&&j%3===0){box(x,height(x,z)+2,z,4.6,7,4.6,0xb68b67);block(x,z,4.6,4.6)}
+}
+// Mantener la secuencia usada por los árboles y bancos de la Alameda.
+for(const p of walls.slice(1))for(let j=1;j<p.length;j++){
+ const n=Math.ceil(hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1])/4)
+ for(let i=0;i<n;i++)rand()
 }
 function tree(x,z,s=1){
  let y=height(x,z);block(x,z,.8,.8,0,'Árbol')
@@ -548,9 +556,11 @@ const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
 const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
+castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
+ perimeter:monuments[3],boundary:walls[1],inner:walls[2],road:roads.find(r=>r.id===1320132830).p})
 flush()
 seed=savedSeed
-const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens]
+const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens,...castle.meshes]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -622,7 +632,7 @@ const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
 const coins=goals.map(([name,x,z])=>{
- let root=group(scene,x,height(x,z)+1.4,z),m=group(root)
+ let root=group(scene,x,surface(x,z)+1.4,z),m=group(root)
  model(m,tube,0,0,0,1.12,.18,1.12,0xffaf12).rotation.x=PI/2
  for(let s of [-1,1]){model(m,tube,0,0,s*.105,.9,.047,.9,0xf58516).rotation.x=PI/2
  for(let a of [0,PI/4])model(m,unit,0,0,s*.14,.45,.45,.04,0xffef91).rotation.z=a}
@@ -1122,6 +1132,8 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
+ ...castleViews,
+ [goals[4],{aim:[277,79.25],first:-.12,third:.04}],
  [puntoView,{aim:[-125.2,-467.85],first:-.07,third:-.04,photo:()=>-.54}],
  [moeveView,{aim:[-143.14,-473.96],first:-.065,third:-.03,photo:()=>-1.14}],
  [alamoDestination,{aim:[-74,-356],first:-.06,third:-.025,photo:()=>-2.86}],
@@ -1197,6 +1209,7 @@ function streetName(x,z){
  if(hypot(x+125.2,z+467.85)<14.4)return puntoView[0]
  if(hypot(x+143.14,z+473.96)<6.3)return moeveView[0]
  if(marketFloor(x,z)!==null)return marketDestination[0]
+ if(x>274&&z>42&&z<82&&castle.floor(x,z)!==null)return 'Cerro del Castillo'
  let closest=Infinity,name=''
  for(let [label,p] of plazas){
   if(!label)continue
@@ -1225,7 +1238,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1330,7 +1343,8 @@ function drawMap(full){
  mayorMap(c)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
- c.strokeStyle='#936948';c.lineWidth=2;for(let p of walls){line(p);c.stroke()}
+ c.strokeStyle='#936948';c.lineWidth=2;line(walls[0]);c.stroke()
+ if(full||hypot(x-287,z-75)<155)castle.draw(c,line)
  c.fillStyle='#7fa267';for(let p of parks){line(p);c.fill()}
  c.strokeStyle='#b48e65';c.lineWidth=1.5;c.setLineDash([.48,.65])
  for(let r of roads)if(r.kind==='steps'&&r.id!==stairId){line(r.p);c.stroke()}
@@ -1491,7 +1505,7 @@ function frameLoop(t){
   pin.rotation.y=atan2(cam.position.x-u,cam.position.z-v)
  }
  if(hypot(x-lightX,z-lightZ)>23){lightX=x;lightZ=z;lightingRig.follow(x,y,z);renderer.shadowMap.needsUpdate=true
- for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;m.visible=hypot(p.x-x,p.z-z)<130+r}}
+ for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;m.visible=hypot(p.x-x,p.z-z)<(m.userData.range??130)+r}}
  coins.forEach(({m,ring},i)=>{m.rotation.y=time*2.1;m.position.y=.2*sin(time*3+i);ring.scale.setScalar(1+sin(time*4)*.11)})
  // Dejar libre la línea de visión entre la puerta y la Mayor. El aro
  // del sello sigue en su sitio y se conserva la distancia de recogida.

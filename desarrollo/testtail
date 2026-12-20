@@ -136,6 +136,41 @@ for(let [u,v,name] of [[0,0,'La Alameda'],[12.6,62.4,'Pasadizo del Ayuntamiento'
 assert(!free(21,59)&&!free(196,-155)&&!free(74,-55),'Building interior accessible')
 assert(!free(165,-115)&&!free(219,-100),'Shortcut through the garden or Villa Vieja')
 assert(goals[4][1]>0&&goals[4][2]>0,'Castle should be southeast of La Alameda')
+// Cada triángulo de la pasarela tiene suelo, espacio para el personaje y
+// conexión con el pueblo. Ensayar también los dos giros y el ramal elevado.
+{
+ const deck=scene.getObjectByName('Castillo · pasarelas').geometry.attributes.position
+ const up=new T.Raycaster(new V(),new V(0,1,0),0,2.1)
+ for(let i=0;i<deck.count;i+=3){
+  const avg=k=>(deck[k](i)+deck[k](i+1)+deck[k](i+2))/3
+  const u=avg('getX'),v=avg('getZ'),y=avg('getY')
+  assert(free(u,v)&&via[idx(u,v)]>=0,'Pasarela desconectada en '+[u,v])
+  assert(abs(footHeight(u,v)-y)<.002,'Pies fuera del tablero')
+  up.ray.origin.set(u,y+.02,v)
+  assert(!up.intersectObjects(castle.meshes,false).length,'Paso bajo el castillo obstruido')
+ }
+ let samples=0
+ for(let u=251;u<306;u+=.5)for(let v=22;v<116;v+=.5){
+  const y=castle.floor(u,v)
+  if(y===null||!free(u,v))continue
+  assert(y>height(u,v)+.044,'El terreno atraviesa la pasarela en '+[u,v])
+  for(const [a,b] of [[u+.5,v],[u,v+.5]])if(free(a,b))
+   assert(abs(surface(a,b)-surface(u,v))<.32,'Salto al andar por el castillo en '+[u,v])
+  samples++
+ }
+ assert(samples>900)
+ assert.equal(scene.getObjectByName('Castillo · paneles de visita').geometry.attributes.position.count,30)
+ assert(height(278,41)<height(271,78)-6,'Foso cubierto')
+ assert(!free(278,41)&&!free(276,85),'Foso o cisterna transitables')
+ assert(!lanes.clear({x:271,z:78,yaw:0}),'Coches en el yacimiento')
+ assert(abs(coins[4].root.position.y-surface(271,78)-1.4)<.001)
+ for(const p of patches){
+  const [,u,v]=p.place
+  assert(free(u,v)&&!castle.floor(p.x,p.z),'Esparraguera bajo pavimento')
+  for(let i=1;i<=10;i++)assert(!solidGrid[idx(u+(p.x-u)*i/10,v+(p.z-v)*i/10)],'Mata oculta por un muro')
+ }
+ console.log('Castillo, paso libre en',samples,'celdas, foso, cisternas, cinco paneles, ocho matas y sello OK')
+}
 console.log('Meshes',chunks.length,'objects',chunks.reduce((a,m)=>a+m.count,0),goals.map(([n,x,z])=>[n,free(x,z),via[idx(x,z)]]))
 frameLoop(16);assert(ui.altitude.innerText.includes("259,"));console.log('HUD',ui.task.innerText,ui.distance.innerText)
 // Iluminación automática de la escena.
@@ -224,8 +259,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,116)
-for(let term of ['iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
+assert.equal(places.length,121)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -362,6 +397,12 @@ assert(collected.size===5&&!destination())
 for(const place of places){
  spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
  walkThere(place)
+ if(castleViews.some(([p])=>p===place)){
+  const view=arrivalViews.get(place)
+  assert(first&&castle.floor(x,z)!==null)
+  assert.deepEqual([x,z],place.slice(1))
+  assert(abs(pitch-view.first)<.001&&abs(yaw-view.photo())<.001)
+ }
  if(place===showDestination||place===saladaView){
   assert(first&&free(x,z))
   assert.deepEqual([x,z],place.slice(1))
