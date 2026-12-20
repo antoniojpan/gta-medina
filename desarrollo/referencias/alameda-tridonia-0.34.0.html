@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Alameda · Tridonia · 0.34.0</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
+:root{color:#fff7dc;font:15px system-ui,sans-serif;--gold:#ffcf70;--navy:#122b34ef}
+body{margin:0;background:#163848;overflow:hidden}
+button{color:inherit;font:inherit;font-size:14px;font-weight:650;cursor:pointer;background:var(--navy);border:1px solid #fff4;box-shadow:0 4px 15px #1c182624;border-radius:12px;padding:12px 18px;transition:background .16s}
+small{display:block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2.1px;text-transform:uppercase}
+h1,h2{font:normal 30px Georgia,serif;margin:3px 0 11px;letter-spacing:-.7px}
+.ref-journal{width:min(500px,94vw);padding:24px;color:inherit;border:1px solid #fff4;border-top:4px solid var(--gold);border-radius:18px;background:#102e38;box-shadow:0 20px 60px #031f2866;max-height:92dvh;overflow:auto;touch-action:pan-y}
+.ref-journal *{touch-action:pan-y}.ref-journal::backdrop{background:#091e2870;backdrop-filter:blur(2px)}
+.ref-journal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ref-journal small{line-height:1.55;letter-spacing:1.55px}
+.ref-dismiss{font-size:23px;padding:1px 9px 4px;box-shadow:none;border-radius:50%}
+.ref-story{color:#e1eeec;line-height:1.48;margin:9px 0 16px;white-space:pre-line}
+.ref-purse{font-size:13px;font-variant-numeric:tabular-nums;border-block:1px solid #fff2;padding:11px 0;color:#a6e6cf;font-weight:650;white-space:pre-wrap}
+.mission-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#e1eeec;white-space:normal}
+.mission-summary b{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+.mission-bar{height:7px;margin-top:8px;border-radius:99px;background:#ffffff1f;overflow:hidden}
+.mission-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7ddbc9,#ffcf70)}
+.ref-choices{display:grid;gap:8px;margin-top:18px}.ref-choices button{text-align:left;line-height:1.33;box-shadow:none;background:#204651;padding:13px 15px}
+.ref-choices button:first-child{background:var(--gold);color:#122b34}.ref-choices button:hover{filter:brightness(1.13)}
+.ref-choices button:focus-visible,.ref-dismiss:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ref-choices .mission-card{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px 13px;border:1px solid #ffffff2b;background:#173f4a;color:#fff7dc;box-shadow:none;line-height:1.25}
+.ref-choices .mission-card:first-child{background:#173f4a;color:#fff7dc}
+.ref-choices .mission-card:hover:not(:disabled){background:#21545a;filter:none}
+.ref-choices .mission-card .mission-num{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2a606b;color:var(--gold);font-weight:800;font-size:13px}
+.ref-choices .mission-card strong{display:block;font-size:14px}
+.ref-choices .mission-card small{display:block;margin-top:3px;color:#c7dcda;font-size:11.5px;font-weight:500;letter-spacing:0}
+.ref-choices .mission-card.completed{border-color:#7ddbc980;background:#184a45}
+.ref-choices .mission-card.completed:first-child{background:#184a45}
+.ref-choices .mission-card.locked{opacity:.55;border-style:dashed;cursor:not-allowed}
+.ref-choices .mission-card.locked:hover{background:#173f4a;filter:none}
+.ref-choices .mission-card.saved{border-style:dashed;border-color:#ffc96290;background:#183642}
+.ref-choices .mission-card.saved small{color:#ffdc99}
+.ref-choices .question,.ref-choices .lead{display:flex;align-items:center;gap:12px}
+.ref-choices .question::before,.ref-choices .question.tridonia::before{content:"T";font:700 16px Georgia,serif;background:#ffdc76;color:#163846;border:1px solid #163846}
+.ref-choices .lead::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#102e38;color:var(--gold);font-weight:800}
+.ref-choices .question.tridonia::before{content:"T";font:700 16px Georgia,serif;background:#ffdc76;color:#163846;border:1px solid #163846}
+.ref-choices .lead::before{content:"→";color:#91e5d4}
+.ref-choices .lead,.ref-choices .lead:first-child{color:#12332f;background:#91e5d4}
+.ref-choices .mission-quick{background:#193b45;font-size:12.5px;padding:10px 12px;color:#d7e8e4;border-color:#ffffff20}
+.ref-choices .mission-quick:first-child{background:#193b45;color:#d7e8e4}
+.ref-choices .album-card,.ref-choices .album-card:first-child{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#163e49;color:#fff4d8;border:1px solid #ffffff26}
+.ref-choices .album-card.bound{background:#194740;border-color:#82d8c578}
+.ref-choices .album-card.album-cover{background:#302e26;border-color:#ffcf7077}
+.ref-choices .album-card:disabled{opacity:.68;cursor:default}
+.ref-choices svg{flex:none}
+.album-info{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 8px;flex:1}
+.album-info b{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}
+.ref-journal .album-info small{grid-column:1/-1;font:500 12px/1.35 system-ui;letter-spacing:0;text-transform:none;color:#cee4df}
+.fragments{grid-column:1/-1;display:flex;gap:6px;margin:2px 0}
+.fragments span{display:flex;gap:2px;flex:1}
+.fragments i{flex:1;height:7px;background:#ffffff20;border-radius:2px}
+.fragments .won{background:var(--dye)}
+.fragments .current{outline:1px solid var(--dye);outline-offset:-1px}
+.ref-choices .cloth,.ref-choices .cloth:first-child{display:flex;align-items:center;gap:10px;color:#fff7dc;background:#193f49}
+.cloth span{width:24px;height:24px;border:2px solid #ffffff82;border-radius:50%}
+body{overflow:auto;padding:3vw 1vw 6vw}*{touch-action:auto}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(94vw,440px),1fr));gap:22px;max-width:1040px;margin:auto}
+.ref-journal{width:100%;max-height:none;overflow:visible}
+body>header{max-width:1040px;margin:0 auto 1.5em}h3{font-size:14px;color:#ffcf70}button{cursor:default}
+@media(max-width:500px){.ref-journal{padding:16px}.ref-journal h2{font-size:25px}.ref-story{font-size:14px}}
+</style><body>
+<header><small>La Alameda · Versión 0.34.0</small><h1>De la primera conversación al álbum</h1>
+Vistas estáticas del cuaderno con una partida de ejemplo.</header>
+<main><article><h3>01 · Primer encuentro</h3><section inert class="ref-journal"><header><small>Conversación   /   La Alameda</small><button class="ref-dismiss">×</button></header><h2>Inés</h2><p class="ref-story">¿Conoces el camino del castillo? En las dos cunetas asoman espárragos. Busca los rombos verdes.</p><div class="ref-purse">0/6 espárragos   ·   0 €   ·   0 alfajores</div><div class="ref-choices"><button tabindex="-1"  class="question">¿Por qué miras tanto al cielo?</button>
+<button tabindex="-1"  class="question">¿Dónde ensaya la comparsa?</button>
+<button tabindex="-1"  class="question tridonia">¿Por qué la misma casa tiene dos direcciones?</button>
+<button tabindex="-1"  class="">Buscar espárragos · 0 de 6</button>
+<button tabindex="-1"  class="">¿Dónde venden alfajores?</button>
+<button tabindex="-1"  class="">Ver misiones</button></div></section></article>
+<article><h3>02 · Ante el Ayuntamiento</h3><section inert class="ref-journal"><header><small>Tridonia · Ayuntamiento</small><button class="ref-dismiss">×</button></header><h2>La plaza de dos caras</h2><p class="ref-story">¿En qué plaza está la fachada principal del Ayuntamiento?
+
+Pista · En el sobre pone el mismo nombre que el del país.</p><div class="ref-purse"><div class="mission-summary"><span><b>Pregunta 1/4</b></span><span>0/100 en el álbum</span></div><div class="mission-bar" aria-hidden="true"><i style="width:0%"></i></div></div><div class="ref-choices"><button tabindex="-1"  class="">Plaza de la Cruz</button>
+<button tabindex="-1"  class="">Plaza de España</button>
+<button tabindex="-1"  class="">Plaza de la Libertad</button>
+<button tabindex="-1"  class="">Volver a mirar</button>
+<button tabindex="-1"  class="">Repasar las pistas</button></div></section></article>
+<article><h3>03 · Misiones en curso</h3><section inert class="ref-journal"><header><small>Medina Sidonia · Cuaderno de misiones</small><button class="ref-dismiss">×</button></header><h2>Misiones</h2><p class="ref-story">Llevas 4 de 40 misiones completadas. Quedan 31 historias por descubrir.</p><div class="ref-purse"><div class="mission-summary"><span><b>Callejero</b></span><span>3/3 en curso · 4/40</span></div><div class="mission-bar" aria-hidden="true"><i style="width:10%"></i></div></div><div class="ref-choices"><button tabindex="-1"  class="mission-card available"><span class="mission-num">1</span><span class="mission-body"><strong>El recado de Lola</strong><small>Recoge espárragos · 0/6</small></span></button>
+<button tabindex="-1"  class="mission-card available"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f9ba4e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10 12 6l7 4v8l-7 4-7-4z M12 6V2 M5 10l-3-2 M19 10l3-2 M8 12l4-2 4 2v4l-4 2-4-2z"/></svg><span class="mission-body"><strong>Papel de estraza</strong><small>3/4 · Habla con Carmen · Nuestra Señora de la Paz</small></span></button>
+<button tabindex="-1"  class="mission-card available"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#92cc8c" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h18v18H3z M9 3v18 M15 3v18 M3 9h18 M3 15h18 M5 6h2 M17 18h2 M11 12h2"/></svg><span class="mission-body"><strong>La ficha de barro</strong><small>1/4 · Investiga en El castillo</small></span></button>
+<button tabindex="-1"  class="album-card album-cover"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffdc76" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg><span class="album-info"><strong>Álbum de Tridonia</strong><b>20/100</b><small>Siguiente rango · Vecino (4/5)</small></span></button>
+<button tabindex="-1"  class="">¿A quién preguntar?</button>
+<button tabindex="-1"  class="">Completadas · 4</button>
+<button tabindex="-1" disabled class="mission-card locked"><span class="mission-num">2</span><span class="mission-body"><strong>El paseo del fotógrafo</strong><small>Bloqueada · Completa la misión 1</small></span></button>
+<button tabindex="-1" disabled class="mission-card locked"><span class="mission-num">3</span><span class="mission-body"><strong>Visita iglesias</strong><small>Bloqueada · Completa la misión 2</small></span></button>
+<button tabindex="-1"  class="mission-quick">Cambiar de ropa</button>
+<button tabindex="-1"  class="mission-quick">Buscar espárragos · 0/6</button>
+<button tabindex="-1"  class="mission-quick">Comprar alfajores · 2 €</button>
+<button tabindex="-1"  class="mission-quick">Tutorial · Los cinco sellos · 2/5</button></div></section></article>
+<article><h3>04 · Una colección terminada</h3><section inert class="ref-journal"><header><small>Medina Sidonia · Tridonia</small><button class="ref-dismiss">×</button></header><h2>Álbum de Tridonia</h2><p class="ref-story">Cada acierto llena una casilla. Completa cuatro encargos para conseguir una insignia y un color para tu camiseta.</p><div class="ref-purse"><div class="mission-summary"><span><b>20/100</b></span><span>Preguntas · 1/6 insignias</span></div><div class="mission-bar" aria-hidden="true"><i style="width:20%"></i></div></div><div class="ref-choices"><button tabindex="-1"  class="album-card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f9ba4e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10 12 6l7 4v8l-7 4-7-4z M12 6V2 M5 10l-3-2 M19 10l3-2 M8 12l4-2 4 2v4l-4 2-4-2z"/></svg><span class="album-info"><strong>La libreta de Lola</strong><b>3/16</b><span class="fragments" style="--dye:#f9ba4e"><span><i class="won"></i><i class="won"></i><i class="won"></i><i class="current"></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span><small>Papel de estraza</small></span></button>
+<button tabindex="-1"  class="album-card bound"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#63cfcd" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 21h20 M4 21V9h16v12 M2 9l10-6 10 6 M8 21v-7a4 4 0 0 1 8 0v7 M12 6v1"/></svg><span class="album-info"><strong>El archivo de la plaza</strong><b>16/16</b><span class="fragments" style="--dye:#63cfcd"><span><i class="won"></i><i class="won"></i><i class="won"></i><i class="won"></i></span><span><i class="won"></i><i class="won"></i><i class="won"></i><i class="won"></i></span><span><i class="won"></i><i class="won"></i><i class="won"></i><i class="won"></i></span><span><i class="won"></i><i class="won"></i><i class="won"></i><i class="won"></i></span></span><small>Colección completa</small></span></button>
+<button tabindex="-1"  class="album-card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#eb966a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 13a5 5 0 1 1 3-3L22 20l-3 2-2-2 1-2-2-2-2 1z M7 7h1"/></svg><span class="album-info"><strong>Las llaves de la muralla</strong><b>0/16</b><span class="fragments" style="--dye:#eb966a"><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span><small>Pregunta a Paco en la Alameda o Ana en Arrieros</small></span></button>
+<button tabindex="-1"  class="album-card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c6a9ff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18l-3-5V9a6 6 0 0 0-12 0v4z M10 21h4 M12 2V1 M9 10V9q0-3 3-3"/></svg><span class="album-info"><strong>La noche de las campanas</strong><b>0/16</b><span class="fragments" style="--dye:#c6a9ff"><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span><small>Pregunta a Carmen en San Juan, 14</small></span></button>
+<button tabindex="-1"  class="album-card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#92cc8c" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h18v18H3z M9 3v18 M15 3v18 M3 9h18 M3 15h18 M5 6h2 M17 18h2 M11 12h2"/></svg><span class="album-info"><strong>La partida de Asido</strong><b>1/16</b><span class="fragments" style="--dye:#92cc8c"><span><i class="won"></i><i class="current"></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span><small>La ficha de barro</small></span></button>
+<button tabindex="-1"  class="album-card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7eb9fa" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20v14H2z M2 5l10 9L22 5 M2 19l7-8 M22 19l-7-8"/></svg><span class="album-info"><strong>Cartas sin remite</strong><b>0/16</b><span class="fragments" style="--dye:#7eb9fa"><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span><small>Pregunta a Rafael en la Alameda</small></span></button>
+<button tabindex="-1" disabled class="album-card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffdc76" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg><span class="album-info"><strong>Desenlace</strong><b>0/4</b><span class="fragments" style="--dye:#ffdc76"><span><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></span><small>Reúne las seis insignias</small></span></button>
+<button tabindex="-1"  class="">Cambiar de ropa</button>
+<button tabindex="-1"  class="">Volver a misiones</button></div></section></article></main></body></html>

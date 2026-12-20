@@ -1,15 +1,15 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 20 de diciembre de 2026 · Versión 0.33.0**
+**Estado a 20 de diciembre de 2026 · Versión 0.34.0**
 
-El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, descubrir doce historias preguntando a los vecinos y comerciantes, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
+El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, completar 40 misiones y reunir las 100 respuestas del álbum de Tridonia, vender espárragos y comprar alfajores. Puede activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
 
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.33.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
+2. Si retomas la versión 0.34.0 sin un encargo más concreto, empieza por **comprobar la partida en WebGL 2**. Revisa las cuestas, los pasos cubiertos y el rendimiento en móvil real.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -51,6 +51,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Plaza de Abastos y entrada de San Juan | [mercado.js](desarrollo/mercado.js) y [main.js](desarrollo/main.js) | `marketPoint`, `marketFloor`, `buildMarket`, `marketMap`, `marketDestination` y edificio 21 |
 | Monasterio de San Cristóbal y Santa Rita | [monjas.js](desarrollo/monjas.js) y [main.js](desarrollo/main.js) | `monasteryRing`, `monasteryPoint`, `buildMonastery`, `monasteryDestination`, `onMonastery`, `monasteryMap` y `arrivalViews` |
 | Iglesia de la Victoria y Plaza de la Cruz | [victoria.js](desarrollo/victoria.js) y [main.js](desarrollo/main.js) | `victoriaPoint`, `buildVictoria`, `cruzFronts`, `victoriaDestination`, `victoriaMap` y `onVictoria`. |
+| Álbum, colecciones y preguntas de reserva | [TRIDONIA.md](desarrollo/TRIDONIA.md), [tridonia.js](desarrollo/tridonia.js), [preguntas.js](desarrollo/preguntas.js) | `series`, `order`, `page`, `episodes`, `score`. Revisa la reserva cuando se mejore un escenario. |
 | Historias que nacen de preguntas | [historias.js](desarrollo/historias.js), [misiones.js](desarrollo/misiones.js) y [main.js](desarrollo/main.js) | `stories`, `questions`, `ask`, `inspect`, `advance`, `investigations`. Mantén los identificadores y el orden de las pistas para conservar el progreso. |
 | Diálogos, misiones, monedero y guardado | [misiones.js](desarrollo/misiones.js), [main.js](desarrollo/main.js) y [page.html](desarrollo/page.html) | `MISSIONS`, `missionStore`, `updateMissions`, `inventory`, `savePose`, `restorePose`, `createJournal`, `action`, `nearby`, `harvest`, `travel`, `waiting`. El cuaderno se abre con J. |
 | Escaparates, esparragueras y personajes de los recados | [recados3d.js](desarrollo/recados3d.js) y [misiones.js](desarrollo/misiones.js) | `shopFronts`, `buildErrands`, `patches`, `traders`. Al desplazar un local revisa también la posición de llegada y la orientación. |
@@ -440,6 +441,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Partida.** Seis historias nacen al preguntar a viandantes y seis en los tres comercios. Hay 13 intervenciones con comerciantes y 14 investigaciones en los 27 pasos. El cuaderno guarda rumores aunque las tres plazas estén ocupadas y permite dejar una historia para después. Solo ofrece la ruta a la pista actual de una misión aceptada. Las tres misiones anteriores siguen disponibles en orden.
 - **Comprobación.** `npm test` simula los diálogos, las rutas de las doce historias, la selección de dos pistas en El Punto, el guardado, los errores y los reintentos. `npm run build` y `md5sum` verifican los dos HTML idénticos. [Diálogo con Carmen y primera pista en San Juan](desarrollo/referencias/san-juan-preguntas-0.33.0.html), vistas estáticas obtenidas del diario con Node. Chromium local no pudo inicializarse en el entorno de pruebas. Queda probar el flujo completo en WebGL 2 y en móvil físico.
 
+### Álbum de Tridonia y progreso en las conversaciones · 20 de diciembre de 2026 · versión 0.34.0
+
+- **Fuentes.** 100 adaptaciones del banco local de Antonio `antiguo tridonia/TrivialMedina.xlsx`, hoja `TrivialMedina.csv`. El [inventario](desarrollo/TRIDONIA.md) enlaza cada misión con sus filas y agrupa las otras 291 por escenario o motivo de revisión. Se conservan las claves del juego original. No se ha hecho una revisión historiográfica independiente. El Excel, las imágenes y las listas de colaboradores se mantienen fuera del repositorio.
+- **Partida.** 25 misiones nuevas agrupadas en seis colecciones y un desenlace. Cada encargo enlaza dos paradas, con pistas opcionales, respuestas persistentes y repaso. Hay 40 misiones en total. El cuaderno separa pendientes y completadas, muestra rangos, contactos y el álbum. Los bocadillos del mundo distinguen conversaciones nuevas y pistas activas. Se han añadido seis colores de camiseta, gorra de oro y traje de gala. Sin cambios de cartografía.
+- **Pruebas.** `npm test` comprueba las rutas anteriores, 50 paradas del álbum, 100 preguntas con fallo y reintento, ocultación de capítulos bloqueados, guardado, vestuario, 40/40 e inventario completo. `npm run build` y `md5sum` verifican los HTML idénticos. [Vistas de la Alameda y el álbum](desarrollo/referencias/alameda-tridonia-0.34.0.html) generadas con los estados del diario en Node. Queda contrastar el tamaño de las señales y la legibilidad del álbum en WebGL 2 y móvil físico.
+
 ## 5. Trabajo pendiente y continuidad
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
@@ -448,7 +455,7 @@ Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 2. **Correcciones locales.** Anotar cada discrepancia con calle, cruce, ID OSM, fuente y resultado esperado. Añadir a `testtail` un punto que deba permanecer abierto o cerrado cuando corresponda.
 3. **Relieve.** Contrasta con fotografías o mediciones las pendientes transversales de Altamirano, las escaleras de Atahona y Cilla y la entrada de Santa María. Para corregir un tramo modifica el ajuste en el importador, regenera el recorte y revisa la continuidad del suelo.
 4. **Fachadas.** Continuar el contraste con fotografías de referencia de cada calle (Atahona ya se tomó como modelo en la 0.4), y revisar comercios, rótulos y detalles singulares.
-5. **Misiones futuras.** El jugador debe descubrir el destino y la solución preguntando a los personajes o hallando pistas en el entorno. El cuaderno solo mostrará el encargo inicial y la investigación en curso; el marcador y «Ir al objetivo» aparecerán cuando se descubra la pista. Criterio completo en el [README de desarrollo](desarrollo/README.md#criterio-obligatorio-para-misiones-futuras-descubrimiento-por-el-jugador).
+5. **Misiones futuras.** Al mejorar una zona consulta la [reserva de Tridonia](desarrollo/TRIDONIA.md#reserva-para-escenarios-nuevos) y registra las filas que se incorporen. El jugador debe descubrir el destino y la solución preguntando a los personajes o hallando pistas en el entorno. El cuaderno solo mostrará el encargo inicial y la investigación en curso; el marcador y «Ir al objetivo» aparecerán cuando se descubra la pista. Criterio completo en el [README de desarrollo](desarrollo/README.md#criterio-obligatorio-para-misiones-futuras-descubrimiento-por-el-jugador).
 
 Al terminar una sesión que cambie el juego, actualiza este índice con la fecha, versión, cambios, fuentes nuevas, pruebas ejecutadas y siguiente comprobación pendiente. Distingue lo comprobado en navegador de lo simulado.
 

@@ -1,3 +1,4 @@
+import {episodes,series,folios,answered,score,totalCards,emblem} from './tridonia.js'
 import {stories} from './historias.js'
 // Cada destino se sitúa en una celda transitable. La esparraguera crece en
 // la cuneta contigua. El jugador puede recogerla sin salir del camino.
@@ -102,7 +103,9 @@ export const MISSIONS=[
   ]
  }
 ]
-for(const m of stories){
+const tales=[...stories,...episodes]
+export const outfits=[['base','Camiseta original','#137677'],...series.slice(0,6).map(b=>[b.id,b.dye,b.color]),['gala','Traje de gala','#192942']]
+for(const m of tales){
  m.order=MISSIONS.length+1
  for(const step of m.steps)if(step.type==='ask')step.place=traders.find(t=>t.name===step.person).place[0]
  MISSIONS.push(m)
@@ -113,14 +116,20 @@ const missionKey='medina.misiones.1'
 export function missionStore(){
  const completed=new Set(),progress={},heard=new Set(),active=new Set()
  const find=id=>MISSIONS.find(m=>m.id===id)
+ const canHear=m=>!!m?.question&&(!m.after||m.after.every(id=>completed.has(id)))
+ const earned=id=>id==='base'||(id==='gala'?completed.size===MISSIONS.length:
+  folios.slice(0,6).some(list=>list[0].book.id===id&&list.every(m=>completed.has(m.id))))
+ let outfit='base',gold=true
  const openMain=m=>!m.question&&!completed.has(m.id)&&(!m.requires||completed.has(m.requires))
  const slots=()=>MAX_OPEN_MISSIONS-MISSIONS.filter(openMain).length-active.size
  try{
   const data=JSON.parse(localStorage.getItem(missionKey))
   if(data&&data.v===1&&Array.isArray(data.completed)){
    for(const id of data.completed)if(find(id))completed.add(id)
+   if(earned(data.outfit))outfit=data.outfit
+   gold=data.gold!==false
    if(Array.isArray(data.heard))for(const id of data.heard){
-    if(find(id)?.question&&!completed.has(id))heard.add(id)
+    if(canHear(find(id))&&!completed.has(id))heard.add(id)
    }
    if(Array.isArray(data.active))for(const id of data.active){
     if(heard.has(id)&&slots()>0)active.add(id)
@@ -132,7 +141,7 @@ export function missionStore(){
   }
  }catch{}
  function save(){
-  try{localStorage.setItem(missionKey,JSON.stringify({v:1,completed:[...completed],progress,heard:[...heard],active:[...active]}))}catch{}
+  try{localStorage.setItem(missionKey,JSON.stringify({v:1,completed:[...completed],progress,heard:[...heard],active:[...active],outfit,gold}))}catch{}
  }
  return {
   has:id=>completed.has(id),
@@ -140,9 +149,13 @@ export function missionStore(){
   progress:id=>progress[id]||0,
   unlocked:m=>completed.has(m.id)||openMain(m)||active.has(m.id),
   heard:id=>heard.has(id),
-  slots,
+  slots,canHear,earned,
+  outfit:()=>outfit,
+  gold:()=>gold&&completed.has('fin'),
+  toggleCap(){if(!completed.has('fin'))return false;gold=!gold;save();return true},
+  wear(id){if(!earned(id))return false;outfit=id;save();return true},
   hear(id){
-   if(!find(id)?.question||completed.has(id)||heard.has(id))return false
+   if(!canHear(find(id))||completed.has(id)||heard.has(id))return false
    heard.add(id);save();return true
   },
   start(id){
@@ -163,7 +176,7 @@ export function missionStore(){
    if(!m||completed.has(id)||!this.unlocked(m)||this.progress(id)!==m.steps.length-1)return false
    completed.add(id);active.delete(id);heard.delete(id);delete progress[id];save();return true
   },
-  reset(){completed.clear();heard.clear();active.clear();for(const k in progress)delete progress[k];save()}
+  reset(){outfit='base';gold=true;completed.clear();heard.clear();active.clear();for(const k in progress)delete progress[k];save()}
  }
 }
 export function missionPoint(step,resolvePlace){
@@ -193,7 +206,7 @@ export function updateMissions({store,x,z,bag,resolvePlace}){
 }
 
 // El diario y los diálogos llaman al mismo planificador que el callejero.
-export function createJournal({$,bag,missions,resolvePlace,goMission,progress,nextPatch,travel,finish,ring,pause}){
+export function createJournal({$,bag,missions,resolvePlace,goMission,progress,nextPatch,travel,finish,ring,pause,dress=()=>{}}){
  const panel=$('journal')
  function close(){
   panel.close();$('missions').focus({preventScroll:true})
@@ -246,13 +259,114 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
   const step=current(m)
   return step.type==='ask'?'Habla con '+step.person+' · '+step.place:'Investiga en '+step.place
  }
+ // El álbum se reconstruye desde el progreso de las misiones. No hay un
+ // segundo contador que pueda quedar desfasado al recargar o al pausar.
+ const sourceNames=['Inés en la Alameda o Manuel en Atahona','Paco en la Alameda o Ana en Arrieros','María en San Juan o Rosa en el mercado']
+ const contact=source=>sourceNames[source]||({Carmen:'Carmen en San Juan, 14',Lola:'Lola en el mercado',Rafael:'Rafael en la Alameda'})[source]
+ const newTopic=m=>missions.canHear(m)&&missionStatus(m)==='locked'
+ function hasLead(person){
+  return tales.some(m=>missionStatus(m)==='available'&&current(m).type==='ask'&&current(m).person===person.name)
+ }
+ function newCount(person){
+  const source=person.name??person.index%3
+  return tales.filter(m=>m.source===source&&newTopic(m)).length
+ }
+ function stats(){
+  const done=missions.count()
+  const ranks=[[0,'Visitante'],[1,'Callejero'],[5,'Vecino'],[10,'Guía de Medina'],[20,'Memoria del barrio'],[30,'Maestro de historias'],[MISSIONS.length,'Leyenda asidonense']]
+  const rank=ranks.filter(([n])=>n<=done).at(-1)[1],next=ranks.find(([n])=>n>done)
+  return {rank,done,next:next?'Siguiente rango · '+next[1]+' ('+done+'/'+next[0]+')':'Has completado Medina'}
+ }
+ function meter(n,total){
+  return '<div class="mission-bar" aria-hidden="true"><i style="width:'+Math.round(100*n/total)+'%"></i></div>'
+ }
+ function banner(label,info,n,total){
+  $('purse').innerHTML='<div class="mission-summary"><span><b>'+label+'</b></span><span>'+info+'</span></div>'+meter(n,total)
+ }
+ function strip(m){
+  const n=answered(missions,m)
+  return m.steps.map((s,i)=>'<i class="'+(i<n?'won':i===n&&missions.heard(m.id)?'current':'')+'"></i>').join('')
+ }
+ function bookCard(list){
+  const book=list[0].book,done=list.filter(m=>missions.has(m.id)).length
+  const n=list.reduce((v,m)=>v+answered(missions,m),0),max=list.reduce((v,m)=>v+m.steps.length,0)
+  const next=list.find(m=>!missions.has(m.id)),sealed=next&&!missions.canHear(next)&&!missions.heard(next.id)
+  const label=sealed?'Desenlace':book.title
+  const note=sealed?'Reúne las seis insignias':!next?'Colección completa':missions.heard(next.id)?next.title:'Pregunta a '+contact(next.source)
+  const html=emblem(book)+'<span class="album-info"><strong>'+label+'</strong><b>'+n+'/'+max+'</b>'+
+   '<span class="fragments" style="--dye:'+book.color+'">'+list.map(m=>'<span>'+strip(m)+'</span>').join('')+
+   '</span><small>'+note+'</small></span>'
+  return [label,()=>bookPage(list),{html,className:'album-card'+(done===list.length?' bound':''),disabled:!!sealed}]
+ }
+ function album(){
+  const n=score(missions),bound=folios.slice(0,6).filter(list=>list.every(m=>missions.has(m.id))).length
+  show('Medina Sidonia · Tridonia','Álbum de Tridonia',
+   n===totalCards?'Has recuperado las cien respuestas. Puedes repasar cada colección y ponerte la gorra de oro.':
+   'Cada acierto llena una casilla. Completa cuatro encargos para conseguir una insignia y un color para tu camiseta.',
+   [...folios.map(bookCard),['Cambiar de ropa',wardrobe],['Volver a misiones',menu]])
+  banner(n+'/'+totalCards,'Preguntas · '+bound+'/6 insignias',n,totalCards)
+ }
+ function bookPage(list){
+  const book=list[0].book,options=[]
+  const intro=[]
+  for(const m of list){
+   if(missions.has(m.id))options.push(['✓ '+m.title+' · Repasar',()=>review(m)])
+   else if(missions.heard(m.id))options.push([m.title+' · '+missions.progress(m.id)+'/4',()=>showStory(m)])
+   else if(newTopic(m))intro.push('La siguiente historia la conoce '+contact(m.source)+'. Acércate y pulsa Hablar.')
+  }
+  if(list.every(m=>missions.has(m.id))){
+   intro.push('Has conseguido '+(list.length===1?'la gorra de oro.':'la insignia de esta colección y la camiseta '+book.dye+'.'))
+   options.push(['Cambiar de ropa',wardrobe])
+  }
+  show('Tridonia · Colección',book.title,intro.join('\n')||'Continúa desde la última pregunta que acertaste.',
+   [...options,['Volver al álbum',album],['Ver misiones',menu]])
+  const n=list.filter(m=>missions.has(m.id)).length
+  banner(n+'/'+list.length,'Encargos completados',n,list.length)
+ }
+ function review(m){
+  if(!missions.has(m.id))return
+  show('Tridonia · '+m.book.title,m.title,m.steps.map(s=>s.text+'\n✓ '+s.options[s.correct]).join('\n\n'),
+   [['Leer desenlace',()=>showStory(m)],['Volver a la colección',()=>bookPage(folios.find(list=>list.includes(m)))],['Volver al álbum',album]])
+ }
+ function wardrobe(){
+  const options=[]
+  for(const [id,name,color] of outfits){
+   if(!missions.earned(id))continue
+   const worn=missions.outfit()===id
+   options.push([(worn?'✓ ':'')+name,()=>{missions.wear(id);dress();wardrobe()},
+    {className:'cloth',html:'<span style="background:'+color+'"></span>'+name+(worn?' · En uso':'')}])
+  }
+  if(missions.has('fin'))options.push([missions.gold()?'Volver a la gorra roja':'Ponerse la gorra de oro',
+   ()=>{missions.toggleCap();dress();wardrobe()}])
+  show('Medina Sidonia · Recompensas','Vestuario',
+   'Mira a tu personaje en tercera persona con C. Cada colección terminada añade un color. Al cerrar el álbum recibes una gorra de oro. Al completar todas las misiones consigues el traje de gala.',
+   [...options,['Volver al álbum',album],['Ver misiones',menu],['Seguir paseando',close]])
+ }
+ function contacts(){
+  const options=[]
+  for(const source of [0,1,2,'Lola','Carmen','Rafael']){
+   const count=tales.filter(m=>m.source===source&&newTopic(m)).length
+   if(count)options.push(contact(source)+' · '+count+(count===1?' pregunta':' preguntas'))
+  }
+  show('Conversaciones · Sin revelar las historias','¿A quién preguntar?',
+   options.length?options.join('\n\n')+'\n\nBusca el signo ? dorado. El signo ! verde indica que la persona tiene una pista para una misión en curso.':
+   'Ya has oído todos los rumores disponibles. Termina los que tienes anotados para abrir nuevas conversaciones.',
+   [['Álbum de Tridonia',album],['Volver a misiones',menu]])
+ }
  function showStory(m){
   const done=missions.has(m.id),active=!done&&missions.unlocked(m)
   const n=done?m.steps.length:missions.progress(m.id)+1
   const lines=[m.summary],options=[]
-  if(done)lines.push(m.ending,'Recuerdo · '+m.reward)
+  if(done){
+   lines.push(m.ending,'Recuerdo · '+m.reward)
+   if(m.book)options.push(['Repasar las respuestas',()=>review(m)])
+  }
   else{
-   lines.push(...m.steps.slice(0,n).map((s,i)=>(i+1)+'. '+s.hint))
+   if(m.book){
+    lines.push(...m.steps.slice(0,n).filter((_,i)=>i%2===0).map(s=>s.hint))
+    const solved=m.steps.slice(0,n-1).map(s=>s.options[s.correct])
+    if(solved.length)lines.push('Respuestas guardadas · '+solved.join(' · '))
+   }else lines.push(...m.steps.slice(0,n).map((s,i)=>(i+1)+'. '+s.hint))
    lines.push(objective(m)+' · Pulsa '+(current(m).type==='ask'?'Hablar':'Investigar')+' al llegar.')
    if(active){
     options.push(['Ir al objetivo',()=>{close();goMission(m)}],
@@ -262,23 +376,43 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
    }else lines.push('Ya tienes tres misiones en curso. Esta pista queda anotada. Termina una o déjala para después en el cuaderno.')
   }
   options.push(['Volver a misiones',menu])
-  show(done?'Historia resuelta':active?'En curso · Pista '+n:'Rumor anotado',m.title,lines.join('\n\n'),options)
+  show(done?'Historia resuelta':active?'En curso · Pista '+n+' de '+m.steps.length:'Rumor anotado',m.title,lines.join('\n\n'),options)
  }
  function advance(m,step){
   if(missionStatus(m)!=='available'||current(m)!==step)return
   const next=missions.progress(m.id)+1
   const person=traders.find(t=>t.name===step.person)
   finish(person||{place:resolvePlace(step.place)})
-  ring()
+  const feedback=step.row?'✓ '+step.options[step.correct]+'\n\n':''
   if(next===m.steps.length){
-   missions.complete(m.id)
-   show('Misión completada · '+m.title,m.reward,m.ending,
-    [...(person?questions(person):[]),['Ver misiones',menu],['Seguir paseando',close]])
+   const before=stats().rank
+   if(!missions.complete(m.id))return
+   dress();ring(true)
+   const {done,rank}=stats(),notes=[feedback+m.ending]
+   if(m.book){
+    const open=episodes.find(e=>e.after.includes(m.id)&&newTopic(e))
+    if(m.chapter===4)notes.push('Insignia conseguida · '+m.book.title+'\nNueva camiseta · '+m.book.dye)
+    if(open)notes.push((open.id==='fin'?'Ya puedes abrir el último pliego. ':'')+'Pregunta a '+contact(open.source)+'.')
+    if(m.id==='fin')notes.push('100 aciertos · Gorra de oro conseguida')
+   }
+   if(rank!==before)notes.push('Nuevo rango · '+rank)
+   if(done===MISSIONS.length)notes.push('¡Medina al completo! Tu traje de gala te espera en el vestuario.')
+   show('Misión completada · '+m.title,m.reward,notes.join('\n\n'),
+    [...(person?questions(person):[]),...(m.book?[['Ver el álbum',album]]:[]),
+     ...(done===MISSIONS.length||m.chapter===4||m.id==='fin'?[['Cambiar de ropa',wardrobe]]:[]),
+     ['Ver misiones',menu],['Seguir paseando',close]])
+   banner(done+'/'+MISSIONS.length,rank,done,MISSIONS.length)
   }else{
-   missions.setProgress(m.id,next)
-   show((step.person||step.place)+' · Nueva pista',m.title,current(m).hint,
+   if(!missions.setProgress(m.id,next))return
+   ring()
+   if(step.row&&current(m).place===step.place){
+    inspect(m,false,feedback)
+    return
+   }
+   show((step.person||step.place)+' · Nueva pista',m.title,feedback+current(m).hint,
     [['Ir al objetivo',()=>{close();goMission(m)}],['Repasar las pistas',()=>showStory(m)],
      ...(person?[['Seguir hablando con '+person.name,()=>talk(person)]]:[]),['Seguir paseando',close]])
+   if(m.book)banner(next+'/'+m.steps.length,m.book.title,next,m.steps.length)
   }
  }
  function investigate(clues){
@@ -286,33 +420,35 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
   show('Pistas en este lugar','¿Qué quieres investigar?','Tienes varias historias abiertas aquí.',
    clues.map(m=>[m.title,()=>inspect(m)]))
  }
- function inspect(m,retry=false){
-  if(missionStatus(m)!=='available'||current(m).type!=='inspect')return
+ function inspect(m,retry=false,feedback=''){
   const step=current(m)
-  const options=step.options.map((label,i)=>[label,()=>i===step.correct?advance(m,step):inspect(m,true)])
-  show('Investigar · '+step.place,m.title,step.text+(retry?'\n\n'+step.retry:''),
+  if(missionStatus(m)!=='available'||(!step.row&&step.type!=='inspect'))return
+  const options=step.options.map((label,i)=>[label,()=>i===step.correct?advance(m,step):inspect(m,true,'Prueba otra vez.\n\n')])
+  if(step.row&&!retry)options.push(['Leer una pista',()=>inspect(m,true),{className:'mission-quick'}])
+  show((step.row?'Tridonia':'Investigar')+' · '+(step.person||step.place),m.title,feedback+step.text+(retry?'\n\nPista · '+step.retry:''),
    [...options,['Volver a mirar',close],['Repasar las pistas',()=>showStory(m)]])
+  if(m.book)banner('Pregunta '+(missions.progress(m.id)+1)+'/'+m.steps.length,score(missions)+'/'+totalCards+' en el álbum',missions.progress(m.id),m.steps.length)
  }
  function questions(person){
   const source=person.name??person.index%3
   const name=person.name??neighbours[person.index%neighbours.length][0]
   const options=[]
-  for(const m of stories){
+  for(const m of tales){
    const step=current(m)
    if(missionStatus(m)==='available'&&step.type==='ask'&&step.person===name){
-    options.push([step.action,()=>advance(m,step),{className:'lead'}])
+    options.push([step.action,()=>step.row?inspect(m):advance(m,step),{className:'lead'}])
    }
   }
-  for(const m of stories){
-   if(m.source!==source||missionStatus(m)!=='locked')continue
+  for(const m of tales){
+   if(m.source!==source||!newTopic(m))continue
    options.push([m.question,()=>{
-    missions.hear(m.id)
+    if(!missions.hear(m.id))return
     const accept=missions.slots()>0
-    show(name+' · Rumor anotado',m.title,m.summary+'\n\n'+current(m).hint+
+    show(name+' · '+(m.book?m.book.title+' · '+m.chapter+'/'+(m.id==='fin'?1:4):'Rumor anotado'),m.title,m.summary+'\n\n'+current(m).hint+
      (accept?'':'\n\nYa tienes tres misiones en curso. La pista queda en el cuaderno.'),
      [...(accept?[['Aceptar la misión',()=>{if(missions.start(m.id))ring();showStory(m)}]]:[]),
       ['Seguir hablando con '+name,()=>talk(person)],['Ver misiones',menu]])
-   },{className:'question'}])
+   },{className:m.book?'question tridonia':'question'}])
   }
   return options
  }
@@ -347,35 +483,49 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
   $('purse').textContent='Estado: '+(status==='completed'?'completada':status==='available'?'disponible':'bloqueada')+
    '   ·   Progreso: '+stepsDone
  }
+ function card(m){
+  const status=missionStatus(m),prev=MISSIONS.find(q=>q.id===m.requires)
+  const detail=status==='completed'?'Completada · '+(m.question?m.reward:m.zone):
+   status==='locked'?'Bloqueada · Completa la misión '+prev.order:
+   (m.book?missions.progress(m.id)+'/4 · ':'')+(m.question?objective(m):missionObjective(m).text)
+  const label='Misión '+m.order+' · '+m.title+' — '+detail
+  const html=(m.book?emblem(m.book):'<span class="mission-num">'+(status==='completed'?'✓':m.question?'?':m.order)+'</span>')+
+   '<span class="mission-body"><strong>'+m.title+'</strong><small>'+detail+'</small></span>'
+  return [label,()=>{if(status!=='locked')m.question?showStory(m):showMission(m)},
+   {html,className:'mission-card '+status,disabled:status==='locked'}]
+ }
+ function archive(status){
+  const saved=status==='saved'
+  const list=MISSIONS.filter(m=>missionStatus(m)===status)
+  show('Medina Sidonia · Cuaderno',saved?'Para después':'Completadas',
+   saved?'Tus pistas siguen aquí. Elige una historia para retomarla.':'Vuelve a leer tus historias y repasa las respuestas de Tridonia.',
+   [['Volver a misiones',menu],...list.map(card)])
+ }
  function menu(){
-  const {seals}=progress(),total=MISSIONS.length,done=missions.count()
-  const hidden=stories.filter(m=>missionStatus(m)==='locked').length
+  const {seals}=progress(),total=MISSIONS.length,{done,rank,next}=stats()
+  const hidden=tales.filter(m=>missionStatus(m)==='locked').length
   const available=MISSIONS.filter(m=>missionStatus(m)==='available').length
   const summary='Llevas '+done+' de '+total+' misiones completadas. '+(hidden?
-   'Habla con distintos vecinos y comerciantes. Te quedan '+hidden+(hidden===1?' historia por descubrir.':' historias por descubrir.'):
-   done===total?'¡Has resuelto todas las historias de Medina!':'Has descubierto todas las historias del barrio.')
+   'Quedan '+hidden+(hidden===1?' historia por descubrir.':' historias por descubrir.'):
+   done===total?'¡Has completado Medina! Ya puedes ponerte el traje de gala.':'Has descubierto todas las historias del barrio.')
   const tasks=[]
-  for(const status of ['available','saved','locked','completed'])for(const m of MISSIONS){
-   if(missionStatus(m)!==status||(m.question&&status==='locked'))continue
-   const prev=MISSIONS.find(q=>q.id===m.requires)
-   const detail=status==='completed'?'Completada · '+(m.question?m.reward:m.zone):
-    status==='saved'?'Para después · '+objective(m):
-    status==='available'?(m.question?objective(m):missionObjective(m).text):
-    'Bloqueada · Completa la misión '+prev.order
-   const label='Misión '+m.order+' · '+m.title+' — '+detail
-   const html='<span class="mission-num">'+(status==='completed'?'✓':m.question?'?':m.order)+'</span>'+
-    '<span class="mission-body"><strong>'+m.title+'</strong><small>'+detail+'</small></span>'
-   tasks.push([label,()=>{if(status!=='locked')m.question?showStory(m):showMission(m)},
-    {html,className:'mission-card '+status,disabled:status==='locked'}])
+  for(const m of MISSIONS)if(missionStatus(m)==='available')tasks.push(card(m))
+  const n=score(missions)
+  tasks.push(['Álbum de Tridonia',album,{className:'album-card album-cover',
+   html:emblem(series[6])+'<span class="album-info"><strong>Álbum de Tridonia</strong><b>'+n+'/'+totalCards+'</b><small>'+next+'</small></span>'}])
+  if(hidden)tasks.push(['¿A quién preguntar?',contacts])
+  for(const status of ['saved','completed']){
+   const list=MISSIONS.filter(m=>missionStatus(m)===status)
+   if(list.length)tasks.push([(status==='saved'?'Para después':'Completadas')+' · '+list.length,()=>archive(status)])
   }
+  for(const m of MISSIONS)if(!m.question&&missionStatus(m)==='locked')tasks.push(card(m))
+  tasks.push(['Cambiar de ropa',wardrobe,{className:'mission-quick'}])
   tasks.push(['Buscar espárragos · '+bag.count+'/'+bunch,quickGather,{className:'mission-quick'}])
   tasks.push(['Comprar alfajores · '+price+' €',shopList,{className:'mission-quick'}])
   if(seals<5)tasks.push(['Tutorial · Los cinco sellos · '+seals+'/5',()=>{close();travel(null)},{className:'mission-quick'}])
   else tasks.push(['Tutorial completado · 5/5 sellos',close,{className:'mission-quick'}])
   show('Medina Sidonia · Cuaderno de misiones','Misiones',summary,tasks)
-  $('purse').innerHTML='<div class="mission-summary"><span><b>'+done+'/'+total+'</b> misiones completadas</span>'+
-   '<span>'+available+'/'+MAX_OPEN_MISSIONS+' en curso</span></div>'+
-   '<div class="mission-bar" aria-hidden="true"><i style="width:'+(total?Math.round(100*done/total):0)+'%"></i></div>'
+  banner(rank,available+'/'+MAX_OPEN_MISSIONS+' en curso · '+done+'/'+total,done,total)
  }
  function talk(person){
   const topics=questions(person)
@@ -408,5 +558,5 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,progress,ne
   }
  }
  $('missions').onclick=menu;$('dismiss').onclick=close
- return {menu,talk,investigate,close,get open(){return !!panel.open}}
+ return {menu,talk,investigate,close,newCount,hasLead,stats,get open(){return !!panel.open}}
 }

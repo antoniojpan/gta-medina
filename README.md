@@ -2,11 +2,16 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.33.0 · Las preguntas de Medina.** Hay 15 misiones. Las tres originales se desbloquean en orden. Las otras doce empiezan cuando haces preguntas a la gente del pueblo. Puedes descubrirlas desde el primer paseo, incluso sin sellos.
+**Versión 0.34.0 · El álbum de Tridonia.** Puedes completar 40 misiones. A los tres encargos principales y las doce historias de los vecinos se suman 25 aventuras con 100 preguntas del antiguo Tridonia. La partida anterior conserva sus avances.
 
-Acércate a un vecino, a Lola, a Carmen o a Rafael y pulsa **E** o **Hablar**. Prueba a preguntarle a Carmen por la carta que huele a anís. Cada respuesta te da una pista. A veces tendrás que hablar con otra persona y otras veces verás **Investigar** al llegar al lugar indicado. Si te equivocas puedes volver a mirar y probar otra vez.
+**Para empezar**, busca a Inés en la Alameda y pregúntale por la casa con dos direcciones. También puedes acercarte a cualquier persona con **?** dorado y pulsar **E** o **Hablar**. Una **T** señala las conversaciones de Tridonia. Un **!** verde indica que la persona tiene una pista para una misión activa.
 
-Abre **Misiones** con **J**. Puedes llevar tres misiones a la vez. Si prefieres seguir otra historia, pulsa **Dejar para después**. El cuaderno conserva los rumores, las pistas que has conseguido y los recuerdos de las historias resueltas.
+- Abre **J → Álbum de Tridonia**. Elige cualquiera de las seis colecciones. Cada acierto llena una casilla y cada encargo abre otra conversación. Si necesitas orientación, entra en **¿A quién preguntar?**.
+- Al llegar a un lugar, pulsa **Investigar** o habla con quien te hayan indicado. Puedes pedir una pista y repetir sin penalización. El álbum permite repasar las preguntas de los encargos terminados.
+- Lleva hasta tres misiones a la vez. **Para después** guarda los rumores y las historias en pausa. **Completadas** conserva los desenlaces y recuerdos.
+- Cada colección te da una insignia y un color para la camiseta. Reúne las seis para descubrir la última historia. Al terminar el álbum recibes la gorra de oro. Al completar las 40 misiones ganas el traje de gala. Usa **J → Cambiar de ropa** y la cámara exterior (**C**) para ver el resultado.
+
+Puedes jugar sin terminar los sellos. El mapa (**M**) permite ocultar las flechas y las señales de conversación. [Vistas del cuaderno](desarrollo/referencias/alameda-tridonia-0.34.0.html) · [Guía de desarrollo e inventario con spoilers](desarrollo/TRIDONIA.md).
 
 **Espárragos y alfajores**
 

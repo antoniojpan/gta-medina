@@ -4,7 +4,9 @@ Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El jue
 
 ## Misiones y conversaciones
 
-**Versión 0.33.0.** El cuaderno (**J**) cuenta 15 misiones. Las tres originales mantienen el orden de desbloqueo. Con **E** se descubren otras doce desde el inicio. Lola, Carmen y Rafael tienen dos preguntas propias cada uno. Los viandantes comparten seis historias en tres grupos según `index % 3`. El cuaderno oculta las historias desconocidas. El jugador puede seguir tres misiones en total, incluida la principal en curso.
+**Versión 0.34.0.** El cuaderno (**J**) reúne 40 misiones. Las tres principales son consecutivas. Las doce historias de [historias.js](historias.js) se descubren independientemente. Las 25 de [tridonia.js](tridonia.js) usan 100 filas de [preguntas.js](preguntas.js) y forman seis colecciones de cuatro encargos más un desenlace. La primera aventura de cada serie está disponible desde la primera conversación con el grupo adecuado. El límite es de tres misiones activas, incluida la principal en curso.
+
+Consulta la [guía del álbum y del banco de Tridonia](TRIDONIA.md) antes de incorporar otra zona. Contiene la relación entre filas, personajes y destinos, la reserva de 291 entradas clasificada por escenario, las recompensas, las comprobaciones y la compatibilidad con partidas previas. [Cuatro vistas del diario en la Alameda](referencias/alameda-tridonia-0.34.0.html).
 
 Las tres misiones principales de [misiones.js](misiones.js) son las siguientes.
 
@@ -14,9 +16,9 @@ Las tres misiones principales de [misiones.js](misiones.js) son las siguientes.
 
 En [historias.js](historias.js) cada entrada tiene un identificador estable, un interlocutor inicial (`source`), la pregunta, el encargo y una lista de pistas. `ask` identifica a un comerciante y la frase que permite avanzar. `inspect` usa el nombre exacto de un destino de `places`, una pregunta, las opciones, el índice de la respuesta válida y una ayuda para el reintento. Los objetos de ficción se describen en el diálogo. Los recuerdos se leen en la ficha completada. No modifican el saldo.
 
-Al preguntar, `hear` guarda la historia aunque el cupo esté lleno. `start` y `pause` permiten alternarlas sin perder pistas. `medina.misiones.1` mantiene `completed` y `progress` y admite dos listas nuevas, `heard` y `active`. El índice del paso indica hasta qué pista se puede leer. Las partidas anteriores se cargan con las listas nuevas vacías. La mochila y la posición se guardan por separado.
+Al preguntar, `hear` guarda la historia aunque el cupo esté lleno. `start` y `pause` permiten alternarlas sin perder pistas. `medina.misiones.1` mantiene `completed` y `progress` y admite dos listas nuevas, `heard` y `active`. El índice del paso indica hasta qué pista se puede leer. En Tridonia se guarda cada acierto y el álbum calcula su puntuación con esos mismos índices. El vestuario guarda `outfit` y `gold`. Las partidas anteriores se cargan con las listas nuevas vacías. La mochila y la posición se guardan por separado.
 
-`updateMissions` sigue atendiendo las visitas originales. Las historias requieren pulsar la pregunta correspondiente o **Investigar** a pie a menos de 2,6 m con visión directa del punto. Si coinciden dos investigaciones se elige cuál seguir. `testtail` recorre las doce desde la conversación hasta el desenlace e incluye una respuesta equivocada por investigación. [Vistas estáticas de la conversación con Carmen](referencias/san-juan-preguntas-0.33.0.html).
+`updateMissions` sigue atendiendo las visitas originales. Las historias requieren pulsar la pregunta correspondiente o **Investigar** a pie a menos de 2,6 m con visión directa del punto. Si coinciden dos investigaciones se elige cuál seguir. `testtail` recorre las doce historias iniciales y los 25 encargos de Tridonia, fuerza respuestas equivocadas y coteja las 391 filas con el inventario. [Vistas estáticas de la conversación con Carmen](referencias/san-juan-preguntas-0.33.0.html).
 
 ### Criterio obligatorio para misiones futuras: descubrimiento por el jugador
 
@@ -75,7 +77,7 @@ El metro cero de `scooter.start` está en el rellano de la Fuente Salada (−80,
 
 Las pruebas recorren el trazado cada 10 cm, comprueban la holgura lateral, excluyen la escalinata y los coches, simulan dos vueltas consecutivas a 24 fotogramas por segundo y verifican el frenado y el giro. Las vistas de referencia se tomaron en los metros [2](referencias/patinete-pastora-0.30.0.jpg), [55](referencias/patinete-alamo-0.30.0.jpg) y [465](referencias/patinete-alameda-0.30.0.jpg).
 
-## Geografía actual (versión 0.33.0)
+## Geografía actual (versión 0.34.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -228,7 +230,7 @@ La malla tiene 767 × 767 nodos, con 703 × 703 nodos interiores a 2 m entre X =
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `punto.js`, `santiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `historias.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 116 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `punto.js`, `santiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `historias.js`, `tridonia.js`, `preguntas.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 116 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 

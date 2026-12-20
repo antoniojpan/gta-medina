@@ -8,7 +8,7 @@ import {buildMayor,garden,subida,atrio} from './mayor.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
-import {inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions} from './misiones.js'
+import {outfits,inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions} from './misiones.js'
 import {shopFronts,buildErrands} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
 import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
@@ -579,21 +579,36 @@ function groundNormal(x,z,r){
 function person(shirt,skin,player){
  let m=group(scene),body=group(m),limbs=[]
  let B=(...a)=>model(body,unit,...a),O=(...a)=>model(body,ball,...a)
- B(0,1.05,0,.49,.59,.32,shirt);B(0,.78,0,.45,.17,.3,ink)
+ const jersey=[B(0,1.05,0,.49,.59,.32,shirt)],hat=[],trim=[]
+ B(0,.78,0,.45,.17,.3,ink)
  B(0,1.39,0,.2,.17,.2,skin);O(0,1.6,.02,.236,.272,.231,skin);O(0,1.72,-.028,.25,.19,.25,0x462e29)
  B(0,1.57,-.169,.345,.19,.121,0x462e29)
  for(let s of [-1,1]){
  let arm=group(body,.315*s,1.28,0),leg=group(body,.132*s,.78,0)
- model(arm,unit,0,-.08,0,.162,.26,.23,shirt);model(arm,unit,0,-.351,.014,.134,.32,.156,skin);model(arm,ball,0,-.54,.04,.078,.115,.092,skin)
+ jersey.push(model(arm,unit,0,-.08,0,.162,.26,.23,shirt));model(arm,unit,0,-.351,.014,.134,.32,.156,skin);model(arm,ball,0,-.54,.04,.078,.115,.092,skin)
  model(leg,unit,0,-.312,0,.206,.647,.24,0x324965);model(leg,unit,0,-.663,.05,.22,.155,.365,cream);model(leg,unit,0,-.744,.05,.232,.064,.38,ink)
  B(s*.094,1.61,.224,.036,.048,.036,ink);limbs.push([arm,leg,s])
  }
- if(player){O(0,1.81,-.011,.287,.143,.278,0xaf3828);B(0,1.77,.237,.4,.042,.28,0xbe422a)
+ if(player){
+ hat.push(O(0,1.81,-.011,.287,.143,.278,0xaf3828),B(0,1.77,.237,.4,.042,.28,0xbe422a))
+ // Ribetes y cuello del traje de gala. No cambian la silueta de colisión.
+ for(const [arm,,side] of limbs){
+  trim.push(model(arm,unit,0,-.18,0,.17,.035,.238,0xffd469))
+  trim.push(B(side*.064,1.29,.168,.126,.069,.024,0xf6e6c6))
+  trim.at(-1).rotation.z=side*.51
+ }
+ trim.push(B(0,1.16,.17,.065,.185,.028,0x97262a))
+ trim.forEach(piece=>piece.visible=false)
  for(let s of [-1,1])B(s*.165,1.18,0,.062,.409,.394,0x6a4830)
  B(0,1.08,-.234,.402,.47,.216,0x8c4c28);B(0,1.14,-.27,.376,.377,.22,0xde8b38);B(0,1.23,-.387,.39,.148,.055,0xf1ad52);B(0,1.16,-.42,.082,.135,.05,0x77412a)
  }
  let shadow=new T.Mesh(new T.CircleGeometry(.44,16),new T.MeshBasicMaterial({transparent:true,opacity:.26,color:0x37291b,depthWrite:false}));shadow.rotation.x=-PI/2;shadow.position.y=.095;m.add(shadow)
- return {m,place:(x,z)=>{
+ return {m,dress:(id,gold)=>{
+  const color=outfits.find(o=>o[0]===id)[2]
+  jersey.forEach(piece=>piece.material.color.set(color))
+  hat.forEach((piece,i)=>piece.material.color.set(gold?(i?0xffdb72:0xf5ab28):(i?0xbe422a:0xaf3828)))
+  trim.forEach(piece=>piece.visible=id==='gala')
+ },place:(x,z)=>{
   m.position.set(x,footHeight(x,z),z)
   shadow.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,.44).applyAxisAngle(new V(0,1,0),-m.rotation.y))
  },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
@@ -913,6 +928,8 @@ function finish(item){
  uiTime=-200
 }
 const missions=missionStore()
+const dress=()=>hero.dress(missions.outfit(),missions.gold())
+dress()
 function resolveMissionPlace(place){
  if(!place)return null
  if(Array.isArray(place))return place
@@ -955,15 +972,44 @@ function announceMissions(changes){
    ding();msg('Misión '+m.order+' · Ahora visita '+step.name,3600)
   }else{
    const next=MISSIONS.find(x=>x.requires===m.id)
-   ding();msg('¡Misión '+m.order+' completada! '+m.title+(next?' · Nueva misión: '+next.title:missions.count()===MISSIONS.length?' · Todas las misiones completadas':''),5200)
+   ding();msg('¡Misión '+m.order+' completada! '+m.title+(next?' · Nueva misión: '+next.title:missions.count()===MISSIONS.length?' · ¡Traje de gala conseguido!':' · '+journal.stats().rank),5200)
   }
  }
  uiTime=-200
 }
-const journal=createJournal({$,bag,missions,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
+const journal=createJournal({$,bag,missions,dress,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
  progress:()=>({seals:collected.size,driving:!!driving}),
  pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
 })
+// Una textura por estado, compartida por todos los interlocutores.
+// El bocadillo original de los comerciantes se recupera al agotar los temas.
+function bubble(mark,color){
+ const map=paintTex(128,c=>{
+  c.lineWidth=7;c.strokeStyle='#12353a';c.fillStyle=color
+  c.beginPath();c.roundRect(8,7,112,96,34);c.fill();c.stroke()
+  c.beginPath();c.moveTo(42,95);c.lineTo(39,120);c.lineTo(77,95);c.fill()
+  c.fillStyle='#102e38';c.font='bold 83px sans-serif';c.textAlign='center';c.fillText(mark,64,84)
+ },1)
+ return new T.SpriteMaterial({map,depthWrite:false})
+}
+const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd')
+const speakers=[...people.map(({npc},index)=>({npc,index})),...traders].map(person=>{
+ const node=person.npc.m
+ const sprite=node.children.find(child=>child.isSprite)||new T.Sprite(freshBubble)
+ const original=sprite.parent?sprite.material:null
+ if(!original){sprite.position.y=2.23;sprite.scale.setScalar(.51);node.add(sprite)}
+ return {person,sprite,original}
+})
+function updateBubbles(){
+ for(const {person,sprite,original} of speakers){
+  const pos=person.npc.m.position
+  const close=showGuide&&!driving&&hypot(x-pos.x,z-pos.z)<18
+  const lead=close&&person.name&&journal.hasLead(person)
+  const fresh=close&&journal.newCount(person)>0
+  sprite.material=lead?leadBubble:fresh?freshBubble:original||freshBubble
+  sprite.visible=!!(original||lead||fresh)
+ }
+}
 $('resetBag').onclick=()=>{
  if(!window.confirm('¿Borrar los espárragos, las ventas, el dinero y los alfajores de esta partida?'))return
  bag.reset();waiting=null
@@ -1367,6 +1413,7 @@ function drawMap(full){
 let lightX=1e3,lightZ=1e3,prev=null,uiTime=-200,saveTime=0
 let pendingStreet='',streetSince=0
 function hud(t){
+ updateBubbles()
  // Avoid flashing the name of a cross street for a single frame.
  let next=streetName(x,z)
  if(next!==pendingStreet){pendingStreet=next;streetSince=t}
@@ -1380,6 +1427,10 @@ function hud(t){
  const close=clue||item||!driving&&!boarding&&nearCar()
  $('wallet').textContent=bag.count+'/'+bunch+' · '+bag.cash+' €'
  $('missionCount').textContent=missions.count()+'/'+MISSIONS.length
+ const topics=item?.npc?journal.newCount(item):0
+ const lead=item?.name&&journal.hasLead(item)
+ $('action').classList.toggle('fresh',!!topics&&!lead)
+ $('action').classList.toggle('lead',!!lead)
  $('action').classList.toggle('inspect',!!clue)
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('pick',!!item&&!item.npc)
@@ -1394,8 +1445,8 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
- $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||waiting?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
+ $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
+ $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||waiting||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'

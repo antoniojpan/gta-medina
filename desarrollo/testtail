@@ -1130,16 +1130,16 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}
  bag.reset();missions.reset();spawn();journal.close()
  const resolve=name=>places.find(p=>p[0]===name)||null
- assert.equal(MISSIONS.length,15)
+ assert.equal(MISSIONS.length,40)
  assert.equal(missions.count(),0)
  assert(missions.unlocked(MISSIONS[0])&&!missions.unlocked(MISSIONS[1])&&!missions.unlocked(MISSIONS[2]))
  journal.menu()
  assert.equal(ui.chapter.textContent,'Misiones')
- assert(ui.story.textContent.includes('0 de 15'))
+ assert(ui.story.textContent.includes('0 de 40'))
  const card=i=>ui.choices.children.find(b=>b.textContent.includes('Misión '+i+' ·'))
  assert(card(1)&&card(2)&&card(3))
  assert(card(2).disabled&&card(3).disabled)
- assert(!card(4)&&ui.story.textContent.includes('12 historias'))
+ assert(!card(4)&&ui.story.textContent.includes('37 historias'))
  for(let i=0;i<bunch;i++)assert(bag.pick(patches[i]))
  assert(bag.sell())
  let change=updateMissions({store:missions,x:0,z:0,bag,resolvePlace:resolve})
@@ -1147,7 +1147,7 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  assert(!missions.has('postales')&&!missions.has('visita-iglesias'))
  assert(missions.unlocked(MISSIONS[1])&&!missions.unlocked(MISSIONS[2]))
  journal.menu()
- assert(ui.story.textContent.includes('1 de 15'))
+ assert(ui.story.textContent.includes('1 de 40'))
  assert(!card(2).disabled&&card(3).disabled,'La misión 3 no debe abrirse al completar la 1')
  card(2).onclick()
  assert.equal(ui.chapter.textContent,'El paseo del fotógrafo')
@@ -1159,10 +1159,10 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  const belen=resolve('Vista de Belén · Iglesia Mayor'),portada=resolve('Portada de la Iglesia Mayor')
  change=updateMissions({store:missions,x:belen[1],z:belen[2],bag,resolvePlace:resolve})
  assert.equal(change[0].kind,'step');assert.equal(missions.progress('postales'),1);assert(!missions.has('postales'))
- journal.menu();assert(ui.story.textContent.includes('1 de 15')&&card(3).disabled)
+ journal.menu();assert(ui.story.textContent.includes('1 de 40')&&card(3).disabled)
  change=updateMissions({store:missions,x:portada[1],z:portada[2],bag,resolvePlace:resolve})
  assert.equal(change[0].kind,'complete');assert(missions.has('postales'));assert(missions.unlocked(MISSIONS[2]))
- journal.menu();assert(ui.story.textContent.includes('2 de 15'));assert(!card(3).disabled)
+ journal.menu();assert(ui.story.textContent.includes('2 de 40'));assert(!card(3).disabled)
  card(3).onclick()
  assert.equal(ui.chapter.textContent,'Visita iglesias')
  assert(ui.story.textContent.includes('Iglesia de la Victoria')&&
@@ -1181,9 +1181,11 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  assert.equal(change[0].kind,'step');assert.equal(missions.progress('visita-iglesias'),2)
  change=updateMissions({store:missions,x:mayor[1],z:mayor[2],bag,resolvePlace:resolve})
  assert.equal(change[0].kind,'complete');assert(missions.has('visita-iglesias'));assert.equal(missions.count(),3)
- journal.menu();assert(ui.story.textContent.includes('3 de 15'))
+ journal.menu();assert(ui.story.textContent.includes('3 de 40'))
+ ui.choices.children.find(b=>b.textContent.includes('Completadas ·')).onclick()
  assert(card(1).textContent.includes('Completada'))
- assert(!card(4)&&ui.story.textContent.includes('12 historias'))
+ journal.menu()
+ assert(!card(4)&&ui.story.textContent.includes('37 historias'))
  const saved=JSON.parse(memory.get('medina.misiones.1'))
  assert.deepEqual(saved.completed.sort(),['postales','recado-lola','visita-iglesias'])
  const restored=missionStore();assert.equal(restored.count(),3);assert(restored.unlocked(MISSIONS[2]))
@@ -1198,7 +1200,7 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}
  const legacy=missionStore()
  assert(legacy.has('recado-lola')&&legacy.progress('postales')===1)
- const stories=MISSIONS.filter(m=>m.question)
+ const stories=MISSIONS.filter(m=>m.question&&!m.book)
  assert.equal(stories.length,12);assert(people.length>=3)
  const option=term=>ui.choices.children.find(b=>!b.disabled&&b.textContent.includes(term))
  function choose(term){
@@ -1223,9 +1225,9 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  for(const m of stories.slice(0,2)){meet(m);choose('Aceptar la misión');journal.close()}
  meet(stories[2]);assert(!option('Aceptar la misión')&&missionStore().heard(stories[2].id))
  assert.equal(missions.slots(),0)
- choose('Ver misiones');choose(stories[2].title);assert(!option('Ir al objetivo'))
+ choose('Ver misiones');choose('Para después');choose(stories[2].title);assert(!option('Ir al objetivo'))
  choose('Volver a misiones');choose(stories[0].title);choose('Dejar para después')
- choose(stories[2].title);choose('Aceptar la misión');journal.close()
+ choose('Para después');choose(stories[2].title);choose('Aceptar la misión');journal.close()
  assert(!missionTarget(stories[0])&&missionStore().unlocked(stories[2]))
  missions.reset();spawn()
  for(const m of stories){
@@ -1279,4 +1281,129 @@ console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, coll
  journal.close()
  missions.reset();spawn();assert.equal(missionStore().count(),0)
  console.log('12 historias jugadas con preguntas, pistas, cupo, guardado, rutas a pie, errores y desenlaces OK')
+}
+
+// Partida completa de Tridonia sobre un guardado con las 15 misiones anteriores.
+import {episodes,folios,score,totalCards} from './tridonia.js'
+import {preguntas} from './preguntas.js'
+{
+ const memory=new Map(),key='medina.misiones.1'
+ globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}
+ const option=t=>ui.choices.children.find(b=>!b.disabled&&b.textContent.includes(t))
+ function press(t){
+  const b=option(t);assert(b&&journal.open,'No se encuentra '+t+' en '+ui.chapter.textContent)
+  b.onclick()
+ }
+ const old=MISSIONS.filter(m=>!m.book)
+ memory.set(key,JSON.stringify({v:1,completed:old.map(m=>m.id),progress:{}}))
+ assert.equal(missionStore().count(),15)
+ missions.reset();spawn()
+ for(const m of old){
+  if(m.question){missions.hear(m.id);missions.start(m.id)}
+  missions.setProgress(m.id,m.steps.length-1)
+  assert(missions.complete(m.id))
+ }
+ assert.equal(missions.count(),15)
+ assert.equal(new Set(MISSIONS.map(m=>m.id)).size,MISSIONS.length)
+ assert.equal(episodes.length,25)
+ const rows=episodes.flatMap(m=>m.steps.map(s=>s.row))
+ assert.equal(totalCards,100);assert.equal(new Set(rows).size,100)
+ assert.deepEqual([...rows].sort(),Object.keys(preguntas).map(Number).sort())
+ assert(!missions.hear('fin')&&!missions.hear('copla')&&!missions.wear('gala'))
+ journal.menu();press('Álbum de Tridonia')
+ assert(!option('El último pliego')&&!option('Papel de estraza'))
+ press('Volver a misiones');press('¿A quién preguntar?');assert(ui.story.textContent.includes('Lola'))
+ journal.close()
+ let solved=0
+ for(const m of episodes){
+  assert(missions.canHear(m)&&!missionTarget(m),m.id)
+  if(m.id!=='fin')assert(!missions.canHear(episodes.at(-1)))
+  const person=traders.find(t=>t.name===m.source)
+  if(person){x=person.place[1];z=person.place[2]}
+  else {const p=people[m.source].npc.m.position;x=p.x;z=p.z}
+  assert(journal.newCount(nearby())>0,m.id)
+  if(m.id==='papel'){
+   const speaker=speakers.find(s=>s.person===buyer)
+   showGuide=true;updateBubbles();assert(speaker.sprite.material===freshBubble)
+   showGuide=false;updateBubbles();assert(speaker.sprite.material===speaker.original)
+   showGuide=true
+  }
+  action();press(m.question)
+  assert(!option('Ir al objetivo')&&!ui.story.textContent.includes(m.steps[2].hint))
+  press('Aceptar la misión')
+  assert(!ui.story.textContent.includes(m.steps[2].hint))
+  for(let i=0;i<4;i++){
+   const step=m.steps[i]
+   assert.equal(new Set(step.options).size,3)
+   assert(step.retry&&step.options[step.correct])
+   if(i%2===0){
+    const target=missionTarget(m)
+    assert(target&&target[0]===step.place)
+    press('Ir al objetivo');assert(auto&&waypoint===target)
+    for(let j=0;j<8000&&auto;j++)move(.05)
+    assert(!auto&&!waypoint,'Ruta interrumpida en '+step.place)
+    updateMissions({store:missions,x,z,bag,resolvePlace:resolveMissionPlace})
+    assert.equal(missions.progress(m.id),i)
+    if(step.person){
+     updateBubbles()
+     assert(speakers.find(s=>s.person.name===step.person).sprite.material===leadBubble)
+    }
+    action();if(step.person)press(step.action)
+   }
+   assert(ui.story.textContent.includes(step.text),m.id+' '+step.row)
+   assert(!ui.story.textContent.includes(step.retry))
+   press('Leer una pista');assert(ui.story.textContent.includes(step.retry))
+   press(step.options[(step.correct+1)%3])
+   assert.equal(score(missions),solved)
+   assert.equal(missionStore().progress(m.id),i)
+   press(step.options[step.correct]);solved++
+   assert.equal(score(missions),solved)
+   assert.equal(score(missionStore()),solved)
+   if(solved===1){
+    journal.menu();press(m.title);press('Dejar para después')
+    assert(!missionTarget(m)&&missionStore().progress(m.id)===1)
+    press('Para después');press(m.title);press('Retomar la misión');journal.close()
+    action();press(m.steps[1].action)
+   }
+  }
+  assert(missionStore().has(m.id)&&!missionTarget(m))
+  assert.equal(ui.chapter.textContent,m.reward)
+  if(m.chapter===4){
+   assert(missions.earned(m.book.id));press('Cambiar de ropa');press(m.book.dye)
+   assert.equal(missionStore().outfit(),m.book.id)
+   assert.equal(hero.m.children[0].children[0].material.color.getHexString(),m.book.color.slice(1).toLowerCase())
+   assert.equal(folios.filter(list=>list.every(q=>missions.has(q.id))).length,solved/16)
+  }
+  journal.close()
+ }
+ assert.equal(missions.count(),40)
+ assert.equal(journal.stats().rank,'Leyenda asidonense')
+ journal.menu();press('Álbum de Tridonia');press('El último pliego');press('Repasar')
+ assert(ui.story.textContent.includes('Balcón de la Bahía'))
+ press('Volver al álbum');press('Cambiar de ropa');press('Traje de gala')
+ assert.equal(missionStore().outfit(),'gala')
+ assert(missions.gold());press('Volver a la gorra roja');assert(!missionStore().gold())
+ press('Ponerse la gorra de oro');assert(missionStore().gold())
+ assert.equal(hero.m.children[0].children[0].material.color.getHex(),0x192942)
+ journal.close();missions.reset();dress()
+ assert.equal(score(missionStore()),0);assert.equal(missionStore().outfit(),'base')
+ assert(!missions.earned('miel'))
+ console.log('Tridonia: 100 filas, 25 encargos, 50 rutas, pistas, errores, 6 insignias, vestuario y 40/40 OK')
+}
+
+// El inventario se publica junto al juego. No necesita acceso al Excel privado.
+{
+ const guideText=require('node:fs').readFileSync('TRIDONIA.md','utf8')
+ const rows=part=>part.split('\n').filter(line=>line.startsWith('| ')).slice(1).map(line=>line.split('|').slice(1,-1).map(s=>s.trim()))
+ const active=rows(guideText.split('## Reserva')[0])
+ const pending=rows(guideText.split('## Reserva')[1])
+ assert.equal(active.length,episodes.length)
+ for(const m of episodes)assert.equal(active.find(r=>r[1]===m.title)?.[5],m.steps.map(s=>s.row).join(', '))
+ const reserve=pending.flatMap(r=>{
+  const numbers=r[2].split(', ').map(Number)
+  assert.equal(numbers.length,Number(r[1]));return numbers
+ })
+ assert.equal(reserve.length,291)
+ assert.deepEqual([...Object.keys(preguntas).map(Number),...reserve].sort((a,b)=>a-b),Array.from({length:391},(_,i)=>i+2))
+ console.log('Inventario de Tridonia: 100 filas jugables y 291 en reserva sin repeticiones OK')
 }
