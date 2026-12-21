@@ -1,5 +1,49 @@
 # Santiago el Mayor · Cuaderno de continuidad
 
+## Rectificación del exterior · 21 de diciembre de 2026 · 0.38.0
+
+Base publicada `f1af9020` (0.37.0). La indicación de Antonio y las cuatro imágenes sustituyen la interpretación de la entrada de la versión anterior. Los registros y fotos de 0.37.0 que siguen son históricos. Originales en FOTOS, de uso local, sin copiar al juego ni subirlos al repositorio.
+
+- `santiago1.jpg` muestra la esquina suroeste, los cuatro huecos de poniente con pilastras, el murete a dos caras, las coníferas y la pendiente hacia la sacristía.
+- `santiago2.jpeg` y `santiago3.jpg` muestran desde el sur la reja, el patio, el azulejo con dos faroles, las hojas claveteadas y el frontón partido junto al resalte de levante.
+- `santiago4.png` muestra la aproximación por Torreón desde el oeste, con bancos, farola, árboles y contenedores en la plazuela. La entrada practicable queda al doblar la esquina, al sur.
+
+El origen de la planta es el punto medio del muro oeste. La coordenada u crece hacia el altar, v hacia el sur. Conservar los ejes públicos de Torreón, Plazuela, Padre Rivas y Jesús. Mantener el patio libre para el peatón y comprobar tanto la ruta hacia la nave como el regreso a la plazuela. La escala del patio y las alturas se deducen de las fotos y del terreno del juego.
+
+### Estado para reanudar
+
+Versión 0.38.0 terminada en local. Si se interrumpe la entrega, comprobar el objeto Git de index.html en main y el crédito de [Pages](https://antoniojpan.github.io/gta-medina/). El objeto de ambos HTML es `3a1f7205b4e9527bd958193ef317dc6f726614aa`. Si ya coincide, evitar una segunda entrega. El índice local .git sigue siendo de solo lectura y puede mostrar cambios de versiones antiguas.
+
+1. Abrir **M** y elegir **Plazuela de Santiago**. El muro occidental tiene cuatro ventanales altos y un postigo cerrado. Al girar a la derecha se ve la subida por el lado sur. Elegir **Iglesia de Santiago** para la vista de calle, **Patio de Santiago** para cruzar la reja o **Interior de Santiago** para seguir a la nave. La cámara apunta al altar cuando llega a la nave central.
+2. En [plantaSantiago.js](plantaSantiago.js) el testero es u = 0. El paso sur está en u = 14,42 con un vano de 2,54 m, la tapia en v = 11,30 y la fachada en v = 8,15. La cota del templo y del patio pasa a −14,55 m. Conservar los dos cortes del terreno. La calle, en pendiente, queda fuera. La malla de coches reserva también el patio.
+3. [fachadasSantiago.js](fachadasSantiago.js) contiene el cuerpo transversal, las cubiertas, el frente oeste, la portada, las losas y la vegetación del patio. [plazuelaSantiago.js](plazuelaSantiago.js) contiene el mobiliario y el paso de peatones. [santiago.js](santiago.js) integra ambos módulos con la torre y la sacristía. La secuencia de vehículos en main.js conserva los ocho índices originales y añade los dos coches de la tapia. La luneta trasera en coches.js sigue el ángulo de los montantes.
+4. [interiorSantiago.js](interiorSantiago.js) gira cada hoja sobre su jamba al pasar de 6,4 a 2,8 m del umbral. El pavimento exterior se mantiene visible mientras estén abiertas. El crucifijo y la mesa que coincidían con el nuevo vano pasan al coro en [retablosSantiago.js](retablosSantiago.js). Esta ubicación es una interpretación pendiente de contraste. Al entrar se gira a la derecha para ver el altar.
+5. [Comparativa deslizable](referencias/santiago-0.38.0.html) con cinco pares tomados desde los mismos puntos. Once vistas de la 0.38.0 con Three.js y Mesa/EGL. Las texturas de lienzo se aproximaron con Cairo. En la tabla las coordenadas son del juego, la inclinación es la interna, el campo es vertical en grados y el tiempo se expresa en segundos del ciclo de 600. Sin altura añadida.
+
+| Vista | X | Z | Giro | Inclinación | Campo | Tiempo |
+|---|---:|---:|---:|---:|---:|---:|
+| [sur](referencias/santiago-sur-0.38.0.jpg) | -184,18742 | -254,81493 | -2,9314 | -0,209 | 63 | 201 |
+| [plazuela](referencias/santiago-plazuela-0.38.0.jpg) | -209,83192 | -262,03124 | 2,23267 | -0,328 | 63 | 244 |
+| [torreon](referencias/santiago-torreon-0.38.0.jpg) | -221,40296 | -257,52013 | 1,86 | -0,115 | 70 | 224 |
+| [patio](referencias/santiago-patio-0.38.0.jpg) | -184,58812 | -261,85493 | -3,10459 | -0,135 | 63 | 186 |
+| [salida](referencias/santiago-salida-0.38.0.jpg) | -184,7753 | -266,91147 | 0,037 | 0,094 | 63 | 178 |
+| [sur-noche](referencias/santiago-sur-noche-0.38.0.jpg) | -184,18742 | -254,81493 | -2,9314 | -0,209 | 63 | 482 |
+| [nave](referencias/santiago-nave-0.38.0.jpg) | -194,98449 | -271,83718 | 1,6078 | -0,175 | 63 | 222 |
+| [coro](referencias/santiago-coro-0.38.0.jpg) | -185,09127 | -272,2034 | -1,5338 | -0,224 | 63 | 221 |
+| [azulejo](referencias/santiago-azulejo-0.38.0.jpg) | -190,81396 | -262,08679 | 1,871 | -0,123 | 63 | 213 |
+| [esquina](referencias/santiago-esquina-0.38.0.jpg) | -207,88786 | -253,84756 | 2,172 | -0,294 | 54 | 176 |
+| [oblicua](referencias/santiago-oblicua-0.38.0.jpg) | -187,84823 | -255,58004 | 2,874 | -0,21 | 61 | 178 |
+
+### Comprobaciones y límites
+
+Desde desarrollo se ejecutó `npm test && npm run build && md5sum ../Medina.html ../index.html`. MD5 común `ffad368b9aa75e04213c5fcf3f3f15ad`. Se comprobaron 1.050 celdas comunicadas de la iglesia y el patio, el cierre oeste, el recorrido de ida y vuelta entre la plaza y la nave, la identificación de la capilla, el paso lateral junto a la reja, la apertura, las losas y los cinco peldaños. Superadas las pruebas de 126 destinos, 50.472 puntos de 159 tramos, diez coches y las 40 misiones. La campaña conserva objetivos y guardados.
+
+Pendiente de contrastar con mediciones el fondo del patio, la altura de la nave, la ubicación exacta de las coníferas y la pared del coro. Probar también el recorrido en un móvil físico. Las cuatro imágenes representan ángulos y momentos distintos. La vegetación sigue la primera y el mobiliario urbano la cuarta. Los vehículos y los relieves son modelos del juego.
+
+## Historial de la 0.37.0 · Disposición anterior
+
+Las notas siguientes registran la entrega previa. La orientación, los accesos, las cotas y las posiciones del exterior que figuran aquí quedaron sustituidos en la 0.38.0.
+
 20 de diciembre de 2026. Partida en la versión 0.36.0, publicada en 44c9b3f8069bd0e615fa82f69ec7aa8b968e3d7a. El índice local de Git está atrasado y es de solo lectura. Comprobar la rama main real antes de publicar y evitar incluir los cambios de entregas anteriores.
 
 ## Fuentes y alcance

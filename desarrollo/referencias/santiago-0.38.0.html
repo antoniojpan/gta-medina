@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago el Mayor · Antes y después en Medina Sidonia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#172f39;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:clamp(16px,4vw,48px) auto}
+header,nav,footer,.labels{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,footer,.labels{justify-content:space-between}
+header{border-bottom:1px solid #c2c8bc;padding-bottom:.72rem}
+header span,h2{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:720}
+a{color:#145c63;text-underline-offset:.2em}
+h1{font:normal clamp(2.2rem,4vw,3.8rem)/1.1 Georgia,serif;margin:1.15rem 0 .45rem}
+p{margin:.5rem 0 1.15rem}
+button{color:inherit;background:transparent;border:1px solid #99a7a5;border-radius:20px;cursor:pointer;font:inherit;padding:.35rem .96rem}
+button[aria-pressed=true]{color:#fff;background:#17414c;border-color:#17414c}
+button:hover,a:hover{text-decoration:underline}
+figure{margin:1rem 0}
+#frame{position:relative;overflow:hidden;border-radius:.48rem;background:#d6d5ce;aspect-ratio:16/9;--p:34%;box-shadow:0 6px 24px #172f391a}
+#frame img{display:block;width:100%;height:auto}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+#frame:focus-within{outline:3px solid #15707c;outline-offset:3px}
+#rail{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:white;box-shadow:0 0 6px #0007}
+#rail:before{content:'‹  ›';white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:44px;background:white;box-shadow:0 3px 12px #0005;text-align:center;font:bold 24px/44px Georgia,serif}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.labels{font-size:.86rem;padding-top:.45rem}
+figcaption{font-size:1.09rem;margin-top:1rem;max-width:80ch}
+section{margin:1.5rem 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+section a{font-size:.93rem;text-decoration:none}
+section img{width:100%;display:block;border-radius:.35rem;margin-bottom:.3rem}
+footer{padding-top:1rem;border-top:1px solid #c2c8bc;font-size:.88rem}
+@media(max-width:680px){nav{gap:.4rem}button{font-size:.92rem;padding:.27rem .71rem}section{grid-template-columns:repeat(2,1fr)}.labels{font-size:.78rem}figcaption{font-size:1rem}}
+</style>
+<main>
+<header><span>Medina Sidonia · La ruta de los cinco sellos</span><a href="../../index.html">Abrir el juego</a></header>
+<h1>Santiago el Mayor</h1>
+<p>Desde la plazuela del oeste, rodea la esquina y sube junto a la tapia hasta la entrada sur.</p>
+<nav aria-label="Puntos de vista">
+<button data-shot="esquina" aria-pressed="true">Esquina</button>
+<button data-shot="sur" aria-pressed="false">Portada sur</button>
+<button data-shot="oblicua" aria-pressed="false">Desde la calle</button>
+<button data-shot="torreon" aria-pressed="false">Torreón</button>
+<button data-shot="plazuela" aria-pressed="false">Plazuela</button>
+</nav>
+<figure>
+<div id="frame">
+<img id="after" width="1248" height="702" src="santiago-esquina-0.38.0.jpg" alt="La tapia del patio gira en la esquina junto a los cuatro ventanales de poniente.">
+<img id="before" width="1248" height="702" src="santiago-esquina-antes-0.37.0.jpg" alt="Antes, con la puerta en el muro oeste.">
+<div id="rail"></div>
+<input id="split" type="range" min="0" max="100" value="34" aria-label="Porcentaje de la vista anterior" aria-describedby="hint">
+</div>
+<div class="labels"><a id="old" href="santiago-esquina-antes-0.37.0.jpg">Antes · 0.37.0</a><a id="new" href="santiago-esquina-0.38.0.jpg">Ahora · 0.38.0</a></div>
+<figcaption id="caption" aria-live="polite">La tapia del patio gira en la esquina junto a los cuatro ventanales de poniente.</figcaption>
+</figure>
+<p id="hint">Arrastra la línea o usa las flechas del teclado. Las dos capturas de cada vista comparten cámara y hora del juego.</p>
+<h2>Del patio a la nave</h2>
+<section>
+<a href="santiago-azulejo-0.38.0.jpg"><img src="santiago-azulejo-0.38.0.jpg" alt="">El azulejo y la reja</a>
+<a href="santiago-patio-0.38.0.jpg"><img src="santiago-patio-0.38.0.jpg" alt="">Puerta abierta</a>
+<a href="santiago-nave-0.38.0.jpg"><img src="santiago-nave-0.38.0.jpg" alt="">Hacia el altar</a>
+<a href="santiago-sur-noche-0.38.0.jpg"><img src="santiago-sur-noche-0.38.0.jpg" alt="">La portada de noche</a>
+</section>
+<footer>Recreación 3D basada en cuatro vistas locales. Las medidas son aproximadas.<a href="../../index.html">Jugar en Medina Sidonia</a></footer>
+</main>
+<script>
+const captions={
+ esquina:['La tapia del patio gira en la esquina junto a los cuatro ventanales de poniente.','El acceso principal ocupaba el muro oeste y el lateral sur quedaba cerrado.'],
+ sur:['La entrada sur se abre tras la reja. A la izquierda de la portada, dos faroles iluminan el azulejo del Nazareno.','En el paño sur había dos ventanas altas y una cruz.'],
+ oblicua:['El patio separa la puerta de madera de la calle. Desde aquí se distinguen los escudos y el relieve del frontón.','La calle llegaba hasta el muro de la nave.'],
+ torreon:['La farola de tres brazos y los contenedores marcan la llegada a la plazuela por Torreón.','La antigua portada se veía de frente desde Torreón.'],
+ plazuela:['La fachada oeste tiene cuatro frontones ocres. El postigo bajo queda cerrado. La entrada a la iglesia está a la derecha, cuesta arriba.','La plazuela daba directamente al pasillo central.']
+}
+const byId=id=>document.getElementById(id)
+const show=button=>{
+ const name=button.dataset.shot
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+ byId('after').src=byId('new').href='santiago-'+name+'-0.38.0.jpg'
+ byId('before').src=byId('old').href='santiago-'+name+'-antes-0.37.0.jpg'
+ byId('caption').textContent=byId('after').alt=captions[name][0]
+ byId('before').alt=captions[name][1]
+}
+for(const button of document.querySelectorAll('button'))button.onclick=()=>show(button)
+byId('split').oninput=e=>byId('frame').style.setProperty('--p',e.target.value+'%')
+</script>
+</html>

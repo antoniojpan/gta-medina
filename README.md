@@ -2,15 +2,17 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.37.0 · Entra en Santiago el Mayor**
+**Versión 0.38.0 · La entrada sur de Santiago el Mayor**
 
-Pulsa **M**, busca **Interior de Santiago** y elige **Paseo automático**. Desde la plazuela verás cómo se abren las dos hojas de madera. Sigue por el pasillo central hasta los cinco peldaños del presbiterio o toma la nave izquierda para ver el camarín del Nazareno. **C** cambia la cámara. Para volver a la calle, camina hacia la puerta o toca el edificio en el mapa y elige el paseo a la portada.
+La plazuela queda al oeste. Desde Torreón, deja a la izquierda los cuatro ventanales con frontones ocres y sube por la calle junto a la tapia blanca y amarilla. Cruza la reja del patio. El azulejo del Nazareno queda a la izquierda de la puerta de madera. Al entrar en la nave lateral, gira a la derecha para ver el altar mayor.
 
-![Nave central con el púlpito de hierro y el retablo](desarrollo/referencias/santiago-presbiterio-0.37.0.jpg)
+![Santiago desde la esquina de la plazuela y la calle que sube hacia la portada](desarrollo/referencias/santiago-esquina-0.38.0.jpg)
 
-[Portada anterior](desarrollo/referencias/santiago-portada-0.36.0.jpg) · [Portada actual](desarrollo/referencias/santiago-portada-0.37.0.jpg) · [Entrada](desarrollo/referencias/santiago-entrada-0.37.0.jpg) · [Artesonado](desarrollo/referencias/santiago-artesonado-0.37.0.jpg) · [Nazareno](desarrollo/referencias/santiago-nazareno-0.37.0.jpg) · [Vista nocturna](desarrollo/referencias/santiago-noche-0.37.0.jpg) · [Campanario](desarrollo/referencias/santiago-ortega-0.37.0.jpg)
+[Comparar las dos versiones en cinco vistas](desarrollo/referencias/santiago-0.38.0.html) · [Portada sur](desarrollo/referencias/santiago-sur-0.38.0.jpg) · [Torreón](desarrollo/referencias/santiago-torreon-0.38.0.jpg) · [Puerta abierta](desarrollo/referencias/santiago-patio-0.38.0.jpg) · [De noche](desarrollo/referencias/santiago-sur-noche-0.38.0.jpg)
 
-En el buscador también puedes elegir **Retablo mayor de Santiago**, **Capilla del Nazareno** y **Púlpito de Santiago**. La visita es libre y conserva las 40 misiones y las partidas guardadas. Las dimensiones interiores y las obras de arte son interpretaciones basadas en fotografías y descripciones. El [cuaderno de Santiago](desarrollo/SANTIAGO.md) reúne fuentes, vistas y ajustes pendientes.
+Pulsa **M** y elige **Paseo automático**. **Plazuela de Santiago** te lleva al oeste, **Iglesia de Santiago** te deja en la calle frente a la portada y **Patio de Santiago** cruza la reja. Busca **Interior de Santiago** para seguir hasta la nave central. Con **C** cambias de cámara. Para salir puedes volver a marcar la plazuela.
+
+Siguen disponibles el [retablo](desarrollo/referencias/santiago-retablo-0.37.0.jpg), la [capilla del Nazareno](desarrollo/referencias/santiago-nazareno-0.37.0.jpg), el púlpito, el campanario y las 40 misiones. También puedes conducir los dos coches junto a la tapia. El [cuaderno de Santiago](desarrollo/SANTIAGO.md) documenta las referencias fotográficas, las medidas estimadas y las comprobaciones.
 
 **Versión 0.36.0 · El Cerro del Castillo.** Pulsa **M**, busca **Cisternas** y elige **Paseo automático**. Desde la pasarela se ven los depósitos romanos, el tapial y el arco de la muralla oeste. También puedes buscar **Foso**, **Mirador del Cerro**, **Muralla oeste** o **Torres del castillo**. El quinto sello sigue junto al desvío de subida.
 
@@ -57,9 +59,9 @@ La versión 0.28.0 incorpora el **Arco de la Pastora** (Puerta de la Salada), co
 
 La versión 0.27.0 sustituye la misión 3 por **Visita iglesias**: visitar la iglesia de la Victoria, la iglesia de Santiago el Mayor y la portada de la Iglesia Mayor de Santa María la Coronada. Se desbloquea al completar **El paseo del fotógrafo**. El mapa incluye además el tramo mínimo de calles hasta el **Pabellón Barucio Caropo**; busca **Pabellón** en **M** y elige **Paseo automático**.
 
-La versión 0.26.0 amplía el mapa por el noroeste. Pulsa **M**, busca **Santiago** y elige **Paseo automático** en uno de estos dos destinos.
+La versión 0.26.0 amplió el mapa por el noroeste. Se conservan sus encuadres históricos.
 
-- **Iglesia de Santiago** te sitúa ante la [portada](desarrollo/referencias/santiago-portada-0.26.0.jpg) en la plazuela. [Vista nocturna](desarrollo/referencias/santiago-faroles-0.26.0.jpg).
+- La [antigua portada de la versión 0.26.0](desarrollo/referencias/santiago-portada-0.26.0.jpg) se representó por error en la plazuela. Se corrigió en la 0.38.0. [Vista nocturna](desarrollo/referencias/santiago-faroles-0.26.0.jpg).
 - **Campanario de Santiago** te lleva a [la vista desde Herrete](desarrollo/referencias/santiago-herrete-0.26.0.jpg), junto a la esquina de Ortega.
 
 Puedes rodear la iglesia a pie. El interior está cerrado.

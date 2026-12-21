@@ -1,8 +1,8 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 21 de diciembre de 2026 · Versión 0.37.0**
+**Estado a 21 de diciembre de 2026 · Versión 0.38.0**
 
-**Santiago el Mayor** · [Registro local y pasos para continuar](desarrollo/SANTIAGO.md)
+**Santiago el Mayor** · [Portada sur y plazuela oeste, antes y después](desarrollo/referencias/santiago-0.38.0.html) · [Registro local y pasos para continuar](desarrollo/SANTIAGO.md)
 
 **Cerro del Castillo** · [Registro local, referencias y pasos para continuar](desarrollo/CASTILLO.md)
 
@@ -13,7 +13,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.37.0, lee el [cuaderno de Santiago](desarrollo/SANTIAGO.md) y comprueba la última entrega en GitHub. Pulsa **M**, busca **Interior de Santiago** y activa el paseo automático. Queda por afinar la disposición del coro y las capillas con nuevas vistas tomadas hacia la puerta. En el [castillo](desarrollo/CASTILLO.md) sigue pendiente el perfil del lienzo oeste. Si cambias los ejes o las zonas pavimentadas, regenera `calzadas.json` según el README de desarrollo.
+2. Si retomas la versión 0.38.0, lee el [cuaderno de Santiago](desarrollo/SANTIAGO.md) y comprueba la última entrega en GitHub. Pulsa **M**, busca **Plazuela de Santiago** y activa el paseo automático. Luego elige **Interior de Santiago**. Debes rodear la esquina, pasar por el patio sur y entrar por la Epístola. Contrasta el fondo del patio, la posición del coro y las capillas con nuevas vistas o medidas. En el [castillo](desarrollo/CASTILLO.md) sigue pendiente el perfil del lienzo oeste. Si cambias los ejes o las zonas pavimentadas, regenera `calzadas.json` según el README de desarrollo.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -42,7 +42,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Relieve, modelos, colisiones y cámara | [main.js](desarrollo/main.js) | `height`, `footHeight`, `groundMesh`, `streetMeshes`, `poly`, `block`, `free`, `solidGrid`, `frameLoop`. Los monumentos tienen bloques propios |
 | Cerro del Castillo | [castillo.js](desarrollo/castillo.js), [fabricaCastillo.js](desarrollo/fabricaCastillo.js) y [cuaderno](desarrollo/CASTILLO.md) | `gradeCastle`, `fortifications`, `water`, `walkways`, `castleViews` y `stonework`. |
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
-| Santiago y su plazuela | [santiago.js](desarrollo/santiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `santiagoTower` y `buildSantiago` |
+| Santiago y su plazuela | [santiago.js](desarrollo/santiago.js), [fachadas](desarrollo/fachadasSantiago.js), [plazuela](desarrollo/plazuelaSantiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `patioVisit`, `santiagoSquare`, `santiagoTower`, `santiagoParking` y `buildSantiago` |
 | Interior y visitas de Santiago | [Cuaderno](desarrollo/SANTIAGO.md), [planta](desarrollo/plantaSantiago.js), [naves](desarrollo/interiorSantiago.js), [taller](desarrollo/tallerSantiago.js), [retablos](desarrollo/retablosSantiago.js) y [pintura](desarrollo/pinturaSantiago.js) | `santiagoVisits`, `santiagoFloor`, `excavateSantiago`, `interiorSantiago` y `santiago.update`. |
 | Arco de la Pastora | [arco_pastora.py](desarrollo/arco_pastora.py), [pastora.js](desarrollo/pastora.js) y [main.js](desarrollo/main.js) | `buildPastora`, `arcoPastoraDestination`, `onArco`, `arcoMap`. Vías OSM 1049395484, 1320132838 y 188035973. |
 | El Show, Fuente Salada y Álamos | [pastora.js](desarrollo/pastora.js), [alamo.js](desarrollo/alamo.js), [main.js](desarrollo/main.js) | `showDestination`, `fuenteDestination`, `saladaView`, `showFront`, `showPavement`, `saladaFloor`, `buildSalada`, `gradeAlamo`, `alamoFront`, `buildAlamo`. Vías 188035976 y 228365425. |
@@ -474,6 +474,14 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Interior.** [Tres naves](desarrollo/referencias/santiago-nave-0.37.0.jpg), arcos apuntados, capiteles, [artesonado](desarrollo/referencias/santiago-artesonado-0.37.0.jpg), púlpito de hierro, bancos, sillería, pila, lámparas y capillas. Cinco peldaños hasta el [presbiterio](desarrollo/referencias/santiago-presbiterio-0.37.0.jpg), bóvedas, quince pinturas interpretadas y [camarín del Nazareno](desarrollo/referencias/santiago-nazareno-0.37.0.jpg). Acceso continuo a pie desde Torreón, sin cambiar los datos del relieve ni las calles. La torre y la sacristía conservan solo el exterior.
 - **Visita.** Cuatro destinos interiores y dos exteriores. Buscar **Interior de Santiago**, **Retablo mayor**, **Púlpito** o **Nazareno**. Las hojas se abren desde ambos lados. Tocar el edificio mantiene el destino exterior. Las misiones y sus condiciones de descubrimiento se conservan.
 - **Pruebas.** `npm test` supera el recorrido de 125 destinos, las 952 celdas interiores conectadas, las dos hojas, el acceso, las tres naves, las cinco gradas, las colisiones, 50.472 muestras de los 159 tramos, los coches y las 40 misiones. `npm run build` y `md5sum` dan dos HTML idénticos con MD5 `fe809b07349fc054daab496de63ae9c3`. Inspección 3D local con Three.js y Mesa/EGL. Pendientes el rendimiento en móvil real y el ajuste con medidas y vistas inversas, especialmente coro y capillas.
+
+### Santiago, entrada por el sur y plazuela al oeste · 21 de diciembre de 2026 · versión 0.38.0
+
+- **Referencia.** Antonio identificó la orientación correcta. En FOTOS, `santiago1.jpg` fija la esquina y los árboles, `santiago2.jpeg` y `santiago3.jpg` la portada y el patio y `santiago4.png` la vista desde el oeste por Torreón. Se mantienen privadas las cuatro referencias. [Cuaderno](desarrollo/SANTIAGO.md) y [comparativa de cinco encuadres](desarrollo/referencias/santiago-0.38.0.html).
+- **Geometría.** El muro de [poniente](desarrollo/referencias/santiago-plazuela-0.38.0.jpg) cierra el acceso anterior. Cuatro ventanales con frontones ocres, cubierta transversal y postigo cerrado. En [Torreón](desarrollo/referencias/santiago-torreon-0.38.0.jpg) hay bancos, farolas, contenedores, alcorques y paso de peatones. El [patio](desarrollo/referencias/santiago-azulejo-0.38.0.jpg) tiene tapia calada, reja abierta y coníferas. La [portada sur](desarrollo/referencias/santiago-sur-0.38.0.jpg) reúne frontón partido, escudos, relieve ecuestre, batientes claveteados, azulejo y faroles. Se han añadido dos coches conducibles sin cambiar los índices de guardado y se ha alineado la luneta trasera con sus montantes.
+- **Recorrido.** La iglesia y el patio quedan a −14,55 m, con recorte del suelo en dos rectángulos. La puerta abre desde ambos lados y conduce a la Epístola. En **M**, **Plazuela de Santiago** lleva al oeste, **Iglesia de Santiago** a la calle al sur, **Patio de Santiago** cruza la reja e **Interior de Santiago** entra hasta el pasillo central. El mapa y las misiones remiten al acceso sur. Se mantienen el Catastro y los ejes viales.
+- **Pruebas.** Inspección local de las vistas diurnas y nocturnas de Three.js con Mesa/EGL. `npm test` supera 1.050 celdas comunicadas de Santiago, ruta de ida y vuelta por la reja, colocación del azulejo, giro de las hojas, continuidad del pavimento, 126 destinos, 50.472 muestras de los 159 tramos, diez coches y las 40 misiones. `npm run build` y `md5sum ../Medina.html ../index.html` dan dos archivos idénticos con MD5 `ffad368b9aa75e04213c5fcf3f3f15ad`.
+- **Pendiente.** Confirmar con medidas el fondo del patio y las alturas. Revisar la vegetación actual, la disposición del crucifijo y la mesa en el coro y el encuadre en un móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -1,8 +1,9 @@
-import {santiagoFloor,santiagoMap,santiagoRoom,santiagoVisits} from './plantaSantiago.js'
+import {santiagoParking} from './plazuelaSantiago.js'
+import {santiagoFloor,santiagoMap,santiagoRoom,santiagoVisits,santiagoDestination,southView,santiagoSquare,squareView,patioVisit} from './plantaSantiago.js'
 import {buildCastle,gradeCastle,castleViews} from './castillo.js'
 import {buildStreets,kerbRise,infill} from './calzadas.js'
 import {junctionRings,alamedaRoadRings} from './anillos.js'
-import {buildSantiago,santiagoRing,santiagoDestination,santiagoTower,onSantiago} from './santiago.js'
+import {buildSantiago,santiagoRing,santiagoTower,onSantiago} from './santiago.js'
 import {buildAlamo,alamoDestination,gradeAlamo,alamoRoof,alamoPaving,alamoFront} from './alamo.js'
 import {buildPastora,gradePastora,saladaFloor,saladaPaving,pastoraHouses,showDestination,saladaView,fuenteDestination,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
 import {buildScooter} from './patinete.js'
@@ -558,7 +559,7 @@ const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,bloc
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
-const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,topiary,cobbles},junctionTex)
+const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,groundFrame,lanes,cobbles},junctionTex)
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
 const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
@@ -617,7 +618,7 @@ function person(shirt,skin,player){
   shadow.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,.44).applyAxisAngle(new V(0,1,0),-m.rotation.y))
  },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
 }
-const cars=[...parking,...puntoParking].map(space=>vehicle(scene,space,(x,z)=>height(x,z)+kerbRise(x,z)))
+const cars=[...parking,...puntoParking,...santiagoParking].map(space=>vehicle(scene,space,(x,z)=>height(x,z)+kerbRise(x,z)))
 const groundGrid=grid.slice()
 let driving=null,boarding=null,viewOffset=0,shoulder=0
 function parkObstacles(except){
@@ -825,7 +826,9 @@ function collect(){
    waypoint=null;auto=false;plan()
    if(item&&!driving)msg(item.npc?'Pulsa Hablar para conversar con '+item.name:'Espárrago a tu alcance · Pulsa Recoger')
    else if(!driving&&investigations().length)msg('Pulsa Investigar para seguir la pista')
-   else if(name===santiagoDestination[0])msg('Iglesia de Santiago · Acércate a la puerta para entrar',4900)
+   else if(name===santiagoDestination[0])msg('Santiago · Cruza la reja del patio y acércate a la puerta de madera',4900)
+   else if(name===santiagoSquare[0])msg('Plazuela de Santiago · Para entrar, sube por la derecha hasta la reja del patio',5600)
+   else if(name===patioVisit[0][0])msg('Patio de Santiago · Entra y gira a la derecha para ver el altar mayor',5200)
    else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
   }
  }
@@ -1150,7 +1153,7 @@ const arrivalViews=new Map([
  [fuenteDestination,{aim:[-63.6,-395.15],first:-.245,third:-.18,photo:aspect=>aspect<1?1:1.21}],
  [arcoPastoraDestination,{aim:[-62.6,-394.1],first:-.15,third:-.11}],
  [pabellonDestination,{aim:[-224.5,-1037],first:.03,third:.02}],
- [santiagoDestination,{aim:[-199.4,-272],first:-.34,third:-.18,photo:()=>1.46}],
+ [santiagoDestination,southView],[santiagoSquare,squareView],
  [santiagoTower,{aim:[-162,-265],first:-.336,third:-.2,photo:()=>-2.23}],
  [mayorView,{aim:[177,-155.8],first:-.414,third:-.27,photo:()=>1.34}],
  [belenView,{aim:[133.45,-87.7],first:-.35,third:-.25,photo:aspect=>PI-(aspect<1?.631:.456)}],
@@ -1248,7 +1251,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,...santiagoVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1265,7 +1268,9 @@ large.onclick=e=>{
  const item=[...traders,...patches.filter(p=>bag.available(p))].find(p=>hypot(p.place[1]-u,p.place[2]-v)<3.8)
  if(item){selectPlace(item.place);return}
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
- if(onSantiago(u,v)){selectPlace(santiagoDestination);return}
+ if(santiagoRoom(u,v)===patioVisit[0][0]){selectPlace(patioVisit[0]);return}
+ if(hypot(u-santiagoSquare[1],v-santiagoSquare[2])<3){selectPlace(santiagoSquare);return}
+ if(onSantiago(u,v)||hypot(u-santiagoDestination[1],v-santiagoDestination[2])<2.45){selectPlace(santiagoDestination);return}
  if(hypot(u+125.2,v+467.85)<8||hypot(u-puntoView[1],v-puntoView[2])<3){selectPlace(puntoView);return}
  if(hypot(u+143.14,v+473.96)<7||hypot(u-moeveView[1],v-moeveView[2])<3){selectPlace(moeveView);return}
  if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}

@@ -1,8 +1,10 @@
 // Planta común para cámara, geometría, pasos, plano y guía. Coordenadas en
-// metros desde el centro de la portada, u al altar y v hacia la Epístola.
+// metros desde el centro del muro oeste, u al altar y v hacia la Epístola.
 import * as T from 'three'
-const {cos,sin,abs,PI}=Math
-export const axis=.037,base=-16.095
+const {cos,sin,abs}=Math
+export const axis=.037,base=-14.55
+export const gate=14.42,leaf=1.27,grille=1.62,patio=11.3
+export const garden=[1.4,4.08,6.17]
 const C=cos(axis),S=sin(axis),X=-199.08,Z=-263.53
 export const point=(u,v=0)=>[X+C*u+S*(v-8.15),Z-S*u+C*(v-8.15)]
 export const local=(x,z)=>[C*(x-X)-S*(z-Z),S*(x-X)+C*(z-Z)+8.15]
@@ -11,41 +13,49 @@ const visit=(name,u,v,pitch,target=33,tv=v)=>{
  const pos=point(u,v),aim=point(target,tv)
  return [[name,...pos],{aim,first:-pitch,third:-pitch/2,photo:()=>Math.atan2(aim[0]-pos[0],aim[1]-pos[1])}]
 }
+export const [santiagoDestination,southView]=visit('Iglesia de Santiago',14.56,17.41,.209,12.94,8.15)
+export const [santiagoSquare,squareView]=visit('Plazuela de Santiago',-10.8,9.25,.328,0,1.46)
+export const patioVisit=visit('Patio de Santiago',gate,10.36,.135,gate,3)
+const naveVisit=visit('Nave central de Santiago',4.4,0,.175)
+const chapelVisit=visit('Capilla del Nazareno · Santiago',26.95,-5.58,.21,32,-5.58)
 export const santiagoVisits=[
- visit('Nave central de Santiago',4.4,0,.175),
+ patioVisit,naveVisit,
  visit('Retablo mayor de Santiago',23.8,0,.32),
- visit('Capilla del Nazareno · Santiago',26.95,-5.58,.21,32,-5.58),
+ chapelVisit,
  visit('Púlpito de Santiago',18.25,0,.187,21.5,-2.77)
 ]
 export const bays=[.62,5.87,11.12,16.37,21.62,26.87]
 export const rowCenters=[6,7.15,8.3,9.45,10.6,11.75,14.4,15.55,16.7,17.85,19,20.15,21.3,22.45]
 export const aisle=3.55,steps=26.3,rise=.19,tread=.34
 export function santiagoFloor(x,z,feet=false){
- if(x< -202||x> -164||z< -281||z> -263)return null
+ if(x< -202||x> -164||z< -282||z> -259)return null
  const [u,v]=local(x,z)
- if(u<0){
-  if(abs(v)>1.75||u< -1.64)return null
-  return base-.185*(feet?Math.floor(-u/.54):Math.min(3,-u/.54))
+ if(u<0||u>33.95||v< -7.86)return null
+ if(v>7.55){
+  if(v>patio+.12||u>17.84)return null
+  if(v<8.15&&abs(u-gate)>leaf)return null
+  return base
  }
- if(u>33.95||abs(v)>7.86)return null
  const step=Math.min(5,Math.max(0,(u-steps)/tread+(feet?0:.5)))
  return base+(abs(v)<3.55?rise*(feet?Math.ceil(step):step):0)
 }
 export function santiagoRoom(x,z){
  if(santiagoFloor(x,z)===null)return ''
  const [u,v]=local(x,z)
- if(u<0)return ''
- if(u>26.4&&v< -aisle)return santiagoVisits[2][0]
+ if(v>7.55)return patioVisit[0][0]
+ if(u>26.4&&v< -aisle)return chapelVisit[0][0]
  if(u>26.4&&v>aisle)return 'Inmaculada · Santiago'
  if(u>26.4)return 'Capilla mayor · Santiago'
  if(v< -aisle)return 'Nave del Evangelio · Santiago'
  if(v>aisle)return 'Nave de la Epístola · Santiago'
- return santiagoVisits[0][0]
+ return naveVisit[0][0]
 }
 export function santiagoMap(c,line){
  function fill(x,z,w,d,color){c.fillStyle=color;line(rectangle(x,z,w,d));c.fill()}
  fill(.5,-7.55,32.74,15.1,'#ffefd0')
- fill(-1.6,-1.64,2.4,3.28,'#ffefd0')
+ fill(.24,8.15,17.35,patio-8.38,'#d7cdb5')
+ fill(gate-leaf,7.48,2*leaf,patio-7.43,'#ffefd0')
+ for(const u of garden)fill(u-.56,8.68,1.12,1.12,'#61754a')
  fill(26.4,-3.5,6.84,7,'#dbad73')
  for(let i of [-1,1]){
   for(let u of bays)fill(u-.48,i*aisle-.48,.96,.96,'#834d33')
@@ -57,7 +67,12 @@ export function santiagoMap(c,line){
 // Recortar el MDT y las aceras en planta conserva las cotas y las UV de cada
 // triángulo que asoma por la calle. No se toca el muestreo de las vías.
 export function excavateSantiago(meshes){
- const planes=[p=>p[0]-.21,p=>34-p[0],p=>7.93+p[1],p=>7.93-p[1]]
+ cut(meshes,.21,34,-7.93,7.93)
+ // La rampa de la calle subiría a través del azulejo y del umbral.
+ cut(meshes,.12,17.92,7.91,patio)
+}
+function cut(meshes,u0,u1,v0,v1){
+ const planes=[p=>p[0]-u0,p=>u1-p[0],p=>p[1]-v0,p=>v1-p[1]]
  for(const mesh of meshes){
   const g=mesh.geometry,p=g.attributes.position,ids=g.index?.array
   const n=ids?.length??p.count,attributes=Object.entries(g.attributes)
@@ -68,7 +83,7 @@ export function excavateSantiago(meshes){
   for(let j=0;j<n;j+=3){
    // La malla de terreno y las teselas de calle están cortadas cada 2 m.
    const k=index(j)
-   if(p.getX(k)< -203||p.getX(k)> -161||p.getZ(k)< -285||p.getZ(k)> -260)continue
+   if(p.getX(k)< -203||p.getX(k)> -161||p.getZ(k)< -285||p.getZ(k)> -256)continue
    let shape=[vertex(k),vertex(index(j+1)),vertex(index(j+2))]
    if(planes.some(distance=>shape.every(v=>distance(v)<=0)))continue
    drop.push(j)

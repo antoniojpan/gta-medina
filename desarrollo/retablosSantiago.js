@@ -1,6 +1,6 @@
 import {batch,turning} from './tallerSantiago.js'
 import {canvases} from './pinturaSantiago.js'
-import {axis,point} from './plantaSantiago.js'
+import {axis,point,gate} from './plantaSantiago.js'
 const {cos,sin,PI}=Math
 const sides=[-1,1]
 const walnut=0x66371e,cedar=0x8c4f2b,shadow=0x3c201a,brass=0xb98041,gold=0xf3cb76
@@ -271,10 +271,14 @@ export function altars(ctx,grit){
  block(...point(32.95,5.56),2.17,3.79,axis,'Inmaculada')
  for(const i of sides){
   for(let j=0;j<3;j++){
-   const u=7.996+j*7.68,f=b.frame(u,7.394*i,i<0?0:PI)
+   // El crucifijo queda a los pies, en la pared cerrada que mira al altar.
+   const rear=i>0&&j===1,u=7.996+j*7.68
+   const f=rear?b.frame(.78,0,PI/2):b.frame(u,7.394*i,i<0?0:PI)
    if(j===1){
     painting(f,0,3.254,.099,2.48,3.3,i<0?13:14)
     f(0,1.091,.342,2.561,.153,.804,walnut)
+    f(0,.521,.298,2.39,1.02,.643,cedar)
+    f(0,.511,.631,2.22,.791,.048,walnut)
     if(i>0){
      f(0,3.371,.26,.159,3.696,.129,shadow);f(0,4.425,.26,1.88,.159,.131,shadow)
      f.orb(0,4.11,.436,.152,.169,.138,walnut,.36)
@@ -286,11 +290,12 @@ export function altars(ctx,grit){
      }
     }
    }else shrine(f,1.34,j?0xb2874a:0x765034,i<0?0x803533:0x415566,j===2?10:9)
-   block(...point(u,i*7.13),2.64,.976,axis,'Altar lateral')
+   if(rear)block(...point(1.1),.84,2.56,axis,'Crucifijo')
+   else block(...point(u,i*7.13),2.64,.976,axis,'Altar lateral')
   }
   // Cuadros pequeños y asientos del coro a los pies.
   for(let j=0;j<3;j++){
-   const f=b.frame(4.14+j*7.68,i*7.503,i<0?0:PI)
+   const f=b.frame(i>0&&j===1?gate-3.52:4.14+j*7.68,i*7.503,i<0?0:PI)
    painting(f,0,2.017,.063,.583,.819,8+(j+i+1)%7)
    f(0,2.64,.096,.053,.27,.078,brass);f(0,2.68,.102,.17,.047,.074,brass)
   }
@@ -311,14 +316,12 @@ export function altars(ctx,grit){
  nave.col(3.763,.947,-5.65,.915,.017,0x78999b)
  block(...point(3.763,-5.65),1.234,1.234,axis,'Pila bautismal')
  const rear=b.frame(.76,0,PI/2)
- painting(rear,0,6.22,.075,2.21,2.67,10)
+ painting(rear,0,6.89,.075,2.21,2.53,10)
  for(const i of sides){
-  rear(i*1.738,2.235,.016,.105,4.47,.105,cedar)
   rear(i*2.566,1.435,.142,.752,1.036,.134,walnut)
   rear(i*2.566,1.435,.215,.658,.943,.017,0xf2e5ca)
   for(let j=0;j<9;j++)rear(i*2.566,1.135+j*.072,.236,j%3?.369:.47,.018,.02,brass)
  }
- rear(0,4.471,0,3.59,.138,.169,walnut)
  return [b.finish(),pic.finish(),fire.finish()]
 }
 

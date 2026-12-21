@@ -1,26 +1,27 @@
-import {point,axis,base,local,bays,rowCenters,aisle,steps,rise,tread} from './plantaSantiago.js'
+import {point,axis,base,local,gate,leaf,bays,rowCenters,aisle,steps,rise,tread} from './plantaSantiago.js'
 import {batch,turning,marble,patina} from './tallerSantiago.js'
 import {altars,lights} from './retablosSantiago.js'
 const {cos,sin,PI,abs,hypot,min,max}=Math
-const sides=[-1,1],towardDoor=-PI/2
+const sides=[-1,1],towardWest=-PI/2
 const chalk=0xf6f1e6,sand=0xc3b395,stone=0xb3a38a,oak=0x875338,cedar=0x552f22
 const pale=0xfff9eb,bronze=0xad7c40,gold=0xf1c679,iron=0x302a2a
 
 function gates(scene,grit){
+ const studs=[.22,.62,1.07,1.51,1.95,2.39,2.83,3.27,3.71,4.15]
  return sides.map(i=>{
-  const b=batch(scene,'Santiago · hoja '+(i<0?'norte':'sur'),grit,1,true),f=b.frame(0,0,towardDoor)
+  const b=batch(scene,'Santiago · hoja '+(i<0?'oeste':'este'),grit,1,true),f=b.frame()
   f(-i*.86,2.19,0,1.72,4.35,.105,0x382117)
   for(let k=0;k<8;k++){
    const s=-i*(k+.5)*.215
    f(s,2.19,0,.209,4.33,.16,[0x73492e,0x805034,0x623d27,0x68422c][(i+5+k)%4])
-   for(const y of [.23,1.25,2.22,3.3,4.15]){
-    f(s,y,.113,.057,.057,.021,bronze,PI/4)
-    f.orb(s,y,.135,.021,.022,.021,iron)
+   for(const y of studs){
+    f(s,y,.113,.075,.061,.021,iron,PI/4)
+    f.orb(s,y,.135,.032,.026,.024,0x33231b)
    }
   }
   for(const s of [.061,.857,1.654])f(-i*s,2.19,-.1,.114,4.34,.08,cedar)
-  for(const y of [.23,1.25,2.22,3.3,4.15]){
-   f(-i*.86,y,.095,1.71,.077,.032,iron)
+  for(const y of studs){
+   f(-i*.86,y,.095,1.71,.029,.022,0x563823)
    f(-i*.86,y,-.126,1.72,.143,.073,oak)
    for(const k of sides)f.line(-i*.28,y,-i*.08,y+k*.134,.1,.036,.03,iron)
   }
@@ -31,7 +32,8 @@ function gates(scene,grit){
    const t=k*PI/7,a=t+PI/7
    f.line(-i*1.47+.086*cos(t),1.2+.102*sin(t),-i*1.47+.086*cos(a),1.2+.102*sin(a),.19,.021,.025,gold)
   }
-  const m=b.finish(),[x,z]=point(.16,i*1.72)
+  const m=b.finish(),[x,z]=point(gate+i*leaf,8.02)
+  m.scale.x=leaf/1.72
   m.position.set(x,base,z);m.castShadow=true
   return m
  })
@@ -40,21 +42,28 @@ function gates(scene,grit){
 // Pares, tirantes dobles y almizate con lazo. Cada faldón de las naves
 // laterales termina por debajo del que lo cubre desde el exterior.
 function timber(b){
- const cross=b.frame(0,0,towardDoor),long=b.frame()
- const ceiling=(v,y,z,h,c)=>b.quad([[.58,y,v],[26.96,y,v],[26.96,h,z],[.58,h,z]],c,[.58,.81,.74,.56])
+ const cross=b.frame(0,0,towardWest),long=b.frame()
+ const slope=(x,h)=>min(h,9.34+.797*(x-.58))
+ function ceiling(v,y,z,h,c){
+  for(const [a,d] of [[.58,3.22],[3.22,26.96]])
+   b.quad([[a,slope(a,y),v],[d,slope(d,y),v],[d,slope(d,h),z],[a,slope(a,h),z]],c,[.58,.81,.74,.56])
+ }
+ // El faldón oeste baja hacia el coro. Entre los pares del artesonado
+ // se ve su cara de madera en vez del envés de las tejas exteriores.
  ceiling(-1.27,11.46,1.27,11.46,0x673821)
  for(const i of sides){
   ceiling(i*1.26,11.46,i*aisle,9.3,cedar)
-  ceiling(i*aisle,9.77,i*7.58,8.35,0x47291f)
+  const low=i>0?6.48:8.35
+  ceiling(i*aisle,9.77,i*7.58,low,0x47291f)
   long(13.6,9.16,i*3.47,26.8,.26,.38,0x402419)
   long(13.6,9,i*3.4,26.8,.064,.42,oak)
-  long(13.6,8.33,i*7.38,26.8,.26,.36,cedar)
-  for(const v of [.35,1.2])long(13.66,11.36,i*v,26.3,.16,.13,oak)
+  long(13.6,low-.02,i*7.38,26.8,.26,.36,cedar)
+  for(const v of [.35,1.2])long(15.076,11.36,i*v,23.529,.16,.13,oak)
   for(let k=0;k<48;k++){
    const x=.71+k*.554
-   cross.line(i*1.21,11.39,i*3.6,9.16,-x,.15,.138,k%3?0x805137:oak)
-   cross.line(i*3.51,9.68,i*7.58,8.24,-x,.156,.13,0x623921)
-   if(i===1)cross(0,11.36,-x,2.52,.17,.126,oak)
+   cross.line(i*1.21,slope(x,11.39),i*3.6,9.16,-x,.15,.138,k%3?0x805137:oak)
+   cross.line(i*3.51,slope(x,9.68),i*7.58,low-.11,-x,.156,.13,0x623921)
+   if(i===1)cross(0,slope(x,11.36),-x,2.52,.17,.126,oak)
   }
  }
  for(const x of bays.slice(1,-1)){
@@ -120,7 +129,7 @@ function vault(b,u,z,L,W,y,h,chapel=false){
   }
   b.rod(p,q,.17,ribs)
  }
- const end=b.frame(u-L,z,towardDoor)
+ const end=b.frame(u-L,z,towardWest)
  // Cerrar el espacio entre la curva del arco toral y la techumbre.
  for(let k=0;k<32;k++){
   const p=(j,high)=>{
@@ -201,7 +210,7 @@ function pulpit(b,block){
  block(...point(20.64,-3.35),1.25,1.65,axis,'Escalera del púlpito')
 }
 function sanctuary(b,block){
- const f=b.frame(),front=b.frame(steps,0,towardDoor)
+ const f=b.frame(),front=b.frame(steps,0,towardWest)
  f(30.95,.435,0,6,.87,7.1,stone)
  f(30.96,.901,0,6.03,.099,7.09,0xe3d5bd)
  for(let j=0;j<5;j++){
@@ -234,15 +243,17 @@ function sanctuary(b,block){
 function plaster(b){
  const f=b.frame()
  for(const i of sides){
-  for(let k=0;k<10;k++){
-   const s=.62+3.33*k,x=s+3.33
+  const spans=i<0?[[.62,33.95]]:[[.62,gate-leaf],[gate+leaf,33.95]]
+  for(const [s,x] of spans){
+   f((x+s)/2,.22,i*7.485,x-s,.44,.114,stone)
+   f((x+s)/2,.452,i*7.478,x-s,.07,.159,sand)
    for(const [y,h,r,t] of [[0,.5,.38,.65],[.5,4,.65,.95],[4,7.35,.95,.77],[7.35,9.7,.77,.46]]){
-    const p=(u,a)=>[u,a,7.538*i]
+    const p=(u,a)=>[u,min(a,i>0?6.72:8.68),7.538*i]
     b.quad([p(s,y),p(x,y),p(x,h),p(s,h)],chalk,[r,t*.09+r*.91,t,t*.97])
    }
   }
   // Ventanas altas en correspondencia con los huecos de los alzados.
-  for(const u of i>0?[4.4,13.4]:[6.35,15.35,24.35,33.35]){
+  for(const u of i>0?[]:[6.35,15.35,24.35,33.35]){
    const win=b.frame(u,7.53*i,i<0?0:PI)
    win(0,7.145,.016,1.173,1.73,.085,0xcac1b2)
    win(0,7.145,.072,.894,1.448,.064,0xfff1ce)
@@ -250,13 +261,18 @@ function plaster(b){
    for(const j of sides)win(0,7.145+j*.256,.124,.926,.032,.031,0x806956)
    win(0,6.395,.078,1.268,.091,.337,0xe6dbca)
   }
-  f(17,.22,i*7.485,33.2,.44,.114,stone)
-  f(17,.452,i*7.478,33.2,.07,.159,sand)
-  f(30.42,8.91,i*5.48,7.18,1.31,4.23,0xeee4d0)
+  f(30.42,i>0?6.716:8.47,i*5.48,7.18,.369,4.15,0xeee4d0)
   f(.66,4.31,i*4.63,.092,8.62,5.72,chalk)
  }
- f(.664,8.29,0,.082,7.75,7.1,chalk)
- f(33.887,5.38,0,.14,10.76,15.14,0xe9e5d9)
+ f(gate,5.52,7.55,leaf*2,2.32,.06,chalk)
+ f(gate,4.437,7.48,leaf*2+.28,.166,.192,cedar)
+ for(const i of sides)f(gate+i*(leaf+.057),2.21,7.479,.11,4.43,.144,cedar)
+ f(.664,4.78,0,.082,9.56,7.1,chalk)
+ f(33.887,5.38,0,.14,10.76,7.11,0xe9e5d9)
+ for(const i of sides){
+  const high=i>0?6.83:8.58
+  f(33.887,high/2,5.54*i,.14,high,4.01,0xe9e5d9)
+ }
 }
 export function interiorSantiago(ctx){
  const {scene,paintTex,block}=ctx
@@ -265,7 +281,7 @@ export function interiorSantiago(ctx){
  plaster(b);timber(b)
  for(const i of sides){
   arcade(b,aisle*i)
-  block(...point(1.02,i*1.73),1.84,.18,axis,'Puerta de Santiago')
+  block(...point(gate+i*leaf,8.02-leaf/2),.16,leaf,axis,'Puerta de Santiago')
   for(const x of bays)block(...point(x,i*aisle),.91,.91,axis,'Columna de Santiago')
  }
  vault(b,30.36,0,3.54,3.44,6.44,4.17)
@@ -276,19 +292,19 @@ export function interiorSantiago(ctx){
  return (x,z,night)=>{
   const [u,v]=local(x,z)
   // Abrir por proximidad a ambos lados. El jugador puede reaparecer ya en el umbral.
-  const dist=hypot(u,v),p=min(1,max(0,(8.65-dist)/4.3))
+  const dist=hypot(u-gate,v-8.02),p=min(1,max(0,(6.4-dist)/3.6))
   for(let j=0;j<2;j++){
    const m=gatesAt[j]
    m.visible=dist<145
    m.rotation.y=axis-sides[j]*PI/2*p*p*(3-2*p)
    m.material.color.setRGB(1-.55*night,1-.67*night,1-.76*night)
   }
-  const visible=(u> -9&&u<34&&abs(v)<8.7)
+  const inside=u>0&&u<34&&abs(v)<7.56,visible=inside||p>0
   for(const m of built){
    m.visible=visible
    if(visible)m.material.color.setRGB(1-.41*night,1-.56*night,1-.65*night)
   }
   lit.visible=visible
-  return u>9.2&&u<33.95&&abs(v)<7.55
+  return inside&&p===0
  }
 }

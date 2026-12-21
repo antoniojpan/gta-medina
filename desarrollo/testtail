@@ -261,8 +261,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,125)
-for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor','nazareno','pulpito','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
+assert.equal(places.length,126)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor','nazareno','pulpito','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -287,38 +287,85 @@ tapMap(...santiagoTower.slice(1));assert.equal(waypoint,santiagoTower)
 assert(scene.getObjectByName('Tejados de Santiago'))
 assert(scene.getObjectByName('Santiago · campanario y frontones'))
 tapMap(-182,-270);assert.equal(waypoint,santiagoDestination)
-import {point as temple,axis as templeAngle,base as templeLevel} from './plantaSantiago.js'
+import {point as temple,axis as templeAngle,base as templeLevel,local as templeLocal,gate as templeGate,leaf as templeLeaf,patio as patioEdge} from './plantaSantiago.js'
 {
- const door=scene.getObjectByName('Santiago · hoja norte')
+ tapMap(...santiagoDestination.slice(1));assert.equal(waypoint,santiagoDestination)
+ tapMap(...patioVisit[0].slice(1));assert.equal(waypoint,patioVisit[0])
+ tapMap(...santiagoSquare.slice(1));assert.equal(waypoint,santiagoSquare)
+ tapMap(-182,-270);assert.equal(waypoint,santiagoDestination)
+ const door=scene.getObjectByName('Santiago · hoja oeste')
+ const other=scene.getObjectByName('Santiago · hoja este')
  const objects=scene.children.filter(m=>m.name.startsWith('Santiago · '))
  const floor=scene.getObjectByName('Santiago · mármol del damero')
  const look=new T.Raycaster(new V(),new V(0,-1,0),0,1.1)
- const [sx,sz]=temple(4)
+ const [sx,sz]=temple(templeGate,8.1)
  assert(santiago.update(...temple(16),.5))
  assert(!santiago.update(...santiagoDestination.slice(1),0))
  assert.equal(door.rotation.y,templeAngle)
+ assert.equal(other.rotation.y,templeAngle)
  assert(!floor.visible)
+ santiago.update(...temple(-1.3,0),0)
+ assert.equal(door.rotation.y,templeAngle,'La puerta se activa desde el oeste')
+ const azulejo=scene.getObjectByName('Azulejo del Nazareno')
+ const [tileU,tileV]=templeLocal(azulejo.boundingSphere.center.x,azulejo.boundingSphere.center.z)
+ assert(tileU<templeGate-2&&tileV>8.15&&tileV<8.5)
+ const aim=new V(-sin(templeAngle),0,-cos(templeAngle))
+ const sight=new T.Raycaster(new V(sx-aim.x*.8,templeLevel+1.6,sz-aim.z*.8),aim,0,2.4)
+ scene.updateMatrixWorld(true)
+ assert(sight.intersectObjects([door,other],false).length,'Puerta cerrada sin hojas')
  santiago.update(sx,sz,0)
  assert.equal(door.rotation.y,templeAngle+PI/2)
+ assert.equal(other.rotation.y,templeAngle-PI/2)
  assert(floor.visible)
- assert(scene.getObjectByName('Azulejo del Nazareno'))
  scene.updateMatrixWorld(true)
  assert.equal(lanes.obstacle({x:sx,z:sz,yaw:0}),'Iglesia de Santiago')
+ assert(!sight.intersectObjects([door,other],false).length,'Las hojas obstruyen el paso')
+ // Una sola vía de entrada desde la calle hasta el pasillo de la Epístola.
+ for(let v=-7.9;v<patioEdge;v+=.12)assert(!free(...temple(0,v)),'Abertura en poniente '+v)
+ for(let u=.5;u<17.5;u+=.125){
+  if(abs(u-templeGate)>1.79)assert(!free(...temple(u,patioEdge)),'Reja permeable '+u)
+ }
+ for(const v of [10.26,9.82,8.51,8,7.71,6.76,5.46]){
+  const p=temple(templeGate,v)
+  assert(free(...p)&&via[idx(...p)]>=0)
+  assert.equal(footHeight(...p),templeLevel)
+  ray.ray.origin.set(p[0],templeLevel+.026,p[1])
+  assert(!ray.intersectObjects([...passageMeshes,...objects],false).length,'Obstáculo a la entrada de Santiago '+v)
+ }
+ for(const u of [8.44,10,11.06,templeGate,16.9])for(const v of [8.65,9.44,10.64]){
+  const p=temple(u,v)
+  look.ray.origin.set(p[0],templeLevel+1,p[1])
+  const h=look.intersectObject(scene.getObjectByName('Santiago · losas del patio'),false)[0]
+  assert(h&&abs(h.point.y-templeLevel)<.012,'Patio sin losa')
+  look.layers.enable(1)
+  assert(!look.intersectObjects([land,...streetMeshes,...santiago.meshes.filter(m=>!m.name.startsWith('Santiago · losas'))],false)
+   .some(h=>h.point.y>templeLevel+.01),'El suelo de la calle atraviesa el patio')
+ }
+ // También se puede girar hacia el azulejo y los árboles del extremo oeste.
+ for(const p of [[10.32,9.52],[7.54,10.3],[4.3,10.42],[2.5,10.48]]){
+  const q=temple(...p)
+  assert(free(...q)&&via[idx(...q)]>=0&&santiagoRoom(...q)===patioVisit[0][0],'Patio cerrado en '+p)
+ }
+ for(let v=13;v>=4.8;v-=.075){
+  const p=temple(templeGate,v)
+  assert(free(...p)&&via[idx(...p)]>=0,'Paso de la cancelita '+v)
+  assert(abs(footHeight(...p)-footHeight(...temple(templeGate,v+.075)))<.17)
+ }
  let cells=0
- for(let u=-199;u< -165;u+=.5)for(let v=-280;v< -263;v+=.5){
+ for(let u=-200;u< -165;u+=.5)for(let v=-282;v< -259;v+=.5){
   if(!santiagoRoom(u,v)||!free(u,v))continue
   assert(via[idx(u,v)]>=0,'Celda sin salida en Santiago '+[u,v]);cells++
  }
- assert(cells>800)
- for(const [a,b,v] of [[-3,27.8,0],[6,28,-5.27],[4,28,5.27]]){
+ assert(cells>1020)
+ for(const [a,b,v] of [[2.3,27.8,0],[6,28,-5.27],[4,28,5.27]]){
   for(let u=a;u<b;u+=.125){
    const p=temple(u,v)
    assert(free(...p),'Paso cerrado en Santiago '+[u,v])
    if(u>=0&&u<26.28)assert(abs(footHeight(...p)-templeLevel)<.001)
   }
  }
- for(const v of [-1,1])for(let u=1;u<33;u+=.25)assert(!free(...temple(u,v*7.7)))
- for(const [u,v] of [[0,0],[1,0],[7,0],[16,0],[19,-5.27],[23,5.27],[26,0],[27.49,0]]){
+ for(const v of [-1,1])for(let u=1;u<33;u+=.25)if(v<0||abs(u-templeGate)>templeLeaf)assert(!free(...temple(u,v*7.7)))
+ for(const [u,v] of [[templeGate,5.4],[2.5,0],[7,0],[16,0],[19,-5.27],[23,5.27],[26,0],[27.49,0]]){
   const [x,z]=temple(u,v),h=footHeight(x,z)
   look.ray.origin.set(x,h+1,z)
   const hit=look.intersectObjects(objects,false)[0]
@@ -335,7 +382,7 @@ import {point as temple,axis as templeAngle,base as templeLevel} from './plantaS
  }
  for(let k=0;k<5;k++)assert(abs(footHeight(...temple(26.47+k*.34))-templeLevel-.19*(k+1))<.001)
  santiago.update(0,0,0)
- console.log(cells,'celdas comunicadas en Santiago, umbral, cinco peldaños, suelo, puertas y acceso peatonal OK')
+ console.log(cells,'celdas comunicadas en Santiago, oeste cerrado, patio sur, umbral, cinco peldaños, suelo, puertas y acceso peatonal OK')
 }
 assert(!free(-182,-270)&&!free(-162,-266)&&!free(-175,-262))
 assert(!houses.some(h=>h[4]===554))
@@ -418,6 +465,14 @@ ui.again.onclick();assert(!collected.size&&!waypoint&&!open)
 function walkThere(place){
  mapToggle();selectPlace(place);assert(free(place[1],place[2]))
  assert.deepEqual(route.at(-1),place.slice(1))
+ if(santiagoVisits.some(([p])=>p===place)){
+  const through=v=>route.some(p=>{
+   const [u,d]=templeLocal(...p)
+   return abs(d-v)<.4&&abs(u-templeGate)<templeLeaf
+  })
+  assert(through(patioEdge),'El paseo debe cruzar la reja del patio')
+  if(place!==patioVisit[0])assert(through(8.15),'El paseo debe entrar por el sur')
+ }
  ui.go.onclick();assert(!open&&auto)
  const current=waypoint,progress=[...collected]
  lightingRig.advance(15)
@@ -426,6 +481,14 @@ function walkThere(place){
  for(let i=0;i<20*180&&auto;i++)move(1/20)
  assert(!auto&&!waypoint&&hypot(x-place[1],z-place[2])<1.3,'Arrival failed at '+place[0])
 }
+// Empezar por la foto de Torreón. Verificar los dos sentidos del recorrido
+// entre plaza y nave, también después de haber cambiado de destino.
+walkThere(santiagoSquare)
+walkThere(places.find(([n])=>n==='Nave central de Santiago'))
+assert(santiagoRoom(x,z)==='Nave central de Santiago')
+walkThere(santiagoSquare)
+assert(!santiagoRoom(x,z))
+spawn()
 walkThere(goals[1]);assert(collected.has(1)&&goal===0)
 walkThere(places.find(([n])=>n==='Pasadizo del Ayuntamiento'))
 assert(collected.has(1))
@@ -468,11 +531,12 @@ for(const place of places){
  if(santiagoVisits.some(([p])=>p===place)){
   const view=arrivalViews.get(place)
   assert(first&&free(x,z)&&santiagoRoom(x,z))
+  if(place[0].includes('Nazareno')||place===patioVisit[0])assert.equal(streetName(x,z),place[0])
   assert.deepEqual([x,z],place.slice(1))
   assert(abs(pitch-view.first)<.001&&abs(yaw-view.photo())<.001)
  }
- if(place===santiagoDestination||place===santiagoTower){
-  assert(first&&pitch<-.3&&free(x,z))
+ if(place===santiagoDestination||place===santiagoTower||place===santiagoSquare){
+  assert(first&&pitch<-.19&&free(x,z))
   const [u,v]=arrivalViews.get(place).aim
   assert(abs(yaw-atan2(u-x,v-z))<.2)
   assert.deepEqual([x,z],place.slice(1,3))
@@ -517,7 +581,7 @@ frameLoop(395)
 assert(hypot(cam.position.x-x,cam.position.z-z)>4.4)
 
 // El coche es un obstáculo al aparcar, pero deja libre su ubicación anterior.
-assert.equal(cars.length,8)
+assert.equal(cars.length,10)
 assert(cars.slice(0,3).every(car=>cos(car.yaw)<-.95))
 assert(cars.slice(3,5).every(car=>sin(car.yaw)<-.8))
 function runKeys(state,frames,fps=20){
@@ -1107,7 +1171,7 @@ console.log('700 independent steering sequences, reverse after',stops,'stops OK'
 resetDrive()
 frameLoop(600)
 assert(hero.m.visible&&!driving&&shader.uniforms.headlamps.value.w===0)
-console.log('8 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
+console.log('10 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
 
 // Jugar los recados desde los botones reales, sin modificar la mochila.
 {

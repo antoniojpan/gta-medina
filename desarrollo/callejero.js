@@ -24,7 +24,9 @@ export function matches(places,query){
   (name==='Plaza del Punto'&&['rotonda','glorieta','togado','el'].includes(w))||
   (name==='Calle Álamo'&&w==='alamos')||
   (name==='Nave central de Santiago'&&['interior','artesonado','mudejar'].includes(w))||
-  (name==='Iglesia de Santiago'&&['portada','el','mayor'].includes(w)&&words.includes('santiago'))||
+  (name==='Iglesia de Santiago'&&['portada','entrada','sur','el','mayor'].includes(w)&&words.includes('santiago'))||
+  (name==='Plazuela de Santiago'&&['plazoleta','oeste','poniente'].includes(w)&&words.includes('santiago'))||
+  (name==='Patio de Santiago'&&((['atrio','reja'].includes(w)&&words.includes('santiago'))||(w==='interior'&&words.includes('patio'))))||
   (name==='Capilla del Nazareno · Santiago'&&['sacramental','sagrario','camarin','de'].includes(w))||
   (name==='El Show de Tapas'&&['terraza','mesas'].includes(w))||
   (['Nuestra Señora de la Paz','Sobrina de las Trejas'].includes(name)&&'alfajores pasteleria confiteria'.includes(w))||
