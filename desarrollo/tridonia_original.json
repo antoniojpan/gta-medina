@@ -1,0 +1,4030 @@
+{
+  "fuente": {
+    "archivo": "antiguo tridonia/TrivialMedina.xlsx",
+    "sha256": "5b631addab52b4d4496dc6f467a365335565ff2afe56019fc67d86bc3e0076dc",
+    "preguntas": 391,
+    "columnas_originales": [
+      "enunciado",
+      "respuesta1",
+      "respuesta2",
+      "respuesta3",
+      "correcto",
+      "dificultad",
+      "imagen",
+      "autorfoto"
+    ]
+  },
+  "preguntas": [
+    {
+      "id": 2,
+      "enunciado": "¿Cuál fue la entidad urbana y cívica del municipio en la Antigüedad?",
+      "respuesta": "Cerro del Castillo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 3,
+      "enunciado": "¿Cuántas películas se han rodado en el núcleo urbano de Medina Sidonia?",
+      "respuesta": "2",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 4,
+      "enunciado": "¿Cuál de las siguientes películas no fue rodada en Medina Sidonia?",
+      "respuesta": "Las cosas del querer",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 5,
+      "enunciado": "¿En qué año fue declarada BIC la Iglesia de Santa María la Mayor la Coronada?",
+      "respuesta": "1931",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 6,
+      "enunciado": "¿Qué función tenían las Caballerizas del Duque de Medina Sidonia en el siglo XIX?",
+      "respuesta": "Casa ducal",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 7,
+      "enunciado": "¿Qué enfermedad se trataba en el convento de San Juan de Dios de Medina?",
+      "respuesta": "Morbo gaélico",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 8,
+      "enunciado": "¿Cuántas naves tiene la ermita de Medina Sidonia?",
+      "respuesta": "3",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 9,
+      "enunciado": "¿Dónde establecieron posteriormente la casa-hospital (antiguo San Juan de Dios)?",
+      "respuesta": "actual Iglesia de la Victoria",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 10,
+      "enunciado": "¿De qué época es la Ermita de los Stos. Mártires?",
+      "respuesta": "visigoda",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 11,
+      "enunciado": "¿Qué columnas se encuentran en la puerta del castillo de la Iglesia Mayor?",
+      "respuesta": "Capiteles romanos y corintos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 12,
+      "enunciado": "¿Qué fueron las caballerizas del Duque de Medina Sidonia en el siglo XVIII?",
+      "respuesta": "corral de comedias",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 13,
+      "enunciado": "La calle Cilla, antes de la Cilla, debe su nombre",
+      "respuesta": "A un almacén de granos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 14,
+      "enunciado": "¿De qué pintor fue discípulo el asidonense Juan Simón Gutiérrez?",
+      "respuesta": "Murillo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 15,
+      "enunciado": "Nombre del último alcalde republicano que tuvo Medina Sidonia",
+      "respuesta": "Ángel Ruiz Enciso",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 16,
+      "enunciado": "Nombre de pila del Dr. Thebussem",
+      "respuesta": "Mariano",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 17,
+      "enunciado": "Nombre del escultor de la imagen del Nazareno",
+      "respuesta": "Francisco de Villegas",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 18,
+      "enunciado": "¿Durante la reconquista, Medina Sidonia de que orden militar fue sede?",
+      "respuesta": "Orden de Santiago",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 19,
+      "enunciado": "La Feria de Medina es una de las más antiguas de España, ¿desde qué siglo se celebra?",
+      "respuesta": "XIII",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 20,
+      "enunciado": "¿Cuál era el nombre completo de la antigua Medina romana?",
+      "respuesta": "Asido Caesarina Augusta",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 21,
+      "enunciado": "¿Cuál de las siguientes no es una pedanía de Medina Sidonia?",
+      "respuesta": "Yeguada",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 22,
+      "enunciado": "¿Hay en Medina algún palacio ducal?",
+      "respuesta": "No, porque fue destruido",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 23,
+      "enunciado": "¿Qué otro nombre tuvo en el pasado la Alameda?",
+      "respuesta": "Plaza de la Muela",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 24,
+      "enunciado": "¿Cuantos cerros posee Medina Sidonia dentro del municipio?",
+      "respuesta": "4",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 25,
+      "enunciado": "¿Cuál de estos pueblos saqueó Medina en la Edad Media (siglo IX)?",
+      "respuesta": "Los normandos o vikingos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 26,
+      "enunciado": "¿Cuántos alcaldes socialistas ha tenido el municipio durante el período denominado como la democracia?",
+      "respuesta": "5",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 27,
+      "enunciado": "¿En qué año se comienza la construcción del \"Ayuntamiento\"?",
+      "respuesta": "1673",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 28,
+      "enunciado": "¿Quiénes construyeron el \"Arco de la Pastora\"?",
+      "respuesta": "Los árabes",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 29,
+      "enunciado": "¿En qué siglo se construyó el \"Arco de la Pastora\"?",
+      "respuesta": "Siglo X",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 30,
+      "enunciado": "Del recinto amurallado de Medina se conservan tres puertas, ¿Cuantas llegó a tener?",
+      "respuesta": "5",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 31,
+      "enunciado": "Donde se situaba la antigua plaza de toros de la localidad?",
+      "respuesta": "Junto al centro de salud",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 32,
+      "enunciado": "¿Qué ruta es destacada por las iglesias.los conventos,el Conjunto Arqueológico Romano y la Calzada Romana?",
+      "respuesta": "Ruta de los Monumentos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 33,
+      "enunciado": "¿Cuál es el nombre completo de las caballerizas de Medina Sidonia?",
+      "respuesta": "Caballerizas del Duque",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 34,
+      "enunciado": "¿Qué nombre recibe la \"Iglesia Mayor\"?",
+      "respuesta": "La Coronada",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 35,
+      "enunciado": "Antes de ser un instituto, ¿qué era el IES San Juan de Dios?",
+      "respuesta": "Un hospital",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 36,
+      "enunciado": "¿Cuál es el ducado hereditario vigente más antiguo del Reino de España?",
+      "respuesta": "Ducado de Medina Sidonia",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "duplicada"
+      ]
+    },
+    {
+      "id": 37,
+      "enunciado": "¿Qué monumento es el que alberga más estilos artísticos?",
+      "respuesta": "Iglesia Sta. Mª la Mayor",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 38,
+      "enunciado": "¿Cómo fue llamada la ciudad de Medina Sidonia en la época romana?",
+      "respuesta": "Assido-Caesarina",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 39,
+      "enunciado": "¿De qué siglo datan las cloacas romanas?",
+      "respuesta": "I d.C",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 40,
+      "enunciado": "El actual Duque de Medina Sidonia es el",
+      "respuesta": "Vigésimo segundo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 41,
+      "enunciado": "Don Diego de Iparraguirre era",
+      "respuesta": "vasco",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 42,
+      "enunciado": "¿Dónde estaba la antigua puerta de la Carnicería Vieja?",
+      "respuesta": "en el Llanete de Herederos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 43,
+      "enunciado": "La superficie del término municipal de Medina Sidonia es cercana a los",
+      "respuesta": "500 kilómetros cuadrados",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 44,
+      "enunciado": "La ciudad de Medina Sidonia tiene un desnivel sobre las llanuras cercanas",
+      "respuesta": "de poco más de doscientos metros",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 45,
+      "enunciado": "Pedro de Alarcón y Hernando de Alarcón eran",
+      "respuesta": "escribanos del Concejo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 46,
+      "enunciado": "La antigua calle de la Cárcel es hoy",
+      "respuesta": "La calle Vicario Martínez",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 47,
+      "enunciado": "La Plaza de las Descalzas antes se llamaba",
+      "respuesta": "Plazuela del Duque",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 48,
+      "enunciado": "La Virgen Ntra. Sra. De la Paz fue elegida patrona de la Ciudad en",
+      "respuesta": "1/1/0800",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 49,
+      "enunciado": "La mayor elevación de Medina Sidonia sobre el nivel del mar",
+      "respuesta": "es de 633 metros",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 50,
+      "enunciado": "La Calle Bohórquez se llama así por D. Francisco Bohórquez",
+      "respuesta": "Alcalde de Medina Sidonia",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 51,
+      "enunciado": "En Medina Sidonia nace el río",
+      "respuesta": "Celemín",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 52,
+      "enunciado": "La calle Postiguillo debe su nombre",
+      "respuesta": "a una puerta abierta en la muralla",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 53,
+      "enunciado": "¿Con qué término municipal no tiene límite Medina Sidonia?",
+      "respuesta": "Conil de la Frontera",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente",
+        "duplicada"
+      ]
+    },
+    {
+      "id": 54,
+      "enunciado": "La calle Hoces se llama así por",
+      "respuesta": "un personaje famoso",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 55,
+      "enunciado": "¿Cúal de estas es la Vía Pecuaria más importante de Medina Sidonia?",
+      "respuesta": "Cañada Real de Algeciras",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 56,
+      "enunciado": "Pérez Vedelin fue arcipreste de de las iglesias de Medina Sidonia",
+      "respuesta": "En el siglo XX",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 57,
+      "enunciado": "Alonso Pérez de Guzmán, el Bueno, defensor de Tarifa fue",
+      "respuesta": "Primer Señor de Sanlúcar",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 58,
+      "enunciado": "¿Cúal de estos montes no pertenece a Medina Sidonia?",
+      "respuesta": "Montero",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 59,
+      "enunciado": "El Vicario Martínez nació en el",
+      "respuesta": "Siglo XVIII",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 60,
+      "enunciado": "Joaquín María Enrile y Méndez de Sotomayor era",
+      "respuesta": "Sobrino del Vicario Martínez",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 61,
+      "enunciado": "Oficialmente la calle Ancha está en el barrio",
+      "respuesta": "En ninguno, no existe",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "compuesta"
+      ]
+    },
+    {
+      "id": 62,
+      "enunciado": "¿En qué año se edificó el mercado de abastos?",
+      "respuesta": "1871",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 63,
+      "enunciado": "¿A qué estilo constructivo pertenece el mercado de abastos?",
+      "respuesta": "Múdejar-plateresco",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 64,
+      "enunciado": "¿Sobre la huerta de qué convento se construyó la plaza de abastos?",
+      "respuesta": "San Cristóbal",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 65,
+      "enunciado": "¿En qué siglo desapareció el convento de San Francisco?",
+      "respuesta": "siglo XVII",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 66,
+      "enunciado": "¿Qué puerta fue incendiada accidentalmente en 1981?",
+      "respuesta": "Puerta del Castillo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 67,
+      "enunciado": "¿Desde cuándo se conserva la colección diplomática en el archivo histórico municipal?",
+      "respuesta": "Siglo XIII",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 68,
+      "enunciado": "¿Cuándo fue Medina Sidonia entregada a Don Juan de Guzmán?",
+      "respuesta": "1440",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 69,
+      "enunciado": "¿Quién tomó la fortaleza bizantina de Asidone?",
+      "respuesta": "Leovigildo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 70,
+      "enunciado": "¿Para qué servían los criptopórticos a parte de ser utilizados como desván?",
+      "respuesta": "relaciones sexuales",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 71,
+      "enunciado": "¿De qué se forman los restos del castellum militar?",
+      "respuesta": "muros de sillarejos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 72,
+      "enunciado": "¿En qué año se reedificó y bendijo la ermita de Medina Sidonia?",
+      "respuesta": "630",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 73,
+      "enunciado": "¿Qué ponía en la inscripción de la ermita de Medina Sidonia?",
+      "respuesta": "Lepero re vonit sed sacru",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 74,
+      "enunciado": "¿A qué siglo pertenece la talla de la virgen del Loreto?",
+      "respuesta": "siglo XVII",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 75,
+      "enunciado": "¿Cómo es apodado Fernando III de Medina Sidonia?",
+      "respuesta": "el santo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 76,
+      "enunciado": "¿Qué fecha data la ermita de los Santos de Medina Sidonia?",
+      "respuesta": "403",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 77,
+      "enunciado": "¿En qué año recibió Medina Sidonia el título de ciudad?",
+      "respuesta": "1472",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 78,
+      "enunciado": "¿En qué año fue fundando el convento de San Juan de Dios?",
+      "respuesta": "1579",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 79,
+      "enunciado": "¿Quién fue el fundador del hospital de Jesús (antiguo San Juan de Dios)?",
+      "respuesta": "padre Fray Juan Pecador",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 80,
+      "enunciado": "¿En qué año intercambiaron los conventos (San Juan de Dios y la Victoria)?",
+      "respuesta": "1650",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 81,
+      "enunciado": "¿Quién costea la remodelación del convento?",
+      "respuesta": "el canónigo de la Cat. De Cádiz",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 82,
+      "enunciado": "¿En qué año se convirtió en Casa de Vecinos el San Juan de Dios?",
+      "respuesta": "1875",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 83,
+      "enunciado": "¿De qué estilo es el ayuntamiento de Medina Sidonia?",
+      "respuesta": "manierista",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 84,
+      "enunciado": "¿A qué se asemeja la estructura abovedada del Arco de la Pastora?",
+      "respuesta": "cloacas romanas",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 85,
+      "enunciado": "El foro de la ciudad se situaba donde está actualmente…",
+      "respuesta": "la alameda",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 86,
+      "enunciado": "¿Cuál fue la última restauración de la Ermita de los Stos. Mártires?",
+      "respuesta": "1966",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 87,
+      "enunciado": "¿Sobre qué época será llamado el territorio de Medina Sidonia como Assidone?",
+      "respuesta": "317 d.C",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 88,
+      "enunciado": "¿En qué año se empezaron las obras del ayuntamiento?",
+      "respuesta": "1673",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 89,
+      "enunciado": "El último piso del ayuntamiento de Medina Sidonia data del siglo…",
+      "respuesta": "XIX",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 90,
+      "enunciado": "¿En qué año se convierte San Juan de Dios en centro de enseñanza?",
+      "respuesta": "1963",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 91,
+      "enunciado": "¿En qué siglo comienza la obra de la Plaza de Abastos?",
+      "respuesta": "XIX",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 92,
+      "enunciado": "¿Qué órdenes militares acogió Medina Sidonia durante la época cristiana?",
+      "respuesta": "Orden de Santiago y Sta Mª",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 93,
+      "enunciado": "¿Qué estatuas se encuentran en la portada principal de la Iglesia Mayor?",
+      "respuesta": "San Pedro,San Pablo y Sta Mª",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 94,
+      "enunciado": "¿De qué planta es el templo de la Iglesia Mayor?",
+      "respuesta": "De cruz latina",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 95,
+      "enunciado": "La Puerta o Arco de Belén anteriormente fue conocida/o como?",
+      "respuesta": "Arco de los Gitanos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 96,
+      "enunciado": "El padrón vecinal de 1.747 se hace a petición del...",
+      "respuesta": "Consejo de Castilla",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 97,
+      "enunciado": "¿Cuantos vecinos cabezas de familia había en el año 1.747?",
+      "respuesta": "Eran 2.378",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 98,
+      "enunciado": "¿Cuál de estos personajes asidonenses fue obispo católico?",
+      "respuesta": "Pimenio",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 99,
+      "enunciado": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba",
+      "respuesta": "Todos los jueves",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "duplicada"
+      ]
+    },
+    {
+      "id": 100,
+      "enunciado": "¿Qué médico titular del real hospital de San Juan de Dios encontramos en 1808 y 1809?",
+      "respuesta": "don José de Mena y Cela",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 101,
+      "enunciado": "¿En qué año entraron los franceses en Medina?",
+      "respuesta": "2/5/1810",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 102,
+      "enunciado": "¿Dónde se encontraba el hospital del Dulce nombre de Jesús?",
+      "respuesta": "en la iglesia Victoria",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 103,
+      "enunciado": "¿En qué año se terminó la torre de la iglesia mayor?",
+      "respuesta": "1623",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 104,
+      "enunciado": "¿Cómo se llama actualmente el licor que fabrican las monjas del Convento de Jesús, María y José?",
+      "respuesta": "Rompope",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 105,
+      "enunciado": "¿Dónde se encuentra guardado el archivo histórico municipal?",
+      "respuesta": "Ayuntamiento",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 106,
+      "enunciado": "¿Qué es el torreón de Doña Blanca?",
+      "respuesta": "Es una torre albartana",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 107,
+      "enunciado": "¿Cuántas fuentes hay en Medina Sidonia?",
+      "respuesta": "6",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 108,
+      "enunciado": "¿Qué rey concedió el título de ciudad a Medina Sidonia?",
+      "respuesta": "Enrique IV",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 109,
+      "enunciado": "¿Qué obispo consagró la ermita de Los Santos Mártires?",
+      "respuesta": "Pimenio",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 110,
+      "enunciado": "¿Qué santo fundó el antiguo convento de san Juan de Dios, hoy instituto?",
+      "respuesta": "San Juan Grande",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 111,
+      "enunciado": "¿A qué mujer pertenece el retrato romano aparecido en el Cerro del Castillo?",
+      "respuesta": "Livia",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 112,
+      "enunciado": "Nombre del marino asidonense que dirigió la Batalla de Santiago de Cuba",
+      "respuesta": "Almirante Cervera",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 113,
+      "enunciado": "¿En qué año Benalup- Casas Viejas obtuvo la independencia de Medina?",
+      "respuesta": "1991",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 114,
+      "enunciado": "¿Con qué nombre es identificada la \"Calzada Romana?",
+      "respuesta": "Cardus Maximus",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 115,
+      "enunciado": "¿De qué famoso artista del Barroco Andaluz se halla una escultura del Cristo del Perdón en la iglesia principal del pueblo?",
+      "respuesta": "Pedro Roldán",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 116,
+      "enunciado": "¿De qué año es la ilustración que se conserva más antigua de Medina realizada por Pedro Barrantes Maldonado?",
+      "respuesta": "1541",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 117,
+      "enunciado": "¿Qué imperio arrebató Medina a los Visigodos a mediados del siglo VI dc?",
+      "respuesta": "Bizantinos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 118,
+      "enunciado": "¿En qué año fue concedido el ducado de Medina Sidonia a Juan Alonso Pérez de Guzmán y Suárez de Figueroa?",
+      "respuesta": "1445",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 119,
+      "enunciado": "¿Cuál de estos barrios no pertenece a Medina Sidonia?",
+      "respuesta": "San Diego",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 120,
+      "enunciado": "¿En qué año se trasladó Ángel Ruiz Enciso a Medina Sidonia?",
+      "respuesta": "En 1934",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 121,
+      "enunciado": "Medina Sidonia fue ocupada por las tropas napoleónicas entre los años...",
+      "respuesta": "1810 y 1812",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "compuesta"
+      ]
+    },
+    {
+      "id": 122,
+      "enunciado": "La declaración del Cantón Independiente de Medina Sidonia ocurrió en...",
+      "respuesta": "1873",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "numerica"
+      ]
+    },
+    {
+      "id": 123,
+      "enunciado": "¿Quién fue Pascual Cervera Topete?",
+      "respuesta": "Un Almirante de la Armada Española",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 124,
+      "enunciado": "¿En qué año se fundó la iglesia \"San Juan de Dios\"?",
+      "respuesta": "1579",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 125,
+      "enunciado": "¿Quién fundó la iglesia \"San Juan de Dios\"?",
+      "respuesta": "San Juan Grande",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 126,
+      "enunciado": "¿Qué insecto es el más conocido en Medina Sidonia por sus plagas en sus huertos? (Prado de la Feria)",
+      "respuesta": "Procesionaria del Pinus Pinea",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 127,
+      "enunciado": "¿Cómo se llamaba antiguamente el Arco de la Pastora?",
+      "respuesta": "Puerta de la Salada",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 128,
+      "enunciado": "¿En qué año se descubrió la calzada romana?",
+      "respuesta": "1997",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 129,
+      "enunciado": "¿Cómo fue llamada Medina con la llegada de los fenicios?",
+      "respuesta": "Sidón",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 130,
+      "enunciado": "¿Qué grabado tenían las monedas fenicias?",
+      "respuesta": "Delfín",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 131,
+      "enunciado": "¿Cómo era llamada la moneda con leyenda libio-fenicia?",
+      "respuesta": "Semis",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 132,
+      "enunciado": "¿En qué época se acuñó la moneda del semis?",
+      "respuesta": "Alrededor del 50 a.C",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 133,
+      "enunciado": "¿Cuándo se produce la ocupación cristiana de Medina Sidonia?",
+      "respuesta": "1249",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 134,
+      "enunciado": "La villa de Medina Sidonia sirvió y acogió a los duques de M.S desde el año…",
+      "respuesta": "1440",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "numerica"
+      ]
+    },
+    {
+      "id": 135,
+      "enunciado": "¿Dónde trabaja Pablo Roa Prieto?",
+      "respuesta": "En Argelia",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 136,
+      "enunciado": "Cuándo se derrumbó la cúpula de la iglesia de San Agustín?",
+      "respuesta": "2013-08-05 00:00:00",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 137,
+      "enunciado": "¿Cuándo se fundó el hospital de Santa María?",
+      "respuesta": "En 1552",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 138,
+      "enunciado": "¿Quién fundó el hospital de Santa María?",
+      "respuesta": "La madre del Duque Don Alonso Pérez de Guzmán",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "larga"
+      ]
+    },
+    {
+      "id": 139,
+      "enunciado": "¿Cuándo se proclamó la Virgen de la Paz como patrona de Medina Sidonia?",
+      "respuesta": "El 4 de diciembre de 1802",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 140,
+      "enunciado": "¿Qué hicieron los asidonenses la noche antes para celebrar la proclamación de la Virgen de la Paz como patrona de Medina Sidonia?",
+      "respuesta": "Iluminaron sus casas",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 141,
+      "enunciado": "¿En qué año Pedro de Montemayor decide abandonar Medina Sidonia?",
+      "respuesta": "1847",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 142,
+      "enunciado": "¿Quién escribió la Gacetilla Notarial?",
+      "respuesta": "Eduardo del Castillo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 143,
+      "enunciado": "¿En qué siglo los fenicios perdieron la posesión de Medina Sidonia?",
+      "respuesta": "Siglo VI a.C",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 144,
+      "enunciado": "¿Dónde nació Octavio Paz?",
+      "respuesta": "México",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 145,
+      "enunciado": "¿Quién era el abuelo de Octavio Paz?",
+      "respuesta": "Emilio Lozano Candón",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 146,
+      "enunciado": "¿En qué año nació el abuelo de Octavio Paz?",
+      "respuesta": "9/29/1864",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 147,
+      "enunciado": "¿Quién entrevistó a Octavio Paz en el año 1970?",
+      "respuesta": "Rita Guibert",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 148,
+      "enunciado": "¿Cuándo murió José Lozano Candón?",
+      "respuesta": "7/23/1909",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 149,
+      "enunciado": "Nombre de pila de la madre de Octavio Paz",
+      "respuesta": "Josefina Lozano Delgado",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 150,
+      "enunciado": "¿En qué año nació Josefina, madre de Octavio Paz?",
+      "respuesta": "1893",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 151,
+      "enunciado": "De entre los Municipios de la Comarca de La Janda Medina Sidonia es",
+      "respuesta": "el cuarto de más población",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 152,
+      "enunciado": "La calle Misericordia lleva este nombre por",
+      "respuesta": "Un antiguo hospital",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 153,
+      "enunciado": "El Ducado de Medina Sidonia estuvo en manos de los Pérez de Guzmán",
+      "respuesta": "hasta el año 1.779",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 154,
+      "enunciado": "El Convento de San Cristóbal y Santa Rita",
+      "respuesta": "es una obra barroca",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 155,
+      "enunciado": "La calle Correo probablemente debe su nombre",
+      "respuesta": "al correo postal",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 156,
+      "enunciado": "El asidonense Don Juan de Villavicencio fue",
+      "respuesta": "Regente del Reino de España",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 157,
+      "enunciado": "De los ducados vigente más antiguos de España el de Medina Sidonia es",
+      "respuesta": "el más antiguo",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 158,
+      "enunciado": "La calle Desconsuelo se llama así por",
+      "respuesta": "las beatas que iban a los entierros",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 159,
+      "enunciado": "La construcción del Arco de La Pastora o Puerta de la Salada se data",
+      "respuesta": "en el siglo X",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 160,
+      "enunciado": "El agua potable en Medina Sidonia procede de...",
+      "respuesta": "del embalse de los Hurones",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 161,
+      "enunciado": "La talla del Cristo del Perdón de 1679 de la Iglesia Mayor es obra de",
+      "respuesta": "Pedro Roldán",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 162,
+      "enunciado": "La monjas agustinas recoletas son las del",
+      "respuesta": "convento de Jesús, María y José",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "compuesta"
+      ]
+    },
+    {
+      "id": 163,
+      "enunciado": "La Comarca de La Janda la componen",
+      "respuesta": "siete municipios",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 164,
+      "enunciado": "El Torreón o Torre de Doña Blanca lleva este nombre en recuerdo de la esposa",
+      "respuesta": "del Rey Don Pedro I",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 165,
+      "enunciado": "La calle Mateo de Guevara debe su nombre a Mateo de Guevara que",
+      "respuesta": "era comisario de la Inquisición",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 166,
+      "enunciado": "Con 42 faroles empezó a funcionar el alumbrado público",
+      "respuesta": "en el año 1.799",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 167,
+      "enunciado": "El nombre de la Calle Ducado de Medina Sidonia se acuerda en",
+      "respuesta": "el año 1.990",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 168,
+      "enunciado": "El convento de Nuestra Señora de la Paz lo fundaron",
+      "respuesta": "los Agustinos Calzados",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 169,
+      "enunciado": "El título nobiliario más antiguo del Duque de Medina Sidonia es el de",
+      "respuesta": "Señor de Sanlúcar de Barrameda",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 170,
+      "enunciado": "La calle Alonso Picazo debe su nombre a Alonso Picazo que fue",
+      "respuesta": "Regidor del Concejo de la ciudad",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 171,
+      "enunciado": "La imagen más antigua de la Iglesia Mayor está en la puerta del claustro,",
+      "respuesta": "es una virgen realizada en alabastro",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "larga"
+      ]
+    },
+    {
+      "id": 172,
+      "enunciado": "La calle Resbala es una calle",
+      "respuesta": "de más de trescientos años",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 173,
+      "enunciado": "La Iglesia Santa María la Mayor la Coronada es un Templo",
+      "respuesta": "gótico renacentista",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 174,
+      "enunciado": "Las denominadas Caballerizas del Duque era propiedad",
+      "respuesta": "de la Casa Ducal de Medina Sidonia",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 175,
+      "enunciado": "La Calle Cuna antes formaba parte de",
+      "respuesta": "la Calle Ojo del Carnero",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 176,
+      "enunciado": "En extensión dentro de la provincia de Cádiz Medina Sidonia es el",
+      "respuesta": "tercero más grande",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 177,
+      "enunciado": "La calle Méndez está en el barrio",
+      "respuesta": "Santa María",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 178,
+      "enunciado": "La Iglesia Santa María la Mayor la Coronada se construyó",
+      "respuesta": "sobre la antigua mezquita",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 179,
+      "enunciado": "¿La antigua ermita de la Consolación existió en el solar que es hoy?",
+      "respuesta": "convento de Jesús, María y José",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 180,
+      "enunciado": "¿Con qué término municipal no tiene límite Medina Sidonia?",
+      "respuesta": "San José del Valle",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente",
+        "duplicada"
+      ],
+      "duplicado_de": 53
+    },
+    {
+      "id": 181,
+      "enunciado": "La Calle Consolación pertenece",
+      "respuesta": "al Barrio de Santa María",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 182,
+      "enunciado": "¿Cómo se llama el actual Duque de Medina Sidonia?",
+      "respuesta": "Leoncio Alonso González de Gregorio",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 183,
+      "enunciado": "Donde está hoy el edificio de la Cabeza del Toro, Hotel Medina Sidonia",
+      "respuesta": "había escuelas y viviendas",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "compuesta",
+        "duplicada"
+      ]
+    },
+    {
+      "id": 184,
+      "enunciado": "¿El hospital de la Misericordia existió en el solar que es hoy?",
+      "respuesta": "convento de Jesús, María y José",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 185,
+      "enunciado": "El ducado de Medina Sidonia lo otorgó el rey Juan II de Castilla el",
+      "respuesta": "17 de febrero de 1.445",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 186,
+      "enunciado": "¿Qué uso no han tenido las denominadas CABALLERIZAS DEL DUQUE?",
+      "respuesta": "reñidero de gallos",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente",
+        "duplicada"
+      ]
+    },
+    {
+      "id": 187,
+      "enunciado": "La Puerta de Jerez estaba junto",
+      "respuesta": "a la finca del Cristo de la Sangre",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 188,
+      "enunciado": "El camino o carretera que pasa por delante de la Puerta del Sol",
+      "respuesta": "se llama avenida de la Sierra",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 189,
+      "enunciado": "¿Cual fue la única obra impresa de Fray Gerónimo?",
+      "respuesta": "emporio de el orbe",
+      "dificultad": 4,
+      "imagen": "https://farm2.staticflickr.com/1442/26069565273_aaace9c20e_o.png",
+      "autorfoto": "Desconocido",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 190,
+      "enunciado": "¿En qué siglo se construyó el Arco de Belén?",
+      "respuesta": "S.X-S.XIII",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 191,
+      "enunciado": "¿Cuántos años de historia tiene Medina Sidonia?",
+      "respuesta": "3000",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 192,
+      "enunciado": "¿Cuando se celebró en Medina Sidonia la jornada de puertas abiertas en 2015?",
+      "respuesta": "4-8 de diciembre",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 193,
+      "enunciado": "¿En qué año se comienza la construcción de la \"Plaza Abastos\" y cuándo acaba?",
+      "respuesta": "Comienza en el año 1871 y acaba en el año 1876",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta",
+        "larga"
+      ]
+    },
+    {
+      "id": 194,
+      "enunciado": "En función del territorio Medina Sidonia es la... ciudad con mayor término municipal de la provincia de Cádiz",
+      "respuesta": "3°",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 195,
+      "enunciado": "¿En qué año fue hallada la calzada romana?",
+      "respuesta": "1997",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 196,
+      "enunciado": "¿En qué año fue nombrada la ciudad de Medina Sidonia \"conjunto histórico y artístico y bien de interés cultural\"",
+      "respuesta": "2001",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "numerica"
+      ]
+    },
+    {
+      "id": 197,
+      "enunciado": "¿Qué templo religioso tiene decorada su cúpula con un fresco sobre la vida de San Agustín?",
+      "respuesta": "Convento de Jesús, María y José",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 198,
+      "enunciado": "¿En qué año fueron descubiertas las cloacas romanas?",
+      "respuesta": "1969",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 199,
+      "enunciado": "¿En qué año fue reconquistada la ciudad por Alfonso X el sabio?",
+      "respuesta": "1264",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 200,
+      "enunciado": "¿Qué asociación organiza todos los años la tradicional cucaña el domingo de carnaval?",
+      "respuesta": "Cal y cerro",
+      "dificultad": 4,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 201,
+      "enunciado": "¿Cuál es el aforo del teatro Miguel Mihura Álvarez?",
+      "respuesta": "325 espectadores",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 202,
+      "enunciado": "¿En qué año nació Ángel Ruiz Enciso?",
+      "respuesta": "En 1898",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 203,
+      "enunciado": "Doctor Thebussem era el seudónimo de...",
+      "respuesta": "Mariano Pardo de Figueroa",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 204,
+      "enunciado": "¿Qué otro nombre recibió el \"Arco de la Pastora\"?",
+      "respuesta": "Puerta de la Salada",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 205,
+      "enunciado": "¿A qué altitud se encuentra el municipio de Medina Sidonia?",
+      "respuesta": "337 metros",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 206,
+      "enunciado": "¿Qué asidonense fue miembro de la Real Academia de la Historia y la Lengua?",
+      "respuesta": "Mariano Pardo de Figueroa",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 207,
+      "enunciado": "¿En qué año llegó la peste negra a la ciudad de Medina Sidonia?",
+      "respuesta": "1348",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 208,
+      "enunciado": "¿Qué nombres ha recibido la Plaza de España?",
+      "respuesta": "Plaza de la República",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 209,
+      "enunciado": "¿Quién entregó indulgencias a los vecinos de la villa de Medina Sidonia?",
+      "respuesta": "Papa Nicolás V",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 210,
+      "enunciado": "¿De dónde proceden las piedras del Arco de la Pastora?",
+      "respuesta": "Cantera de Chiclana",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 211,
+      "enunciado": "¿De qué estilo es el coro de la Iglesia Sta. Mª la Mayor la Coronada?",
+      "respuesta": "Barroco",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 212,
+      "enunciado": "¿Por quién fue tomada definitivamente la ciudad de Medina Sidonia?",
+      "respuesta": "Alfonso X",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 213,
+      "enunciado": "¿Quién fue el primer duque de Medina Sidonia?",
+      "respuesta": "Don Juan de Guzmán III",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 214,
+      "enunciado": "¿Qué ocupaba el lugar donde actualmente se encuentra el colegio \"Nuestra Señora de la Paz\" en el siglo XIV?",
+      "respuesta": "Ambas son correctas",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 215,
+      "enunciado": "¿En qué año se publicó la Gacetilla Notarial?",
+      "respuesta": "1887",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 216,
+      "enunciado": "¿Qué nos muestra la Gacetilla Notarial?",
+      "respuesta": "La vida en Medina Sidonia a finales del siglo XIX",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "larga"
+      ]
+    },
+    {
+      "id": 217,
+      "enunciado": "¿En qué año nació Octavio Paz?",
+      "respuesta": "1914",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 218,
+      "enunciado": "¿Dónde murió José Lozano Candón?",
+      "respuesta": "En México",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 219,
+      "enunciado": "¿Dónde nació Josefina, madre de Octavio Paz?",
+      "respuesta": "No se sabe dónde nació",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 220,
+      "enunciado": "El actual Duque de Medina Sidonia trabaja como",
+      "respuesta": "profesor de Historia",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 221,
+      "enunciado": "La calle Siñigo se llama así por",
+      "respuesta": "el vicario Francisco de Paula Siñigo",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "larga"
+      ]
+    },
+    {
+      "id": 222,
+      "enunciado": "La calle San Antonio pertenece al",
+      "respuesta": "Barrio de Santa María",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 223,
+      "enunciado": "El Llanete de Herederos se llama así en recuerdo de",
+      "respuesta": "dos caballeros muertos en batalla",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 224,
+      "enunciado": "¿La Casa de los Niños Expósitos estaba en?",
+      "respuesta": "la Plaza de la Iglesia Mayor",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 225,
+      "enunciado": "Donde está hoy el edificio de la Cabeza del Toro, Hotel Medina Sidonia",
+      "respuesta": "estaba la carnicería vieja",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "duplicada"
+      ],
+      "duplicado_de": 183
+    },
+    {
+      "id": 226,
+      "enunciado": "La Calle Cervantes se llama así por",
+      "respuesta": "un destacado soldado asidonense",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 227,
+      "enunciado": "La Puerta de Jerez es hoy",
+      "respuesta": "una calle",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 228,
+      "enunciado": "La calle Méndez se rotula así en recuerdo de un asidonense",
+      "respuesta": "arzobispo",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 229,
+      "enunciado": "¿En qué año se fundó el convento del Dulce Nombre de Jesús de los hermanos de San Juan de Dios?",
+      "respuesta": "1579",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 230,
+      "enunciado": "¿Quién era Simi Cohen?",
+      "respuesta": "una mujer que se hizo monja en Medina",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "larga"
+      ]
+    },
+    {
+      "id": 231,
+      "enunciado": "¿Cuándo adquirió el ayuntamiento el museo Etnográfico Municipal?",
+      "respuesta": "1934",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 232,
+      "enunciado": "¿Cuándo fue descubierto el tramo de la vía romana?",
+      "respuesta": "1997",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 233,
+      "enunciado": "¿Cómo era conocido el Arco de la Pastora en el S.X?",
+      "respuesta": "Puerta Árabe",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 234,
+      "enunciado": "¿A qué siglo pertenece la Iglesia Santiago el Mayor?",
+      "respuesta": "Principios S.XVI",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 235,
+      "enunciado": "¿En qué siglo se construyó las Caballerizas del Duque?",
+      "respuesta": "S.XVI",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 236,
+      "enunciado": "¿Quién fue el marido de Doña Blanca de Borbón?",
+      "respuesta": "Don Pedro I",
+      "dificultad": 3,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 237,
+      "enunciado": "¿Dónde se encuentra este águila?",
+      "respuesta": "En la iglesia Mayor",
+      "dificultad": 3,
+      "imagen": "https://farm2.staticflickr.com/1600/25967113874_3f148a30ea_o.png",
+      "autorfoto": "Julia Mesa",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 238,
+      "enunciado": "¿Qué iglesia es esta?",
+      "respuesta": "La iglesia de Santiago",
+      "dificultad": 3,
+      "imagen": "https://farm2.staticflickr.com/1588/26707552545_5823ca4209_o.png",
+      "autorfoto": "Teresa Gutierrez",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 239,
+      "enunciado": "¿En que año fue descubierta las cloacas romanas de Medina Sidonia?",
+      "respuesta": "1969",
+      "dificultad": 3,
+      "imagen": "https://farm2.staticflickr.com/1612/26361563770_372cacb1c3_o.png",
+      "autorfoto": "María del Rocio Santiago Sanchez",
+      "flags": [
+        "numerica",
+        "imagen"
+      ]
+    },
+    {
+      "id": 240,
+      "enunciado": "¿En qué año se incendió la iglesia de la Victoria?",
+      "respuesta": "1873",
+      "dificultad": 3,
+      "imagen": "https://farm8.staticflickr.com/7277/27021276551_85c3ebf09d_o.png",
+      "autorfoto": "Francisco Pérez Vélez",
+      "flags": [
+        "numerica",
+        "imagen"
+      ]
+    },
+    {
+      "id": 241,
+      "enunciado": "Con la llegada de los romanos a Medina Sidonia, ¿qué construcción se inicia?",
+      "respuesta": "Castellum militar",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 242,
+      "enunciado": "¿Cuántos metros de anchura tiene la calzada romana de Medina Sidonia?",
+      "respuesta": "casi 8 m",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 243,
+      "enunciado": "¿Junto a qué famoso puente se encuentra el puente de los 'tres ojos'?",
+      "respuesta": "Puente de la Hoya",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 244,
+      "enunciado": "¿Cuántas fortificaciones hay superpuestas en el castillo?",
+      "respuesta": "3",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 245,
+      "enunciado": "¿Cómo es conocido el convento de San Cristóbal y Santa Rita?",
+      "respuesta": "Monjas de abajo",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 246,
+      "enunciado": "¿Cuál es el ducado hereditario vigente más antiguo del Reino de España?",
+      "respuesta": "Ducado de Medina Sidonia",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "duplicada"
+      ],
+      "duplicado_de": 36
+    },
+    {
+      "id": 247,
+      "enunciado": "¿Cómo se llama el Pabellón Polideportivo de Medina Sidonia?",
+      "respuesta": "Barucio Caropo",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 248,
+      "enunciado": "¿Cuál de estas fuentes no está en Medina Sidonia?",
+      "respuesta": "Limones",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 249,
+      "enunciado": "¿Cuál de estas órdenes no tuvo convento en Medina Sidonia?",
+      "respuesta": "Jesuítas",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 250,
+      "enunciado": "Tras la dictadura de Franco el primer Alcalde de la democracia fue",
+      "respuesta": "Julio Moreno Diez",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 251,
+      "enunciado": "¿Con qué término municipal no tiene límite Medina Sidonia?",
+      "respuesta": "Barbate",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente",
+        "duplicada"
+      ],
+      "duplicado_de": 53
+    },
+    {
+      "id": 252,
+      "enunciado": "La Calle Hoces pertenece al",
+      "respuesta": "Barrio de Santa María",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 253,
+      "enunciado": "La Calzada Romana subterránea de la calle Álamo se descubrió en",
+      "respuesta": "el año 1.997",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 254,
+      "enunciado": "A la Calle Alcázar se la conoce con este nombre desde",
+      "respuesta": "El Siglo XX",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 255,
+      "enunciado": "El Palacio del Duque de Medina Sidonia estaba junto a",
+      "respuesta": "la Puerta del Sol",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 256,
+      "enunciado": "El Colegio Nuestra Señora de la Paz lo promueve",
+      "respuesta": "Josefa Pardo de Figueroa",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 257,
+      "enunciado": "La calle Muro debe su nombre",
+      "respuesta": "a la muralla medieval paralela",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 258,
+      "enunciado": "El Duque de Medina Sidonia es también",
+      "respuesta": "Marqués de Villafranca del Bierzo",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 259,
+      "enunciado": "Don Diego de Iparraguirre costeó con su dinero",
+      "respuesta": "el convento de Jesús, María y José",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "compuesta"
+      ]
+    },
+    {
+      "id": 260,
+      "enunciado": "Las tropas francesas que ocuparon la ciudad lo hicieron",
+      "respuesta": "entre 1.810 y 1.812",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "compuesta"
+      ]
+    },
+    {
+      "id": 261,
+      "enunciado": "Según el Dr. Thebussem la Calle Tintoreros antes se llamaba",
+      "respuesta": "del Jaujar",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 262,
+      "enunciado": "¿Qué uso no han tenido las denominadas CABALLERIZAS DEL DUQUE?",
+      "respuesta": "Archivo Municipal",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente",
+        "duplicada"
+      ],
+      "duplicado_de": 186
+    },
+    {
+      "id": 263,
+      "enunciado": "¿Cual es hoy la antigua Calle de la Picota?",
+      "respuesta": "Calle San José",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 264,
+      "enunciado": "En la portada principal de la Iglesia Mayor hay estatuas de San Pedro y de San Pablo",
+      "respuesta": "talladas en mármol de carrara",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 265,
+      "enunciado": "¿La Casa del Pueblo o sede de la Agrupación Local Socialista estaba?",
+      "respuesta": "en la ermita de Santa Catalina",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 266,
+      "enunciado": "La Iglesia Santiago El Mayor es de estilo",
+      "respuesta": "mudéjar",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 267,
+      "enunciado": "Se conoce con el nombre de Monjas Viejas",
+      "respuesta": "a una calle",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 268,
+      "enunciado": "La Plaza de La Pastora se llama así por",
+      "respuesta": "Una imagen religiosa",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 269,
+      "enunciado": "El Primer Duque de Medina Sidonia se llamaba",
+      "respuesta": "Juan Alonso Pérez de Guzmán",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 270,
+      "enunciado": "El hospital del Amor de Dios lo mandó construir en su testamento",
+      "respuesta": "Don Alonso Picazo",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 271,
+      "enunciado": "La traída del agua corriente a la ciudad se produjo",
+      "respuesta": "en el año 1.967",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 272,
+      "enunciado": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba",
+      "respuesta": "En la Plaza de la Iglesia Mayor",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "duplicada"
+      ],
+      "duplicado_de": 99
+    },
+    {
+      "id": 273,
+      "enunciado": "La calle del Platero antes del Platero Viejo está en el barrio",
+      "respuesta": "De Santa María",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 274,
+      "enunciado": "¿Qué ilustre asidonense llegó en 1817 a Capitán general de la Armada?",
+      "respuesta": "Juan María Villavicencio de la Serna",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "larga"
+      ]
+    },
+    {
+      "id": 275,
+      "enunciado": "¿En qué siglo Medina fue condecorada con el título de Muy Noble y Muy Leal?",
+      "respuesta": "XVII",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 276,
+      "enunciado": "¿En qué año fue ocupada la ciudad de Medina por las tropas de Franco?",
+      "respuesta": "1936",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 277,
+      "enunciado": "Cuándo se produjeron los Sucesos de Casas Viejas (entonces aún formaba parte de Medina)",
+      "respuesta": "1933",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "numerica"
+      ]
+    },
+    {
+      "id": 278,
+      "enunciado": "En la Plaza de Abastos hay un rótulo con el año de su fundación, ¿cuál fue?",
+      "respuesta": "1871",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 279,
+      "enunciado": "¿En qué año pasó Perico Delgado por Medina mientras disputaba la vuelta a España?",
+      "respuesta": "1988",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 280,
+      "enunciado": "¿En qué año ocurrieron los sucesos de Santana?",
+      "respuesta": "1932",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 281,
+      "enunciado": "¿De qué célebre cantera es el mármol de las estatuas de la portada de la Iglesia Mayor?",
+      "respuesta": "Carrara",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 282,
+      "enunciado": "¿Qué célebre rey medieval trajo la importante virgen de alabastro sita en la Iglesia Mayor?",
+      "respuesta": "Alfonso X \"El Sabio\"",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 283,
+      "enunciado": "¿De qué época datan los primeros asentamientos en el municipio?",
+      "respuesta": "Edad del Bronce Final",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 284,
+      "enunciado": "¿A qué cultura el último hallazgo arqueológico encontrada en la excavación de \"El Castillo\"?",
+      "respuesta": "Turdetana",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 285,
+      "enunciado": "¿A qué provincia pertenecía Medina Sidonia en el siglo I antes de Cristo?",
+      "respuesta": "Ulterior Bética",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 286,
+      "enunciado": "En el año 712 la ciudad fue conquistada por...",
+      "respuesta": "Musa Ibn Nusair",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 287,
+      "enunciado": "¿En qué año Medina Sidonia fue declarada Bien de Interés Cultural en la categoría de Casco Histórico?",
+      "respuesta": "2001",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 288,
+      "enunciado": "¿En qué siglo se construyeron las Caballerizas de Medina Sidonia?",
+      "respuesta": "siglo XVI",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 289,
+      "enunciado": "¿Qué se ha encontrado en la calzada romana de Medina Sidonia?",
+      "respuesta": "Un par de tableros de juegos",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 290,
+      "enunciado": "¿Cómo fue identificada en su hallazgo la calzada romana?",
+      "respuesta": "Cardus maximus",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 291,
+      "enunciado": "¿En qué época Assido Caesarina gozó de un gran auge urbanístico y social?",
+      "respuesta": "En época alto-imperial",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 292,
+      "enunciado": "¿En qué año salieron a la luz las cloacas romanas de Medina Sidonia?",
+      "respuesta": "1969",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 293,
+      "enunciado": "¿Dónde se situaba el foro de la ciudad de Medina Sidonia en época romana?",
+      "respuesta": "Plaza de la Muela",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 294,
+      "enunciado": "¿Cuántas puertas de entrada tenía Assido Caesarina en la época romana?",
+      "respuesta": "4",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 295,
+      "enunciado": "¿Qué actividad se realizaba en la alameda en el siglo XVIII?",
+      "respuesta": "Fiesta de toros",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 296,
+      "enunciado": "¿Cuándo fue Medina Sidonia declarada BIC?",
+      "respuesta": "2001",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 297,
+      "enunciado": "¿Qué período ocuparon las tropas napoleónicas Medina Sidonia?",
+      "respuesta": "1810-1812",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 298,
+      "enunciado": "¿Por qué la calle cuesta de Maripérez se denomina así?",
+      "respuesta": "Maripérez fue un bienhechor seglar del siglo XVII",
+      "dificultad": 2,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "larga"
+      ]
+    },
+    {
+      "id": 299,
+      "enunciado": "¿Cómo se llama la ermita que está situada a las afueras de Medina Sidonia?",
+      "respuesta": "Ermita de los Santos Mártires",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 300,
+      "enunciado": "¿Cuáles son los dulces típicos de Medina Sidonia?",
+      "respuesta": "Alfajores",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 301,
+      "enunciado": "¿Cómo se llama el alcalde actual de Medina Sidonia? (2016)",
+      "respuesta": "Manuel Fernando Macias",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 302,
+      "enunciado": "¿Cuántas iglesias hay en Medina Sidonia?",
+      "respuesta": "6",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 303,
+      "enunciado": "¿Qué iglesia es la de la foto?",
+      "respuesta": "La Iglesia Mayor",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1459/26361388050_19dd6e6462_o.png",
+      "autorfoto": "Trompiz Mota",
+      "flags": [
+        "opcion_dependiente",
+        "imagen"
+      ]
+    },
+    {
+      "id": 304,
+      "enunciado": "¿Qué era este edificio?",
+      "respuesta": "Un molino",
+      "dificultad": 1,
+      "imagen": "https://farm8.staticflickr.com/7597/26205149423_e3fd3b63e7_o.png",
+      "autorfoto": "Alejandro Martínez Gautier",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 305,
+      "enunciado": "¿Cómo se llama esta fuente?",
+      "respuesta": "Fuente Salada",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1683/26707552875_b7bf33b627_o.png",
+      "autorfoto": "Juana María Marchante García",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 306,
+      "enunciado": "¿Qué lugar es este?",
+      "respuesta": "instituto San Juan",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1544/26707552945_d58bce086d_o.png",
+      "autorfoto": "Ahinoa Fernández",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 307,
+      "enunciado": "¿En qué iglesia encontramos esta estatua?",
+      "respuesta": "En la Iglesia Mayor",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1628/26479776492_3ec12a3055_o.png",
+      "autorfoto": "Paulina Moron Astorga",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 308,
+      "enunciado": "¿Qué monumento no se ve en esta foto?",
+      "respuesta": "La Iglesia de Santiago",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1620/26031069043_3964a0c5a0_o.png",
+      "autorfoto": "María del Rocio Santiago Sanchez",
+      "flags": [
+        "opcion_dependiente",
+        "imagen"
+      ]
+    },
+    {
+      "id": 309,
+      "enunciado": "¿En qué año se construyó la iglesia Mayor?",
+      "respuesta": "1553",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1472/26067692414_c5e5e3c836_o.png",
+      "autorfoto": "Pedro Aparicio Rivero",
+      "flags": [
+        "numerica",
+        "imagen"
+      ]
+    },
+    {
+      "id": 310,
+      "enunciado": "¿Dónde podemos encontrar esta imagen del Nazareno?",
+      "respuesta": "Iglesia Santiago Mayor",
+      "dificultad": 1,
+      "imagen": "https://c2.staticflickr.com/8/7425/27141107162_beb22fdeb3_o.png",
+      "autorfoto": "Rosa Llamas",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 311,
+      "enunciado": "¿Qué significa la inscripción que hay en la fachada del Ayuntamiento?",
+      "respuesta": "La Muy Noble y Muy Leal Ciudad de Medina Sidonia",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1571/24836015614_b38e8e29a3_o.jpg",
+      "autorfoto": "Desconocido",
+      "flags": [
+        "compuesta",
+        "larga",
+        "imagen"
+      ]
+    },
+    {
+      "id": 312,
+      "enunciado": "¿Cuáles son los colores de la bandera asidonense?",
+      "respuesta": "Roja y azul",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 313,
+      "enunciado": "¿A qué castillo hace referencia el que aparece en el escudo de la ciudad?",
+      "respuesta": "Castillo de Torrestrella",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 314,
+      "enunciado": "¿Cual de estas ciudades está al Norte de Medina Sidonia?",
+      "respuesta": "Jerez de la Frontera",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 315,
+      "enunciado": "¿Cómo se llama el teatro de Medina Sidonia?",
+      "respuesta": "Miguel Mihura Álvarez",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 316,
+      "enunciado": "¿Cuál es el sobrenombre del actual alcalde de Medina Sidonia (2016)?",
+      "respuesta": "El Jarra",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 317,
+      "enunciado": "¿Quién fue el fundador del equipo de baloncesto de Medina Sidonia?",
+      "respuesta": "Manuel Moreno Martínez",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 318,
+      "enunciado": "¿Junto a qué iglesia se encuentra el instituto I.E.S San Juan de Dios?",
+      "respuesta": "San Juan de Dios",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 319,
+      "enunciado": "¿Cuántos centros de enseñanza podemos encontrar en Medina Sidonia? (Colegios e institutos) (2016)",
+      "respuesta": "6",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "numerica"
+      ]
+    },
+    {
+      "id": 320,
+      "enunciado": "¿Dónde se encuentra el ayuntamiento de Medina Sidonia?",
+      "respuesta": "En la Plaza de España",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 321,
+      "enunciado": "¿Por qué \"La Alameda\" recibe este nombre?",
+      "respuesta": "Por la presencia de álamos rodeando la plaza",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "larga"
+      ]
+    },
+    {
+      "id": 322,
+      "enunciado": "¿Cuál es la Iglesia más importante de Medina Sidonia?",
+      "respuesta": "Iglesia Mayor",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 323,
+      "enunciado": "¿ Cúal es el patrón de la ciudad?",
+      "respuesta": "Santiago",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 324,
+      "enunciado": "¿Qué municipio no puede verse desde el cerro del castillo?",
+      "respuesta": "Algeciras",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 325,
+      "enunciado": "Medina Sidonia es conocida por sus...",
+      "respuesta": "Alfajores",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 326,
+      "enunciado": "¿Dónde se quema la Bruja Piti?",
+      "respuesta": "Ambas son correctas",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 327,
+      "enunciado": "¿Dónde se encuentra la Biblioteca Pública Municipal?",
+      "respuesta": "En el Parque \"El Caminillo\"",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 328,
+      "enunciado": "¿A qué comarca pertenece el municipio de Medina Sidonia?",
+      "respuesta": "La Janda",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 329,
+      "enunciado": "Medina Sidonia no tiene…",
+      "respuesta": "Playas",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente",
+        "redaccion"
+      ]
+    },
+    {
+      "id": 330,
+      "enunciado": "¿Qué nombre recibe lo que aparece en la siguiente imagen?",
+      "respuesta": "La Fuente Salada",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1683/26707552875_b7bf33b627_o.png",
+      "autorfoto": "Juana María Marchante",
+      "flags": [
+        "opcion_dependiente",
+        "imagen"
+      ]
+    },
+    {
+      "id": 331,
+      "enunciado": "¿Cuántos colegios hay en Medina Sidonia?",
+      "respuesta": "4",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 332,
+      "enunciado": "¿Qué colegio está junto al teatro Miguel Mihura Álvarez?",
+      "respuesta": "Colegio Doctor Thebussem",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 333,
+      "enunciado": "¿Qué colegio tiene el sobrenombre de \"Las Monjas\"?",
+      "respuesta": "Colegio Nuestra Señora de la Paz",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 334,
+      "enunciado": "¿Cuántos habitantes tiene Medina Sidonia aproximadamente? (2016)",
+      "respuesta": "12",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion",
+        "numerica"
+      ]
+    },
+    {
+      "id": 335,
+      "enunciado": "El alfajor es un postre...",
+      "respuesta": "árabe",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 336,
+      "enunciado": "¿Qué Parque Natural está más próximo al municipio de Medina Sidonia?",
+      "respuesta": "Los Alcornocales",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 337,
+      "enunciado": "El número de muertes por la epidemia conocida como \"La Peste\" fue escaso en Medina Sidonia. ¿A quién o quiénes dieron las gracias los asidonenses?",
+      "respuesta": "A la Virgen de la Paz",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 338,
+      "enunciado": "¿Cuál es el ingrediente principal del alfajor?",
+      "respuesta": "Miel",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 339,
+      "enunciado": "¿Qué significa la palabra Medina?",
+      "respuesta": "Ciudad",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 340,
+      "enunciado": "¿Qué reina consorte de Castilla estuvo encerrada en una torre de Medina por orden de su esposo el rey Pedro I?",
+      "respuesta": "Doña Blanca de Borbón",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 341,
+      "enunciado": "¿Cuál de los arcos de la muralla es el más antiguo?",
+      "respuesta": "Arco de la Pastora",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 342,
+      "enunciado": "¿Quién fue el primer alcalde de Medina Sidonia durante la actual democracia?",
+      "respuesta": "Julio Moreno",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 343,
+      "enunciado": "¿Qué negocio regentaba el primer alcalde en democracia de Medina Sidonia?",
+      "respuesta": "Un bar",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 344,
+      "enunciado": "¿Qué barrio de Medina fue desalojado por movimientos de tierra?",
+      "respuesta": "Barrio de Santa Catalina",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 345,
+      "enunciado": "¿Cuál es el término municipal más grande de la provincia de Cádiz?",
+      "respuesta": "Jerez de la Frontera",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 346,
+      "enunciado": "¿Con qué sobrenombre es conocida la ciudad de Medina Sidonia?",
+      "respuesta": "Balcón de la Bahía",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 347,
+      "enunciado": "¿Cuál es el nombre actual de la calle \"El Cristo\"?",
+      "respuesta": "Pablo Iglesias",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 348,
+      "enunciado": "¿Cuál es el nombre actual de la calle \"La Loba\"?",
+      "respuesta": "La Loba",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 349,
+      "enunciado": "¿Cuál es el nombre actual de la calle \"Tapia\"?",
+      "respuesta": "Dr. Thebussem",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 350,
+      "enunciado": "¿Cómo se llama el cerro situado detrás del Ambulatorio?",
+      "respuesta": "Cerro de las Madres",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 351,
+      "enunciado": "Medina Sidonia es conocida por...",
+      "respuesta": "Su gastronomía",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 352,
+      "enunciado": "¿Cuál de estas vírgenes es la Patrona de Medina Sidonia?",
+      "respuesta": "Vírgen de la Paz",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "opcion_dependiente"
+      ]
+    },
+    {
+      "id": 353,
+      "enunciado": "¿Qué famosa campaña bélica capitaneó el VII duque de Medina Sidonia?",
+      "respuesta": "Armada Invencible",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 354,
+      "enunciado": "Medina Sidonia era un lugar apropiado para…",
+      "respuesta": "defensa",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 355,
+      "enunciado": "¿Qué son las cloacas romanas de Medina Sidonia?",
+      "respuesta": "construcciones hidráulicas",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 356,
+      "enunciado": "¿Dónde se encuentra la estatua original de la rotonda de la gasolinera?",
+      "respuesta": "ayuntamiento",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 357,
+      "enunciado": "¿Qué personas se encargaban de limpiar las cloacas?",
+      "respuesta": "esclavos",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 358,
+      "enunciado": "¿Cuántas puertas se conservan en Medina Sidonia?",
+      "respuesta": "Arco Pastora, Arco Belén y Puerta del Sol",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta",
+        "larga"
+      ]
+    },
+    {
+      "id": 359,
+      "enunciado": "¿Dónde se refleja el máximo exponente de la arquitectura religiosa?",
+      "respuesta": "Iglesia Sta Mª la Mayor la Coronada",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 360,
+      "enunciado": "¿Hacia qué imagen había gran devoción en Medina Sidonia?",
+      "respuesta": "Virgen de la Salud",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 361,
+      "enunciado": "¿Cuál fue el último edificio en construirse del San Juan de Dios?",
+      "respuesta": "la iglesia",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 362,
+      "enunciado": "¿En qué año se puso en marcha el bachillerato en el San Juan de Dios?",
+      "respuesta": "1991",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 363,
+      "enunciado": "¿En qué año se traslada el Instituto San Juan de Dios al Parque del Caminillo?",
+      "respuesta": "1971",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 364,
+      "enunciado": "¿Cómo se utilizan en la actualidad las Caballerizas de Medina Sidonia?",
+      "respuesta": "salón de actos y exposiciones",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 365,
+      "enunciado": "¿Qué imagen se encuentra en la parte superior interna del Arco de Belén?",
+      "respuesta": "Virgen de Belén",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 366,
+      "enunciado": "¿Por qué la Puerta del Sol recibe este nombre?",
+      "respuesta": "porque está orientado hacia el este",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 367,
+      "enunciado": "¿Cómo se llama la imagen que está en la hornacina del Arco de la Pastora?",
+      "respuesta": "Divina Pastora",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 368,
+      "enunciado": "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990?",
+      "respuesta": "alcantarillado del siglo XVII",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 369,
+      "enunciado": "La primera función del IES San Juan de Dios fue la de…",
+      "respuesta": "convento",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 370,
+      "enunciado": "¿Dónde se situaba el antiguo Arco de Belén de Medina Sidonia?",
+      "respuesta": "en la casa contigua a éste",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 371,
+      "enunciado": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII?",
+      "respuesta": "plenos y actos solemnes",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta"
+      ]
+    },
+    {
+      "id": 372,
+      "enunciado": "¿Qué árboles se plantaron alrededor de la alameda de Medina Sidonia de 1837?",
+      "respuesta": "álamos",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 373,
+      "enunciado": "El clima característico de Medina Sidonia es el",
+      "respuesta": "mediterráneo",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 374,
+      "enunciado": "¿Qué nombre recibe el regaliz en Medina Sidonia?",
+      "respuesta": "Brea",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 375,
+      "enunciado": "¿Cómo llaman los asidonenses a una judía verde?",
+      "respuesta": "Chícharo",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 376,
+      "enunciado": "¿Cómo se le dice a una persona que hace trampa?",
+      "respuesta": "Trampuchero",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 377,
+      "enunciado": "¿Cómo se denomina en Medina Sidonia una persona excesivamente pesada?",
+      "respuesta": "Pejiguera",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 378,
+      "enunciado": "¿Por donde despunta el sol todas las mañanas el sol en Medina Sidonia?",
+      "respuesta": "Puerta del Sol",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 379,
+      "enunciado": "¿Cuantos puentes romanos hay en Medina Sidonia?",
+      "respuesta": "2",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "numerica"
+      ]
+    },
+    {
+      "id": 380,
+      "enunciado": "¿Qué es el caminillo alto?",
+      "respuesta": "Un parque urbano",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 381,
+      "enunciado": "¿Cuál es el dia de la patrona de Medina Sidonia?",
+      "respuesta": "2019-01-24 00:00:00",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 382,
+      "enunciado": "¿Dónde estamos?",
+      "respuesta": "En las cloacas de Medina",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1486/26067560664_e16d15818e_o.png",
+      "autorfoto": "Vero Alfonso Soler",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 383,
+      "enunciado": "¿Dónde está este banco?",
+      "respuesta": "En el Caminillo",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1449/26103608703_64c7cd3699_o.png",
+      "autorfoto": "Miriam Gutierrez de la Flor",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 384,
+      "enunciado": "¿Desde dónde podemos ver estas vistas?",
+      "respuesta": "Desde el castillo",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1551/25969260213_98e59a86fe_o.png",
+      "autorfoto": "Paulina Moron Astorga",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 385,
+      "enunciado": "¿Qué lugar se encuentra más cerca?",
+      "respuesta": "El Caminillo",
+      "dificultad": 1,
+      "imagen": "https://farm2.staticflickr.com/1558/26681056756_da4da04684_o.png",
+      "autorfoto": "Daniel Acedo Castrillón",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 386,
+      "enunciado": "¿De qué época es este monumento?",
+      "respuesta": "Árabe",
+      "dificultad": 1,
+      "imagen": "https://farm8.staticflickr.com/7657/26484367904_46cfd426ce_o.png",
+      "autorfoto": "Lucía Espejo",
+      "flags": [
+        "imagen"
+      ]
+    },
+    {
+      "id": 387,
+      "enunciado": "¿Qué barrio era conocido irónicamente como \"El Balneario\"?",
+      "respuesta": "Barrio de Santiago",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 388,
+      "enunciado": "¿Qué dos calles conecta la calle San Sebastián?",
+      "respuesta": "Avenida de Andalucía y Calle Tahivilla",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta",
+        "larga"
+      ]
+    },
+    {
+      "id": 389,
+      "enunciado": "¿Qué calles desembocan en la Plazuela de la Pastora?",
+      "respuesta": "Calle Aniceto Alcalá Zamora, Calle Correos y Calle Muro",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "compuesta",
+        "larga"
+      ]
+    },
+    {
+      "id": 390,
+      "enunciado": "¿Cómo se llama la plaza situada detrás del Ayuntamiento?",
+      "respuesta": "Plaza de la Libertad",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": []
+    },
+    {
+      "id": 391,
+      "enunciado": "La Calle Espíritu Santo empieza en la Calle Álamo y termina en...",
+      "respuesta": "La Calle Torreón",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    },
+    {
+      "id": 392,
+      "enunciado": "La Calle Cigarra une la Calle Rubiales con...",
+      "respuesta": "la Calle Vejer",
+      "dificultad": 1,
+      "imagen": null,
+      "autorfoto": null,
+      "flags": [
+        "redaccion"
+      ]
+    }
+  ]
+}

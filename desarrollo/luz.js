@@ -228,6 +228,8 @@ export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coin
  }
  advance(0)
  return {sky,glow,advance,get name(){return phase},get time(){return clock(seconds)},
+  get seconds(){return seconds},
+  setTime(t){seconds=((Number(t)%cycle)+cycle)%cycle;advance(0)},
   headlights(car){
    if(!car){headlamps.value.w=0;return}
    const s=Math.sin(car.yaw),c=Math.cos(car.yaw)

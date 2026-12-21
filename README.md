@@ -2,17 +2,15 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.39.0 · La plazuela de Santiago nivelada**
+**Versión 0.40.0 · Descubre Medina**
 
-La plazuela oeste queda horizontal a −15,95 m, con una rampa en el vértice de los contenedores y un muro de contención sobre la calle baja. Los bancos de forja delimitan el salto y el borde sur enlaza con la acera del patio. La iglesia conserva la portada sur, el patio con la reja abierta y las tres naves visitables de la versión anterior.
+Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos; la posición, el coche, la hora del día, los sellos, la mochila y el progreso se retoman al volver.
 
-![Vista desde Torreón con los contenedores y la plazuela de Santiago](desarrollo/referencias/santiago-torreon-oeste-0.39.0.jpg)
+![Descubre Medina en la Alameda](desarrollo/referencias/descubre-medina-0.40.0.jpg)
 
-[Plazuela de Santiago](desarrollo/referencias/santiago-plazuela-0.39.0.jpg) · [Torreón](desarrollo/referencias/santiago-torreon-0.39.0.jpg) · [Muro sobre la calle baja](desarrollo/referencias/santiago-muro-0.39.0.jpg) · [Esquina hacia la portada](desarrollo/referencias/santiago-esquina-0.39.0.jpg) · [Comparativa de la 0.38](desarrollo/referencias/santiago-0.38.0.html)
+[Cuaderno Descubre Medina](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Plazuela de Santiago](desarrollo/referencias/santiago-plazuela-0.39.0.jpg) · [Cuaderno de Santiago](desarrollo/SANTIAGO.md)
 
-Pulsa **M** y elige **Paseo automático**. **Plazuela de Santiago** te lleva al oeste, **Iglesia de Santiago** te deja en la calle frente a la portada y **Patio de Santiago** cruza la reja. Busca **Interior de Santiago** para seguir hasta la nave central. Con **C** cambias de cámara. Para salir puedes volver a marcar la plazuela.
-
-Siguen disponibles el [retablo](desarrollo/referencias/santiago-retablo-0.37.0.jpg), la [capilla del Nazareno](desarrollo/referencias/santiago-nazareno-0.37.0.jpg), el púlpito, el campanario y las 40 misiones. También puedes conducir los dos coches junto a la tapia. El [cuaderno de Santiago](desarrollo/SANTIAGO.md) documenta las referencias fotográficas, las medidas estimadas y las comprobaciones.
+Pulsa **M** y elige **Paseo automático** para recorrer las calles o seleccionar un destino. Busca a los vecinos que llevan un **?** dorado: te harán una pregunta. El **!** verde señala a quien puede darte una pista. Abre **J** para ver el cuaderno, escribe la respuesta con el teclado y pulsa **Enter**. Al acertar se libera una pregunta nueva.
 
 **Versión 0.36.0 · El Cerro del Castillo.** Pulsa **M**, busca **Cisternas** y elige **Paseo automático**. Desde la pasarela se ven los depósitos romanos, el tapial y el arco de la muralla oeste. También puedes buscar **Foso**, **Mirador del Cerro**, **Muralla oeste** o **Torres del castillo**. El quinto sello sigue junto al desvío de subida.
 
@@ -22,16 +20,16 @@ Siguen disponibles el [retablo](desarrollo/referencias/santiago-retablo-0.37.0.j
 
 [Varos antes](desarrollo/referencias/varos-antes-0.34.0.jpg) · [Varos ahora](desarrollo/referencias/varos-0.35.0.jpg) · [Cruce con La Loba](desarrollo/referencias/la-loba-hercules-0.35.0.jpg) · [Avenida del Mar](desarrollo/referencias/avenida-del-mar-0.35.0.jpg)
 
-**El álbum de Tridonia.** Puedes completar 40 misiones. A los tres encargos principales y las doce historias de los vecinos se suman 25 aventuras con 100 preguntas del antiguo Tridonia. La partida anterior conserva sus avances.
+**Descubre Medina.** El juego usa las 390 preguntas jugables extraídas del `TrivialMedina.xlsx` original (la fila 246 es un duplicado exacto de la 36 y se conserva solo en el libro). Las preguntas con opciones se han reescrito para respuesta corta y las compuestas aceptan sus partes en cualquier orden. La guía de desarrollo está en [TRIDONIA.md](desarrollo/TRIDONIA.md).
 
-**Para empezar**, busca a Inés en la Alameda y pregúntale por la casa con dos direcciones. También puedes acercarte a cualquier persona con **?** dorado y pulsar **E** o **Hablar**. Una **T** señala las conversaciones de Tridonia. Un **!** verde indica que la persona tiene una pista para una misión activa.
+- Acércate a un vecino con **?** dorado y pulsa **E** o **Hablar**: te hará una pregunta y quedará entre tus tres activas. Si ya tienes tres, responde alguna o déjala en espera desde el cuaderno.
+- Abre **J** para ver activas, disponibles, completadas y pendientes. El contador muestra `completadas/390`. Las disponibles no desvelan el enunciado hasta hablar con su vecino.
+- El **!** verde señala a quien puede dar una pista de una pregunta activa. Cada pista descarta dos opciones y añade una ayuda; hay una segunda pista más directa.
+- Para responder, abre la pregunta y escribe la respuesta con el teclado. No importan mayúsculas, tildes, pequeños errores ni el orden de las partes en respuestas compuestas.
+- Las 20 preguntas que tenían fotografía original llevan al lugar del modelo 3D que las explica (Santiago, Iglesia Mayor, Victoria, Fuente Salada, castillo, Ayuntamiento, Arco de la Pastora, etc.).
+- Los dos tutoriales son **El recado de Lola** (espárragos) y **El paseo del fotógrafo** (mapa). Los antiguos álbumes, historias y encargos inventados ya no existen.
 
-- Abre **J → Álbum de Tridonia**. Elige cualquiera de las seis colecciones. Cada acierto llena una casilla y cada encargo abre otra conversación. Si necesitas orientación, entra en **¿A quién preguntar?**.
-- Al llegar a un lugar, pulsa **Investigar** o habla con quien te hayan indicado. Puedes pedir una pista y repetir sin penalización. El álbum permite repasar las preguntas de los encargos terminados.
-- Lleva hasta tres misiones a la vez. **Para después** guarda los rumores y las historias en pausa. **Completadas** conserva los desenlaces y recuerdos.
-- Cada colección te da una insignia y un color para la camiseta. Reúne las seis para descubrir la última historia. Al terminar el álbum recibes la gorra de oro. Al completar las 40 misiones ganas el traje de gala. Usa **J → Cambiar de ropa** y la cámara exterior (**C**) para ver el resultado.
-
-Puedes jugar sin terminar los sellos. El mapa (**M**) permite ocultar las flechas y las señales de conversación. [Vistas del cuaderno](desarrollo/referencias/alameda-tridonia-0.34.0.html) · [Guía de desarrollo e inventario con spoilers](desarrollo/TRIDONIA.md).
+Puedes jugar sin terminar los sellos. El mapa (**M**) permite ocultar las flechas y las señales de conversación. [Guía de desarrollo](desarrollo/TRIDONIA.md).
 
 **Espárragos y alfajores**
 

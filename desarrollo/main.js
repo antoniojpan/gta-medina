@@ -14,7 +14,8 @@ import {buildMayor,garden,subida,atrio} from './mayor.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
-import {outfits,inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions} from './misiones.js'
+import {outfits,inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
+import {CIUDADANOS} from './ciudadanos.js'
 import {shopFronts,buildErrands} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
 import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
@@ -629,14 +630,31 @@ function parkObstacles(except){
 }
 parkObstacles(null)
 const hero=person(0x137677,0xe29d6e,true),people=[];hero.m.rotation.y=.36
-for(let [x,z,r,a] of [[-2,-12,9,.31],[4,2,9,.29],[2.8,-55,8,.235],[24,-93,9,1.78],[106,-1,6,-.19],[150,-128,4,-.79],[239,-112,7,.18],[51,91,9,1.57]]){
- if(Array.from({length:41},(_,j)=>r*(j/20-1)).every(d=>free(x+sin(a)*d,z+cos(a)*d)))
-  people.push({npc:person(pick([0xc3403c,0x39659b,0xeba432,0xe4d6c6]),0xcf8d62,false),x,z,r,a})
+// Colocar a los vecinos en el primer hueco libre cercano a su punto de paso.
+function walkerSpot(c){
+ for(const r of [c.r,min(c.r,4),min(c.r,2.5),1.2]){
+  for(let ring=0;ring<=30;ring+=1.5){
+   const n=ring?Math.max(8,Math.ceil(ring*2)):1
+   for(let k=0;k<n;k++){
+    const ang=k*2*PI/n,px=c.x+cos(ang)*ring,pz=c.z+sin(ang)*ring
+    if(!free(px,pz))continue
+    if(Array.from({length:41},(_,j)=>r*(j/20-1)).every(d=>free(px+sin(c.a)*d,pz+cos(c.a)*d)))
+     return {x:px,z:pz,r,a:c.a}
+   }
+  }
+ }
+ return null
 }
-// Dos recorridos cortos por los pasillos libres entre los puestos y las mesas.
-for(const [u,d,r,angle,shirt] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c],[.4,-21.54,5.36,marketHeading-PI/2,0x2d6872]]){
- const [x,z]=marketPoint(u,d)
- people.push({npc:person(shirt,0xcf8d62,false),x,z,r,a:angle})
+for(const c of CIUDADANOS){
+ if(c.fixed)continue
+ const spot=walkerSpot(c)
+ if(!spot)continue
+ people.push({name:c.name,npc:person(c.shirt,0xcf8d62,false),x:spot.x,z:spot.z,r:spot.r,a:spot.a})
+}
+// Los dos pasillos del mercado conservan sus recorridos propios.
+for(const [u,d,r,angle,shirt,name] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c,'Berta'],[.4,-21.54,5.36,marketHeading-PI/2,0x2d6872,'Calixto']]){
+ const [px,pz]=marketPoint(u,d)
+ people.push({name,npc:person(shirt,0xcf8d62,false),x:px,z:pz,r,a:angle})
 }
 const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
@@ -658,21 +676,24 @@ const {sky}=lightingRig
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},collected=new Set(),goal=-1,via,route=[],toastEnd=0,audio
 let waypoint=null,showGuide=true,waiting=null
 const destination=()=>boarding?.target||waypoint||goals[goal]
-// La última postura se guarda en el navegador para retomar la partida.
-const poseKey='medina.ubicacion.1'
-function savePose(){
- try{
-  if(driving&&cars.includes(driving))localStorage.setItem(poseKey,JSON.stringify({
-   v:1,mode:'drive',car:cars.indexOf(driving),x:+driving.x.toFixed(3),z:+driving.z.toFixed(3),
-   yaw:+driving.yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}))
-  else localStorage.setItem(poseKey,JSON.stringify({
-   v:1,mode:'walk',x:+x.toFixed(3),z:+z.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}))
- }catch{} // El almacenamiento local puede estar desactivado.
+// Estado completo de la partida: postura, coche, hora, sellos, misiones y mochila.
+const STATE_KEY='medina.estado.2',LEGACY_POSE_KEY='medina.ubicacion.1'
+function currentPose(){
+ if(driving&&cars.includes(driving))return {
+  mode:'drive',car:cars.indexOf(driving),x:+driving.x.toFixed(3),z:+driving.z.toFixed(3),
+  yaw:+driving.yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}
+ return {mode:'walk',x:+x.toFixed(3),z:+z.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}
 }
-function restorePose(){
- let data
- try{data=JSON.parse(localStorage.getItem(poseKey))}catch{return false}
- if(!data||data.v!==1)return false
+function saveState(){
+ try{
+  localStorage.setItem(STATE_KEY,JSON.stringify({
+   v:2,pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
+   seals:[...collected],bag:bag.snapshot(),missions:missions.snapshot(),
+   showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null
+  }))
+ }catch{}
+}
+function applyPose(data){
  const num=v=>typeof v==='number'&&Number.isFinite(v),savedFirst=!!data.first
  if(data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
   const car=Number.isInteger(data.car)?cars[data.car]:null
@@ -701,6 +722,32 @@ function restorePose(){
  refreshGrid();plan();setDrivingUI();hero.m.rotation.y=yaw
  return true
 }
+function restoreState(){
+ let data=null
+ try{data=JSON.parse(localStorage.getItem(STATE_KEY))}catch{}
+ if(data&&data.v===2){
+  if(data.bag)bag.restore(data.bag)
+  if(data.missions)missions.restore(data.missions)
+  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
+  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
+  if(Array.isArray(data.seals)){
+   collected.clear()
+   for(const i of data.seals)if(Number.isInteger(i)&&goals[i])collected.add(i)
+   coins.forEach((c,i)=>c.root.visible=!collected.has(i))
+  }
+  if(typeof data.showGuide==='boolean')showGuide=data.showGuide
+  if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=data.waypoint
+  else waypoint=null
+  const ok=data.pose?applyPose(data.pose):false
+  if(typeof dress==='function')dress()
+  plan()
+  return ok
+ }
+ let legacy=null
+ try{legacy=JSON.parse(localStorage.getItem(LEGACY_POSE_KEY))}catch{}
+ if(legacy&&legacy.v===1)return applyPose(legacy)
+ return false
+}
 const spawn=()=>{
  waiting=null
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
@@ -711,7 +758,7 @@ const spawn=()=>{
   const q=nearest(waypoint[1],waypoint[2],4)
   waypoint=q?[waypoint[0],...q]:null
  }
- plan();savePose()
+ plan();saveState()
 }
 // Cost in units of 5 cm. Prefer the interior of a street to skimming walls.
 // Dial's algorithm uses cyclic buckets, with an extra cost of up to 12 for steep edges.
@@ -801,7 +848,7 @@ function ding(){
 }
 function collect(){
  goals.forEach(([s,a,b],i)=>{if(collected.has(i)||hypot(a-x,b-z)>2.05)return
- collected.add(i);coins[i].root.visible=false;plan();ding();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
+ collected.add(i);coins[i].root.visible=false;plan();ding();saveState();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
  // Check graph proximity too, so a thin wall cannot count as arrival.
  if(waiting&&hypot(waiting.x-x,waiting.z-z)>2.5)waiting=null
  const photo=arrivalViews.get(waypoint)?.photo
@@ -914,10 +961,10 @@ function nearby(){
  for(const p of patches)if(bag.available(p)&&inReach(p.x,p.z,2.4))return p
  for(const t of traders)if(inReach(t.x,t.z,2.5))return t
  let best=null,dist=2.35
- people.forEach(({npc},index)=>{
+ people.forEach(({npc,name},index)=>{
   const {x:u,z:v}=npc.m.position
   if(inReach(u,v,dist)){
-   dist=hypot(u-x,v-z);best={index,street:streetName(u,v),npc}
+   dist=hypot(u-x,v-z);best={index,name,street:streetName(u,v),npc}
   }
  })
  return best
@@ -945,19 +992,8 @@ function resolveMissionPlace(place){
  if(Array.isArray(place))return place
  return places.find(p=>p[0]===place)||null
 }
-function investigations(){
- const clues=[]
- for(const m of MISSIONS){
-  if(!m.question||missions.has(m.id)||!missions.unlocked(m))continue
-  const step=m.steps[missions.progress(m.id)]
-  if(step.type!=='inspect')continue
-  const target=resolveMissionPlace(step.place)
-  if(target&&inReach(target[1],target[2],2.6))clues.push(m)
- }
- return clues
-}
+function investigations(){return []}
 function missionTarget(m){
- if(!missions.unlocked(m)||missions.has(m.id))return null
  if(m.id==='recado-lola'){
   if(bag.sold>0)return null
   const item=bag.count>=bunch?buyer:nextPatch()
@@ -979,15 +1015,15 @@ function announceMissions(changes){
   const m=MISSIONS.find(x=>x.id===c.id);if(!m)continue
   if(c.kind==='step'){
    const step=m.steps[c.step]
-   ding();msg('Misión '+m.order+' · Ahora visita '+step.name,3600)
+   ding();msg('Tutorial · Ahora visita '+step.name,3600)
   }else{
    const next=MISSIONS.find(x=>x.requires===m.id)
-   ding();msg('¡Misión '+m.order+' completada! '+m.title+(next?' · Nueva misión: '+next.title:missions.count()===MISSIONS.length?' · ¡Traje de gala conseguido!':' · '+journal.stats().rank),5200)
+   ding();msg('¡Tutorial completado! '+m.title+(next?' · Nuevo tutorial: '+next.title:''),4600)
   }
  }
  uiTime=-200
 }
-const journal=createJournal({$,bag,missions,dress,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
+const journal=createJournal({$,bag,missions,dress,save:saveState,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
  progress:()=>({seals:collected.size,driving:!!driving}),
  pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
 })
@@ -1003,7 +1039,7 @@ function bubble(mark,color){
  return new T.SpriteMaterial({map,depthWrite:false})
 }
 const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd')
-const speakers=[...people.map(({npc},index)=>({npc,index})),...traders].map(person=>{
+const speakers=[...people.map(({npc,name},index)=>({npc,name,index})),...traders].map(person=>{
  const node=person.npc.m
  const sprite=node.children.find(child=>child.isSprite)||new T.Sprite(freshBubble)
  const original=sprite.parent?sprite.material:null
@@ -1024,7 +1060,7 @@ $('resetBag').onclick=()=>{
  if(!window.confirm('¿Borrar los espárragos, las ventas, el dinero y los alfajores de esta partida?'))return
  bag.reset();waiting=null
  if(errandAt(waypoint))selectPlace(null)
- mapToggle();msg('Mochila y monedero vacíos')
+ saveState();mapToggle();msg('Mochila y monedero vacíos')
 }
 function harvest(p){
  if(!bag.pick(p))return
@@ -1120,12 +1156,15 @@ function mapToggle(){
 function cameraToggle(){first=!first;pitch=first?.04:.154;viewOffset=0;setDrivingUI()}
 $('walk').onclick=follow;$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
-$('again').onclick=()=>{waypoint=null;collected.clear();spawn();plan();coins.forEach(c=>c.root.visible=true);mapToggle()}
+$('again').onclick=()=>{waypoint=null;collected.clear();spawn();plan();coins.forEach(c=>c.root.visible=true);saveState();mapToggle()}
 window.onkeydown=e=>{
  let k=e.code
  if(e.repeat){if(!open&&(k.startsWith('Arrow')||k==='Space'))e.preventDefault();return}
  if(journal.open){
-  if(k==='KeyJ'||k==='Escape'){e.preventDefault();journal.close()}
+  const tag=e.target?.tagName
+  if(k==='Escape'){e.preventDefault();journal.close();return}
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return
+  if(k==='KeyJ'){e.preventDefault();journal.close()}
   return
  }
  if(k==='KeyJ'&&!open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){journal.menu();return}
@@ -1411,6 +1450,23 @@ function drawMap(full){
   c.fillStyle=item.npc?'#983854':'#34843e';c.strokeStyle='#fff9e0';c.lineWidth=.85
   c.fillRect(-r,-r,r*2,r*2);c.strokeRect(-r,-r,r*2,r*2);c.restore()
  }
+ // Personas con pregunta disponible o con pista de una pregunta activa.
+ if(typeof journal!=='undefined'&&journal.markers){
+  const seen=new Set()
+  for(const m of journal.markers()){
+   const key=m.kind+','+m.id
+   if(seen.has(key))continue
+   seen.add(key)
+   if(!full&&hypot(m.x-x,m.z-z)>85)continue
+   const r=full?4.2:2.3
+   c.save();c.translate(m.x,m.z)
+   c.beginPath();c.arc(0,0,r,0,2*PI)
+   c.fillStyle=m.kind==='clue'?'#1c8f86':m.kind==='new'?'#d58a1f':'#a6422b'
+   c.fill();c.strokeStyle='#fff9e0';c.lineWidth=full?.8:.45;c.stroke()
+   c.fillStyle='#fff9e0';c.font='bold '+(full?6.2:3.4)+'px sans-serif';c.textAlign='center';c.textBaseline='middle'
+   c.fillText(m.kind==='clue'?'!':'?',0,.2);c.restore()
+  }
+ }
  if(waypoint){
   const [,a,b]=waypoint,r=full?6:3.6
   c.save();c.translate(a,b);c.scale(r,r)
@@ -1446,7 +1502,7 @@ function hud(t){
  const item=!clue&&!driving&&!boarding&&nearby()
  const close=clue||item||!driving&&!boarding&&nearCar()
  $('wallet').textContent=bag.count+'/'+bunch+' · '+bag.cash+' €'
- $('missionCount').textContent=missions.count()+'/'+MISSIONS.length
+ $('missionCount').textContent=missions.questionDoneCount()+'/'+TOTAL_PREGUNTAS
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
  $('action').classList.toggle('fresh',!!topics&&!lead)
@@ -1465,7 +1521,7 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':goal<0?'Cinco sellos':'Recoge los sellos'
+ $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):goal<0?'Cinco sellos':'Recoge los sellos'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||waiting||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
@@ -1477,9 +1533,9 @@ window.onresize=resize;resize()
 let worldTime=0
 // Pausar también al ocultar la pestaña. El primer fotograma al volver
 // establece la nueva referencia de tiempo.
-document.onvisibilitychange=()=>{prev=null;if(document.hidden)savePose()}
+document.onvisibilitychange=()=>{prev=null;if(document.hidden)saveState()}
 if(typeof window.addEventListener==='function'){
- window.addEventListener('pagehide',savePose);window.addEventListener('beforeunload',savePose)
+ window.addEventListener('pagehide',saveState);window.addEventListener('beforeunload',saveState)
 }
 function frameLoop(t){
  requestAnimationFrame(frameLoop)
@@ -1493,7 +1549,7 @@ function frameLoop(t){
  move(dt)
  const mchanges=updateMissions({store:missions,x,z,bag,resolvePlace:resolveMissionPlace})
  if(mchanges.length)announceMissions(mchanges)
- if(t-saveTime>1000){saveTime=t;savePose()}
+ if(t-saveTime>1000){saveTime=t;saveState()}
  let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=worldTime
  updateErrands(x,z,time)
  hero.m.visible=!first&&!driving
@@ -1541,5 +1597,5 @@ function frameLoop(t){
  if(t-uiTime>100){drawMap(false);hud(t);uiTime=t}
  renderer.render(scene,cam);$('loading').hidden=true
 }
-restorePose()
+restoreState()
 requestAnimationFrame(frameLoop)

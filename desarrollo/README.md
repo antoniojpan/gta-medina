@@ -1,24 +1,18 @@
 # Medina Sidonia · La ruta de los cinco sellos
 
-Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se conservan la última posición, la orientación, la cámara y el coche si ibas conduciendo; la ruta de sellos se reinicia. La mochila se conserva si el navegador admite almacenamiento local. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
+Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, los sellos, la mochila y todo el progreso de las preguntas. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
-## Misiones y conversaciones
+## Descubre Medina: preguntas y conversaciones
 
-El cuaderno (**J**) reúne 40 misiones. Las tres principales son consecutivas. Las doce historias de [historias.js](historias.js) se descubren independientemente. Las 25 de [tridonia.js](tridonia.js) usan 100 filas de [preguntas.js](preguntas.js) y forman seis colecciones de cuatro encargos más un desenlace. La primera aventura de cada serie está disponible desde la primera conversación con el grupo adecuado. El límite es de tres misiones activas, incluida la principal en curso.
+El cuaderno (**J**) reúne **390 preguntas originales de TrivialMedina** convertidas en misiones de respuesta corta. La fuente original es `antiguo tridonia/TrivialMedina.xlsx` (391 filas; la 246 es un duplicado exacto de la 36 y se conserva sin modificar en el libro). [importar_tridonia.py](importar_tridonia.py) extrae el libro a [tridonia_original.json](tridonia_original.json) y [preparar_preguntas.py](preparar_preguntas.py) genera [preguntas.js](preguntas.js). Consulta [TRIDONIA.md](TRIDONIA.md) para el detalle de la conversión, las respuestas compuestas y las 20 preguntas con lugar 3D.
 
-Consulta la [guía del álbum y del banco de Tridonia](TRIDONIA.md) antes de incorporar otra zona. Contiene la relación entre filas, personajes y destinos, la reserva de 291 entradas clasificada por escenario, las recompensas, las comprobaciones y la compatibilidad con partidas previas. [Cuatro vistas del diario en la Alameda](referencias/alameda-tridonia-0.34.0.html).
+Hay **tres preguntas activas como máximo**. Cada pregunta tiene asignados de forma determinista un vecino que la pregunta y otro distinto que da la pista. Los vecinos con un `?` dorado ofrecen preguntas disponibles (aún no escuchadas); al hablar con ellos se activa la pregunta. Los que llevan un `!` verde dan pistas de una pregunta activa. Las pistas descartan las dos opciones incorrectas originales y añaden una ayuda de letra o cifra; hay una segunda pista más concreta.
 
-Las tres misiones principales de [misiones.js](misiones.js) son las siguientes.
+Para responder se abre la pregunta en el cuaderno y se escribe con el teclado. `comprobarRespuesta` normaliza mayúsculas, tildes, signos, artículos iniciales y números escritos en cifra o palabra; tolera errores leves según longitud y acepta las respuestas compuestas con las partes en cualquier orden. Al acertar se completa la pregunta y se libera una nueva. Las disponibles no muestran su enunciado hasta hablar con su vecino. El contador visible es `completadas/390` y el cuaderno separa activas, disponibles, completadas y pendientes.
 
-1. **El recado de Lola** (Plaza de Abastos): recoger seis espárragos y vender la maceta a Lola. Se completa al detectar `bag.sold > 0`.
-2. **El paseo del fotógrafo** (Belén y la Mayor): visitar la Vista de Belén y la Portada de la Iglesia Mayor. Se desbloquea al completar la 1.
-3. **Visita iglesias** (Victoria, Santiago y la Mayor): visitar la iglesia de la Victoria, la iglesia de Santiago el Mayor y la portada de la Iglesia Mayor de Santa María la Coronada. Recompensa: «Título: Peregrino de Medina.» Se desbloquea solo al completar la 2, nunca antes.
+Se conservan dos tutoriales en [misiones.js](misiones.js): **El recado de Lola** (espárragos y maceta) y **El paseo del fotógrafo** (visitar Belén y la Portada). Los antiguos álbumes, historias y encargos inventados se eliminaron. La mochila de espárragos y alfajores sigue en `medina.recados.1`; las preguntas y tutoriales en `medina.descubre.1`; el estado completo de la partida en `medina.estado.2`.
 
-En [historias.js](historias.js) cada entrada tiene un identificador estable, un interlocutor inicial (`source`), la pregunta, el encargo y una lista de pistas. `ask` identifica a un comerciante y la frase que permite avanzar. `inspect` usa el nombre exacto de un destino de `places`, una pregunta, las opciones, el índice de la respuesta válida y una ayuda para el reintento. Los objetos de ficción se describen en el diálogo. Los recuerdos se leen en la ficha completada. No modifican el saldo.
-
-Al preguntar, `hear` guarda la historia aunque el cupo esté lleno. `start` y `pause` permiten alternarlas sin perder pistas. `medina.misiones.1` mantiene `completed` y `progress` y admite dos listas nuevas, `heard` y `active`. El índice del paso indica hasta qué pista se puede leer. En Tridonia se guarda cada acierto y el álbum calcula su puntuación con esos mismos índices. El vestuario guarda `outfit` y `gold`. Las partidas anteriores se cargan con las listas nuevas vacías. La mochila y la posición se guardan por separado.
-
-`updateMissions` sigue atendiendo las visitas originales. Las historias requieren pulsar la pregunta correspondiente o **Investigar** a pie a menos de 2,6 m con visión directa del punto. Si coinciden dos investigaciones se elige cuál seguir. `testtail` recorre las doce historias iniciales y los 25 encargos de Tridonia, fuerza respuestas equivocadas y coteja las 391 filas con el inventario. [Vistas estáticas de la conversación con Carmen](referencias/san-juan-preguntas-0.33.0.html).
+`updateMissions` atiende las visitas de los tutoriales. `main.js` coloca 57 viandantes a partir de [ciudadanos.js](ciudadanos.js), con 55 nombres asignados a preguntas y pistas, y busca un hueco libre cercano a cada punto de paso. `testtail` comprueba las 390 preguntas, el normalizador, las tres activas, el reparto de papeles, las pistas, los tutoriales, los viandantes, el cuaderno y la restauración completa del estado.
 
 ### Criterio obligatorio para misiones futuras: descubrimiento por el jugador
 
@@ -93,7 +87,7 @@ El metro cero de `scooter.start` está en el rellano de la Fuente Salada (−80,
 
 Las pruebas recorren el trazado cada 10 cm, comprueban la holgura lateral, excluyen la escalinata y los coches, simulan dos vueltas consecutivas a 24 fotogramas por segundo y verifican el frenado y el giro. Las vistas de referencia se tomaron en los metros [2](referencias/patinete-pastora-0.30.0.jpg), [55](referencias/patinete-alamo-0.30.0.jpg) y [465](referencias/patinete-alameda-0.30.0.jpg).
 
-## Geografía actual (versión 0.39.0)
+## Geografía actual (versión 0.40.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -283,7 +277,7 @@ La malla tiene 767 × 767 nodos, con 703 × 703 nodos interiores a 2 m entre X =
 
 ## Mantenimiento
 
-En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `castillo.js`, `fabricaCastillo.js`, `punto.js`, `santiago.js`, `fachadasSantiago.js`, `plazuelaSantiago.js`, `plantaSantiago.js`, `interiorSantiago.js`, `tallerSantiago.js`, `retablosSantiago.js`, `pinturaSantiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `historias.js`, `tridonia.js`, `preguntas.js`, `misiones.js`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 126 destinos del directorio.
+En esta carpeta instala las dependencias con `npm install`. Antes de editar en equipo o con otro agente, consulta el protocolo de [AGENTS.md](../AGENTS.md). Para modificar el juego usa `main.js`, `castillo.js`, `fabricaCastillo.js`, `punto.js`, `santiago.js`, `fachadasSantiago.js`, `plazuelaSantiago.js`, `plantaSantiago.js`, `interiorSantiago.js`, `tallerSantiago.js`, `retablosSantiago.js`, `pinturaSantiago.js`, `ruta_pabellon.py`, `arco_pastora.py`, `pastora.js`, `belen.js`, `mayor.js`, `plazaMayor.js`, `patinete.js`, `musulmanes.js`, `preguntas.js`, `misiones.js`, `ciudadanos.js`, `preparar_preguntas.py`, `importar_tridonia.py`, `recados3d.js`, `coches.js`, `mercado.js`, `arrieros.js`, `atahona.js`, `sanjuan.js`, `monjas.js`, `victoria.js`, `alameda.js`, `luz.js`, `callejero.js` y `page.html`. Ejecuta `npm test && npm run build` para verificar los recorridos y regenerar el HTML. Las pruebas sustituyen el renderizador, comprueban las cubiertas y los pasos y simulan la misión a cinco frecuencias de imagen. También prueban el buscador y el recorrido hasta los 126 destinos del directorio.
 
 Para modificar la cartografía se necesita Python 3 con Shapely 2.1. Los extractos de calles, edificios y relieve se conservan en el proyecto. El GeoTIFF solo hace falta al repetir la importación del terreno.
 
