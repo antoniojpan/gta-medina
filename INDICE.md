@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 21 de diciembre de 2026 · Versión 0.42.0**
+**Estado a 21 de diciembre de 2026 · Versión 0.42.1**
 
 **Descubre Medina** · [Contador de km en el HUD](desarrollo/referencias/descubre-medina-0.41.0.jpg) · [Cuaderno de preguntas](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta por teclado](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Guía de preguntas originales](desarrollo/TRIDONIA.md)
 
@@ -514,6 +514,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Reutilización.** Los 55 nombres andadores se reparten de forma determinista entre las 390 preguntas: cada uno tiene asignadas varias como interlocutor o como pista. Lola, Carmen y Rafael siguen fijos en sus comercios. No se añaden personajes nuevos.
 - **Pruebas.** `npm test` comprueba una conversación genérica con saludo, curiosidad y cambio de charla, que los nombres se reutilizan entre 40 y 55 personajes, además de todo lo anterior. `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `e37ade05f47b56c83d64e053e6338629`.
 - **Pendiente.** Confirmar con Antonio si quiere que las curiosidades futuras sean más crípticas o más directas, y probar la variedad de charlas en un móvil físico.
+
+### Charlas casuales sin romper la cuarta pared · 21 de diciembre de 2026 · versión 0.42.1
+
+- **Ajuste de diálogos.** Las curiosidades de los vecinos ya no mencionan preguntas, juegos, respuestas ni el Trivial. Ahora son comentarios cotidianos: «Oye, me ha picado la curiosidad…», «El otro día me quedé dándole vueltas a esto…» o «Por tal sitio se cuentan muchas historias…», siempre con un lugar y un tema que aparecerá más adelante. También se han reescrito las frases base y las conversaciones de barrio para que suenen naturales.
+- **Pruebas.** `npm test` añade comprobaciones de que las charlas genéricas no contienen términos meta (`preguntarán`, `Trivial`, `signo de interrogación`, `dentro de unas preguntas`). `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `b61775141adba3f84e12834ba8dd4080`.
+- **Pendiente.** Revisar con Antonio el tono de las curiosidades y probar en móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -63,10 +63,12 @@ export const CIUDADANOS = [
 
 // Nombres fijos para vecinos sin asignación concreta.
 export const FRASES = [
- 'Por aquí se aprende mucho preguntando.',
- 'Si buscas una respuesta, habla con la gente y mira el terreno.',
- 'Dicen que quien pregunta no se pierde.',
- 'Yo siempre llevo una libreta para apuntar lo que oigo.',
- 'Medina tiene más historia que calles.',
- 'Las mejores pistas están donde menos te lo esperas.',
+ 'Hace un día estupendo para dar una vuelta por Medina.',
+ 'Aquí siempre encuentras a alguien con una historia que contar.',
+ 'Yo suelo fijarme en los detalles de las fachadas y los rótulos.',
+ 'Cada vez que paseo por el casco antiguo descubro un rincón nuevo.',
+ 'La gente del barrio sabe un montón de cosas de este pueblo.',
+ 'Me gusta pararme a mirar el paisaje desde lo alto.',
+ 'Entre callejones y plazas se pasa el día volando.',
+ 'Un paseo tranquilo es la mejor forma de conocer un sitio.',
 ]

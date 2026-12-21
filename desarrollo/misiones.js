@@ -20,16 +20,16 @@ export const traders=[buyer,...shops]
 export const errands=[...traders,...patches]
 export const errandAt=place=>place&&errands.find(item=>item.place===place)
 export const neighbours=[
- ['Inés','¿Conoces el camino del castillo? En las dos cunetas asoman espárragos. Busca los rombos verdes.'],
- ['Paco','Si juntas seis espárragos, ya tienes una maceta. Lola te la compra en la Plaza de Abastos.'],
- ['María','Para comprar alfajores tienes Nuestra Señora de la Paz en San Juan y Sobrina de las Trejas en la Alameda.'],
- ['Manuel','A Lola la verás con un delantal en el patio del mercado. Entra por la verja de San Juan.'],
- ['Ana','Sube al castillo con la mochila vacía y vuelve con una buena maceta. Yo empiezo por la primera curva.'],
- ['Juan','Yo me guardaría un par de euros para un alfajor al volver. ¿Te marco las pastelerías?'],
- ['Rosario','¿Vas por espárragos? Cuando veas el rombo verde, acércate a la mata y pulsa Recoger.'],
- ['Pepe','Las flechas del suelo te llevan al siguiente recado. Puedes cambiar de destino en Misiones.'],
- ['Rosa','Lola anda por el patio. Si le traes una maceta entera, te paga seis euros.'],
- ['José','¿Ya has vendido la maceta? Con lo que te da Lola te llega para tres alfajores.']
+ ['Inés','¿Conoces el camino del castillo? En las cunetas crecen espárragos silvestres.'],
+ ['Paco','Con seis espárragos se hace una buena maceta; Lola la compra en la Plaza de Abastos.'],
+ ['María','Para alfajores, Nuestra Señora de la Paz en San Juan y Sobrina de las Trejas en la Alameda.'],
+ ['Manuel','A Lola la verás con delantal en el patio del mercado, junto a la verja de San Juan.'],
+ ['Ana','Subir al castillo temprano es un gusto; yo suelo ir por la primera curva.'],
+ ['Juan','Un alfajor de vez en cuando no viene mal; yo guardo unos euros para el paseo.'],
+ ['Rosario','Si vas por espárragos, fíjate bien en las cunetas del camino.'],
+ ['Pepe','Cada recado te lleva a un rincón distinto del pueblo.'],
+ ['Rosa','Lola es muy apañada; si le llevas una maceta entera, te paga seis euros.'],
+ ['José','Con lo que da Lola por una maceta te llega para unos cuantos alfajores.']
 ]
 
 // El saldo se deduce de los intercambios completados, también al recargar.
@@ -420,14 +420,14 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
   let curiosidad
   if(future&&!missions.has(future.id)&&unlocked<PREGUNTAS.length){
    const modelos=[
-    `Por cierto, por ${future.lugar} se cuenta una historia que pronto saldrá en una pregunta: «${future.pregunta}». Yo no sé la respuesta, pero quien mire por allí tendrá ventaja.`,
-    `Anda, si pasas por ${future.lugar}, fíjate bien. Dicen que dentro de unas preguntas preguntarán: «${future.pregunta}».`,
-    `Me han contado una curiosidad de ${future.lugar}: «${future.pregunta}». Todavía no toca, pero conviene ir tomando nota.`
+    `Oye, me ha picado la curiosidad: «${future.pregunta}». Dicen que en ${future.lugar} hay quien lo sabe.`,
+    `El otro día me quedé dándole vueltas a esto: «${future.pregunta}». Si vas por ${future.lugar}, fíjate a ver si lo averiguas.`,
+    `Por ${future.lugar} se cuentan muchas historias. Una que me tiene intrigado: «${future.pregunta}».`
    ]
    curiosidad=modelos[(idx+done+turno)%modelos.length]
   }else curiosidad=done>=PREGUNTAS.length?
-   'Ya has respondido a todo el Trivial de Medina. ¡Qué gusto pasear sin deberes!':
-   'Si buscas respuestas, habla con quien lleva un signo de interrogación o pasea por los lugares que aún no conoces.'
+   '¡Qué buen día hace para pasear por Medina sin prisa!' :
+   'Cada rincón de Medina tiene su historia; yo preguntaría a la gente del barrio.'
   const opciones=[
    ['Otra charla',()=>talk(person)],
    gather(),
@@ -641,7 +641,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
    if(q.asker===name)options.push(['Repetir la pregunta · '+truncate(q.pregunta,38),()=>showQuestion(q,{mode:'ask'}),{className:'question'}])
    if(q.clue===name)options.push(['Pedir pista sobre: '+truncate(q.pregunta,38),()=>{
     const level=missions.markHint(q.id);save()
-    const text=(level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSi quieres, responde ahora mismo.'
+    const text=(level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSeguro que con esto das con ello.'
     show('Pista de '+name+' · '+q.clueZone,'Pregunta '+q.orden,text,
      [['Responder ahora',()=>showQuestion(q)],['Seguir buscando',close]])
    },{className:'lead'}])
@@ -685,11 +685,11 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
     const extra=clueQs.slice(1).map(other=>['Otra pista · '+truncate(other.pregunta,34),()=>{
      const lv=missions.markHint(other.id);save()
      show('Pista de '+name+' · '+other.clueZone,'Pregunta '+other.orden,
-      (lv>=2?other.pista+'\n\n'+other.pista2:other.pista)+'\n\nSi quieres, responde ahora mismo.',
+      (lv>=2?other.pista+'\n\n'+other.pista2:other.pista)+'\n\nSeguro que con esto das con ello.',
       [['Responder ahora',()=>showQuestion(other)],['Seguir buscando',close]])
     }])
     show('Pista de '+name+' · '+q.clueZone,'Pregunta '+q.orden,
-     (level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSi quieres, responde ahora mismo.',
+     (level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSeguro que con esto das con ello.',
      [['Responder ahora',()=>showQuestion(q)],...extra,['Seguir buscando',close]])
     return
    }
