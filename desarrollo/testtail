@@ -1328,18 +1328,18 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  bag.reset();missions.reset();bag.pick(patches[0]);bag.pick(patches[1])
  resetDrive();x=104.5;z=103.5;yaw=.4;pitch=-.1;first=true
  collected.clear();collected.add(2);coins.forEach((c,i)=>c.root.visible=!collected.has(i))
- lightingRig.setTime(300);worldTime=123.5
+ lightingRig.setTime(300);worldTime=123.5;odometer=2500
  assert(missions.activate(PREGUNTAS[0].id))
  saveState()
  const raw=JSON.parse(mem.get(key))
  assert.equal(raw.v,2);assert.equal(raw.pose.mode,'walk');assert.deepEqual(raw.seals,[2])
- assert.equal(raw.bag.picked.length,2);assert.equal(raw.time,300);assert.equal(raw.worldTime,123.5)
+ assert.equal(raw.bag.picked.length,2);assert.equal(raw.time,300);assert.equal(raw.worldTime,123.5);assert.equal(raw.distance,2500)
  assert.equal(raw.missions.active[0],PREGUNTAS[0].id)
  missions.reset();bag.reset();collected.clear();coins.forEach(c=>c.root.visible=true)
- lightingRig.setTime(10);worldTime=0;x=2;z=4;yaw=0;pitch=0;first=false
+ lightingRig.setTime(10);worldTime=0;odometer=0;x=2;z=4;yaw=0;pitch=0;first=false
  assert(restoreState())
  assert.equal(x,104.5);assert.equal(z,103.5);assert.equal(yaw,.4);assert.equal(pitch,-.1);assert(first)
- assert(abs(lightingRig.seconds-300)<1e-6);assert.equal(worldTime,123.5)
+ assert(abs(lightingRig.seconds-300)<1e-6);assert.equal(worldTime,123.5);assert.equal(odometer,2500)
  assert(collected.has(2)&&!coins[2].root.visible);assert.equal(bag.count,2)
  assert.equal(missions.active()[0],PREGUNTAS[0].id)
  mem.set(key,'{mal');x=7;z=8;assert(!restoreState()&&x===7&&z===8)
@@ -1358,8 +1358,34 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(first&&pitch>=.05&&ui.camera.innerText==='Exterior')
  mem.set(key,JSON.stringify(saved));const before=mem.get(key)
  mem.set(key,before);spawn();assert(!driving)
- missions.reset();bag.reset();collected.clear();coins.forEach(c=>c.root.visible=true);lightingRig.setTime(0);worldTime=0
+ missions.reset();bag.reset();collected.clear();coins.forEach(c=>c.root.visible=true);lightingRig.setTime(0);worldTime=0;odometer=0
  console.log('Estado completo: posición, coche, hora, sellos, mochila y preguntas restaurados OK')
+}
+
+// Contador de kilómetros recorridos.
+{
+ const mem=new Map(),key='medina.estado.2'
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ bag.reset();missions.reset();spawn();journal.close();odometer=0;keys={}
+ keys.ArrowUp=true
+ for(let i=0;i<20;i++)move(.05)
+ keys={}
+ const walked=odometer
+ assert(walked>3,'El paseo debe sumar metros al recorrido')
+ hud(1000)
+ assert.equal(ui.odometer.textContent,'Recorrido · '+(walked/1000).toFixed(2).replace('.',',')+' km')
+ odometer=2500;saveState();odometer=0;assert(restoreState());assert.equal(odometer,2500)
+ hud(1000);assert(ui.odometer.textContent.includes('2,50 km'))
+ resetDrive();const car=cars[2]
+ Object.assign(car,{x:103,z:97,yaw:.3})
+ driving=car;x=car.x;z=car.z;yaw=car.yaw;car.active(true);refreshGrid(car)
+ const before=odometer
+ keys={KeyW:true}
+ for(let i=0;i<8;i++)move(.05)
+ keys={}
+ assert(odometer>before+.2,'El coche también debe sumar al recorrido')
+ spawn();odometer=0;keys={}
+ console.log('Contador de kilómetros recorridos, HUD y persistencia OK')
 }
 
 // Preguntas originales de TrivialMedina y respuestas cortas.

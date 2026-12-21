@@ -1,8 +1,8 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 21 de diciembre de 2026 · Versión 0.40.0**
+**Estado a 21 de diciembre de 2026 · Versión 0.41.0**
 
-**Descubre Medina** · [Cuaderno de preguntas](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta por teclado](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Guía de preguntas originales](desarrollo/TRIDONIA.md)
+**Descubre Medina** · [Contador de km en el HUD](desarrollo/referencias/descubre-medina-0.41.0.jpg) · [Cuaderno de preguntas](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta por teclado](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Guía de preguntas originales](desarrollo/TRIDONIA.md)
 
 **Santiago el Mayor** · [Plazuela nivelada, muro y bancos](desarrollo/referencias/santiago-torreon-oeste-0.39.0.jpg) · [Portada sur y plazuela oeste, antes y después](desarrollo/referencias/santiago-0.38.0.html) · [Registro local y pasos para continuar](desarrollo/SANTIAGO.md)
 
@@ -501,6 +501,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Interfaz.** El cuaderno **J → Descubre Medina** tiene formulario de respuesta con teclado, pistas de dos niveles, contactos, archivo de completadas, contadores y marcadores en el mapa para preguntas disponibles (`?`) y pistas activas (`!`). La ayuda de [page.html](desarrollo/page.html) y la versión 0.40.0 están actualizadas. Vistas: [inicio](desarrollo/referencias/descubre-medina-0.40.0.jpg), [cuaderno](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) y [pregunta](desarrollo/referencias/descubre-pregunta-0.40.0.jpg).
 - **Pruebas.** `npm test` supera 390 preguntas originales, el normalizador de respuestas, las tres activas, el desbloqueo, las pistas, los dos tutoriales, 57 viandantes, el cuaderno con teclado, el contador, la restauración completa de estado y el resto de recorridos, coches y mapas. `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `860f2480ddc29c9eec639e4a72fd2ae9`. Revisión visual en Chrome sin interfaz con SwiftShader.
 - **Pendiente.** Contrastar con Antonio el reparto de pistas y la dificultad de las 390 preguntas, revisar las respuestas compuestas y las 20 ubicaciones 3D, y probar en móvil físico.
+
+### Contador de kilómetros recorridos · 21 de diciembre de 2026 · versión 0.41.0
+
+- **HUD.** Nuevo indicador `Recorrido · X,XX km` bajo la altitud. Suma la distancia horizontal real recorrida a pie y en coche; no cuenta giros de cámara, teletransportes ni el patinete ambiental. Se actualiza con el HUD y se guarda en `medina.estado.2` (`distance`), por lo que se retoma al volver.
+- **Pruebas.** `npm test` añade el paseo y la conducción que incrementan el contador, el formato del HUD y su restauración. `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `2777bced91210563d8816eeb1df537f5`. Vista: [HUD con el contador](desarrollo/referencias/descubre-medina-0.41.0.jpg).
+- **Pendiente.** Confirmar con Antonio si quiere que el contador se pueda reiniciar desde el cuaderno o que muestre también metros bajo 1 km.
 
 ## 5. Trabajo pendiente y continuidad
 

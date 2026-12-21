@@ -18,7 +18,7 @@ El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.x
 2. **Pistas:** el `!` verde señala a quien puede dar una pista de una pregunta activa. El cuaderno indica su nombre y zona. Al hablar con esa persona se marca la pista recibida (hay dos niveles: descarte + inicial y una segunda ayuda).
 3. **Responder:** pulsa `J` o abre el cuaderno, elige una pregunta activa y escribe la respuesta con el teclado. `Enter` envía. Se normalizan mayúsculas, tildes, signos, artículos iniciales y números escritos en cifra o palabra; se toleran errores leves según la longitud. En respuestas compuestas da igual el orden.
 4. **Progreso:** cada acierto suma una completada, libera una pregunta nueva y actualiza el contador `completadas/390`. El cuaderno separa activas, disponibles, completadas y pendientes. Las disponibles no muestran el enunciado hasta hablar con su vecino.
-5. **Persistencia:** posición, orientación, cámara, coche, hora del ciclo, sellos, mochila, preguntas activas/completadas y pistas se guardan en `medina.estado.2` y se retoman al volver. El guardado se hace cada segundo y al ocultar o cerrar la página.
+5. **Persistencia:** posición, orientación, cámara, coche, hora del ciclo, sellos, mochila, recorrido acumulado en kilómetros, preguntas activas/completadas y pistas se guardan en `medina.estado.2` y se retoman al volver. El HUD muestra el contador de kilómetros (`Recorrido · X,XX km`), que suma los desplazamientos a pie y en coche. El guardado se hace cada segundo y al ocultar o cerrar la página.
 
 ## Personajes
 

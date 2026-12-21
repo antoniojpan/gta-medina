@@ -673,6 +673,7 @@ const residents=[...people,...traders,{npc:scooter}]
 const walkers=residents.map(p=>p.npc)
 const lightingRig=lighting({scene,sun,renderer,height,cx:cxDEM,cz:czDEM,half,points:sources,bulbs,coins,walkers:[hero,...walkers]})
 const {sky}=lightingRig
+let odometer=0
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},collected=new Set(),goal=-1,via,route=[],toastEnd=0,audio
 let waypoint=null,showGuide=true,waiting=null
 const destination=()=>boarding?.target||waypoint||goals[goal]
@@ -688,7 +689,7 @@ function saveState(){
  try{
   localStorage.setItem(STATE_KEY,JSON.stringify({
    v:2,pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
-   seals:[...collected],bag:bag.snapshot(),missions:missions.snapshot(),
+   distance:+odometer.toFixed(3),seals:[...collected],bag:bag.snapshot(),missions:missions.snapshot(),
    showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null
   }))
  }catch{}
@@ -730,6 +731,7 @@ function restoreState(){
   if(data.missions)missions.restore(data.missions)
   if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
   if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
+  if(typeof data.distance==='number'&&Number.isFinite(data.distance)&&data.distance>=0)odometer=data.distance
   if(Array.isArray(data.seals)){
    collected.clear()
    for(const i of data.seals)if(Number.isInteger(i)&&goals[i])collected.add(i)
@@ -1210,8 +1212,10 @@ const arrivalViews=new Map([
 function move(dt){
  if(journal.open)return
  if(driving){
+  const fromX=x,fromZ=z
   drive(driving,dt,keys,p=>collision(p,driving,cars,residents,lanes,inside))
   x=driving.x;z=driving.z;yaw=driving.yaw
+  odometer+=hypot(x-fromX,z-fromZ)
   if(!drag)viewOffset*=Math.exp(-dt*5)
   collect()
   return
@@ -1246,10 +1250,12 @@ function move(dt){
  // Paso rápido por defecto; Mayús reduce la marcha para mirar con calma.
  let l=hypot(u,v),speed=auto?8:key('ShiftLeft')||key('ShiftRight')?3:7
  if(l>.001&&dt>0){
+ let fromX=x,fromZ=z
  let travel=min(dt*speed,auto?l:1),rise=surface(x+u*travel/l,z+v*travel/l)-surface(x,z)
  let d=travel/l*travel/hypot(travel,rise),dx=u*d,dz=v*d
  let n=Math.ceil(max(abs(dx),abs(dz))/.24)
  for(let j=0;j<n;j++){if(free(x+dx/n,z))x+=dx/n;if(free(x,z+dz/n))z+=dz/n}
+ odometer+=hypot(x-fromX,z-fromZ)
  step+=speed*dt*2.14}
  const faceTarget=auto&&arrivalViews.has(waypoint)&&hypot(x-waypoint[1],z-waypoint[2])<2
  let dir=(faceTarget?yaw:atan2(u,v))-hero.m.rotation.y
@@ -1526,6 +1532,7 @@ function hud(t){
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
+ $('odometer').textContent='Recorrido · '+(odometer/1000).toFixed(2).replace('.',',')+' km'
  if(t>toastEnd)$('toast').classList.remove('show')
 }
 function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,1.35,Math.sqrt(1760000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false)}
