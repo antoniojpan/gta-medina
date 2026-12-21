@@ -6,15 +6,10 @@ import {square,frontage} from './plazuelaSantiago.js'
 import {interiorSantiago} from './interiorSantiago.js'
 import {excavateSantiago,axis as a,point,rectangle,base,gate,leaf,patio} from './plantaSantiago.js'
 import {lit} from './luz.js'
-import {tiledSurface} from './sanjuan.js'
 const {cos,sin,PI,hypot,atan2}=Math
 const [X,Z]=point(0,8.15),Y=-13,C=cos(a),S=sin(a)
 const at=(u,d)=>point(u,d+8.15)
 const wall=[[0,patio-8.15],[17.84,3.15],[36.3,3.15],[40,-.55],[40,-5.7],[38.35,-9.6],[38.35,-16.3],[0,-16.3]]
-const apron=[[-218,-263],[-205,-279],[-197,-279],[-197,-266],[-179,-266],[-179,-258],[-200,-258],[-211,-257]]
-const approach=[[-184,-260],[-162,-262],[-161,-284],[-156,-284],[-154.9,-264],[-147,-256],[-149,-252],[-164,-254],[-184,-254]]
-const pavement=[[17.4,1.2],[17.4,4.12],[36.72,4.12],[40.84,-.16],[40.84,-5.7],[38,-6],[29,-2],[18,-2]]
-export const santiagoPaving=[apron,approach,pavement.map(p=>at(...p))]
 export const santiagoRing=wall.map(p=>at(...p))
 export const santiagoTower=['Campanario de Santiago',-151.5,-254.6]
 export function onSantiago(x,z){
@@ -28,7 +23,7 @@ export function onSantiago(x,z){
 const white=0xf9f8f3,grey=0xdedbd2,iron=0x232326,glass=0x312c29,clay=0x976247
 const stone=0xb19d83,light=0xcab79a,dark=0x897761
 const sides=[-1,1]
-export function buildSantiago(ctx,pavers){
+export function buildSantiago(ctx){
  const {scene,frame,piece,tube,ball,cone,height,paintTex,streetSign}=ctx
  const parts=[]
  // Each elevation has its own tangent and outward normal, including the 45º corner.
@@ -57,6 +52,7 @@ export function buildSantiago(ctx,pavers){
   const m=new T.Mesh(g,new T.MeshLambertMaterial({side:T.DoubleSide,map,vertexColors:!!cols}))
   m.name=name;m.boundingSphere=g.boundingSphere;m.castShadow=m.receiveShadow=true
   scene.add(m);parts.push(m)
+  return m
  }
  // Rows follow the eaves on every slope, with a matching ridge along each hip.
  function slope(p,q,r,s=r){
@@ -307,19 +303,7 @@ export function buildSantiago(ctx,pavers){
  }
  body.shape(ball,U,18.451,D,.129,.168,.129,0x7d6947)
  square(fabric)
- // Empedrado hasta el borde de la plaza y adoquines de la bocacalle.
- const streetMap=ctx.cobbles.clone()
- streetMap.repeat.set(1,1)
- const forecourt=tiledSurface(ctx,[apron],streetMap,.043,[X,Z],[C,-S])
- forecourt.material.color.setHex(0xf6e6cb)
- const roadway=tiledSurface(ctx,[approach],streetMap,.045,[X,Z],[C,-S])
- roadway.material.color.setHex(0xc3beba)
- parts.push(forecourt,roadway,...frontage({...ctx,pavers}))
- const curb=[[28.7,4.12],[36.72,4.12],[40.84,-.16],[40.84,-2.3],[40.73,-2.3],[40.73,-.21],[36.67,4.01],[28.7,4.01]]
- const sidewalk=tiledSurface(ctx,[santiagoPaving[2]],pavers,.05,[X,Z],[C,-S])
- const edge=tiledSurface(ctx,[curb.map(p=>at(...p))],null,.061,[X,Z],[C,-S])
- edge.material.color.setHex(0xe4aa37)
- parts.push(sidewalk,edge)
+ parts.push(...frontage(fabric))
  const tileMap=paintTex(256,c=>{
   c.fillStyle='#774d38';c.fillRect(0,0,256,256)
   for(let i=0;i<8;i++)for(let j=0;j<6;j++){
@@ -336,7 +320,7 @@ export function buildSantiago(ctx,pavers){
  },1)
  mesh('Tejados de Santiago',roof,tiles,tileMap)
  mesh('Santiago · campanario y frontones',vertices,uv,null,colors)
- excavateSantiago([ctx.land,...ctx.streetMeshes,forecourt,roadway,sidewalk,edge])
+ excavateSantiago([ctx.land,...ctx.streetMeshes])
  const update=interiorSantiago(ctx)
  return {meshes:parts,update}
 }

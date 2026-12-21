@@ -1,3 +1,4 @@
+import {gradeSantiago,terraceFloor} from './rasanteSantiago.js'
 import {santiagoParking} from './plazuelaSantiago.js'
 import {santiagoFloor,santiagoMap,santiagoRoom,santiagoVisits,santiagoDestination,southView,santiagoSquare,squareView,patioVisit} from './plantaSantiago.js'
 import {buildCastle,gradeCastle,castleViews} from './castillo.js'
@@ -66,6 +67,7 @@ gradeAlamo(limitElevation,height,spacing)
 gradePunto((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeVictoria(limitElevation,spacing)
 gradeCastle(limitElevation,spacing)
+gradeSantiago((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
@@ -104,7 +106,7 @@ for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
 let castle
 function surface(x,z){
- const church=santiagoFloor(x,z)
+ const church=santiagoFloor(x,z)??terraceFloor(x,z)
  if(church!==null)return church-.045
  const deck=castle?.floor(x,z)
  if(deck!=null)return deck-.045
@@ -559,7 +561,7 @@ const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,bloc
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
-const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,groundFrame,lanes,cobbles},junctionTex)
+const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,groundFrame,lanes})
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
 const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})

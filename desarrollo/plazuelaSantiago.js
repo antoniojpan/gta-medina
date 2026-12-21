@@ -1,26 +1,187 @@
 // La plazuela se abre en triángulo entre los dos ramales de Torreón.
-// El borde de los bancos y la fila de contenedores siguen pendientes distintas.
+// El ramal bajo discurre por el norte y queda por debajo de la plataforma.
+// El borde de los bancos sigue la arista norte; la fila de contenedores,
+// el bordillo sur. La plataforma nivelada y su muro se apoyan en rasanteSantiago.
+import * as T from 'three'
 import {axis,point,rectangle} from './plantaSantiago.js'
+import {terrace,footprint,top,level,landing,northEdge,southEdge,insideTerrace,terraceFloor} from './rasanteSantiago.js'
 import {tiledSurface} from './sanjuan.js'
 import {lit} from './luz.js'
-const {cos,sin,PI}=Math
+const {cos,sin,PI,hypot,min,max,abs}=Math
 const black=0x26272a,grey=0x555956,cream=0xf9f6ec,stone=0xc6b494
 const both=[-1,1]
 const world=ring=>ring.map(p=>point(...p))
 
 // Se añaden al final del garaje para respetar los índices de partidas antiguas.
 export const santiagoParking=[
- [...point(-.49,12.49),axis-PI/2,0xf4f3ec],
- [...point(7.21,12.87),axis-PI/2,0x354357]
+ [...point(3.70,13.45),axis-PI/2,0xf4f3ec],
+ [...point(20.50,13.80),axis-PI/2,0x354357]
 ]
+
+// Triangulación exacta de la plataforma. Se parte en u = landing para que la
+// rampa y el llano compartan arista y no haya escalones entre triángulos.
+function clipU(ring,edge,keepGreater){
+ const out=[]
+ for(let i=0;i<ring.length;i++){
+  const a=ring[i],b=ring[(i+1)%ring.length]
+  const ina=keepGreater?a[0]>=edge:a[0]<=edge
+  const inb=keepGreater?b[0]>=edge:b[0]<=edge
+  if(ina)out.push(a)
+  if(ina!==inb){
+   const t=(edge-a[0])/(b[0]-a[0])
+   out.push([edge,a[1]+(b[1]-a[1])*t])
+  }
+ }
+ return out.filter((p,i)=>hypot(p[0]-out[(i+out.length-1)%out.length][0],p[1]-out[(i+out.length-1)%out.length][1])>1e-5)
+}
+function triangulate(ring){
+ const contour=ring.map(([u,v])=>new T.Vector2(u,v))
+ return T.ShapeUtils.triangulateShape(contour,[]).map(f=>f.map(i=>ring[i]))
+}
+
+// Pavimento de losas claras de la plazuela. Semilla propia para no alterar
+// la variación determinista de fachadas y vegetación del resto del pueblo.
+function pavingTex(paintTex){
+ let seed=90217
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ return paintTex(512,c=>{
+  c.fillStyle='#b7a78f';c.fillRect(0,0,512,512)
+  const rows=9,cols=7,w=512/cols,h=512/rows
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const x=(i+(j%2)*.5)*w,y=j*h,l=74+rand()*10
+   c.fillStyle=`hsl(${34+rand()*8} ${18+rand()*8}% ${l}%)`
+   c.fillRect(x+1.3,y+1.3,w-2.6,h-2.6)
+   c.fillStyle='#fff9e875';c.fillRect(x+1.8,y+1.8,w-3.6,1.4)
+   c.fillStyle='#63523f38';c.fillRect(x+1.8,y+h-3.2,w-3.6,1.6)
+   if(rand()<.28){c.fillStyle='#8b796033';c.fillRect(x+4,y+4,w*.44,h*.38)}
+   if(rand()<.22){c.fillStyle='#f4ebd03d';c.fillRect(x+w*.52,y+h*.54,w*.36,h*.3)}
+  }
+  for(let i=0;i<9000;i++){
+   c.fillStyle=rand()<.5?'#fff7e23a':'#5d4b351f'
+   c.fillRect(rand()*512,rand()*512,1+rand()*1.5,.8+rand()*1.2)
+  }
+  for(let i=0;i<18;i++){
+   const x=rand()*512,y=rand()*512,r=12+rand()*34
+   c.fillStyle='#7c6a5320';c.beginPath();c.ellipse(x,y,r,r*.7,rand()*3,0,6.3);c.fill()
+  }
+ },1)
+}
+
+// Plataforma horizontal, muro de contención al norte y bordillo de cierre.
+// El muro ocupa el borde norte; los bancos se apoyan delante, dentro del llano.
+export function terraceMeshes(ctx){
+ const {mesh,height,paintTex}=ctx
+ const map=pavingTex(paintTex)
+ const flat=clipU(terrace,landing,true),ramp=clipU(terrace,landing,false)
+ const pos=[],uv=[]
+ for(const ring of [flat,ramp])for(const face of triangulate(ring))for(const [u,v] of face){
+  const [x,z]=point(u,v)
+  pos.push(x,top(u),z);uv.push((u+31)/3.4,(v+3)/2.8)
+ }
+ const platform=mesh('Santiago · plataforma de la plazuela',pos,uv,map)
+ if(platform)platform.material.color.setHex(0xfff1d8)
+
+ // Muro norte. Se muestrea cada 1,35 m para seguir la rasante del terreno y
+ // la pendiente de la rampa oeste. La cara exterior lleva zócalo de piedra y
+ // enfoscado de cal; la albardilla y el resalte interior son de piedra clara.
+ const wallV=[],wallUV=[],wallC=[]
+ function quad(a,b,c,d,color){
+  const rgb=new T.Color(color)
+  for(const p of [a,b,c,a,c,d]){
+   wallV.push(...p);wallC.push(rgb.r,rgb.g,rgb.b)
+   wallUV.push((p[0]+p[2])*.21,p[1]*.21)
+  }
+ }
+ const wallMap=paintTex(256,c=>{
+  c.fillStyle='#f4f1e9';c.fillRect(0,0,256,256)
+  for(let i=0;i<70;i++){
+   const x=(i*97)%256,y=(i*151)%256,r=14+(i*31)%34
+   c.fillStyle=i%2?'#ebe5d955':'#fffdf74d'
+   c.beginPath();c.ellipse(x,y,r,r*(.45+(i%5)*.07),i*.9,0,6.3);c.fill()
+  }
+  for(let i=0;i<3200;i++){
+   const x=(i*73)%256,y=(i*193)%256
+   c.fillStyle=i%3?'#b9ac951c':'#ffffff40'
+   c.fillRect(x,y,1+(i%2),1+(i%2))
+  }
+  c.strokeStyle='#b4a79124';c.lineWidth=1
+  for(let y=40;y<256;y+=44){c.beginPath();c.moveTo(0,y);c.lineTo(256,y);c.stroke()}
+ },1)
+ const L=hypot(1,.404),nx=.404/L,nv=1/L,thick=.34,cap=.10
+ const samples=[]
+ for(let u=-21.74;u<0;u+=1.35)samples.push(u)
+ samples.push(landing,0)
+ samples.sort((a,b)=>a-b)
+ const us=samples.filter((u,i)=>i===0||u-samples[i-1]>.05)
+ const outer=(u,v=0)=>point(u,northEdge(u)+v)
+ const innerPoint=(u,d)=>[u+nx*d,northEdge(u)+nv*d]
+ const wallBottom=(u,v=0)=>{
+  const [x,z]=outer(u,v)
+  return height(x,z)-.24
+ }
+ for(let i=0;i<us.length-1;i++){
+  const u0=us[i],u1=us[i+1]
+  const t0=top(u0)+cap,t1=top(u1)+cap
+  const b0=min(wallBottom(u0),t0-.06),b1=min(wallBottom(u1),t1-.06)
+  const [ox0,oz0]=outer(u0),[ox1,oz1]=outer(u1)
+  const g0=height(ox0,oz0),g1=height(ox1,oz1)
+  const z0=min(t0-.08,g0+.42),z1=min(t1-.08,g1+.42)
+  quad([ox0,b0,oz0],[ox1,b1,oz1],[ox1,z1,oz1],[ox0,z0,oz0],0xbcae99)
+  quad([ox0,z0,oz0],[ox1,z1,oz1],[ox1,t1,oz1],[ox0,t0,oz0],0xf7f4ec)
+  const [ix0,lz0]=innerPoint(u0,thick),[ix1,lz1]=innerPoint(u1,thick)
+  const [wx0,wz0]=point(ix0,lz0),[wx1,wz1]=point(ix1,lz1)
+  quad([ox0,t0,oz0],[ox1,t1,oz1],[wx1,t1,wz1],[wx0,t0,wz0],0xd8cbb3)
+  const p0=top(u0),p1=top(u1)
+  quad([wx0,p0,wz0],[wx1,p1,wz1],[wx1,t1,wz1],[wx0,t0,wz0],0xe7decd)
+ }
+ // Cierre del extremo occidental del muro.
+ {
+  const u=us[0],t=top(u)+cap,b=min(wallBottom(u),t-.06)
+  const [ox,oz]=outer(u),[ix,iz]=innerPoint(u,thick),[wx,wz]=point(ix,iz)
+  quad([ox,b,oz],[wx,b,wz],[wx,t,wz],[ox,t,oz],0xe9e3d5)
+ }
+ const wall=mesh('Santiago · muro de la plazuela',wallV,wallUV,wallMap,wallC)
+ if(wall)wall.material.color.setHex(0xffffff)
+
+ // Cierre de piedra del borde sur, el chaflán de paso a la acera del patio y
+ // el vértice occidental. La arista norte ya queda cerrada por el muro.
+ const skirtV=[],skirtUV=[],skirtC=[]
+ function skirtQuad(p,q,r,s,color){
+  const rgb=new T.Color(color)
+  for(const v of [p,q,r,p,r,s]){skirtV.push(...v);skirtC.push(rgb.r,rgb.g,rgb.b);skirtUV.push(0,0)}
+ }
+ function north(u,v){return abs(v-northEdge(u))<1e-4}
+ for(let i=0;i<terrace.length;i++){
+  const a=terrace[i],b=terrace[(i+1)%terrace.length]
+  if(north(a[0],a[1])&&north(b[0],b[1]))continue
+  if(abs(a[0])<1e-4&&abs(b[0])<1e-4)continue
+  const n=max(1,Math.ceil(hypot(b[0]-a[0],b[1]-a[1])/1.1))
+  for(let k=0;k<n;k++){
+   const u0=a[0]+(b[0]-a[0])*k/n,v0=a[1]+(b[1]-a[1])*k/n
+   const u1=a[0]+(b[0]-a[0])*(k+1)/n,v1=a[1]+(b[1]-a[1])*(k+1)/n
+   const [x0,z0]=point(u0,v0),[x1,z1]=point(u1,v1)
+   const y0=top(u0),y1=top(u1)
+   const b0=min(height(x0,z0)-.22,y0-.04),b1=min(height(x1,z1)-.22,y1-.04)
+   skirtQuad([x0,b0,z0],[x1,b1,z1],[x1,y1,z1],[x0,y0,z0],k%2?0xc9bca5:0xd0c3ac)
+  }
+ }
+ const skirt=mesh('Santiago · borde de la plazuela',skirtV,skirtUV,null,skirtC)
+ if(skirt)skirt.material.color.setHex(0xffffff)
+
+ // El muro impide cruzar el borde norte. La rampa oeste y el borde sur
+ // conservan el paso peatonal.
+ const strip=us.map(u=>[u,northEdge(u)]).concat(us.slice().reverse().map(u=>innerPoint(u,thick*.62)))
+ ctx.poly(world(strip),.26,[],true,'Muro de la plazuela')
+}
 
 export function square(ctx){
  const {face,height,block,tube,ball,cone,lanes,groundFrame}=ctx
+ lanes.reserve(footprint,'Plazuela de Santiago')
  function stand(x,z,a=0){
-  return face(x,z-8.15,a,height(...point(x,z))+.049)
+  const [wx,wz]=point(x,z)
+  const y=terraceFloor(wx,wz)??height(wx,wz)+.045
+  return face(x,z-8.15,a,y+.002)
  }
- const kerb=[[-22.35,8.57],[-9.87,3.54],[-1.78,.41],[-.41,.7],[-.41,8.38],[-2.71,10.96],[-8.26,10.98]]
- lanes.reserve(world(kerb),'Plazuela de Santiago')
  function light(x,z){
   const f=stand(x,z,-PI/2)
   block(...point(x,z),.748,.746,axis,'Farola de Santiago')
@@ -62,18 +223,20 @@ export function square(ctx){
    f.shape(ball,i*1.152,1.096,-.237,.057,.066,.059,black)
   }
  }
- bench(-12.72,4.97,.384)
- bench(-6.19,2.45,.384)
+ // Los bancos del borde norte quedan pegados al muro y miran a la plazuela.
+ // Así marcan el salto a la calle baja sin invadir el paso central.
+ const edgeBench=u=>bench(u,northEdge(u)+.68,.384)
+ edgeBench(-12.72)
+ edgeBench(-6.19)
  bench(-4.81,8.24,PI-.022)
  // Alcorques y copas de los árboles de la plazuela.
  for(const [x,z,r] of [[-14.86,6.11,1.62],[-9.41,3.94,1.47],[-3.97,1.67,1.25]]){
   const f=stand(x,z)
   block(...point(x,z),.63,.628,axis,'Árbol de Santiago')
-  const paving=groundFrame(...point(x,z),axis+.38,.63)
-  paving(0,.061,0,1.193,.067,1.19,0x554d42)
+  f(0,.061,0,1.193,.067,1.19,0x554d42)
   for(const k of both){
-   paving(.601*k,.092,0,.094,.1,1.31,stone)
-   paving(0,.092,.601*k,1.11,.1,.092,stone)
+   f(.601*k,.092,0,.094,.1,1.31,stone)
+   f(0,.092,.601*k,1.11,.1,.092,stone)
   }
   f.shape(tube,0,1.685,0,.22,3.517,.218,0x65503a)
   for(const k of both)f.line(0,2.02,k*.659,3.274,.027,.123,.119,0x65503a)
@@ -137,25 +300,13 @@ export function square(ctx){
  })
 }
 
-// Superficies recortadas en los mismos triángulos del MDT que el resto de
-// la calle. La veta del adoquín sigue la fila de aparcamiento y la acera.
+// Plataforma, muro y bancos. El resto del viario y las aceras procede de
+// calzadas.json; aquí solo queda el paso de peatones sobre el asfalto.
 export function frontage(ctx){
+ terraceMeshes(ctx)
  const origin=point(0),uv=[cos(axis),-sin(axis)]
- const surface=(name,rings,tex,lift,color)=>{
-  const m=tiledSurface(ctx,rings,tex,lift,origin,uv)
-  m.material.color.setHex(color);m.name=name
-  return m
- }
- const drive=[[-26.8,9.4],[-20.3,10.25],[-7.39,12.068],[-2.637,11.852],[0,11.718],[18.415,12.11],[18.22,17.42],
-  [13,17.97],[-1.26,17.2],[-9.57,17.696],[-15.04,16.524],[-20.95,15.137],[-27.132,14.289]]
- const path=[[0,11.32],[17.71,11.32],[17.71,12.202],[0,11.815]]
- const curb=[[-20.3,10.24],[-7.39,12.07],[-2.636,11.86],[0,11.718],[17.73,12.11],[17.73,12.207],
-  [0,11.818],[-2.636,11.955],[-7.39,12.174],[-20.3,10.344]]
  const stripes=Array.from({length:6},(_,j)=>rectangle(-5.814,12.4+j*.81,2.48,.404))
- return [
-  surface('Adoquines de Torreón',[world(drive)],ctx.cobbles,.054,0xaba9a4),
-  surface('Borde de la plazuela',[world(curb)],null,.073,0xc0ad80),
-  surface('Acera del patio de Santiago',[world(path)],ctx.pavers,.064,0xe5dfcf),
-  surface('Paso de peatones de Santiago',stripes,null,.068,0xf3edda)
- ]
+ const m=tiledSurface(ctx,[stripes],null,.068,origin,uv)
+ m.material.color.setHex(0xf3edda);m.name='Paso de peatones de Santiago'
+ return [m]
 }

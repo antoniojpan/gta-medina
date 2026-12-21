@@ -1,4 +1,5 @@
 import {saladaPoint} from './pastora.js'
+import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 const assert=require('node:assert/strict')
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
 assert.deepEqual(relief.origin,require('./centro.json').origin)
@@ -383,6 +384,35 @@ import {point as temple,axis as templeAngle,base as templeLevel,local as templeL
  for(let k=0;k<5;k++)assert(abs(footHeight(...temple(26.47+k*.34))-templeLevel-.19*(k+1))<.001)
  santiago.update(0,0,0)
  console.log(cells,'celdas comunicadas en Santiago, oeste cerrado, patio sur, umbral, cinco peldaños, suelo, puertas y acceso peatonal OK')
+}
+// Plataforma nivelada de la plazuela, muro norte, bancos y paso a la acera.
+{
+ const platform=scene.getObjectByName('Santiago · plataforma de la plazuela')
+ const wall=scene.getObjectByName('Santiago · muro de la plazuela')
+ assert(platform&&wall&&scene.getObjectByName('Paso de peatones de Santiago'))
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.5)
+ down.layers.enable(1)
+ for(const [u,v] of [[-10,6],[-5,5],[-8.5,7.5],[-12,7]]){
+  assert(insideTerrace(u,v))
+  const [x,z]=temple(u,v)
+  assert(abs(terraceFloor(x,z)-terraceLevel)<1e-6)
+  assert(abs(footHeight(x,z)-terraceLevel)<1e-4,'Plataforma no nivelada en '+[u,v])
+  down.ray.origin.set(x,terraceLevel+1,z)
+  const hit=down.intersectObject(platform,false)[0]
+  assert(hit&&abs(hit.point.y-terraceLevel)<.001,'Falta plataforma en '+[u,v])
+ }
+ const rampXZ=temple(-18,6.5)
+ assert(insideTerrace(-18,6.5)&&terraceTop(-18)<terraceLevel-.5)
+ assert(abs(terraceFloor(...rampXZ)-terraceTop(-18))<1e-6)
+ assert(abs(footHeight(...rampXZ)-terraceTop(-18))<1e-4)
+ const edgeXZ=temple(-1.5,terraceNorth(-1.5))
+ assert(!free(...edgeXZ),'El muro norte deja caer el peatón a la calle baja')
+ assert(free(...temple(-1.64,.61))&&free(...temple(-10.8,9.25)))
+ const center=temple(-8,5)
+ assert.equal(lanes.obstacle({x:center[0],z:center[1],yaw:0}),'Plazuela de Santiago')
+ const carPos=temple(3.8,13.45)
+ assert(lanes.clear({x:carPos[0],z:carPos[1],yaw:templeAngle-PI/2}))
+ console.log('Plataforma de Santiago nivelada, rampa oeste, muro, bancos, reserva de coches y paso a la acera OK')
 }
 assert(!free(-182,-270)&&!free(-162,-266)&&!free(-175,-262))
 assert(!houses.some(h=>h[4]===554))

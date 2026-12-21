@@ -1,5 +1,21 @@
 # Santiago el Mayor · Cuaderno de continuidad
 
+## Plazuela y acerado · 21 de diciembre de 2026 · 0.39.0
+
+Base publicada `d535641f`. Antonio precisa que el pavimento se mantiene horizontal y que los bancos delimitan el salto hacia la otra calle. En `FOTOS/santiago4.png`, con la vista dirigida a la iglesia, la calle baja queda a la izquierda. La vista de esquina de `santiago1.jpg` permite enlazar la acera con la subida al patio. El polígono OSM de la plazuela, por sí solo, cubría también las calzadas y producía cortes diagonales en el encuentro con el pavimento local; se conserva para la cartografía y deja de usarse como superficie de pavimento.
+
+**Terminado en local.** `rasanteSantiago.js` fija la plataforma a −15,95 m entre u = −15,05 y u = 0, con rampa oeste del 20,7 % hasta el vértice de los contenedores, y delimita la calzada de los dos ramales y el cruce ante el patio. `calzadas.py` descuenta de la superficie genérica la iglesia (`santiagoRing`) y la plataforma (`footprint`), deja fuera el antiguo polígono de la plazuela y conserva las aceras de enfrente; `calzadas.json` queda regenerado. `plazuelaSantiago.js` construye la plataforma de losas partida en u = −15,05, el muro de contención norte con zócalo de piedra, enfoscado de cal y albardilla, el cierre de piedra del borde sur, el chaflán hacia la acera del patio y el paso de peatones. Dos bancos de forja se apoyan en el borde norte mirando a la plazuela y delimitan la caída a la calle baja; el tercero permanece al sureste. Los coches de `santiagoParking` se han recolocado en la calle sur (u = 3,70 y 20,50) para no invadir la plataforma reservada ni tapar los encuadres de referencia. El muro bloquea el cruce peatonal por el norte y la plataforma queda reservada a los coches; la rampa oeste y el chaflán sur mantienen el paso a pie hacia la reja.
+
+| Vista 0.39.0 | X | Z | Giro | Inclinación | Campo | Tiempo |
+|---|---:|---:|---:|---:|---:|---:|
+| [Plazuela de Santiago](referencias/santiago-plazuela-0.39.0.jpg) | −209,83192 | −262,03124 | 2,23267 | −0,328 | 63 | 244 |
+| [Torreón](referencias/santiago-torreon-0.39.0.jpg) | −221,40296 | −257,52013 | 1,86 | −0,115 | 63 | 224 |
+| [Torreón oeste](referencias/santiago-torreon-oeste-0.39.0.jpg) | −217,814 | −255,982 | 2,2405 | −0,12 | 63 | 244 |
+| [Muro sobre la calle baja](referencias/santiago-muro-0.39.0.jpg) | −208,357 | −270,842 | −0,7484 | −0,05 | 63 | 244 |
+| [Esquina hacia la portada](referencias/santiago-esquina-0.39.0.jpg) | −207,88786 | −253,84756 | 2,172 | −0,294 | 63 | 176 |
+
+**Comprobaciones.** Desde `desarrollo/` se ejecutó `npm test && npm run build && md5sum ../Medina.html ../index.html`. Los dos HTML son idénticos con MD5 `99d19f4d5e3158f4a17ba4ba09c42cc9`. Superadas las pruebas nuevas de plataforma nivelada, rampa oeste, muro, reserva de coches y paso a la acera, además de las 1.050 celdas comunicadas de Santiago, los 126 destinos, los 50.472 puntos de los 159 tramos, los diez coches y las 40 misiones. Las cinco vistas se inspeccionaron en Chrome sin interfaz con SwiftShader a distintos momentos del ciclo diurno. Queda pendiente contrastar con medidas el ancho real del muro y de los bancos, la posición de los contenedores y la prueba en un móvil físico.
+
 ## Rectificación del exterior · 21 de diciembre de 2026 · 0.38.0
 
 Base publicada `f1af9020` (0.37.0). La indicación de Antonio y las cuatro imágenes sustituyen la interpretación de la entrada de la versión anterior. Los registros y fotos de 0.37.0 que siguen son históricos. Originales en FOTOS, de uso local, sin copiar al juego ni subirlos al repositorio.

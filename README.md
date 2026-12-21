@@ -2,13 +2,13 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.38.0 · La entrada sur de Santiago el Mayor**
+**Versión 0.39.0 · La plazuela de Santiago nivelada**
 
-La plazuela queda al oeste. Desde Torreón, deja a la izquierda los cuatro ventanales con frontones ocres y sube por la calle junto a la tapia blanca y amarilla. Cruza la reja del patio. El azulejo del Nazareno queda a la izquierda de la puerta de madera. Al entrar en la nave lateral, gira a la derecha para ver el altar mayor.
+La plazuela oeste queda horizontal a −15,95 m, con una rampa en el vértice de los contenedores y un muro de contención sobre la calle baja. Los bancos de forja delimitan el salto y el borde sur enlaza con la acera del patio. La iglesia conserva la portada sur, el patio con la reja abierta y las tres naves visitables de la versión anterior.
 
-![Santiago desde la esquina de la plazuela y la calle que sube hacia la portada](desarrollo/referencias/santiago-esquina-0.38.0.jpg)
+![Vista desde Torreón con los contenedores y la plazuela de Santiago](desarrollo/referencias/santiago-torreon-oeste-0.39.0.jpg)
 
-[Comparar las dos versiones en cinco vistas](desarrollo/referencias/santiago-0.38.0.html) · [Portada sur](desarrollo/referencias/santiago-sur-0.38.0.jpg) · [Torreón](desarrollo/referencias/santiago-torreon-0.38.0.jpg) · [Puerta abierta](desarrollo/referencias/santiago-patio-0.38.0.jpg) · [De noche](desarrollo/referencias/santiago-sur-noche-0.38.0.jpg)
+[Plazuela de Santiago](desarrollo/referencias/santiago-plazuela-0.39.0.jpg) · [Torreón](desarrollo/referencias/santiago-torreon-0.39.0.jpg) · [Muro sobre la calle baja](desarrollo/referencias/santiago-muro-0.39.0.jpg) · [Esquina hacia la portada](desarrollo/referencias/santiago-esquina-0.39.0.jpg) · [Comparativa de la 0.38](desarrollo/referencias/santiago-0.38.0.html)
 
 Pulsa **M** y elige **Paseo automático**. **Plazuela de Santiago** te lleva al oeste, **Iglesia de Santiago** te deja en la calle frente a la portada y **Patio de Santiago** cruza la reja. Busca **Interior de Santiago** para seguir hasta la nave central. Con **C** cambias de cámara. Para salir puedes volver a marcar la plazuela.
 

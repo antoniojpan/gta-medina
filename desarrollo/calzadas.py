@@ -9,7 +9,8 @@ from shapely import (Polygon, LineString, box, make_valid, union_all, get_parts,
 
 # Leer las mismas áreas que usan las escenas, sin copiar sus vértices.
 imports = """
-import {santiagoPaving} from './santiago.js'
+import {santiagoRing} from './santiago.js'
+import {footprint,carriageway} from './rasanteSantiago.js'
 import {alamoPaving} from './alamo.js'
 import {saladaPaving} from './pastora.js'
 import {musulmanesPaving} from './musulmanes.js'
@@ -21,8 +22,8 @@ import {sanJuanRings} from './sanjuan.js'
 import {cruzPavement} from './victoria.js'
 import {puntoPaving,puntoWalk,puntoRoads} from './punto.js'
 import {junctionRings,alamedaRoadRings} from './anillos.js'
-console.log(JSON.stringify({puntoRoads,junctionRings,alamedaRoadRings,
- special:[...santiagoPaving,alamoPaving,...saladaPaving,...musulmanesPaving,
+console.log(JSON.stringify({carriageway,puntoRoads,junctionRings,alamedaRoadRings,
+ special:[santiagoRing,footprint,alamoPaving,...saladaPaving,...musulmanesPaving,
  ...subida,atrio,...belenPaving,...atahonaPaving,...arrierosRings,...sanJuanRings,
  cruzPavement,puntoPaving,...puntoWalk]}))
 """
@@ -48,7 +49,9 @@ p = b['paving']
 space = clean(Polygon(p[0],p[1:]))
 outer,inner = areas['alamedaRoadRings']
 loop = clean(Polygon(outer,[inner]))
-squares = rings([p for name,p in b['plazas']])
+# El polígono de Santiago engloba las dos calles de Torreón. Dejar que
+# el acerado general continúe alrededor del patio y por ambas aceras opuestas.
+squares = rings([p for name,p in b['plazas'] if name!='Plazuela de Santiago'])
 alameda = clean(Polygon(next(p for n,p in b['plazas'] if n=='La Alameda')))
 cross = rings(areas['junctionRings'])
 custom = union_all([rings(areas['special']),loop,squares,cross])
@@ -106,6 +109,7 @@ room = space.buffer(-.71,quad_segs=3).buffer(-.9,quad_segs=3).buffer(.9,quad_seg
 minimum = union_all([LineString(r['p']).buffer(1.23,quad_segs=5) for r in roads
                      if profile(r)[0] in ('asfalto','piedra','servicio')])
 drive = clean(((drive & room) | minimum).buffer(.85).buffer(-.85).simplify(.07))
+drive = drive | clean(Polygon(areas['carriageway']))
 flat = merge('compartida','losa','albero')
 motor = town & drive
 layers['asfalto'] = motor & merge('asfalto','servicio').buffer(.12).simplify(.015)

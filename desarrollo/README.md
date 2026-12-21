@@ -93,7 +93,7 @@ El metro cero de `scooter.start` está en el rellano de la Fuente Salada (−80,
 
 Las pruebas recorren el trazado cada 10 cm, comprueban la holgura lateral, excluyen la escalinata y los coches, simulan dos vueltas consecutivas a 24 fotogramas por segundo y verifican el frenado y el giro. Las vistas de referencia se tomaron en los metros [2](referencias/patinete-pastora-0.30.0.jpg), [55](referencias/patinete-alamo-0.30.0.jpg) y [465](referencias/patinete-alameda-0.30.0.jpg).
 
-## Geografía actual (versión 0.38.0)
+## Geografía actual (versión 0.39.0)
 
 Las calles, las escaleras, varias plazas y las murallas proceden de [OpenStreetMap](https://www.openstreetmap.org/#map=17/36.4572/-5.9264). El origen es el centroide de la Alameda. X crece hacia el este y Z hacia el sur, en metros. Las calles del perímetro terminan en el límite del juego.
 
@@ -134,7 +134,7 @@ Se asignan 3,25 m por planta más un remate de 35 cm, con cubierta horizontal so
 
 | Destino en M | X, Z | Giro e inclinación en radianes |
 |---|---|---|
-| [Plazuela de Santiago](referencias/santiago-plazuela-0.38.0.jpg) | −209,8319, −262,0312 | 2,23267 y −0,328 |
+| [Plazuela de Santiago](referencias/santiago-plazuela-0.39.0.jpg) | −209,8319, −262,0312 | 2,23267 y −0,328 |
 | [Iglesia de Santiago](referencias/santiago-sur-0.38.0.jpg) | −184,1874, −254,8149 | −2,9314 y −0,209 |
 | [Patio de Santiago](referencias/santiago-patio-0.38.0.jpg) | −184,5881, −261,8549 | −3,10459 y −0,135 |
 | [Campanario de Santiago](referencias/santiago-ortega-0.37.0.jpg) | −151,5, −254,6 | −2,23 y −0,336 |
@@ -143,11 +143,13 @@ Se asignan 3,25 m por planta más un remate de 35 cm, con cubierta horizontal so
 | [Capilla del Nazareno · Santiago](referencias/santiago-nazareno-0.37.0.jpg) | −172,6563, −278,2475 | 1,6078 y −0,21 |
 | [Púlpito de Santiago](referencias/santiago-pulpito-0.37.0.jpg) | −181,1440, −272,3495 | 2,3136 y −0,187 |
 
-[Fachadas y patio](fachadasSantiago.js) contiene las ventanas, las cubiertas, el frente de piedra, el azulejo y la celosía. [Plazuela](plazuelaSantiago.js) sitúa bancos, árboles, farolas, contenedores, dos vehículos y las superficies de Torreón. Se mantiene la máscara de vías. El cambio de acabado sobre la plaza respeta el MDT y el contorno previo de `santiagoPaving`. El polígono `santiagoRing` reserva la iglesia y el patio para el peatón.
+[Fachadas y patio](fachadasSantiago.js) contiene las ventanas, las cubiertas, el frente de piedra, el azulejo y la celosía. [Plazuela](plazuelaSantiago.js) sitúa bancos, árboles, farolas, contenedores y dos vehículos, y construye la plataforma de losas, el muro norte y el borde de piedra. [Rasante](rasanteSantiago.js) fija la plataforma horizontal a −15,95 m desde u = −15,05 hasta u = 0, la rampa oeste del 20,7 %, la huella de la plazuela y la calzada de los dos ramales. El polígono `santiagoRing` reserva la iglesia y el patio para el peatón; `footprint` reserva la plataforma a los coches. En [calzadas.py](calzadas.py) la plazuela deja de ser una plaza pavimentada genérica: se descuenta `footprint` de la superficie común y se conservan las aceras de enfrente y el paso de peatones.
+
+Las vistas de la 0.39.0 son la [plazuela](referencias/santiago-plazuela-0.39.0.jpg), [Torreón](referencias/santiago-torreon-0.39.0.jpg), la [llegada oeste con contenedores](referencias/santiago-torreon-oeste-0.39.0.jpg), el [muro sobre la calle baja](referencias/santiago-muro-0.39.0.jpg) y la [esquina hacia la portada](referencias/santiago-esquina-0.39.0.jpg). Los encuadres y las comprobaciones se detallan en el [cuaderno de Santiago](SANTIAGO.md).
 
 El paseo termina en primera persona. Las [puertas](referencias/santiago-patio-0.38.0.jpg) se abren al acercarse desde ambos lados. El jugador puede seguir junto al azulejo hacia los árboles, recorrer las tres naves y volver a la calle por el mismo vano. La sacristía y la torre solo se contemplan desde el exterior. Se mantiene la clave «Iglesia de Santiago» que utilizan las misiones.
 
-La rasante exterior sigue el MDT02 con `tiledSurface`. Al cargar, `excavateSantiago` corta el terreno y las teselas bajo la nave y el patio. El recorte conserva la textura exterior y respeta los ejes viales, el MDT original y los archivos cartográficos. `surface` interpola las gradas para la cámara y `footHeight` sitúa los pies en las huellas. `santiago.update` regula puertas, visibilidad e iluminación. La capa 1 del suelo exterior se oculta en el interior con las hojas cerradas. Las [luces de la portada](referencias/santiago-sur-noche-0.38.0.jpg) y la iluminación interior siguen el ciclo diurno.
+La rasante exterior sigue el MDT02 con `tiledSurface`, salvo la plataforma de la plazuela, que usa `terraceFloor` y una malla propia partida en u = −15,05. `gradeSantiago` ajusta las muestras de 2 m bajo el relleno y el carril alto sin tocar la vaguada del ramal norte. Al cargar, `excavateSantiago` corta el terreno y las teselas bajo la nave y el patio. El recorte conserva la textura exterior y respeta los ejes viales, el MDT original y los archivos cartográficos. `surface` interpola las gradas para la cámara y `footHeight` sitúa los pies en las huellas. El muro norte bloquea el paso peatonal hacia la calle baja; la rampa oeste y el chaflán sur enlazan con la acera del patio. `santiago.update` regula puertas, visibilidad e iluminación. La capa 1 del suelo exterior se oculta en el interior con las hojas cerradas. Las [luces de la portada](referencias/santiago-sur-noche-0.38.0.jpg) y la iluminación interior siguen el ciclo diurno.
 
 Se consultaron [Turismo de Medina Sidonia](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/santiago-el-mayor) y la [Hermandad del Nazareno](https://nazarenomedinasidonia.blogspot.com/p/parroquia-de-santiago-el-mayor.html) para la portada y las cubiertas. Para el chaflán, las rejas, las cornisas y el campanario se usaron las fotos de [Guía de Cádiz](https://www.guiadecadiz.com/sites/default/files/cultura/La_Janda/Medina_Sidonia/IGLESIA_DE_SANTIAGO/iglesia-de-santiago-.jpg) y [Wikiloc](https://es.wikiloc.com/rutas-senderismo/la-janda-medina-sidonia-ermitas-iglesias-y-conventos-77268345). Las cruces y el retablo se basan en [Encontrado en mi desván, I](https://encontradoenmidesvan.blogspot.com/2020/11/74-cruces-en-medina-sidonia-i.html) y [III](https://encontradoenmidesvan.blogspot.com/2020/11/76-cruces-en-medina-sidonia-y-iii.html). No se distribuyen las fotos. Las alturas, la cara de Jesús y los motivos escultóricos son aproximaciones. El mobiliario de la plazuela sigue la vista local desde Torreón. La planta, el número de tramos y bancos, la colocación del mobiliario, el azulejo y los lienzos son aproximaciones. El juego genera las imágenes y texturas localmente.
 
