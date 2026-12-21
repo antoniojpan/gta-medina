@@ -263,7 +263,7 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,126)
+ assert.equal(places.length,128)
 for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor','nazareno','pulpito','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
@@ -494,7 +494,7 @@ mapToggle();ui.guide.onchange({target:{checked:true}});ui.seals.onclick()
 assert(!waypoint&&destination()===goals[1]&&collected.has(0))
 ui.again.onclick();assert(!collected.size&&!waypoint&&!open)
 function walkThere(place){
- mapToggle();selectPlace(place);assert(free(place[1],place[2]))
+ mapToggle();selectPlace(place);assert(free(place[1],place[2]),'Destino no libre: '+place[0]+' '+[place[1],place[2]])
  assert.deepEqual(route.at(-1),place.slice(1))
  if(santiagoVisits.some(([p])=>p===place)){
   const through=v=>route.some(p=>{
@@ -589,6 +589,27 @@ for(const place of places){
   assert(sin(yaw)<-.68&&cos(yaw)>.08,'Atahona se mira cuesta abajo desde ambas fotos')
 }
 console.log(places.length,'map destinations reached, search, tap, elevation, guidance and seal progress OK')
+
+// Convento de las Descalzas: plazuela, cañones, Calle Alarcón y Puerta del Sol.
+import {descalzasCannons} from './descalzas.js'
+{
+ assert.equal(descalzasCannons.length,10)
+ for(const [cx,cz] of descalzasCannons)assert(!free(cx,cz),'Cañón del convento sin colisión')
+ for(const name of ['Plazuela de las Descalzas · pavimento','Cúpula de las Descalzas','Calle Alarcón · pavimento','Puerta del Sol · explanada','Paso de la Puerta del Sol'])
+  assert(scene.children.some(m=>m.name===name),'Falta '+name)
+ for(const name of ['Plazuela de las Descalzas','Convento de las Descalzas · Monjas de Arriba','Puerta del Sol'])
+  assert(places.some(([n])=>n===name),'Falta el destino '+name)
+ assert(arrivalViews.has(plazuelaDescalzas)&&arrivalViews.has(conventoDescalzas)&&arrivalViews.has(puertaDelSol))
+ assert.equal(descalzasStreetName(181.26,-338.5),'Puerta del Sol')
+ assert.equal(descalzasStreetName(176,-325),'Calle Alarcón')
+ assert.equal(streetName(166,-250),'Plazuela de las Descalzas')
+ for(const p of [[176,-328],[177,-331],[179,-333],[181,-336],[181.26,-338.5],[183,-340],[185,-342],[187,-343],[190,-345]])
+  assert(free(...p),'Paso de Calle Alarcón cortado en '+p)
+ assert(!free(182.95,-336.88)&&!free(179.57,-340.12),'Los estribos de la Puerta del Sol deben ser macizos')
+ for(const p of [[157.5,-210.5],[154,-276],[160,-270],[161,-278]])
+  assert(free(...p),'Pavimento nuevo sin paso en '+p)
+}
+console.log('Convento de las Descalzas, cañones, plazuela, Calle Alarcón y Puerta del Sol OK')
 
 // En Atahona, incluso al inclinar la cámara, la vista debe quedar bajo
 // los mangos. El personaje y el coche usan cámaras independientes.

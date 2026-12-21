@@ -28,10 +28,11 @@ import * as T from 'three'
 import {mapView,mapPoint,roadAliases,directory,searchBox,profile,createGuide,createPin} from './callejero.js'
 import relief from './relieve.json'
 import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,puntoView,moeveView,puntoMap} from './punto.js'
+import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas} from './descalzas.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
 const roads=[...baseRoads,...puntoRoads]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
-const houses=pastoraHouses(rawHouses).filter(h=>h[4]!==683)
+const houses=pastoraHouses(rawHouses).filter(h=>h[4]!==683).concat(casasDescalzas)
 const $=s=>document.getElementById(s),{sin,cos,hypot,PI,abs,round,floor,max,min,atan2}=Math,clamp=(n,a,b)=>min(b,max(a,n)), V=T.Vector3
 let seed=7307; const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[floor(rand()*a.length)]
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(63,1,.09,1150)
@@ -102,6 +103,10 @@ for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,at
 // Sumar la franja peatonal hasta la fachada este antes de cerrar las huellas
 // de Catastro y los obstáculos. La calzada de los coches sigue igual.
 openPavement([cruzPavement])
+openPavement([plazaDescalzas])
+for(const apron of apronsDescalzas)openPavement([apron])
+openPavement([corredor])
+openPavement([explanada])
 // La máscara de calles termina en la verja. Abrir únicamente el área pública.
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
@@ -267,6 +272,7 @@ function addHouseNumber(cx,cz,a,u,v,f,text){
   numberIdx.push(base,base+1,base+2,base,base+2,base+3)
  }
 }
+let descalzasTop=null
 for(let [p,fac,floors,holes,id] of houses){
  if(id===21){
   seed=3503670909 // Conservar la secuencia de las demás fachadas al sustituir el mercado.
@@ -282,6 +288,7 @@ for(let [p,fac,floors,holes,id] of houses){
  let base=max(...foot),bottom=min(...foot)-.8,top=base+floors*3.25+.35
  top=alamoRoof(id,floors,p,fac,height,top)
  top=atahonaRoof(id,floors,roofLevel(id,floors,p,top))
+ if(id===372)descalzasTop=Math.max(descalzasTop??0,top)
  if(!styles.has(id))styles.set(id,{
   wall:pick([0xffffff,0xfffdf8,0xfaf8f2,0xf7f5ef,0xfdfbf5,0xf5f2ea,0xfbf6ec,0xfffcf5]),
   trim:pick([0xffffff,0xf7f5ef,0xf0ede5,0xe9e4da,0xe2ddd2]),
@@ -302,15 +309,16 @@ for(let [p,fac,floors,holes,id] of houses){
  // Sustituir solo estos alzados. Consumir los mismos números aleatorios
  // para que las casas del resto del pueblo conserven sus variaciones.
  const monastery=p===monasteryRing&&i>=4&&i<=7
+ const descalzas=id===372
  const arrieros=customFront(id,floors,i)
  const atahona=atahonaFront(id,floors,i)
  const musulmanes=musulmanesFront(id,floors,i,p,fac)
  const alamo=alamoFront(id,floors,i)
  if(alamo)alamoFronts.push({id,i,floors,cx,cz,a,w,top,f})
  if(!fac.includes(i))return
- const custom=alamo||atahona||arrieros||monastery||musulmanes||id===172&&floors===1||id===194&&i===11||id===40&&i===5
+ const custom=alamo||atahona||arrieros||monastery||descalzas||musulmanes||id===172&&floors===1||id===194&&i===11||id===40&&i===5
  if(custom){
-  if(!alamo&&!atahona&&!arrieros&&!monastery&&!musulmanes&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
+  if(!alamo&&!atahona&&!arrieros&&!monastery&&!descalzas&&!musulmanes&&id!==172)cruzFronts.push({id,cx,cz,a,w,top,f})
   f=()=>{}
  }
  // Whitewashed cornice and a terracotta tiled eave.
@@ -566,12 +574,13 @@ const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,s
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
 const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
+const descalzasMeshes=buildDescalzas({scene,height,spacing,piece,unit,tube,ball,cone,cyl,block,poly,paintTex,streetSign,descalzasTop})
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
  perimeter:monuments[3],boundary:walls[1],inner:walls[2],road:roads.find(r=>r.id===1320132830).p})
 flush()
 seed=savedSeed
-const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiago.meshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens,...castle.meshes]
+const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiago.meshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...descalzasMeshes,...gardens,...castle.meshes]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -1203,6 +1212,9 @@ const arrivalViews=new Map([
  [atahonaDestination,{aim:[32,-92.9],first:-.09,third:-.025}],
  [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
+ [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
+ [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
+ [puertaDelSol,{aim:[181.3,-338.5],first:-.05,third:-.015,photo:()=>2.66}],
  ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
  ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
@@ -1266,6 +1278,8 @@ const mini=$('mini'),large=$('large')
 function streetName(x,z){
  const room=santiagoRoom(x,z)
  if(room)return room
+ const des=descalzasStreetName(x,z)
+ if(des)return des
  if(hypot(x+125.2,z+467.85)<14.4)return puntoView[0]
  if(hypot(x+143.14,z+473.96)<6.3)return moeveView[0]
  if(marketFloor(x,z)!==null)return marketDestination[0]
@@ -1298,7 +1312,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1331,6 +1345,9 @@ large.onclick=e=>{
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
  for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
  if(hypot(u-musulmanesDestination[1],v-musulmanesDestination[2])<2.8){selectPlace(musulmanesDestination);return}
+ if(hypot(u-puertaDelSol[1],v-puertaDelSol[2])<8||hypot(u-181.26,v+338.5)<8){selectPlace(puertaDelSol);return}
+ if(hypot(u-conventoDescalzas[1],v-conventoDescalzas[2])<8||hypot(u-170,v+249)<7){selectPlace(conventoDescalzas);return}
+ if(hypot(u-plazuelaDescalzas[1],v-plazuelaDescalzas[2])<8||hypot(u-165,v+255)<9){selectPlace(plazuelaDescalzas);return}
  const q=nearest(u,v,8)
  if(q)selectPlace([streetName(...q),...q])
  else $('mapStatus').textContent='Sin paso cercano. Toca una calle o una plaza.'
@@ -1376,7 +1393,9 @@ const labels=[
  ['Musulmanes',104.7,108.8,-64],['Alcalá',247,303,-18],['Visigodos',171,175,-32],
  ['Cartaginenses',199,239,-17],['Cigarra',32,226,46],['Vejer',-18,286,5],
  ['Pasillo',97,234,-5],['Benalup',-41,199,48],['Conil',-96,195,8],
- ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126]
+ ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126],
+ ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],
+ ['Puerta del Sol',181.5,-345,0],['Alarcón',172.8,-310,71]
 ]
 function drawMap(full){
  let map=full?large:mini,c=map.getContext('2d'),size=map.width,h=map.height,scale=full?mapView.scale(size,h):size/100
@@ -1404,6 +1423,7 @@ function drawMap(full){
  c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
  if(full||hypot(x+182,z+272)<140)santiagoMap(c,line)
  mayorMap(c)
+ descalzasMap(c,line,full)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
  c.strokeStyle='#936948';c.lineWidth=2;line(walls[0]);c.stroke()

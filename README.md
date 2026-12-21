@@ -2,7 +2,7 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.42.1 · Descubre Medina**
+**Versión 0.43.0 · Convento de las Descalzas y Puerta del Sol**
 
 Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos los vecinos hablan con naturalidad: además de preguntar y dar pistas, cuentan saludos y curiosidades del pueblo, y dejan caer alguna duda o historia local relacionada con preguntas futuras sin saber nada de juegos ni de preguntas. El HUD muestra el **contador de kilómetros recorridos** (a pie o en coche) y lo conserva al volver. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos; la posición, el coche, la hora del día, los sellos, la mochila, el recorrido y el progreso se retoman al volver.
 
@@ -11,6 +11,8 @@ Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos 
 [Cuaderno Descubre Medina](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Plazuela de Santiago](desarrollo/referencias/santiago-plazuela-0.39.0.jpg) · [Cuaderno de Santiago](desarrollo/SANTIAGO.md)
 
 Pulsa **M** y elige **Paseo automático** para recorrer las calles o seleccionar un destino. Busca a los vecinos que llevan un **?** dorado: te harán una pregunta. El **!** verde señala a quien puede darte una pista. Abre **J** para ver el cuaderno, escribe la respuesta con el teclado y pulsa **Enter**. Al acertar se libera una pregunta nueva.
+
+**Convento de las Descalzas (Monjas de Arriba).** Pulsa **M**, busca **Plazuela de las Descalzas**, **Convento de las Descalzas** o **Puerta del Sol** y elige **Paseo automático**. El convento se ve solo por fuera, con sus dos fachadas y la colección de diez cañones antiguos apoyados contra la pared. La plazuela está pavimentada y amueblada, y **Calle Alarcón** enlaza el convento con la **Puerta del Sol**, su arco y la explanada exterior. [Plazuela y fachada](desarrollo/referencias/descalzas-plaza-0.43.0.jpg) · [Vista del conjunto](desarrollo/referencias/descalzas-conjunto-0.43.0.jpg) · [Cañones](desarrollo/referencias/descalzas-fachada-0.43.0.jpg) · [Puerta del Sol](desarrollo/referencias/puerta-sol-0.43.0.jpg)
 
 **Versión 0.36.0 · El Cerro del Castillo.** Pulsa **M**, busca **Cisternas** y elige **Paseo automático**. Desde la pasarela se ven los depósitos romanos, el tapial y el arco de la muralla oeste. También puedes buscar **Foso**, **Mirador del Cerro**, **Muralla oeste** o **Torres del castillo**. El quinto sello sigue junto al desvío de subida.
 
