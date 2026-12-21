@@ -23,6 +23,9 @@ export function matches(places,query){
  const result=places.filter(([name])=>words.every(w=>fold(name).includes(w)||
   (name==='Plaza del Punto'&&['rotonda','glorieta','togado','el'].includes(w))||
   (name==='Calle Álamo'&&w==='alamos')||
+  (name==='Nave central de Santiago'&&['interior','artesonado','mudejar'].includes(w))||
+  (name==='Iglesia de Santiago'&&['portada','el','mayor'].includes(w)&&words.includes('santiago'))||
+  (name==='Capilla del Nazareno · Santiago'&&['sacramental','sagrario','camarin','de'].includes(w))||
   (name==='El Show de Tapas'&&['terraza','mesas'].includes(w))||
   (['Nuestra Señora de la Paz','Sobrina de las Trejas'].includes(name)&&'alfajores pasteleria confiteria'.includes(w))||
   (name==='Lola · Frutería del mercado'&&'vender maceta esparragos'.includes(w))||

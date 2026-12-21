@@ -1,6 +1,8 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 20 de diciembre de 2026 · Versión 0.36.0**
+**Estado a 21 de diciembre de 2026 · Versión 0.37.0**
+
+**Santiago el Mayor** · [Registro local y pasos para continuar](desarrollo/SANTIAGO.md)
 
 **Cerro del Castillo** · [Registro local, referencias y pasos para continuar](desarrollo/CASTILLO.md)
 
@@ -11,7 +13,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 ## 1. Por dónde empezar
 
 1. Lee este índice y el [README de desarrollo](desarrollo/README.md). Localiza la zona afectada en [OpenStreetMap](https://www.openstreetmap.org/#map=18/36.4572/-5.9264).
-2. Si retomas la versión 0.36.0, lee el [cuaderno del castillo](desarrollo/CASTILLO.md) y comprueba la última entrega en GitHub. Con nuevas fotografías, prioriza el perfil del lienzo oeste tras la reparación y el trazado de las pasarelas. Revisa también el rendimiento en móvil real. Si cambias los ejes o las zonas pavimentadas, regenera `calzadas.json` según el README de desarrollo.
+2. Si retomas la versión 0.37.0, lee el [cuaderno de Santiago](desarrollo/SANTIAGO.md) y comprueba la última entrega en GitHub. Pulsa **M**, busca **Interior de Santiago** y activa el paseo automático. Queda por afinar la disposición del coro y las capillas con nuevas vistas tomadas hacia la puerta. En el [castillo](desarrollo/CASTILLO.md) sigue pendiente el perfil del lienzo oeste. Si cambias los ejes o las zonas pavimentadas, regenera `calzadas.json` según el README de desarrollo.
 3. Usa **M** para buscar calles o tocar un destino en el plano, **G** para el paseo automático, **C** para cambiar de cámara y **R** para volver a la Alameda. Pulsa **J** para ver las misiones y **Acción** o **E** para conversar, recoger espárragos, entrar en un coche o bajar en parado. Se conduce con las flechas o WASD. La luz cambia automáticamente cada ciclo de diez minutos. Al recargar se conservan la posición, la orientación, la cámara y el coche activo; los sellos y el reloj se reinician. La mochila y las operaciones se conservan si el navegador acepta almacenamiento local.
 4. Trabaja en las fuentes de `desarrollo/`. La compilación sobrescribe `Medina.html` e `index.html`. Conserva el funcionamiento autónomo del archivo y los créditos de los datos.
 
@@ -41,6 +43,7 @@ El juego se llama *Medina Sidonia · La ruta de los cinco sellos*. Abre [Medina.
 | Cerro del Castillo | [castillo.js](desarrollo/castillo.js), [fabricaCastillo.js](desarrollo/fabricaCastillo.js) y [cuaderno](desarrollo/CASTILLO.md) | `gradeCastle`, `fortifications`, `water`, `walkways`, `castleViews` y `stonework`. |
 | Puerta de Belén y subida de Cilla | [belen.js](desarrollo/belen.js) y [main.js](desarrollo/main.js) | `belenPoint`, `buildBelen`, `belenPaving`, `gradeVictoria`, `walls[0][2]` y el tercer sello. |
 | Santiago y su plazuela | [santiago.js](desarrollo/santiago.js) y [main.js](desarrollo/main.js) | `santiagoRing`, `santiagoDestination`, `santiagoTower` y `buildSantiago` |
+| Interior y visitas de Santiago | [Cuaderno](desarrollo/SANTIAGO.md), [planta](desarrollo/plantaSantiago.js), [naves](desarrollo/interiorSantiago.js), [taller](desarrollo/tallerSantiago.js), [retablos](desarrollo/retablosSantiago.js) y [pintura](desarrollo/pinturaSantiago.js) | `santiagoVisits`, `santiagoFloor`, `excavateSantiago`, `interiorSantiago` y `santiago.update`. |
 | Arco de la Pastora | [arco_pastora.py](desarrollo/arco_pastora.py), [pastora.js](desarrollo/pastora.js) y [main.js](desarrollo/main.js) | `buildPastora`, `arcoPastoraDestination`, `onArco`, `arcoMap`. Vías OSM 1049395484, 1320132838 y 188035973. |
 | El Show, Fuente Salada y Álamos | [pastora.js](desarrollo/pastora.js), [alamo.js](desarrollo/alamo.js), [main.js](desarrollo/main.js) | `showDestination`, `fuenteDestination`, `saladaView`, `showFront`, `showPavement`, `saladaFloor`, `buildSalada`, `gradeAlamo`, `alamoFront`, `buildAlamo`. Vías 188035976 y 228365425. |
 | Pabellón Barucio Caropo y ruta mínima | [ruta_pabellon.py](desarrollo/ruta_pabellon.py), [importar_osm.py](desarrollo/importar_osm.py), [importar_catastro.py](desarrollo/importar_catastro.py), [barrio.py](desarrollo/barrio.py), [importar_relieve.py](desarrollo/importar_relieve.py) y [main.js](desarrollo/main.js) | `ROUTE`, `PAVILION`, `ROUTE_WAY_IDS`, `corridor`, `pabellonDestination`. Buscar «Pabellón» con M. |
@@ -463,6 +466,14 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Modelo.** [Antes](desarrollo/referencias/castillo-acceso-antes-0.35.0.jpg) y [después](desarrollo/referencias/castillo-acceso-0.36.0.jpg) desde el mismo acceso. [Planta](desarrollo/referencias/castillo-planta-0.36.0.jpg) y [vista elevada](desarrollo/referencias/castillo-conjunto-0.36.0.jpg). El foso se integra en el terreno. Se distinguen sillería, tapial y mampostería, dos series de depósitos, aljibes, torres huecas, hornacina y vegetación. La entrada norte queda abierta.
 - **Visita.** Las pasarelas siguen el camino existente y añaden un ramal al mirador. Cinco atriles y cinco [destinos](desarrollo/README.md#cerro-del-castillo) con encuadre en primera persona. El mapa y el minimapa muestran el recinto, los depósitos y el recorrido. Se conservan el quinto sello, las ocho esparragueras y los guardados.
 - **Validación.** `npm test` supera 50.472 puntos de 159 tramos, los 121 destinos, 1.110 celdas y 36 triángulos de pasarela, el foso, las colisiones, las matas, la conducción y las 40 misiones. `npm run build` y `md5sum` dan dos HTML idénticos. Comprobación visual en Mesa a 1280 × 720. Pendiente cotejar las medidas interiores, el trazado superior y el estado de la torre oeste con fotos fechadas después de las obras, además de probar en móvil físico.
+
+### Santiago el Mayor, exterior y visita interior · 21 de diciembre de 2026 · versión 0.37.0
+
+- **Referencias.** [Turismo municipal](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/santiago-el-mayor), [Hermandad del Nazareno](https://nazarenomedinasidonia.blogspot.com/p/parroquia-de-santiago-el-mayor.html) y [Guía de Cádiz](https://www.guiadecadiz.com/sites/default/files/cultura/La_Janda/Medina_Sidonia/IGLESIA_DE_SANTIAGO/iglesia-de-santiago-.jpg). El [registro](desarrollo/SANTIAGO.md) separa las referencias del trabajo de interpretación y conserva los encuadres reproducibles.
+- **Exterior.** [Antes](desarrollo/referencias/santiago-portada-0.36.0.jpg) y [después](desarrollo/referencias/santiago-portada-0.37.0.jpg) desde el mismo punto. Actualizados el azulejo, los relieves, las hojas y sus herrajes, los faroles, las rejas de la sacristía, las tejas y el [campanario](desarrollo/referencias/santiago-torre-0.37.0.jpg).
+- **Interior.** [Tres naves](desarrollo/referencias/santiago-nave-0.37.0.jpg), arcos apuntados, capiteles, [artesonado](desarrollo/referencias/santiago-artesonado-0.37.0.jpg), púlpito de hierro, bancos, sillería, pila, lámparas y capillas. Cinco peldaños hasta el [presbiterio](desarrollo/referencias/santiago-presbiterio-0.37.0.jpg), bóvedas, quince pinturas interpretadas y [camarín del Nazareno](desarrollo/referencias/santiago-nazareno-0.37.0.jpg). Acceso continuo a pie desde Torreón, sin cambiar los datos del relieve ni las calles. La torre y la sacristía conservan solo el exterior.
+- **Visita.** Cuatro destinos interiores y dos exteriores. Buscar **Interior de Santiago**, **Retablo mayor**, **Púlpito** o **Nazareno**. Las hojas se abren desde ambos lados. Tocar el edificio mantiene el destino exterior. Las misiones y sus condiciones de descubrimiento se conservan.
+- **Pruebas.** `npm test` supera el recorrido de 125 destinos, las 952 celdas interiores conectadas, las dos hojas, el acceso, las tres naves, las cinco gradas, las colisiones, 50.472 muestras de los 159 tramos, los coches y las 40 misiones. `npm run build` y `md5sum` dan dos HTML idénticos con MD5 `fe809b07349fc054daab496de63ae9c3`. Inspección 3D local con Three.js y Mesa/EGL. Pendientes el rendimiento en móvil real y el ajuste con medidas y vistas inversas, especialmente coro y capillas.
 
 ## 5. Trabajo pendiente y continuidad
 

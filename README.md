@@ -2,6 +2,16 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
+**Versión 0.37.0 · Entra en Santiago el Mayor**
+
+Pulsa **M**, busca **Interior de Santiago** y elige **Paseo automático**. Desde la plazuela verás cómo se abren las dos hojas de madera. Sigue por el pasillo central hasta los cinco peldaños del presbiterio o toma la nave izquierda para ver el camarín del Nazareno. **C** cambia la cámara. Para volver a la calle, camina hacia la puerta o toca el edificio en el mapa y elige el paseo a la portada.
+
+![Nave central con el púlpito de hierro y el retablo](desarrollo/referencias/santiago-presbiterio-0.37.0.jpg)
+
+[Portada anterior](desarrollo/referencias/santiago-portada-0.36.0.jpg) · [Portada actual](desarrollo/referencias/santiago-portada-0.37.0.jpg) · [Entrada](desarrollo/referencias/santiago-entrada-0.37.0.jpg) · [Artesonado](desarrollo/referencias/santiago-artesonado-0.37.0.jpg) · [Nazareno](desarrollo/referencias/santiago-nazareno-0.37.0.jpg) · [Vista nocturna](desarrollo/referencias/santiago-noche-0.37.0.jpg) · [Campanario](desarrollo/referencias/santiago-ortega-0.37.0.jpg)
+
+En el buscador también puedes elegir **Retablo mayor de Santiago**, **Capilla del Nazareno** y **Púlpito de Santiago**. La visita es libre y conserva las 40 misiones y las partidas guardadas. Las dimensiones interiores y las obras de arte son interpretaciones basadas en fotografías y descripciones. El [cuaderno de Santiago](desarrollo/SANTIAGO.md) reúne fuentes, vistas y ajustes pendientes.
+
 **Versión 0.36.0 · El Cerro del Castillo.** Pulsa **M**, busca **Cisternas** y elige **Paseo automático**. Desde la pasarela se ven los depósitos romanos, el tapial y el arco de la muralla oeste. También puedes buscar **Foso**, **Mirador del Cerro**, **Muralla oeste** o **Torres del castillo**. El quinto sello sigue junto al desvío de subida.
 
 [Entrada antes](desarrollo/referencias/castillo-acceso-antes-0.35.0.jpg) · [Entrada ahora](desarrollo/referencias/castillo-acceso-0.36.0.jpg) · [Vista del conjunto](desarrollo/referencias/castillo-conjunto-0.36.0.jpg) · [Cisternas](desarrollo/referencias/castillo-cisternas-0.36.0.jpg) · [Fuentes y límites de la recreación](desarrollo/CASTILLO.md)

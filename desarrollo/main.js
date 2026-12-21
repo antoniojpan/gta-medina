@@ -1,3 +1,4 @@
+import {santiagoFloor,santiagoMap,santiagoRoom,santiagoVisits} from './plantaSantiago.js'
 import {buildCastle,gradeCastle,castleViews} from './castillo.js'
 import {buildStreets,kerbRise,infill} from './calzadas.js'
 import {junctionRings,alamedaRoadRings} from './anillos.js'
@@ -102,6 +103,8 @@ for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
 let castle
 function surface(x,z){
+ const church=santiagoFloor(x,z)
+ if(church!==null)return church-.045
  const deck=castle?.floor(x,z)
  if(deck!=null)return deck-.045
  const salada=saladaFloor(x,z)
@@ -216,6 +219,10 @@ const squares=plazas.map(t=>t[1])
 const streetMeshes=buildStreets({scene,height,spacing,paintTex},{
  fondo:pathTex,plaza:plazaTex,paseo:alamedaPlazaTex,anillo:cobbles,cruce:junctionTex
 })
+// Con la portada cerrada no hay línea de visión hacia la calle. El MDT y
+// los pavimentos suman más de un millón de triángulos por fotograma.
+for(const mesh of [land,...streetMeshes])mesh.layers.set(1)
+cam.layers.enable(1)
 const lanes=traffic([streets,infill,squares,alamedaRoadRings,junctionRings,sanJuanRings,[arrierosRings[0]],[atahonaPaving[0]],belenPaving,subida,musulmanesPaving,[puntoPaving]])
 lanes.reserve(atrio,'Atrio de Santa María')
 lanes.reserve(alamedaPoly,'Paseo elevado')
@@ -394,7 +401,7 @@ for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId&&id!==1049395
 }
 // Feet land on the stone while the camera follows the continuous terrain.
 function footHeight(x,z){
- let y=saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
+ let y=santiagoFloor(x,z,true)??saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
  for(let t of treads){
   let dx=x-t.u,dz=z-t.v
   if(abs(dx)>t.width+t.depth+.3||abs(dz)>t.width+t.depth+.3)continue
@@ -531,7 +538,7 @@ for(let [mx,mz] of [[-9.5,-86.8],[-8.4,-93.2],[-12.2,-98.0],[-11.2,-82.8],[-6.2,
  cyl(mx,my,mz,.68,.022,0x464842);cyl(mx,my+.012,mz,.52,.014,0x585a53)
 }
 streetSign('ATAHONA',-1.463,height(-1.463,-90.263)+2.55,-90.263,.2,1.45)
-poly(santiagoRing,.47,[],true,'Iglesia de Santiago')
+lanes.reserve(santiagoRing,'Iglesia de Santiago')
 for(let {id,p,width} of baseRoads)if(width>=4.5&&id!==188035976&&!musulmanesRoadIds.includes(id))for(let j=1;j<p.length;j++){
  let [x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v)
  if(L<14||hypot(x,z)<48)continue
@@ -551,7 +558,7 @@ const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,bloc
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
-const santiagoMeshes=buildSantiago({scene,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,topiary,cobbles},junctionTex)
+const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,topiary,cobbles},junctionTex)
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
 const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
@@ -560,7 +567,7 @@ castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
  perimeter:monuments[3],boundary:walls[1],inner:walls[2],road:roads.find(r=>r.id===1320132830).p})
 flush()
 seed=savedSeed
-const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiagoMeshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens,...castle.meshes]
+const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiago.meshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...gardens,...castle.meshes]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -818,6 +825,7 @@ function collect(){
    waypoint=null;auto=false;plan()
    if(item&&!driving)msg(item.npc?'Pulsa Hablar para conversar con '+item.name:'Espárrago a tu alcance · Pulsa Recoger')
    else if(!driving&&investigations().length)msg('Pulsa Investigar para seguir la pista')
+   else if(name===santiagoDestination[0])msg('Iglesia de Santiago · Acércate a la puerta para entrar',4900)
    else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
   }
  }
@@ -1132,7 +1140,7 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
- ...castleViews,
+ ...castleViews,...santiagoVisits,
  [goals[4],{aim:[277,79.25],first:-.12,third:.04}],
  [puntoView,{aim:[-125.2,-467.85],first:-.07,third:-.04,photo:()=>-.54}],
  [moeveView,{aim:[-143.14,-473.96],first:-.065,third:-.03,photo:()=>-1.14}],
@@ -1206,6 +1214,8 @@ function move(dt){
 }
 const mini=$('mini'),large=$('large')
 function streetName(x,z){
+ const room=santiagoRoom(x,z)
+ if(room)return room
  if(hypot(x+125.2,z+467.85)<14.4)return puntoView[0]
  if(hypot(x+143.14,z+473.96)<6.3)return moeveView[0]
  if(marketFloor(x,z)!==null)return marketDestination[0]
@@ -1238,7 +1248,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoTower,...santiagoVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1340,6 +1350,7 @@ function drawMap(full){
  arcoMap(c,full)
  puntoMap(c)
  c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
+ if(full||hypot(x+182,z+272)<140)santiagoMap(c,line)
  mayorMap(c)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
@@ -1496,6 +1507,8 @@ function frameLoop(t){
   cam.position.set(px,underUmbrellas(px,pz,eye,height),pz)
   cam.lookAt(x+s*8*cos(pitch),y+(first?1.67:1.62)-8*sin(pitch)+(first?0:.62),z+c*8*cos(pitch))
  }
+ if(santiago.update(x,z,sky.material.uniforms.night.value))cam.layers.disable(1)
+ else cam.layers.enable(1)
  lightingRig.headlights(driving)
  sky.position.copy(cam.position)
  pin.visible=!!waypoint&&!coins.some((c,i)=>c.root.visible&&goals[i]===waypoint)

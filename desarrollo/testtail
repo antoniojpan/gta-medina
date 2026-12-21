@@ -35,6 +35,7 @@ const arches=scene.children.filter(m=>m.name==='Arco del Ayuntamiento')
 assert.equal(arches.length,5)
 const passageMeshes=chunks.concat(arches)
 const ray=new T.Raycaster(new V(),new V(0,1,0),0,2.4)
+ray.layers.enable(1)
 for(const [a,b,c,d] of [[10,55,14.89,69.47],[129.2,-81.07,131.4,-82.93]]){
  for(let j=0;j<=16;j++){
   const u=a+(c-a)*j/16,v=b+(d-b)*j/16
@@ -86,6 +87,7 @@ assert(!free(27,-122)&&free(35,-108),'Check blind end of Fermín Salvochea')
  const levels={fondo:.009,plaza:.034,paseo:.042,anillo:.04,cruce:.022,asfalto:.045,
   piedra:.045,compartida:.045,losa:.045,albero:.045,acera:.099,bordillo:.103,rigola:.05,rejilla:.054}
  const down=new T.Raycaster(new V(),new V(0,-1,0),0,1.3)
+ down.layers.enable(1)
  const mesh=name=>scene.getObjectByName('Pavimento · '+name)
  let triangles=0
  for(const [name,lift] of Object.entries(levels)){
@@ -259,8 +261,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
-assert.equal(places.length,121)
-for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','campanario de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
+assert.equal(places.length,125)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor','nazareno','pulpito','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -285,6 +287,56 @@ tapMap(...santiagoTower.slice(1));assert.equal(waypoint,santiagoTower)
 assert(scene.getObjectByName('Tejados de Santiago'))
 assert(scene.getObjectByName('Santiago · campanario y frontones'))
 tapMap(-182,-270);assert.equal(waypoint,santiagoDestination)
+import {point as temple,axis as templeAngle,base as templeLevel} from './plantaSantiago.js'
+{
+ const door=scene.getObjectByName('Santiago · hoja norte')
+ const objects=scene.children.filter(m=>m.name.startsWith('Santiago · '))
+ const floor=scene.getObjectByName('Santiago · mármol del damero')
+ const look=new T.Raycaster(new V(),new V(0,-1,0),0,1.1)
+ const [sx,sz]=temple(4)
+ assert(santiago.update(...temple(16),.5))
+ assert(!santiago.update(...santiagoDestination.slice(1),0))
+ assert.equal(door.rotation.y,templeAngle)
+ assert(!floor.visible)
+ santiago.update(sx,sz,0)
+ assert.equal(door.rotation.y,templeAngle+PI/2)
+ assert(floor.visible)
+ assert(scene.getObjectByName('Azulejo del Nazareno'))
+ scene.updateMatrixWorld(true)
+ assert.equal(lanes.obstacle({x:sx,z:sz,yaw:0}),'Iglesia de Santiago')
+ let cells=0
+ for(let u=-199;u< -165;u+=.5)for(let v=-280;v< -263;v+=.5){
+  if(!santiagoRoom(u,v)||!free(u,v))continue
+  assert(via[idx(u,v)]>=0,'Celda sin salida en Santiago '+[u,v]);cells++
+ }
+ assert(cells>800)
+ for(const [a,b,v] of [[-3,27.8,0],[6,28,-5.27],[4,28,5.27]]){
+  for(let u=a;u<b;u+=.125){
+   const p=temple(u,v)
+   assert(free(...p),'Paso cerrado en Santiago '+[u,v])
+   if(u>=0&&u<26.28)assert(abs(footHeight(...p)-templeLevel)<.001)
+  }
+ }
+ for(const v of [-1,1])for(let u=1;u<33;u+=.25)assert(!free(...temple(u,v*7.7)))
+ for(const [u,v] of [[0,0],[1,0],[7,0],[16,0],[19,-5.27],[23,5.27],[26,0],[27.49,0]]){
+  const [x,z]=temple(u,v),h=footHeight(x,z)
+  look.ray.origin.set(x,h+1,z)
+  const hit=look.intersectObjects(objects,false)[0]
+  assert(hit&&abs(hit.point.y-h)<.02,'Falta suelo en Santiago '+[u,v])
+  ray.ray.origin.set(x,h+.03,z)
+  assert(!ray.intersectObjects([...objects,...santiago.meshes],false).length,'Techo bajo en Santiago '+[u,v])
+ }
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,4)
+ down.layers.enable(1)
+ for(const [u,v] of [[7,0],[21,-5.2],[26,5.25],[30,0]]){
+  const [x,z]=temple(u,v)
+  down.ray.origin.set(x,templeLevel+4,z)
+  assert(!down.intersectObjects([land,...streetMeshes,...santiago.meshes],false).length,'Terreno dentro de Santiago')
+ }
+ for(let k=0;k<5;k++)assert(abs(footHeight(...temple(26.47+k*.34))-templeLevel-.19*(k+1))<.001)
+ santiago.update(0,0,0)
+ console.log(cells,'celdas comunicadas en Santiago, umbral, cinco peldaños, suelo, puertas y acceso peatonal OK')
+}
 assert(!free(-182,-270)&&!free(-162,-266)&&!free(-175,-262))
 assert(!houses.some(h=>h[4]===554))
 for(const [u,v] of [[-201,-271],[-181,-283],[-158,-267],[-174,-257],[-205,-259]]){
@@ -412,6 +464,12 @@ for(const place of places){
   assert(first&&pitch<0&&free(x,z))
   assert.deepEqual([x,z],place.slice(1))
   assert(abs(yaw-(place===fuenteDestination?1.21:-2.86))<.001)
+ }
+ if(santiagoVisits.some(([p])=>p===place)){
+  const view=arrivalViews.get(place)
+  assert(first&&free(x,z)&&santiagoRoom(x,z))
+  assert.deepEqual([x,z],place.slice(1))
+  assert(abs(pitch-view.first)<.001&&abs(yaw-view.photo())<.001)
  }
  if(place===santiagoDestination||place===santiagoTower){
   assert(first&&pitch<-.3&&free(x,z))
