@@ -401,10 +401,47 @@ export function updateMissions({store,x,z,bag,resolvePlace}){
 // ---------------------------------------------------------------------------
 // Cuaderno, conversaciones y formulario de respuesta por teclado.
 // ---------------------------------------------------------------------------
-export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,travel,finish,ring,pause,save=()=>{},dress=()=>{}}){
+export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,travel,finish,ring,pause,save=()=>{},dress=()=>{},clock=()=>'12:00'}){
  const panel=$('journal')
  const byId=id=>PREGUNTAS.find(q=>q.id===id)
  const truncate=(s,n=58)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s
+ const chats=new Map()
+ function saludo(){
+  const hh=parseInt(String(clock()).slice(0,2),10)||12
+  return hh<12?'Buenos días':hh<20?'Buenas tardes':'Buenas noches'
+ }
+ function charla(person){
+  const name=person.name||'Vecino',idx=person.index??0
+  const turno=chats.get(name)||0;chats.set(name,turno+1)
+  const done=missions.questionDoneCount(),unlocked=Math.min(PREGUNTAS.length,MAX_ACTIVE+done)
+  const future=PREGUNTAS[Math.min(PREGUNTAS.length-1,unlocked+10+(idx%3))]
+  const frase=FRASES[(idx+turno*3+done)%FRASES.length]
+  const zona=person.street||future?.lugar||'Medina'
+  let curiosidad
+  if(future&&!missions.has(future.id)&&unlocked<PREGUNTAS.length){
+   const modelos=[
+    `Por cierto, por ${future.lugar} se cuenta una historia que pronto saldrá en una pregunta: «${future.pregunta}». Yo no sé la respuesta, pero quien mire por allí tendrá ventaja.`,
+    `Anda, si pasas por ${future.lugar}, fíjate bien. Dicen que dentro de unas preguntas preguntarán: «${future.pregunta}».`,
+    `Me han contado una curiosidad de ${future.lugar}: «${future.pregunta}». Todavía no toca, pero conviene ir tomando nota.`
+   ]
+   curiosidad=modelos[(idx+done+turno)%modelos.length]
+  }else curiosidad=done>=PREGUNTAS.length?
+   'Ya has respondido a todo el Trivial de Medina. ¡Qué gusto pasear sin deberes!':
+   'Si buscas respuestas, habla con quien lleva un signo de interrogación o pasea por los lugares que aún no conoces.'
+  const opciones=[
+   ['Otra charla',()=>talk(person)],
+   gather(),
+   ['¿Dónde venden alfajores?',shopList],
+   ['Ver cuaderno',menu],
+   ['Seguir paseando',close]
+  ]
+  return {saludo:saludo(),zona,frase,curiosidad,opciones}
+ }
+ function mostrarCharla(person){
+  const c=charla(person)
+  show('Conversación   /   '+c.zona,person.name||'Vecino',
+   c.saludo+'. '+c.frase+'\n\n'+c.curiosidad,c.opciones)
+ }
  function close(){panel.close();$('missions').focus({preventScroll:true})}
  function show(label,title,text,options=[]){
   pause()
@@ -656,11 +693,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
      [['Responder ahora',()=>showQuestion(q)],...extra,['Seguir buscando',close]])
     return
    }
-   const idx=person.index??0
-   const [n,hint]=neighbours[idx%neighbours.length]
-   const phrase=FRASES[idx%FRASES.length]
-   show('Conversación   /   '+(person.street||'Medina'),person.name||n,phrase+'\n\n'+hint,
-    [gather(),['¿Dónde venden alfajores?',shopList],['Ver cuaderno',menu],['Seguir paseando',close]])
+   mostrarCharla(person)
   }
  }
  function newCount(person){

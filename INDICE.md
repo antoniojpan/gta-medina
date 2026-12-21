@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 21 de diciembre de 2026 · Versión 0.41.0**
+**Estado a 21 de diciembre de 2026 · Versión 0.42.0**
 
 **Descubre Medina** · [Contador de km en el HUD](desarrollo/referencias/descubre-medina-0.41.0.jpg) · [Cuaderno de preguntas](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta por teclado](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Guía de preguntas originales](desarrollo/TRIDONIA.md)
 
@@ -8,7 +8,7 @@
 
 **Cerro del Castillo** · [Registro local, referencias y pasos para continuar](desarrollo/CASTILLO.md)
 
-El juego se llama *Medina Sidonia · La ruta de los cinco sellos* y su cuaderno es **Descubre Medina**. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, responder 390 preguntas originales de TrivialMedina con tres activas a la vez, pedir pistas a otros vecinos, vender espárragos y comprar alfajores. La posición, la hora del día, los sellos, la mochila y las preguntas completadas se retoman al volver. Puede activar un paseo guiado.
+El juego se llama *Medina Sidonia · La ruta de los cinco sellos* y su cuaderno es **Descubre Medina**. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, responder 390 preguntas originales de TrivialMedina con tres activas a la vez, pedir pistas a otros vecinos, charlar con todos los viandantes (que saludan y adelantan curiosidades de preguntas futuras) y consultar los kilómetros recorridos en el HUD. También puede vender espárragos y comprar alfajores. La posición, la hora del día, los sellos, la mochila y las preguntas completadas se retoman al volver. Puede activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
 
@@ -507,6 +507,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **HUD.** Nuevo indicador `Recorrido · X,XX km` bajo la altitud. Suma la distancia horizontal real recorrida a pie y en coche; no cuenta giros de cámara, teletransportes ni el patinete ambiental. Se actualiza con el HUD y se guarda en `medina.estado.2` (`distance`), por lo que se retoma al volver.
 - **Pruebas.** `npm test` añade el paseo y la conducción que incrementan el contador, el formato del HUD y su restauración. `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `2777bced91210563d8816eeb1df537f5`. Vista: [HUD con el contador](desarrollo/referencias/descubre-medina-0.41.0.jpg).
 - **Pendiente.** Confirmar con Antonio si quiere que el contador se pueda reiniciar desde el cuaderno o que muestre también metros bajo 1 km.
+
+### Todos los vecinos hablan y reutilización de personajes · 21 de diciembre de 2026 · versión 0.42.0
+
+- **Charlas ambientales.** Los 57 viandantes son interactivos aunque no tengan pregunta ni pista activa. `createJournal` usa la hora del juego (`clock`) para el saludo (`Buenos días`, `Buenas tardes`, `Buenas noches`), una frase propia y una curiosidad que adelanta una pregunta situada unas diez posiciones por delante de las desbloqueadas (incluye su lugar). El botón **Otra charla** rota el contenido sin consumir preguntas ni revelar respuestas.
+- **Reutilización.** Los 55 nombres andadores se reparten de forma determinista entre las 390 preguntas: cada uno tiene asignadas varias como interlocutor o como pista. Lola, Carmen y Rafael siguen fijos en sus comercios. No se añaden personajes nuevos.
+- **Pruebas.** `npm test` comprueba una conversación genérica con saludo, curiosidad y cambio de charla, que los nombres se reutilizan entre 40 y 55 personajes, además de todo lo anterior. `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `e37ade05f47b56c83d64e053e6338629`.
+- **Pendiente.** Confirmar con Antonio si quiere que las curiosidades futuras sean más crípticas o más directas, y probar la variedad de charlas en un móvil físico.
 
 ## 5. Trabajo pendiente y continuidad
 

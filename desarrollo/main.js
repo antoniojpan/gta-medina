@@ -1025,7 +1025,7 @@ function announceMissions(changes){
  }
  uiTime=-200
 }
-const journal=createJournal({$,bag,missions,dress,save:saveState,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
+const journal=createJournal({$,bag,missions,dress,save:saveState,clock:()=>lightingRig.time,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
  progress:()=>({seals:collected.size,driving:!!driving}),
  pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
 })

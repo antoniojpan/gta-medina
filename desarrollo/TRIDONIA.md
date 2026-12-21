@@ -22,7 +22,7 @@ El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.x
 
 ## Personajes
 
-`ciudadanos.js` define 55 vecinos andadores repartidos por Medina (Alameda, San Juan, mercado, Belén, Mayor, Santiago, Victoria, Musulmanes, Pastora, Salada, Punto, castillo y pabellón) más los dos recorridos del mercado. `main.js` busca el hueco libre más cercano y reduce el radio si la ruta no cabe. Los comerciantes Lola, Carmen y Rafael siguen fijos en sus puestos.
+`ciudadanos.js` define 55 vecinos andadores repartidos por Medina (Alameda, San Juan, mercado, Belén, Mayor, Santiago, Victoria, Musulmanes, Pastora, Salada, Punto, castillo y pabellón) más los dos recorridos del mercado. `main.js` busca el hueco libre más cercano y reduce el radio si la ruta no cabe. Los comerciantes Lola, Carmen y Rafael siguen fijos en sus puestos. Los 55 nombres se reutilizan entre las 390 preguntas: cada vecino tiene varios papeles de interlocutor o pista. Si en un momento dado no tiene pregunta ni pista activa, sigue siendo interactivo: saluda según la hora del juego, cuenta una curiosidad del pueblo y adelanta una pregunta situada unas diez posiciones más adelante; **Otra charla** rota el contenido.
 
 ## Comprobaciones y límites
 

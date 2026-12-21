@@ -2,9 +2,9 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.41.0 · Descubre Medina**
+**Versión 0.42.0 · Descubre Medina**
 
-Explora Medina Sidonia y responde preguntas mientras recorres el terreno. El HUD muestra el **contador de kilómetros recorridos** (a pie o en coche) y lo conserva al volver. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos; la posición, el coche, la hora del día, los sellos, la mochila, el recorrido y el progreso se retoman al volver.
+Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos los vecinos hablan: además de preguntar y dar pistas, cuentan saludos, curiosidades y adelantos de preguntas futuras. El HUD muestra el **contador de kilómetros recorridos** (a pie o en coche) y lo conserva al volver. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos; la posición, el coche, la hora del día, los sellos, la mochila, el recorrido y el progreso se retoman al volver.
 
 ![Descubre Medina en la Alameda](desarrollo/referencias/descubre-medina-0.40.0.jpg)
 
@@ -26,6 +26,7 @@ Pulsa **M** y elige **Paseo automático** para recorrer las calles o seleccionar
 - Abre **J** para ver activas, disponibles, completadas y pendientes. El contador muestra `completadas/390`. Las disponibles no desvelan el enunciado hasta hablar con su vecino.
 - El **!** verde señala a quien puede dar una pista de una pregunta activa. Cada pista descarta dos opciones y añade una ayuda; hay una segunda pista más directa.
 - Para responder, abre la pregunta y escribe la respuesta con el teclado. No importan mayúsculas, tildes, pequeños errores ni el orden de las partes en respuestas compuestas.
+- Los 57 viandantes se reutilizan entre todas las preguntas: cada uno tiene asignadas varias como interlocutor o como pista. Aunque no tenga un papel activo en ese momento, siempre se puede hablar con él: saluda según la hora del juego, cuenta una curiosidad y deja caer una pista o adelanto de una pregunta situada unas diez más adelante. El botón **Otra charla** varía el contenido.
 - Las 20 preguntas que tenían fotografía original llevan al lugar del modelo 3D que las explica (Santiago, Iglesia Mayor, Victoria, Fuente Salada, castillo, Ayuntamiento, Arco de la Pastora, etc.).
 - Los dos tutoriales son **El recado de Lola** (espárragos) y **El paseo del fotógrafo** (mapa). Los antiguos álbumes, historias y encargos inventados ya no existen.
 
