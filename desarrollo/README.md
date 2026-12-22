@@ -1,4 +1,4 @@
-# Medina Sidonia · La ruta de los cinco sellos
+# Medina Sidonia · Un paseo jugable
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, los sellos, la mochila, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
@@ -47,7 +47,7 @@ Desde la versión 0.45.0 el estado completo se guarda en formato **v3** bajo cla
 - **Código y enlace.** **Copiar código actual** y **Copiar enlace** generan `MEDINA1.<checksum>.<c|r><base64url>`: JSON UTF-8 comprimido con LZW síncrono de 12 bits (código de limpieza 4095) o base64 directo si no reduce el tamaño, con suma de comprobación FNV-1a de 32 bits. El formato es idéntico en navegador y en Node, sin depender de `CompressionStream`. El campo de copias admite pegar un código o una URL con `#partida=…`; al abrir un enlace, la pantalla inicial lo detecta y ofrece **Continuar desde el enlace**. Si el enlace llega a una partida ya abierta (evento `hashchange`), se pide confirmación antes de sustituir la principal; un código corrupto se rechaza con aviso.
 - **Nueva partida.** Pide confirmación si existe partida principal, reinicia pose, reloj, sellos, mochila, misiones y distancia, guarda el estado inicial en la principal y no toca las ranuras manuales.
 
-En [main.js](main.js), `exportSnapshot()`, `applySnapshot()`, `saveState()`, `restoreState()`, `newGame()`, `openSaves()`, `renderSlots()`, `decodeHashLink()` y los manejadores de `#start` y `#saves` conectan la interfaz con `guardado.js`. Si cambia la forma del estado, sube `SAVE_VERSION`, mantén la migración desde v2 y actualiza `testtail`. Las pruebas de esta versión cubren migración v2, ranuras independientes, validación de copias, códigos síncronos, corrupción de checksum, pantalla inicial, aviso de guardado y partida nueva. Referencias: [inicio con partida](referencias/guardado-inicio-0.45.0.jpg), [ranuras y copias](referencias/guardado-partidas-0.45.0.jpg) y [enlace recibido](referencias/guardado-enlace-0.45.0.jpg).
+En [main.js](main.js), `exportSnapshot()`, `applySnapshot()`, `saveState()`, `restoreState()`, `newGame()`, `openSaves()`, `renderSlots()`, `decodeHashLink()` y los manejadores de `#start` y `#saves` conectan la interfaz con `guardado.js`. Si cambia la forma del estado, sube `SAVE_VERSION`, mantén la migración desde v2 y actualiza `testtail`. Las pruebas de esta versión cubren migración v2, ranuras independientes, validación de copias, códigos síncronos, corrupción de checksum, pantalla inicial, aviso de guardado y partida nueva. Referencias: [inicio con partida](referencias/guardado-inicio-0.47.0.jpg), [ranuras y copias](referencias/guardado-partidas-0.45.0.jpg) y [enlace recibido](referencias/guardado-enlace-0.45.0.jpg).
 
 ## Callejero interactivo
 
@@ -272,10 +272,10 @@ La carpeta [promo/](../promo/) contiene la web pública de promoción, servida p
 - [index.html](../promo/index.html): hero, proyecto, características, galería con visor, novedades, hoja de ruta, tráiler, cierre y créditos. Usa rutas relativas a `../Promocion/` y `../desarrollo/referencias/` para reutilizar imágenes y vídeo sin duplicarlos.
 - [styles.css](../promo/styles.css): diseño responsive con la paleta del juego (azul noche, crema y oro), sin fuentes ni CDN externos.
 - [app.js](../promo/app.js): renderiza novedades, menú móvil, visor de galería accesible, animaciones de entrada con `prefers-reduced-motion` y año del pie.
-- [novedades.js](../promo/novedades.js): lista `window.MEDINA_NEWS`. Para publicar una novedad, añade un objeto al principio; la web destaca la primera entrada. Los datos de versiones 0.36.0 a 0.46.0 coinciden con las entradas de `INDICE.md`.
+- [novedades.js](../promo/novedades.js): lista `window.MEDINA_NEWS`. Para publicar una novedad, añade un objeto al principio; la web destaca la primera entrada. Los datos de versiones 0.36.0 a 0.47.0 coinciden con las entradas de `INDICE.md`.
 - [favicon.svg](../promo/favicon.svg) y [README.md](../promo/README.md): sello de marca y notas de mantenimiento.
 
-La página no tiene enlaces al juego por indicación expresa. Para comprobarla en local basta abrir `promo/index.html` o servir el repositorio con un servidor estático; las pruebas de `npm test` no la incluyen porque vive fuera de la compilación del juego. Referencias de la versión 0.46.0: [inicio](referencias/web-promo-0.46.0.jpg), [novedades](referencias/web-promo-novedades-0.46.0.jpg) y [móvil](referencias/web-promo-movil-0.46.0.jpg).
+La página no tiene enlaces al juego por indicación expresa. Para comprobarla en local basta abrir `promo/index.html` o servir el repositorio con un servidor estático; las pruebas de `npm test` no la incluyen porque vive fuera de la compilación del juego. Referencias de la versión 0.47.0: [inicio](referencias/web-promo-0.47.0.jpg), [novedades](referencias/web-promo-novedades-0.47.0.jpg) y [móvil](referencias/web-promo-movil-0.47.0.jpg). La versión 0.47.0 cambia el subtítulo a «Un paseo jugable» y actualiza la portada, el cierre del tráiler y las fuentes ZIP del teaser.
 
 ## Iluminación
 

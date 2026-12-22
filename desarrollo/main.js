@@ -1572,7 +1572,7 @@ const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
  clearSearch();waypoint=place;auto=false
- $('mapStatus').textContent=place?'Destino marcado en el plano':'Ruta de los cinco sellos'
+ $('mapStatus').textContent=place?'Destino marcado en el plano':'Cinco sellos por descubrir'
  plan();drawMap(true)
 }
 large.onclick=e=>{

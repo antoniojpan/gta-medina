@@ -2,11 +2,23 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.47.0",
+    date: "2026-12-22",
+    tag: "Marca",
+    title: "«Un paseo jugable», nuevo subtítulo del proyecto",
+    summary: "El proyecto estrena nuevo subtítulo: Medina Sidonia · Un paseo jugable. El cambio llega al juego, a la web, a los documentos, a la portada y al tráiler.",
+    bullets: [
+      "Nuevo subtítulo en la pantalla de inicio y el título del juego",
+      "Portada y cierre del tráiler con «Un paseo jugable»",
+      "Web de promoción y documentación actualizadas"
+    ]
+  },
+  {
     version: "0.46.0",
     date: "2026-12-22",
     tag: "Web",
     title: "Nueva web de promoción del proyecto",
-    summary: "El proyecto estrena una web propia para contar qué es Medina Sidonia · La ruta de los cinco sellos y comunicar sus novedades. Todavía no enlaza al juego: será el punto de encuentro hasta el lanzamiento.",
+    summary: "El proyecto estrena una web propia para contar qué es Medina Sidonia · Un paseo jugable y comunicar sus novedades. Todavía no enlaza al juego: será el punto de encuentro hasta el lanzamiento.",
     bullets: [
       "Diseño adaptable a móvil, tableta y escritorio, sin dependencias externas",
       "Novedades, galería de rincones recreados y tráiler en un solo lugar",

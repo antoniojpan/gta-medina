@@ -1,10 +1,10 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 22 de diciembre de 2026 · Versión 0.46.0**
+**Estado a 22 de diciembre de 2026 · Versión 0.47.0**
 
-**Web de promoción** · [Inicio](desarrollo/referencias/web-promo-0.46.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.46.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.46.0.jpg)
+**Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
-**Guardado y copias** · [Inicio con partida](desarrollo/referencias/guardado-inicio-0.45.0.jpg) · [Partidas y ranuras](desarrollo/referencias/guardado-partidas-0.45.0.jpg) · [Enlace de partida](desarrollo/referencias/guardado-enlace-0.45.0.jpg)
+**Guardado y copias** · [Inicio con partida](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Partidas y ranuras](desarrollo/referencias/guardado-partidas-0.45.0.jpg) · [Enlace de partida](desarrollo/referencias/guardado-enlace-0.45.0.jpg)
 
 **Puerta del Sol** · [Puerta y plazoleta](desarrollo/referencias/puerta-sol-0.44.0.jpg) · [Arco y murallas](desarrollo/referencias/puerta-sol-arco-0.44.0.jpg) · [Escalera ancha](desarrollo/referencias/puerta-sol-escalera-0.44.0.jpg) · [Lienzo oeste](desarrollo/referencias/puerta-sol-muralla-0.44.0.jpg)
 
@@ -16,7 +16,7 @@
 
 **Cerro del Castillo** · [Registro local, referencias y pasos para continuar](desarrollo/CASTILLO.md)
 
-El juego se llama *Medina Sidonia · La ruta de los cinco sellos* y su cuaderno es **Descubre Medina**. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, responder 390 preguntas originales de TrivialMedina con tres activas a la vez, pedir pistas a otros vecinos, charlar con todos los viandantes (que saludan y adelantan curiosidades de preguntas futuras) y consultar los kilómetros recorridos en el HUD. También puede vender espárragos y comprar alfajores. La posición, la hora del día, los sellos, la mochila y las preguntas completadas se retoman al volver. Puede activar un paseo guiado.
+El juego se llama *Medina Sidonia · Un paseo jugable* y su cuaderno es **Descubre Medina**. Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, recoger cinco sellos en cualquier orden, responder 390 preguntas originales de TrivialMedina con tres activas a la vez, pedir pistas a otros vecinos, charlar con todos los viandantes (que saludan y adelantan curiosidades de preguntas futuras) y consultar los kilómetros recorridos en el HUD. También puede vender espárragos y comprar alfajores. La posición, la hora del día, los sellos, la mochila y las preguntas completadas se retoman al volver. Puede activar un paseo guiado.
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
 
@@ -218,7 +218,7 @@ Contrastado con satélite de Google Maps y Street View en el lado oeste de la Al
 
 ### Plaza de Abastos y sentido de los coches · 17 de diciembre de 2026 · versión 0.12.0
 
-- Abre **M**, escribe **Abastos** o **mercado municipal** y elige **Paseo automático**. El recorrido entra desde San Juan. El patio es peatonal y se puede visitar sin alterar la ruta de los cinco sellos.
+- Abre **M**, escribe **Abastos** o **mercado municipal** y elige **Paseo automático**. El recorrido entra desde San Juan. El patio es peatonal y se puede visitar sin alterar la búsqueda de los cinco sellos.
 - [Vista de la fachada](desarrollo/referencias/san-juan-0.12.jpg) y [vista del patio](desarrollo/referencias/abastos-0.12.jpg) obtenidas con Three.js y Mesa/EGL por software. El juego incluye el acceso acristalado, las galerías con arcos, quince puestos, veladores, peatones y alumbrado. El interior es una interpretación de las fotografías. Queda por contrastar la distribución exacta de los puestos y las alturas.
 - La referencia de la fachada es [Street View en San Juan](https://www.google.com/maps/@?api=1&map_action=pano&pano=7TgDP60lIg_mjwBL5w-PhQ&heading=282&pitch=6&fov=90). Para las galerías se consultaron [Guía de Cádiz](https://www.guiadecadiz.com/turismo-cultural-detalle/mercado-abastos) y [la fotografía del patio de Portal de Cádiz](https://www.portaldecadiz.com/provinciacadiz/116617-descubre-el-nuevo-mercado-gastronomico-de-medina-sidonia-en-la-historica-plaza-de-abastos). El juego genera la geometría y las texturas localmente.
 - Se invirtió el sentido de los cinco coches de la Alameda. Los tres del lado este apuntan al norte y los dos de la cabecera hacia el oeste. El blanco queda paralelo a los otros dos para que pueda arrancar sin rozar la fachada.
@@ -564,6 +564,14 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Archivos.** [styles.css](promo/styles.css) (responsive, sin CDN ni fuentes externas), [app.js](promo/app.js) (novedades desde `novedades.js`, menú móvil, visor accesible, año y animaciones con `prefers-reduced-motion`), [novedades.js](promo/novedades.js) (7 entradas de 0.36.0 a 0.46.0), [favicon.svg](promo/favicon.svg) y [promo/README.md](promo/README.md). Imágenes y vídeo se reutilizan mediante rutas relativas de `Promocion/` y `desarrollo/referencias/`.
 - **Comprobación.** Revisada en Chrome sin interfaz a 1440 × 900 y 390 × 844: sin errores JavaScript, sin desbordamiento horizontal, las 6 imágenes de galería y 7 novedades cargan y el visor se abre y cierra. `npm test`, `npm run build` y `md5sum ../Medina.html ../index.html` se repiten tras el cambio de versión; HTML idénticos con MD5 `08a7458bacb8e65478aa232df45ee926`. Referencias: [inicio](desarrollo/referencias/web-promo-0.46.0.jpg), [novedades](desarrollo/referencias/web-promo-novedades-0.46.0.jpg) y [móvil](desarrollo/referencias/web-promo-movil-0.46.0.jpg).
 - **Pendiente.** Decidir cuándo se convierte en la web del producto y se enlaza al juego (pasando el juego a `/jugar/`), añadir más capturas conforme avancen las versiones y valorar un canal de suscripción o RSS para las novedades.
+
+### Nuevo subtítulo: «Un paseo jugable» · 22 de diciembre de 2026 · versión 0.47.0
+
+- **Encargo.** Sustituir el subtítulo anterior por «Un paseo jugable» en todos los soportes del proyecto.
+- **Textos y juego.** Actualizado el `<title>` y la portada de la pantalla inicial del juego ([page.html](desarrollo/page.html)), el estado del mapa (`main.js` pasa a «Cinco sellos por descubrir»), [README.md](README.md), [desarrollo/README.md](desarrollo/README.md), [INDICE.md](INDICE.md), la cabecera histórica de [santiago-0.38.0.html](desarrollo/referencias/santiago-0.38.0.html) y toda la web de promoción: título, Open Graph, marca, hero, pies, textos del tráiler, cierre y [novedades.js](promo/novedades.js), que estrena la entrada 0.47.0.
+- **Imagen y vídeo.** [Medina-Sidonia-Portada.jpg](Promocion/Medina-Sidonia-Portada.jpg) se editó eliminando el subtítulo anterior por inpaint y recomponiendo «UN PASEO JUGABLE» con Lato Bold, el dorado y las líneas originales. Los cierres de [Medina-Sidonia-720p.mp4](Promocion/Medina-Sidonia-720p.mp4) y [Medina-Sidonia-Teaser.mp4](Promocion/Medina-Sidonia-Teaser.mp4) se parchearon uno a uno los 135 fotogramas finales (39,375–45 s) sustituyendo texto y líneas con la misma animación de fundido, y se actualizó el metadato `title`. Las fuentes ZIP del teaser (0.19.3 y 0.21.0) llevan ya el nuevo rótulo y metadato.
+- **Pruebas y compilación.** `npm test`, `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `6ebce5d8940982ec83edf501644e4df8`. Web de promoción revisada de nuevo a 1440 × 900 y 390 × 844, con la nueva portada y la entrada 0.47.0. Referencias renovadas: [inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg), [web](desarrollo/referencias/web-promo-0.47.0.jpg), [novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) y [móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg).
+- **Pendiente.** Revisar el nuevo subtítulo en móvil físico y valorar si la web de promoción pasa ya al raíz.
 
 ## 5. Trabajo pendiente y continuidad
 
