@@ -265,6 +265,18 @@ La referencia `FOTOS/puertasol.png` (Street View, mayo de 2014) fija el aspecto 
 
 Las pruebas de `testtail` comprueban los diez cañones con colisión, los objetos de la plazuela, la cúpula, el corredor, el paso de las murallas, los tres destinos nuevos, los 128 destinos del directorio, el pavimento y los peldaños nuevos, la subida escalonada de las dos escaleras, el rellano alto del abanico y que el abanico y la escalera de la muralla se recorran sin celdas cortadas. Si cambia el Catastro, revisa las aristas 20 y 22–24 de la parcela 372, las coordenadas de `fachadaSW` y `fachadaNO` y la orientación de la casa 801. Si cambia el relieve, revisa las cotas relativas de `fanSol` y `escaleraEstrecha`. La altura del cimborrio y las fachadas son estimaciones visuales; el terreno y las calles conservan los datos del proyecto. Referencias de la versión 0.44.0: [Puerta y plazoleta](referencias/puerta-sol-0.44.0.jpg), [arco y murallas](referencias/puerta-sol-arco-0.44.0.jpg), [escalera ancha](referencias/puerta-sol-escalera-0.44.0.jpg) y [lienzo oeste con línea amarilla](referencias/puerta-sol-muralla-0.44.0.jpg).
 
+## Web de promoción
+
+La carpeta [promo/](../promo/) contiene la web pública de promoción, servida por GitHub Pages en https://antoniojpan.github.io/gta-medina/promo/. Es una página estática e independiente del HTML del juego: no enlaza al juego todavía (`../index.html`) y puede evolucionar a la web del producto. Cuando pase al raíz, el juego deberá moverse a una ruta propia como `/jugar/` para conservar el mismo origen de Pages y no perder `localStorage`.
+
+- [index.html](../promo/index.html): hero, proyecto, características, galería con visor, novedades, hoja de ruta, tráiler, cierre y créditos. Usa rutas relativas a `../Promocion/` y `../desarrollo/referencias/` para reutilizar imágenes y vídeo sin duplicarlos.
+- [styles.css](../promo/styles.css): diseño responsive con la paleta del juego (azul noche, crema y oro), sin fuentes ni CDN externos.
+- [app.js](../promo/app.js): renderiza novedades, menú móvil, visor de galería accesible, animaciones de entrada con `prefers-reduced-motion` y año del pie.
+- [novedades.js](../promo/novedades.js): lista `window.MEDINA_NEWS`. Para publicar una novedad, añade un objeto al principio; la web destaca la primera entrada. Los datos de versiones 0.36.0 a 0.46.0 coinciden con las entradas de `INDICE.md`.
+- [favicon.svg](../promo/favicon.svg) y [README.md](../promo/README.md): sello de marca y notas de mantenimiento.
+
+La página no tiene enlaces al juego por indicación expresa. Para comprobarla en local basta abrir `promo/index.html` o servir el repositorio con un servidor estático; las pruebas de `npm test` no la incluyen porque vive fuera de la compilación del juego. Referencias de la versión 0.46.0: [inicio](referencias/web-promo-0.46.0.jpg), [novedades](referencias/web-promo-novedades-0.46.0.jpg) y [móvil](referencias/web-promo-movil-0.46.0.jpg).
+
 ## Iluminación
 
 [luz.js](luz.js) define un ciclo de 600 segundos de juego activo. Desde las 06:00 hasta las 20:00 transcurren 420 segundos y la noche dura los 180 restantes. El indicador bajo el minimapa muestra la hora y la fase. El mapa, las conversaciones, el diario y la pestaña oculta pausan el ciclo. Al recargar se vuelve al amanecer. Volver a la Alameda conserva la hora.

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medina Sidonia · La ruta de los cinco sellos</title>
+<meta name="description" content="Un paseo jugable en 3D por el casco histórico de Medina Sidonia: callejea a pie o en coche, descubre sus plazas, conversa con sus vecinos y responde 390 preguntas mientras buscas los cinco sellos.">
+<link rel="canonical" href="https://antoniojpan.github.io/gta-medina/promo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Medina Sidonia · La ruta de los cinco sellos">
+<meta property="og:description" content="Un paseo jugable en 3D por el casco histórico de Medina Sidonia. Próximamente en tu navegador.">
+<meta property="og:url" content="https://antoniojpan.github.io/gta-medina/promo/">
+<meta property="og:image" content="https://antoniojpan.github.io/gta-medina/Promocion/Medina-Sidonia-Portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#122b34">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="i-seal" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M32 9l5.7 15.6L54 20.4l-10.4 13.1L54 46.6l-16.3-4.2L32 58l-5.7-15.6L10 46.6l10.4-13.1L10 20.4l16.3 4.2z" fill="currentColor"/>
+    <circle cx="32" cy="32" r="5.2" fill="#122b34"/>
+  </symbol>
+  <symbol id="i-compass" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M20.8 11.2l-3 7.2-7.2 3 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-seal-steps" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M16 6.5l2.7 7 7.3-1.8-4.8 6 4.8 6-7.3-1.8-2.7 7-2.7-7-7.3 1.8 4.8-6-4.8-6 7.3 1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-question" viewBox="0 0 32 32">
+    <path d="M7 5h18a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H15l-6 5v-5H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M12.7 12.4a3.4 3.4 0 1 1 4.7 3.1c-.9.4-1.4 1-1.4 2M16 20.2h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-people" viewBox="0 0 32 32">
+    <circle cx="12" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M4.5 26v-2.4A5.6 5.6 0 0 1 10.1 18h3.8a5.6 5.6 0 0 1 5.6 5.6V26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="22.5" cy="13" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M21 19.2h1.9a4.6 4.6 0 0 1 4.6 4.6V26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-map" viewBox="0 0 32 32">
+    <path d="M4.5 8.5l7-2.5 9 3 7-2.7v17.2l-7 2.7-9-3-7 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M11.5 6v17.2M20.5 9v17.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-save" viewBox="0 0 32 32">
+    <path d="M6 5h16l4 4v18H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M10 5v7h10V5M10 27v-9h12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="19.5" cy="22" r="1.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M13 10.5l9 5.5-9 5.5z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-left" viewBox="0 0 24 24">
+    <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Medina Sidonia, la ruta de los cinco sellos. Inicio">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-seal"></use></svg>
+      <span class="brand-copy"><strong>Medina Sidonia</strong><small>La ruta de los cinco sellos</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle-lines" aria-hidden="true"></span>
+      <span class="sr-only">Abrir menú</span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Secciones de la web">
+      <a href="#proyecto">El proyecto</a>
+      <a href="#caracteristicas">Qué encontrarás</a>
+      <a href="#medina">Medina</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#trailer">Tráiler</a>
+      <span class="nav-soon" title="El juego todavía no está enlazado desde esta página">Próximamente</span>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span>Medina Sidonia · Cádiz</p>
+        <h1 id="heroTitle"><span>Medina Sidonia</span>La ruta de los cinco sellos</h1>
+        <p class="hero-lead">Un paseo jugable en 3D por el casco histórico de Medina Sidonia. Callejea a pie o en coche, descubre sus plazas y monumentos, conversa con sus vecinos y responde 390 preguntas mientras buscas los cinco sellos.</p>
+        <div class="hero-actions">
+          <span class="button button-primary button-disabled" aria-label="Próximamente en tu navegador">Próximamente en tu navegador</span>
+          <a class="button button-ghost" href="#proyecto">Descubrir el proyecto <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <ul class="hero-notes" aria-label="Características principales">
+          <li>WebGL 2</li>
+          <li>Sin descargas</li>
+          <li>Gratis en el navegador</li>
+        </ul>
+      </div>
+      <figure class="hero-art reveal">
+        <div class="hero-frame">
+          <img src="../Promocion/Medina-Sidonia-Portada.jpg" width="1920" height="1080" alt="Portada de Medina Sidonia: La ruta de los cinco sellos, con el Ayuntamiento al fondo y el explorador en la plaza." fetchpriority="high">
+        </div>
+        <figcaption class="hero-badge"><span class="pulse" aria-hidden="true"></span>Proyecto en desarrollo · versión 0.46.0</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <dl class="stats reveal" aria-label="El proyecto en cifras">
+        <div><dt>5</dt><dd>sellos por descubrir</dd></div>
+        <div><dt>390</dt><dd>preguntas originales</dd></div>
+        <div><dt>128</dt><dd>destinos en el mapa</dd></div>
+        <div><dt>159</dt><dd>tramos de calle</dd></div>
+        <div><dt>733</dt><dd>edificios del Catastro</dd></div>
+        <div><dt>0</dt><dd>instalaciones</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="proyecto" aria-labelledby="proyectoTitle">
+    <div class="wrap split">
+      <div class="split-copy reveal">
+        <p class="eyebrow dark"><span></span>El proyecto</p>
+        <h2 id="proyectoTitle">Medina, convertida en un lugar al que entrar.</h2>
+        <p class="lead">No es un plano con etiquetas ni un vídeo interactivo: es un pueblo en tres dimensiones que se recorre con las flechas, se mira con el ratón o el dedo y se descubre calle a calle.</p>
+        <p>El escenario sigue el trazado real de <strong>OpenStreetMap</strong>, los edificios y sus plantas proceden del <strong>Catastro</strong> y el relieve se apoya en el <strong>MDT02 del IGN</strong>. Sobre esa base se recrean a mano los rincones singulares: la Alameda, la iglesia de Santiago, la Puerta de Belén, el Cerro del Castillo, el convento de las Descalzas, la Puerta del Sol o la plaza de la Cruz, entre muchos otros.</p>
+        <p>El resultado es una visita jugable, tranquila y sin prisas: se puede pasear, conducir, subir a pie las cuestas, hablar con la gente del pueblo y aprender de su historia respondiendo preguntas reales de <em>TrivialMedina</em>.</p>
+        <div class="quote-card">
+          <svg class="quote-seal" aria-hidden="true"><use href="#i-seal"></use></svg>
+          <p>«Un GTA sin armas y con mucho patrimonio: recorrer Medina como si fuera un videojuego costumbrista».</p>
+        </div>
+      </div>
+      <div class="split-media reveal">
+        <figure class="shot-card shot-card-tilt">
+          <img src="../desarrollo/referencias/descubre-medina-0.40.0.jpg" width="1280" height="577" loading="lazy" decoding="async" alt="Captura del juego en la Alameda de Medina Sidonia, con el Ayuntamiento al fondo y el cuaderno de Descubre Medina.">
+          <figcaption>La Alameda y el Ayuntamiento · vista jugable</figcaption>
+        </figure>
+        <figure class="shot-card shot-card-small">
+          <img src="../desarrollo/referencias/guardado-inicio-0.45.0.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Pantalla de inicio del juego con la opción de continuar la partida guardada.">
+          <figcaption>Partida guardada y lista para continuar</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="caracteristicas" aria-labelledby="caracteristicasTitle">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span></span>Qué encontrarás</p>
+        <h2 id="caracteristicasTitle">Seis maneras de recorrer Medina.</h2>
+        <p>Un videojuego de paseo y descubrimiento, pensado para todas las edades y para jugar directamente en el navegador.</p>
+      </header>
+      <div class="features">
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-compass"></use></svg></span>
+          <h3>A pie o en coche</h3>
+          <p>Camina por calles, plazas y escalinatas o sube a uno de los coches, conduce, aparca y baja para seguir explorando. El mapa marca rutas a pie con perfil de altitud y un paseo automático.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-seal-steps"></use></svg></span>
+          <h3>Los cinco sellos</h3>
+          <p>Cinco sellos dorados repartidos por el casco histórico, que se pueden recoger en cualquier orden. La ruta se adapta a lo que ya has encontrado y te avisa de cuánto queda.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-question"></use></svg></span>
+          <h3>Descubre Medina</h3>
+          <p>390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta. Los vecinos te las plantean, otros dan pistas y el cuaderno acepta tildes, mayúsculas y pequeños errores.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-people"></use></svg></span>
+          <h3>Un pueblo vivo</h3>
+          <p>Más de cincuenta viandantes con nombre propio recorren las calles, saludan según la hora, cuentan curiosidades locales y guardan relación con las preguntas que irán apareciendo.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-map"></use></svg></span>
+          <h3>Medina de verdad</h3>
+          <p>El trazado de las calles, las huellas de los edificios y el relieve son los reales. Los monumentos, fachadas, miradores y detalles se han recreado a partir de fotografías, planos y visitas.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-save"></use></svg></span>
+          <h3>Retoma cuando quieras</h3>
+          <p>La partida se guarda sola en el navegador. Puedes usar cuatro ranuras, descargar una copia en JSON o llevarte la partida a otro dispositivo con un código o un enlace.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper section-tight" aria-label="Pequeños placeres del paseo">
+    <div class="wrap small-pleasures">
+      <div class="pleasure reveal"><strong>Espárragos y alfajores</strong><span>Recoge espárragos silvestres, véndeselos a Lola en el mercado y compra alfajores en San Juan o en la Alameda.</span></div>
+      <div class="pleasure reveal"><strong>Día y noche</strong><span>La luz cambia sola cada diez minutos: amanecer, día, atardecer y noche con farolas encendidas.</span></div>
+      <div class="pleasure reveal"><strong>Mapa con perfil</strong><span>Busca una calle, un monumento o una pastelería y consulta el recorrido, la subida y la bajada antes de ir.</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="medina" aria-labelledby="medinaTitle">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span></span>Rincones de Medina</p>
+        <h2 id="medinaTitle">Un casco histórico que se abre paso a paso.</h2>
+        <p>Estos son algunos de los lugares que ya forman parte del escenario. Toca una imagen para verla más grande.</p>
+      </header>
+      <div class="gallery" id="gallery">
+        <button class="gallery-item gallery-wide reveal" type="button" data-full="../desarrollo/referencias/puerta-sol-0.44.0.jpg" data-caption="Puerta del Sol, plazoleta empedrada, escalera ancha y lienzo de muralla." aria-label="Ampliar imagen: Puerta del Sol, plazoleta y murallas">
+          <img src="../desarrollo/referencias/puerta-sol-0.44.0.jpg" width="1280" height="640" loading="lazy" decoding="async" alt="La Puerta del Sol con su arco de piedra, la plazoleta empedrada y la escalera ancha frente a la casa encalada.">
+          <span class="gallery-caption"><small>Puerta del Sol</small><strong>El arco, la plazoleta y la muralla</strong></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="../desarrollo/referencias/descalzas-conjunto-0.43.0.jpg" data-caption="Convento de las Descalzas y su cúpula ochavada sobre la plazuela." aria-label="Ampliar imagen: Convento de las Descalzas">
+          <img src="../desarrollo/referencias/descalzas-conjunto-0.43.0.jpg" width="1280" height="577" loading="lazy" decoding="async" alt="Vista del convento de las Descalzas con su cúpula y la plazuela.">
+          <span class="gallery-caption"><small>Descalzas</small><strong>Monjas de Arriba</strong></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="../desarrollo/referencias/santiago-plazuela-0.39.0.jpg" data-caption="Plazuela de poniente de Santiago el Mayor, con bancos, muro y árboles." aria-label="Ampliar imagen: Plazuela de Santiago">
+          <img src="../desarrollo/referencias/santiago-plazuela-0.39.0.jpg" width="1280" height="577" loading="lazy" decoding="async" alt="Plazuela de Santiago el Mayor con la iglesia al fondo.">
+          <span class="gallery-caption"><small>Santiago</small><strong>La plazuela y el campanario</strong></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="../desarrollo/referencias/castillo-conjunto-0.36.0.jpg" data-caption="Cerro del Castillo: pasarelas, foso, cisternas y torres del recinto." aria-label="Ampliar imagen: Cerro del Castillo">
+          <img src="../desarrollo/referencias/castillo-conjunto-0.36.0.jpg" width="1280" height="577" loading="lazy" decoding="async" alt="Vista del Cerro del Castillo con sus torres y pasarelas.">
+          <span class="gallery-caption"><small>Castillo</small><strong>Lo alto de la villa</strong></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="../desarrollo/referencias/plaza-cruz-0.13.1.jpg" data-caption="Plaza de la Cruz e iglesia de la Victoria, con el busto y los naranjos." aria-label="Ampliar imagen: Plaza de la Cruz">
+          <img src="../desarrollo/referencias/plaza-cruz-0.13.1.jpg" width="1040" height="640" loading="lazy" decoding="async" alt="Plaza de la Cruz con la iglesia de la Victoria.">
+          <span class="gallery-caption"><small>Victoria</small><strong>Plaza de la Cruz</strong></span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="../desarrollo/referencias/descubre-medina-0.40.0.jpg" data-caption="La Alameda de Medina Sidonia y el Ayuntamiento desde el juego." aria-label="Ampliar imagen: La Alameda y el Ayuntamiento">
+          <img src="../desarrollo/referencias/descubre-medina-0.40.0.jpg" width="1280" height="577" loading="lazy" decoding="async" alt="La Alameda de Medina con el Ayuntamiento al fondo y el HUD del juego.">
+          <span class="gallery-caption"><small>La Alameda</small><strong>El corazón del pueblo</strong></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="novedades" aria-labelledby="novedadesTitle">
+    <div class="wrap news-layout">
+      <header class="section-head reveal">
+        <p class="eyebrow dark"><span></span>Novedades del proyecto</p>
+        <h2 id="novedadesTitle">Lo último, contado aquí.</h2>
+        <p>Esta web será también el diario del producto: conforme avance el desarrollo, aquí se irán publicando las versiones, los rincones nuevos y las próximas citas.</p>
+      </header>
+      <div id="newsList" class="news-list" aria-live="polite">
+        <noscript>
+          <article class="news-card"><h3>Versión 0.46.0 · Nueva web de promoción</h3><p>El proyecto estrena web para contar qué es Medina Sidonia · La ruta de los cinco sellos y comunicar sus novedades.</p></article>
+        </noscript>
+      </div>
+      <div class="roadmap reveal">
+        <h3>Hoja de ruta</h3>
+        <ol>
+          <li><span class="roadmap-step">Ahora</span><strong>Un casco histórico vivo</strong><p>Calles, plazas y monumentos modelados, sellos, Descubre Medina y guardado local con copias y enlaces.</p></li>
+          <li><span class="roadmap-step">En camino</span><strong>Sincronización y más rincones</strong><p>Más lugares de Medina, detalles del caserío y sincronización de partidas entre dispositivos con GitHub.</p></li>
+          <li><span class="roadmap-step">Después</span><strong>La web del producto</strong><p>Esta página pasará a ser la puerta de entrada al juego y el punto de encuentro para comunicar cada novedad.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-trailer" id="trailer" aria-labelledby="trailerTitle">
+    <div class="wrap split split-reverse">
+      <div class="split-copy reveal">
+        <p class="eyebrow"><span></span>Tráiler</p>
+        <h2 id="trailerTitle">Medina en movimiento.</h2>
+        <p class="lead">Cuarenta y cinco segundos, quince planos del juego y música original, con la interfaz oculta y la cámara recorriendo el pueblo como una película.</p>
+        <p>Una mirada rápida a la Alameda, las cuestas, los tejados, las plazas y los rincones que esperan dentro de la ruta de los cinco sellos.</p>
+        <div class="trailer-links">
+          <a class="button button-primary" href="../Promocion/Medina-Sidonia-720p.mp4" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+            Ver vídeo en 720p
+          </a>
+          <a class="button button-ghost" href="../Promocion/Medina-Sidonia-Teaser.mp4" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            Descargar Full HD
+          </a>
+        </div>
+        <p class="small-note">Vídeo local del repositorio. No requiere conexión externa una vez cargada la web.</p>
+      </div>
+      <figure class="video-card reveal">
+        <video controls playsinline preload="none" poster="../Promocion/Medina-Sidonia-Portada.jpg" aria-label="Tráiler de Medina Sidonia · La ruta de los cinco sellos">
+          <source src="../Promocion/Medina-Sidonia-720p.mp4" type="video/mp4">
+          Tu navegador no puede reproducir el vídeo. <a href="../Promocion/Medina-Sidonia-720p.mp4">Descárgalo en 720p</a>.
+        </video>
+        <figcaption>Tráiler oficial · 45 s</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-cta" aria-labelledby="ctaTitle">
+    <div class="wrap cta-card reveal">
+      <svg class="cta-seal" aria-hidden="true"><use href="#i-seal"></use></svg>
+      <div>
+        <p class="eyebrow"><span></span>Muy pronto</p>
+        <h2 id="ctaTitle">La ruta de los cinco sellos se está cerrando.</h2>
+        <p>Estamos ultimando el juego y esta web. De momento no hay enlace directo al juego desde aquí: cuando esté listo, lo encontrarás en este mismo espacio.</p>
+      </div>
+      <span class="button button-primary button-disabled" aria-label="Próximamente">Próximamente en tu navegador</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-seal"></use></svg>
+      <div>
+        <strong>Medina Sidonia · La ruta de los cinco sellos</strong>
+        <p>Web de promoción del proyecto · <span id="year">2026</span></p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#proyecto">El proyecto</a>
+      <a href="#medina">Medina</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#trailer">Tráiler</a>
+      <a href="https://github.com/antoniojpan/gta-medina" target="_blank" rel="noopener">Repositorio en GitHub</a>
+    </div>
+    <p class="footer-credits">Datos viarios © colaboradores de OpenStreetMap (ODbL) · Edificios adaptados del Catastro INSPIRE · Relieve derivado del MDT02-cob2 del IGN (CC-BY 4.0) · Three.js (MIT). Imágenes y vídeo generados por el proyecto.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Visor de imágenes">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar visor"><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Imagen anterior"><svg aria-hidden="true"><use href="#i-left"></use></svg></button>
+  <figure>
+    <img id="lightboxImg" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Imagen siguiente"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+</dialog>
+
+<script src="novedades.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

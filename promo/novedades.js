@@ -1,0 +1,88 @@
+// Novedades del proyecto. Para añadir una entrada nueva, copia un objeto
+// al principio de la lista: la web la destacará automáticamente.
+window.MEDINA_NEWS = [
+  {
+    version: "0.46.0",
+    date: "2026-12-22",
+    tag: "Web",
+    title: "Nueva web de promoción del proyecto",
+    summary: "El proyecto estrena una web propia para contar qué es Medina Sidonia · La ruta de los cinco sellos y comunicar sus novedades. Todavía no enlaza al juego: será el punto de encuentro hasta el lanzamiento.",
+    bullets: [
+      "Diseño adaptable a móvil, tableta y escritorio, sin dependencias externas",
+      "Novedades, galería de rincones recreados y tráiler en un solo lugar",
+      "Ficha técnica y hoja de ruta para seguir el desarrollo"
+    ]
+  },
+  {
+    version: "0.45.0",
+    date: "2026-12-22",
+    tag: "Juego",
+    title: "Guardado persistente, ranuras y enlaces de partida",
+    summary: "Ya no hay que empezar de cero: el juego guarda solo la partida principal y permite llevarla a otro navegador o dispositivo.",
+    bullets: [
+      "Pantalla de inicio con Continuar, Nueva partida y Cargar partida",
+      "Cuatro ranuras, copias .json y códigos o enlaces MEDINA1…",
+      "Aviso visible de guardado y migración de las partidas anteriores"
+    ]
+  },
+  {
+    version: "0.44.0",
+    date: "2026-12-22",
+    tag: "Mundo",
+    title: "La Puerta del Sol y su plazoleta, remodeladas",
+    summary: "Nueva recreación de la Puerta del Sol a partir de una fotografía histórica, con su arco de mampostería, el remate escalonado, la plazoleta empedrada en abanico y el tramo de muralla.",
+    bullets: [
+      "Arco de medio punto con dovelas, clave y jambas de sillería",
+      "Dos escaleras transitables: la ancha frente a la casa encalada y la estrecha pegada al lienzo",
+      "Línea amarilla, bolardos, jardineras, faroles y palmeras tras la muralla"
+    ]
+  },
+  {
+    version: "0.43.0",
+    date: "2026-12-21",
+    tag: "Mundo",
+    title: "Convento de las Descalzas y Calle Alarcón",
+    summary: "El convento de Jesús, María y José se ve ya por fuera con sus dos fachadas encaladas, los diez cañones apoyados en la pared y la cúpula ochavada sobre la cubierta.",
+    bullets: [
+      "Plazuela de las Descalzas pavimentada y amueblada",
+      "Corredor peatonal por Calle Alarcón hasta la Puerta del Sol",
+      "Nueva casa 801 recortada para encajar con la plazoleta"
+    ]
+  },
+  {
+    version: "0.40.0",
+    date: "2026-12-21",
+    tag: "Juego",
+    title: "Descubre Medina: 390 preguntas originales",
+    summary: "Las 390 preguntas jugables de TrivialMedina se convierten en misiones de respuesta corta. Los vecinos preguntan, dan pistas y conversan sin romper la cuarta pared.",
+    bullets: [
+      "Tres preguntas activas a la vez y cuaderno con tecla J",
+      "Pistas de otros vecinos y respuestas con tolerancia de tildes y erratas",
+      "57 viandantes con nombres, saludos y curiosidades locales"
+    ]
+  },
+  {
+    version: "0.39.0",
+    date: "2026-12-21",
+    tag: "Mundo",
+    title: "Plazuela de Santiago nivelada, muro y bancos",
+    summary: "La plazuela de poniente de Santiago el Mayor gana una plataforma de losas nivelada, muro de piedra, bancos y accesos desde Torreón y la calle baja.",
+    bullets: [
+      "Nuevos encuadres para la iglesia, el patio y el campanario",
+      "Tres naves visitables y capilla del Nazareno",
+      "Pavimento exterior adaptado al relieve del casco histórico"
+    ]
+  },
+  {
+    version: "0.36.0",
+    date: "2026-12-20",
+    tag: "Mundo",
+    title: "El Cerro del Castillo, visitable",
+    summary: "El castillo de Medina Sidonia se abre al paseo con pasarelas, foso, cisternas romanas y las torres del recinto amurallado.",
+    bullets: [
+      "Vista al foso, las cisternas y la muralla oeste",
+      "Mirador del Cerro y pasarela de acceso",
+      "Quinto sello de la ruta junto al desvío de subida"
+    ]
+  }
+];
