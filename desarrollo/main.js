@@ -29,6 +29,7 @@ import {mapView,mapPoint,roadAliases,directory,searchBox,profile,createGuide,cre
 import relief from './relieve.json'
 import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,puntoView,moeveView,puntoMap} from './punto.js'
 import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazoletaSol,apronSol,apronWB,escaleraSol,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas,descalzasFloor,gradeDescalzasSol} from './descalzas.js'
+import {PRIMARY_SLOT,SLOT_IDS,SLOT_NAMES,SAVE_VERSION,CANONICAL_URL,LEGACY_POSE_KEY,slotKey,loadSlot,saveToSlot,writeSlot,deleteSlot,listSlots,makeSave,migrateSave,summarizeSave,formatAgo,encodeSaveCode,decodeSaveCode,extractCode,requestPersistence} from './guardado.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
 const roads=[...baseRoads,...puntoRoads]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
@@ -694,21 +695,30 @@ let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},
 let waypoint=null,showGuide=true,waiting=null
 const destination=()=>boarding?.target||waypoint||goals[goal]
 // Estado completo de la partida: postura, coche, hora, sellos, misiones y mochila.
-const STATE_KEY='medina.estado.2',LEGACY_POSE_KEY='medina.ubicacion.1'
+// Formato v3 en guardado.js: partida principal, ranuras manuales, migración v2,
+// copias JSON y códigos/enlaces comprimidos.
+let lastSavedAt=0,lastSaveOk=true,startOpen=true,savesOpen=false
+let pendingLinkSave=null,pendingLinkError='',lastShareCode=''
 function currentPose(){
  if(driving&&cars.includes(driving))return {
   mode:'drive',car:cars.indexOf(driving),x:+driving.x.toFixed(3),z:+driving.z.toFixed(3),
   yaw:+driving.yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}
  return {mode:'walk',x:+x.toFixed(3),z:+z.toFixed(3),yaw:+yaw.toFixed(4),pitch:+pitch.toFixed(4),first:!!first}
 }
+function exportSnapshot(){
+ return {pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
+  distance:+odometer.toFixed(3),seals:[...collected],bag:bag.snapshot(),missions:missions.snapshot(),
+  showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
+}
+function updateSaveStatus(){
+ const el=$('saveStatus');if(!el)return
+ const text=lastSaveOk?(lastSavedAt?'Guardado '+formatAgo(lastSavedAt):'Guardado local activado'):'No se pudo guardar en este navegador'
+ if(el.textContent!==text)el.textContent=text
+}
 function saveState(){
- try{
-  localStorage.setItem(STATE_KEY,JSON.stringify({
-   v:2,pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
-   distance:+odometer.toFixed(3),seals:[...collected],bag:bag.snapshot(),missions:missions.snapshot(),
-   showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null
-  }))
- }catch{}
+ const save=saveToSlot(PRIMARY_SLOT,exportSnapshot())
+ if(save){lastSavedAt=save.savedAt;lastSaveOk=true;updateSaveStatus();return save}
+ lastSaveOk=false;updateSaveStatus();return null
 }
 function applyPose(data){
  const num=v=>typeof v==='number'&&Number.isFinite(v),savedFirst=!!data.first
@@ -739,26 +749,32 @@ function applyPose(data){
  refreshGrid();plan();setDrivingUI();hero.m.rotation.y=yaw
  return true
 }
+function applySnapshot(data){
+ if(!data||typeof data!=='object')return false
+ if(data.bag)bag.restore(data.bag)
+ if(data.missions)missions.restore(data.missions)
+ if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
+ if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
+ if(typeof data.distance==='number'&&Number.isFinite(data.distance)&&data.distance>=0)odometer=data.distance
+ if(Array.isArray(data.seals)){
+  collected.clear()
+  for(const i of data.seals)if(Number.isInteger(i)&&goals[i])collected.add(i)
+  coins.forEach((c,i)=>c.root.visible=!collected.has(i))
+ }
+ if(typeof data.showGuide==='boolean')showGuide=data.showGuide
+ if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=data.waypoint
+ else waypoint=null
+ const ok=data.pose?applyPose(data.pose):false
+ if(typeof dress==='function')dress()
+ plan()
+ return ok
+}
 function restoreState(){
- let data=null
- try{data=JSON.parse(localStorage.getItem(STATE_KEY))}catch{}
- if(data&&data.v===2){
-  if(data.bag)bag.restore(data.bag)
-  if(data.missions)missions.restore(data.missions)
-  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
-  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
-  if(typeof data.distance==='number'&&Number.isFinite(data.distance)&&data.distance>=0)odometer=data.distance
-  if(Array.isArray(data.seals)){
-   collected.clear()
-   for(const i of data.seals)if(Number.isInteger(i)&&goals[i])collected.add(i)
-   coins.forEach((c,i)=>c.root.visible=!collected.has(i))
-  }
-  if(typeof data.showGuide==='boolean')showGuide=data.showGuide
-  if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=data.waypoint
-  else waypoint=null
-  const ok=data.pose?applyPose(data.pose):false
-  if(typeof dress==='function')dress()
-  plan()
+ const save=loadSlot(PRIMARY_SLOT)
+ if(save){
+  lastSavedAt=save.savedAt||0;lastSaveOk=true
+  const ok=applySnapshot(save.state)
+  updateSaveStatus()
   return ok
  }
  let legacy=null
@@ -766,7 +782,14 @@ function restoreState(){
  if(legacy&&legacy.v===1)return applyPose(legacy)
  return false
 }
-const spawn=()=>{
+function loadSaveObject(save,asPrimary=true){
+ if(!save||!save.state)return false
+ if(!applySnapshot(save.state))return false
+ if(asPrimary)saveState()
+ else{lastSavedAt=save.savedAt||Date.now();updateSaveStatus()}
+ return true
+}
+function spawn(){
  waiting=null
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
  for(const car of cars)car.reset()
@@ -777,6 +800,173 @@ const spawn=()=>{
   waypoint=q?[waypoint[0],...q]:null
  }
  plan();saveState()
+}
+function newGame(){
+ waypoint=null;auto=false;showGuide=true;first=false;step=0
+ collected.clear();coins.forEach(c=>c.root.visible=true)
+ bag.reset();missions.reset();lightingRig.setTime(0);worldTime=0;odometer=0
+ if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
+ for(const car of cars)car.reset()
+ if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
+ spawn();plan();if(typeof dress==='function')dress();saveState()
+}
+function saveSummaryLine(save){
+ const s=save.summary||summarizeSave(save.state)
+ const dist=(s.distance/1000).toFixed(2).replace('.',',')+' km'
+ return s.seals+'/5 sellos · '+s.questions+'/390 preguntas · '+dist
+}
+function describeSave(save){
+ if(!save)return 'Vacía'
+ const when=save.savedAt?'Guardado '+formatAgo(save.savedAt):'Partida guardada anteriormente'
+ return (save.migrated?'Partida antigua migrada':when)+' · '+saveSummaryLine(save)
+}
+function hasAnySave(){return SLOT_IDS.some(id=>!!loadSlot(id))}
+function startUrlNote(){
+ let local=false
+ try{local=typeof location!=='undefined'&&location.protocol==='file:'}catch{}
+ if(local)return 'Estás abriendo una copia local. Para que el progreso se conserve y puedas retomarlo, usa la URL oficial: '+CANONICAL_URL
+ return 'Tus partidas se guardan en este dispositivo. URL oficial: '+CANONICAL_URL
+}
+function refreshStartLink(){
+ const box=$('startLinkBox'),info=$('startLinkInfo'),load=$('startLinkLoad'),disc=$('startLinkDiscard')
+ if(!box||!info||!load||!disc)return
+ if(pendingLinkSave){
+  box.hidden=false;info.textContent='Enlace de partida recibido · '+describeSave(pendingLinkSave)
+  load.hidden=false;load.disabled=false;disc.textContent='Descartar enlace'
+ }else if(pendingLinkError){
+  box.hidden=false;info.textContent='No se pudo leer el enlace: '+pendingLinkError
+  load.hidden=true;load.disabled=true;disc.textContent='Cerrar aviso'
+ }else box.hidden=true
+}
+function refreshStartScreen(){
+ const save=loadSlot(PRIMARY_SLOT)
+ const info=$('startSaveInfo'),cont=$('startContinue'),newBtn=$('startNew'),savesBtn=$('startSaves')
+ if(info)info.textContent=save?'Partida principal · '+describeSave(save):'No hay ninguna partida guardada en este dispositivo.'
+ if(cont){cont.hidden=!save;cont.disabled=!save}
+ if(newBtn)newBtn.textContent=save?'Nueva partida':'Empezar a jugar'
+ if(savesBtn)savesBtn.textContent=hasAnySave()?'Cargar partida':'Importar o cargar partida'
+ const note=$('startUrlNote');if(note)note.textContent=startUrlNote()
+ refreshStartLink()
+}
+function showStartScreen(){
+ startOpen=true;refreshStartScreen();const el=$('start');if(el)el.hidden=false
+ const loading=$('loading');if(loading)loading.hidden=true
+}
+function finishStartScreen(){
+ startOpen=false;const el=$('start');if(el)el.hidden=true
+}
+function confirmAction(text){
+ try{return typeof window!=='undefined'&&typeof window.confirm==='function'?window.confirm(text):true}catch{return true}
+}
+function clearHashLink(){
+ try{
+  if(typeof location!=='undefined'&&location.hash.includes('partida=')&&typeof history!=='undefined'&&history.replaceState)
+   history.replaceState(null,'',location.pathname+location.search)
+ }catch{}
+}
+function setTransferMsg(text){
+ const el=$('transferMsg');if(el)el.textContent=text
+}
+function makeButton(text,onclick){
+ const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=onclick;return b
+}
+function renderSlots(){
+ const list=$('saveSlots');if(!list)return
+ list.replaceChildren()
+ for(const {id,name,save} of listSlots()){
+  const card=document.createElement('div');card.className='slot'+(save?'':' empty')
+  const head=document.createElement('div');head.className='slot-head'
+  const title=document.createElement('strong');title.textContent=name
+  const meta=document.createElement('small');meta.className='slot-meta';meta.textContent=save?describeSave(save):'Vacía'
+  head.append(title,meta);card.append(head)
+  const row=document.createElement('div');row.className='slot-actions'
+  if(save){
+   row.append(makeButton('Cargar',()=>{
+    if(!startOpen&&!confirmAction('¿Cargar '+name+'? Se sustituirá la partida en curso.'))return
+    if(loadSaveObject(save)){
+     savesOpen=false;const d=$('saves');if(d){if(typeof d.close==='function'){try{d.close()}catch{}}else d.open=false}
+     finishStartScreen();clearHashLink();pendingLinkSave=null;pendingLinkError='';msg('Partida cargada: '+name)
+    }else setTransferMsg('No se pudo cargar la partida')
+   }))
+  }
+  row.append(makeButton(id===PRIMARY_SLOT?'Guardar ahora':'Guardar aquí',()=>{
+   if(save&&!confirmAction('¿Sobrescribir '+name+'?'))return
+   const saved=saveToSlot(id,exportSnapshot())
+   if(saved){lastSavedAt=saved.savedAt;lastSaveOk=true;updateSaveStatus();renderSlots();setTransferMsg(name+' guardada.')}
+   else setTransferMsg('No se pudo guardar la partida')
+  }))
+  if(save){
+   row.append(makeButton('Exportar',()=>exportSaveFile(save)))
+   if(id!==PRIMARY_SLOT)row.append(makeButton('Borrar',()=>{
+    if(!confirmAction('¿Borrar '+name+'?'))return
+    deleteSlot(id);renderSlots();setTransferMsg(name+' borrada.')
+   }))
+  }
+  card.append(row);list.append(card)
+ }
+}
+function openSaves(){
+ savesOpen=true;setTransferMsg('');renderSlots()
+ const d=$('saves')
+ if(d){if(typeof d.showModal==='function'){try{d.showModal()}catch{d.open=true}}else d.open=true}
+}
+function closeSaves(){
+ savesOpen=false;const d=$('saves')
+ if(d){if(typeof d.close==='function'){try{d.close()}catch{}}else d.open=false}
+ if(startOpen)refreshStartScreen()
+ else{try{$('atlas')?.focus?.({preventScroll:true})}catch{}}
+}
+function stampForFile(){
+ try{return new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')}catch{return 'partida'}
+}
+function exportSaveFile(save){
+ try{
+  const data=save||makeSave(exportSnapshot())
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'})
+  const url=URL.createObjectURL(blob)
+  const a=document.createElement('a');a.href=url;a.download='medina-partida-'+stampForFile()+'.json'
+  if(typeof a.click==='function')a.click()
+  setTimeout(()=>{try{URL.revokeObjectURL(url)}catch{}},1000)
+  setTransferMsg('Copia .json descargada.')
+ }catch(e){setTransferMsg('No se pudo descargar la copia: '+e.message)}
+}
+function applyImportedSave(save,sourceLabel){
+ if(!save)return false
+ const exists=loadSlot(PRIMARY_SLOT)
+ if(exists&&!confirmAction('¿Cargar la partida de '+sourceLabel+'? Se guardará como partida principal y sustituirá la actual.'))return false
+ if(!loadSaveObject(save)){setTransferMsg('No se pudo aplicar la partida');return false}
+ savesOpen=false;const d=$('saves');if(d){if(typeof d.close==='function'){try{d.close()}catch{}}else d.open=false}
+ finishStartScreen();clearHashLink();pendingLinkSave=null;pendingLinkError='';lastShareCode=''
+ msg('Partida importada ('+sourceLabel+')')
+ return true
+}
+async function copyToClipboard(text){
+ try{if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true}}catch{}
+ try{const f=$('shareText');if(f){f.focus?.();f.select?.();if(typeof document.execCommand==='function'&&document.execCommand('copy'))return true}}catch{}
+ return false
+}
+async function makeCurrentSaveCode(){
+ const save=makeSave(exportSnapshot())
+ lastShareCode=await encodeSaveCode(save)
+ const field=$('shareText');if(field)field.value=lastShareCode
+ return lastShareCode
+}
+function shareLinkBase(){
+ try{
+  if(typeof location!=='undefined'&&/^https?:$/.test(location.protocol))
+   return (location.origin+location.pathname).replace(/#.*$/,'')
+ }catch{}
+ return CANONICAL_URL
+}
+async function decodeHashLink(){
+ let loc=null
+ try{loc=typeof location!=='undefined'?location:null}catch{}
+ if(!loc||!loc.hash||!loc.hash.includes('#partida='))return
+ try{pendingLinkSave=await decodeSaveCode(loc.hash);pendingLinkError=''}
+ catch(e){pendingLinkSave=null;pendingLinkError=e&&e.message?e.message:'Enlace no válido'}
+ if(startOpen)refreshStartLink()
+ else if(pendingLinkSave)applyImportedSave(pendingLinkSave,'el enlace')
+ else if(pendingLinkError)msg('No se pudo leer el enlace de partida: '+pendingLinkError,4800)
 }
 // Cost in units of 5 cm. Prefer the interior of a street to skimming walls.
 // Dial's algorithm uses cyclic buckets, with an extra cost of up to 12 for steep edges.
@@ -1175,8 +1365,66 @@ function cameraToggle(){first=!first;pitch=first?.04:.154;viewOffset=0;setDrivin
 $('walk').onclick=follow;$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
 $('again').onclick=()=>{waypoint=null;collected.clear();spawn();plan();coins.forEach(c=>c.root.visible=true);saveState();mapToggle()}
+// Inicio, partidas, ranuras, copias JSON y códigos/enlaces de partida.
+$('startContinue').onclick=()=>{
+ const save=loadSlot(PRIMARY_SLOT)
+ if(save){
+  if(!applySnapshot(save.state)){msg('No se pudo recuperar la partida');return}
+  lastSavedAt=save.savedAt||Date.now();lastSaveOk=true
+ }
+ finishStartScreen();clearHashLink();requestPersistence();updateSaveStatus()
+}
+$('startNew').onclick=()=>{
+ const save=loadSlot(PRIMARY_SLOT)
+ if(save&&!confirmAction('¿Empezar una partida nueva? Se sustituirá la partida principal guardada. Las ranuras manuales no se tocan.'))return
+ newGame();finishStartScreen();clearHashLink();pendingLinkSave=null;pendingLinkError='';requestPersistence();msg('Comienza una nueva ruta')
+}
+$('startSaves').onclick=()=>openSaves()
+$('startLinkLoad').onclick=()=>{if(pendingLinkSave)applyImportedSave(pendingLinkSave,'el enlace')}
+$('startLinkDiscard').onclick=()=>{pendingLinkSave=null;pendingLinkError='';clearHashLink();refreshStartLink()}
+$('savesBtn').onclick=()=>{if(open)mapToggle();openSaves()}
+$('savesClose').onclick=closeSaves
+$('exportJson').onclick=()=>exportSaveFile()
+$('importJsonBtn').onclick=()=>{try{$('importFile').click()}catch{}}
+$('importFile').onchange=async e=>{
+ const file=e.target&&e.target.files&&e.target.files[0]
+ if(!file)return
+ try{
+  const text=typeof file.text==='function'?await file.text():await new Response(file).text()
+  const save=migrateSave(JSON.parse(text))
+  if(!save)throw new Error('El archivo no contiene una partida válida')
+  applyImportedSave(save,'el archivo .json')
+ }catch(err){setTransferMsg('No se pudo importar: '+(err&&err.message?err.message:'archivo no válido'))}
+ try{e.target.value=''}catch{}
+}
+$('copyCode').onclick=async()=>{
+ try{
+  const code=await makeCurrentSaveCode()
+  const ok=await copyToClipboard(code)
+  setTransferMsg(ok?'Código copiado.':'Código generado en el campo; cópialo manualmente.')
+ }catch(err){setTransferMsg('No se pudo generar el código: '+(err&&err.message?err.message:'error'))}
+}
+$('copyLink').onclick=async()=>{
+ try{
+  const code=await makeCurrentSaveCode()
+  const link=shareLinkBase()+'#partida='+code
+  const field=$('shareText');if(field)field.value=link
+  const ok=await copyToClipboard(link)
+  setTransferMsg(ok?'Enlace copiado.':'Enlace generado en el campo; cópialo manualmente.')
+ }catch(err){setTransferMsg('No se pudo generar el enlace: '+(err&&err.message?err.message:'error'))}
+}
+$('loadShare').onclick=async()=>{
+ const field=$('shareText'),text=field&&field.value?field.value.trim():''
+ if(!text){setTransferMsg('Pega un código MEDINA1… o un enlace con #partida=…');return}
+ try{
+  const save=await decodeSaveCode(text)
+  applyImportedSave(save,'el código')
+ }catch(err){setTransferMsg(err&&err.message?err.message:'Código de partida no válido')}
+}
 window.onkeydown=e=>{
  let k=e.code
+ if(savesOpen){if(k==='Escape'){e.preventDefault();closeSaves()}return}
+ if(startOpen)return
  if(e.repeat){if(!open&&(k.startsWith('Arrow')||k==='Space'))e.preventDefault();return}
  if(journal.open){
   const tag=e.target?.tagName
@@ -1560,6 +1808,7 @@ function hud(t){
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
  $('odometer').textContent='Recorrido · '+(odometer/1000).toFixed(2).replace('.',',')+' km'
+ updateSaveStatus()
  if(t>toastEnd)$('toast').classList.remove('show')
 }
 function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setPixelRatio(min(devicePixelRatio,1.35,Math.sqrt(1760000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false)}
@@ -1567,13 +1816,14 @@ window.onresize=resize;resize()
 let worldTime=0
 // Pausar también al ocultar la pestaña. El primer fotograma al volver
 // establece la nueva referencia de tiempo.
-document.onvisibilitychange=()=>{prev=null;if(document.hidden)saveState()}
+const saveIfPlaying=()=>{if(!startOpen)saveState()}
+document.onvisibilitychange=()=>{prev=null;if(document.hidden)saveIfPlaying()}
 if(typeof window.addEventListener==='function'){
- window.addEventListener('pagehide',saveState);window.addEventListener('beforeunload',saveState)
+ window.addEventListener('pagehide',saveIfPlaying);window.addEventListener('beforeunload',saveIfPlaying)
 }
 function frameLoop(t){
  requestAnimationFrame(frameLoop)
- if(open||journal.open||document.hidden){prev=null;return}
+ if(startOpen||savesOpen||open||journal.open||document.hidden){prev=null;return}
  const elapsed=prev===null?0:max(0,(t-prev)/1000)
  prev=t
  // Solo la física limita el paso. La duración del día no depende de los FPS.
@@ -1632,4 +1882,7 @@ function frameLoop(t){
  renderer.render(scene,cam);$('loading').hidden=true
 }
 restoreState()
+showStartScreen()
+decodeHashLink()
+if(typeof window.addEventListener==='function')window.addEventListener('hashchange',decodeHashLink)
 requestAnimationFrame(frameLoop)

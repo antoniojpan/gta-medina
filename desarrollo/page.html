@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Medina Sidonia · La ruta de los cinco sellos</title>
+<link rel="canonical" href="https://antoniojpan.github.io/gta-medina/">
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
 [hidden]{display:none!important}
@@ -213,10 +214,54 @@ kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gol
  #journal h2{font-size:23px;margin:-2px 0 3px}#story{font-size:13px;margin:6px 0;line-height:1.3}
  #purse{padding:6px 0}#choices{margin-top:8px;gap:5px}#choices button{padding:8px 10px;font-size:13px}
 }
+
+#saveStatus{margin-top:5px;font-size:10.5px;color:#9ad9cf;letter-spacing:.2px;white-space:nowrap}
+#start{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1b4652,#0b2028);padding:18px;text-align:center}
+.start-card{width:min(92vw,560px);background:#102e38f2;border:1px solid #fff4;border-top:4px solid var(--gold);border-radius:22px;padding:28px 26px;box-shadow:0 24px 80px #0007}
+.start-card small{letter-spacing:2.2px}
+.start-card h2{font:normal 36px/1.06 Georgia,serif;margin:8px 0 10px;color:#fff8e1}
+.start-card p{color:#cfe3e0;line-height:1.5;margin:10px 0;font-size:14px}
+#startSaveInfo{background:#0a232c;border:1px solid #ffffff24;border-radius:12px;padding:12px 14px;color:#fff4d8;font-size:13px;line-height:1.45;margin:14px 0}
+#startLinkBox{background:#123c37;border:1px solid #7ddbc980;border-radius:12px;padding:12px 14px;margin:12px 0;display:grid;gap:9px}
+#startLinkBox p{margin:0;color:#e8fff8;font-size:13px}
+.start-actions{display:grid;gap:9px;margin:16px 0 10px}
+.start-actions button{padding:14px 16px;font-size:15px}
+.start-actions button.primary,#startLinkLoad{background:var(--gold);color:#122b34;border-color:#ffe8b6;font-weight:750}
+.start-actions button.primary:hover,.start-actions button.primary:focus-visible,#startLinkLoad:hover{background:#ffe5a0}
+#startUrlNote{font-size:11.5px!important;color:#9fc2bf!important;word-break:break-word;margin-top:14px!important}
+#saves{width:min(620px,94vw);padding:22px;color:inherit;border:1px solid #fff4;border-top:4px solid var(--gold);border-radius:18px;background:#102e38;box-shadow:0 20px 60px #031f2866;max-height:92dvh;overflow:auto;touch-action:pan-y}
+#saves *{touch-action:pan-y}#saves::backdrop{background:#091e2870;backdrop-filter:blur(2px)}
+#saves header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#saves h2{font:normal 28px Georgia,serif;margin:3px 0 10px}
+#saves p{color:#cfe3e0;line-height:1.45;font-size:13px;margin:8px 0}
+#savesClose{font-size:23px;padding:1px 9px 4px;box-shadow:none;border-radius:50%}
+#saveSlots{display:grid;gap:9px;margin:12px 0 16px}
+.slot{border:1px solid #ffffff24;background:#0c2933;border-radius:12px;padding:11px 12px}
+.slot.empty{opacity:.78;border-style:dashed}
+.slot-head{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.slot-head strong{color:#fff4d8;font-size:14px}
+.slot-meta{color:#bfe0db;font-size:11.5px;letter-spacing:.15px;text-transform:none;font-weight:500;line-height:1.35}
+.slot-actions{display:flex;flex-wrap:wrap;gap:7px}
+#saves .slot-actions button,#saves .transfer button{padding:9px 11px;font-size:12.5px;background:#204651;box-shadow:none}
+#saves .slot-actions button:hover,#saves .transfer button:hover{background:#30606a}
+#saves h3{font:normal 20px Georgia,serif;margin:6px 0 8px;color:#fff4d8}
+.transfer{border-top:1px solid #ffffff26;padding-top:12px;margin-top:4px;display:grid;gap:9px}
+.transfer .row2{display:flex;flex-wrap:wrap;gap:7px}
+#shareText{width:100%;min-height:66px;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid #ffffff52;background:#0b2530;color:#fff8dc;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;user-select:text;touch-action:pan-y}
+#shareText:focus{outline:2px solid var(--gold);outline-offset:1px}
+#loadShare{background:var(--gold);color:#122b34;font-weight:700}
+#transferMsg{min-height:18px;color:#9be8d8!important;font-size:12px!important}
+.header-tools{display:flex;align-items:center;gap:8px}
+#savesBtn{padding:9px 12px;font-size:12.5px}
+@media (max-width:600px){
+ .start-card{padding:22px 16px}.start-card h2{font-size:29px}#startSaveInfo{font-size:12px}
+ #saves{padding:16px}#saves h2{font-size:24px}.slot-actions button{flex:1 1 auto}
+ #saveStatus{font-size:9px;margin-top:3px}
+}
 </style></head>
 <body>
 <canvas id="view" aria-label="Explorar Medina Sidonia en tres dimensiones"></canvas>
-<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span id="mode">Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div><div id="altitude">Altitud aprox. 259,2 m</div><div id="odometer">Recorrido · 0,00 km</div><button id="missions" aria-keyshortcuts="J" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2" width="13" height="16" rx="2"/><path d="M1 6h6M1 10h6M1 14h6M9 9l2 2 4-5"/></svg>Descubre Medina <kbd>J</kbd><span id="missionCount">0/390</span><span id="wallet">0 €</span></button></section>
+<section id="hud"><div class="line"><small id="street">La Alameda</small><span id="count">0 / 5</span></div><h1 id="task">Ayuntamiento</h1><div class="line"><span id="mode">Recoge los sellos</span><span id="distance"></span></div><div id="coords">X 0,0 · Y 0,0 · Z 0,0</div><div id="altitude">Altitud aprox. 259,2 m</div><div id="odometer">Recorrido · 0,00 km</div><div id="saveStatus" role="status" aria-live="polite">Guardado local activado</div><button id="missions" aria-keyshortcuts="J" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2" width="13" height="16" rx="2"/><path d="M1 6h6M1 10h6M1 14h6M9 9l2 2 4-5"/></svg>Descubre Medina <kbd>J</kbd><span id="missionCount">0/390</span><span id="wallet">0 €</span></button></section>
 <button id="atlas" aria-label="Abrir mapa y controles"><canvas id="mini" width="360" height="360"></canvas><span>Mapa · M</span></button>
 <div id="daytime"><time id="clock" aria-label="Hora del juego">06:00</time><span id="phase">Amanecer</span></div>
 <div id="tips"><kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Despacio　<kbd>Arrastra</kbd> Mirar</div>
@@ -226,7 +271,7 @@ kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gol
 <div id="toast" role="status"></div>
 <dialog id="journal" aria-labelledby="chapter" aria-describedby="story"><header><small id="speaker"></small><button id="dismiss" aria-label="Cerrar">×</button></header><h2 id="chapter"></h2><p id="story"></p><div id="purse"></div><div id="choices"></div></dialog>
 <div id="overlay" hidden><section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
-<header><div><small>Medina Sidonia · Cádiz</small><h2 id="mapTitle">Callejero del casco histórico</h2></div><button id="close" aria-label="Cerrar mapa">×</button></header>
+<header><div><small>Medina Sidonia · Cádiz</small><h2 id="mapTitle">Callejero del casco histórico</h2></div><div class="header-tools"><button id="savesBtn" type="button" aria-keyshortcuts="P">Partidas</button><button id="close" aria-label="Cerrar mapa">×</button></div></header>
 <div class="planner">
 <div class="finder">
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#22605d" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12L18 18"/></svg>
@@ -253,12 +298,35 @@ kbd{font:700 13px system-ui;color:var(--gold);margin-right:4px}b{color:var(--gol
 <p>Busca <b>Abastos</b> en el mapa para visitar el mercado. Entra a pie por la verja de San Juan y pulsa <b>C</b> para recorrer el patio en primera persona.</p>
 <p>Recoge los cinco sellos dorados en cualquier orden. Si eliges otro destino, conservarás tus sellos y el paseo se detendrá al llegar. La línea verde marca tu camino. El perfil muestra la altitud estimada y ajusta la escala vertical a cada trayecto.</p>
 <p><b>Flechas</b> caminar y girar · <b>WASD</b> moverte · <b>Mayús</b> caminar despacio · <b>Arrastrar</b> mirar<br><b>C</b> cámara · <b>G</b> paseo automático · <b>M</b> mapa · <b>R</b> volver a la plaza</p>
-<p>La luz cambia automáticamente. Cada ciclo dura siete minutos de día y tres de noche. El mapa y las conversaciones pausan el reloj.</p>
+<p>La luz cambia automáticamente. Cada ciclo dura siete minutos de día y tres de noche. El mapa y las conversaciones pausan el reloj. En <b>Partidas</b> (cabecera del mapa) o al abrir el juego puedes continuar, empezar de cero, usar cuatro ranuras, descargar o importar una copia .json y copiar un código o enlace comprimido para retomar la partida en otro dispositivo.</p>
 <p><b>Descubre Medina · J</b> abre el cuaderno con las preguntas activas (máximo tres), las disponibles y el contador de completadas y pendientes. Acércate a un vecino con el signo <b>?</b> dorado y pulsa <b>Acción · E</b>: te hará una pregunta y quedará anotada. El signo <b>!</b> verde señala a quien puede darte una pista sobre una pregunta activa. El resto de vecinos también conversa: saluda según la hora, cuenta cosas cotidianas del pueblo y deja caer alguna curiosidad o duda local sobre lugares que irán apareciendo más adelante. Para responder, abre la pregunta en el cuaderno y escribe la respuesta con el teclado; pulsa Enter. Se aceptan mayúsculas, tildes, pequeños errores y, en respuestas con varias partes, cualquier orden. Al acertar se libera una pregunta nueva. Los dos tutoriales son El recado de Lola (espárragos) y El paseo del fotógrafo (mapa). Con <b>Acción · E</b> también recoges espárragos, vendes la maceta a Lola y compras alfajores. El dinero es ficticio. Si tu navegador lo permite, se guardan y retoman la posición, el coche, la hora del día, los sellos, la mochila, el recorrido acumulado y todas las preguntas completadas y activas.</p>
 <p>Si estás lejos de los vecinos y las esparragueras, <b>Acción · E</b> te lleva a un coche y te sube. Si estás al lado, entras directamente. Pulsa de nuevo para cancelar el acercamiento o para bajar una vez parado. Conduce con las flechas o WASD. Mantén ↓ o S para frenar y dar marcha atrás. Espacio frena y C alterna entre exterior y capó. Si el coche se detiene, consulta el obstáculo junto al velocímetro. San Juan es peatonal. Para recorrerla, aparca y baja del coche. El trazado verde del plano es peatonal. R te devuelve a la plaza y recoloca los coches.</p>
 <button id="home">Volver a la plaza</button> <button id="again">Reiniciar sellos</button> <button id="resetBag">Vaciar mochila y monedero</button>
-<p id="credit">Casco histórico · Versión 0.44.0 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Obra derivada de MDT02-cob2 2015-2021 <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> <a style="color:inherit" href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> · IGN.<br>Alameda recreada con referencias de Google Street View de noviembre de 2024. Alturas y fachadas aproximadas. Motor gráfico Three.js (MIT).</p>
+<p id="credit">Casco histórico · Versión 0.45.0 · <a style="color:inherit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap (ODbL)</a><br>Datos de edificios adaptados del <a style="color:inherit" href="https://www.catastro.hacienda.gob.es/webinspire/" target="_blank" rel="noopener">Catastro INSPIRE</a>. Autora y titular de los datos originales, Dirección General del Catastro (Ministerio de Hacienda).<br>Obra derivada de MDT02-cob2 2015-2021 <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> <a style="color:inherit" href="https://www.scne.es/" target="_blank" rel="noopener">scne.es</a> · IGN.<br>Alameda recreada con referencias de Google Street View de noviembre de 2024. Alturas y fachadas aproximadas. Motor gráfico Three.js (MIT).</p>
 </details></section></div>
+<div id="start" hidden role="dialog" aria-modal="true" aria-labelledby="startTitle">
+<section class="start-card">
+<small>Medina Sidonia · Cádiz</small>
+<h2 id="startTitle">La ruta de los cinco sellos</h2>
+<p>Recorre Medina a pie o en coche, recoge los cinco sellos, responde las preguntas de Descubre Medina y retoma la partida cuando quieras.</p>
+<div id="startSaveInfo" role="status">Comprobando partidas…</div>
+<div id="startLinkBox" hidden><p id="startLinkInfo"></p><button id="startLinkLoad" type="button">Continuar desde el enlace</button><button id="startLinkDiscard" type="button">Descartar enlace</button></div>
+<div class="start-actions"><button id="startContinue" class="primary" type="button">Continuar</button><button id="startNew" type="button">Nueva partida</button><button id="startSaves" type="button">Cargar partida</button></div>
+<p id="startUrlNote"></p>
+</section>
+</div>
+<dialog id="saves" aria-labelledby="savesTitle">
+<header><div><small>Partida</small><h2 id="savesTitle">Tus partidas</h2></div><button id="savesClose" type="button" aria-label="Cerrar partidas">×</button></header>
+<p>La partida principal se guarda sola cada segundo y al cerrar la pestaña. Las ranuras manuales, las copias .json y los códigos o enlaces te permiten conservar y pasar la partida a otro dispositivo.</p>
+<div id="saveSlots"></div>
+<section class="transfer">
+<h3>Copias y enlaces</h3>
+<div class="row2"><button id="exportJson" type="button">Descargar .json</button><button id="importJsonBtn" type="button">Importar .json</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+<textarea id="shareText" aria-label="Código o enlace de partida" placeholder="Pega aquí un código MEDINA1… o un enlace con #partida=…"></textarea>
+<div class="row2"><button id="copyCode" type="button">Copiar código actual</button><button id="copyLink" type="button">Copiar enlace</button><button id="loadShare" type="button">Cargar código o enlace</button></div>
+<p id="transferMsg" role="status"></p>
+</section>
+</dialog>
 <div id="loading">Preparando la Alameda…</div>
 <script>window.onerror=function(m){let e=document.getElementById('loading');if(e&&!e.hidden&&!e.textContent.includes('WebGL'))e.textContent='No se ha podido abrir el juego. '+m}</script>
 <script>/* LICENSE_TEXT */

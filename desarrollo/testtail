@@ -2,6 +2,7 @@ import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
 const assert=require('node:assert/strict')
+if(typeof finishStartScreen==='function')finishStartScreen()
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
 assert.deepEqual(relief.origin,require('./centro.json').origin)
 assert(west>=cxDEM-half&&east<=cxDEM+half&&north>=czDEM-half&&south<=czDEM+half)
@@ -1367,7 +1368,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
 
 // Estado completo: postura, coche, hora, sellos, mochila y preguntas.
 {
- const mem=new Map(),key='medina.estado.2'
+ const mem=new Map(),key=slotKey('principal')
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
  bag.reset();missions.reset();bag.pick(patches[0]);bag.pick(patches[1])
  resetDrive();x=104.5;z=103.5;yaw=.4;pitch=-.1;first=true
@@ -1376,9 +1377,10 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(missions.activate(PREGUNTAS[0].id))
  saveState()
  const raw=JSON.parse(mem.get(key))
- assert.equal(raw.v,2);assert.equal(raw.pose.mode,'walk');assert.deepEqual(raw.seals,[2])
- assert.equal(raw.bag.picked.length,2);assert.equal(raw.time,300);assert.equal(raw.worldTime,123.5);assert.equal(raw.distance,2500)
- assert.equal(raw.missions.active[0],PREGUNTAS[0].id)
+ assert.equal(raw.v,3);assert.equal(raw.state.pose.mode,'walk');assert.deepEqual(raw.state.seals,[2])
+ assert.equal(raw.state.bag.picked.length,2);assert.equal(raw.state.time,300);assert.equal(raw.state.worldTime,123.5);assert.equal(raw.state.distance,2500)
+ assert.equal(raw.state.missions.active[0],PREGUNTAS[0].id)
+ assert.equal(raw.summary.seals,1);assert.equal(raw.summary.questions,0)
  missions.reset();bag.reset();collected.clear();coins.forEach(c=>c.root.visible=true)
  lightingRig.setTime(10);worldTime=0;odometer=0;x=2;z=4;yaw=0;pitch=0;first=false
  assert(restoreState())
@@ -1387,16 +1389,16 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(collected.has(2)&&!coins[2].root.visible);assert.equal(bag.count,2)
  assert.equal(missions.active()[0],PREGUNTAS[0].id)
  mem.set(key,'{mal');x=7;z=8;assert(!restoreState()&&x===7&&z===8)
- mem.set(key,JSON.stringify({v:2,pose:{mode:'walk',x:99999,z:99999,yaw:0,pitch:0,first:false}}))
+ mem.set(key,JSON.stringify({v:3,savedAt:Date.now(),state:{pose:{mode:'walk',x:99999,z:99999,yaw:0,pitch:0,first:false}}}))
  assert(!restoreState()&&x===7&&z===8)
  resetDrive();const car=cars[2]
  Object.assign(car,{x:103,z:97,yaw:.3})
  driving=car;x=car.x;z=car.z;yaw=car.yaw;first=true;pitch=.05
  car.active(true);refreshGrid(car);saveState()
  const saved=JSON.parse(mem.get(key))
- assert.equal(saved.pose.mode,'drive');assert.equal(saved.pose.car,2)
+ assert.equal(saved.state.pose.mode,'drive');assert.equal(saved.state.pose.car,2)
  spawn()
- assert.equal(JSON.parse(mem.get(key)).pose.mode,'walk')
+ assert.equal(JSON.parse(mem.get(key)).state.pose.mode,'walk')
  mem.set(key,JSON.stringify(saved));assert(restoreState())
  assert.equal(driving,car);assert.equal(x,103);assert.equal(z,97);assert(abs(car.yaw-.3)<1e-3)
  assert(first&&pitch>=.05&&ui.camera.innerText==='Exterior')
@@ -1408,7 +1410,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
 
 // Contador de kilómetros recorridos.
 {
- const mem=new Map(),key='medina.estado.2'
+ const mem=new Map(),key=slotKey('principal')
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
  bag.reset();missions.reset();spawn();journal.close();odometer=0;keys={}
  keys.ArrowUp=true
@@ -1562,4 +1564,66 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(missions.hintLevel(q2.id)>=1)
  missions.reset();bag.reset();spawn();lightingRig.setTime(0)
  console.log('Cuaderno Descubre Medina, respuestas por teclado, pistas, vecinos, charlas y contador OK')
+}
+
+// Guardado v3: inicio, ranuras, migración, copias JSON y códigos/enlaces.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ // Migración desde el formato v2 de medina.estado.2.
+ const old={v:2,pose:{mode:'walk',x:104.5,z:103.5,yaw:.4,pitch:-.1,first:true},time:300,worldTime:123.5,distance:2500,seals:[2],
+  bag:{picked:[0,1],sold:0,bought:0},missions:{completed:[],active:[],hints:{},progress:{}},showGuide:true,waypoint:null}
+ mem.set('medina.estado.2',JSON.stringify(old))
+ const migrated=loadSlot('principal')
+ assert(migrated&&migrated.v===3&&migrated.migrated&&migrated.state.pose.x===104.5)
+ assert.equal(JSON.parse(mem.get(slotKey('principal'))).v,3)
+ assert.equal(migrated.summary.seals,1)
+ // Ranuras manuales independientes de la principal.
+ bag.reset();missions.reset();spawn();journal.close();collected.clear();coins.forEach(c=>c.root.visible=true);odometer=111
+ const s1=saveToSlot('ranura-1',exportSnapshot())
+ assert(s1&&s1.v===3&&s1.summary.distance===111)
+ odometer=222;collected.add(3);saveState()
+ assert.equal(loadSlot('principal').state.distance,222)
+ assert.equal(loadSlot('ranura-1').state.distance,111)
+ assert(deleteSlot('ranura-1')&&!loadSlot('ranura-1'))
+ assert(!deleteSlot('principal'))
+ assert.equal(listSlots().length,4)
+ // Copia JSON: validación y carga como principal.
+ const rawSave=makeSave(exportSnapshot(),123456)
+ const jsonRound=migrateSave(JSON.parse(JSON.stringify(rawSave)))
+ assert(jsonRound&&jsonRound.state.distance===222&&jsonRound.savedAt===123456)
+ assert(!migrateSave({hola:1}))
+ assert(loadSaveObject(jsonRound))
+ assert.equal(loadSlot('principal').state.distance,222)
+ assert.equal(formatAgo(Date.now()-5000),'hace unos segundos')
+ assert(formatAgo(Date.now()-120000).startsWith('hace 2 min'))
+ // Pantalla inicial, aviso visible y partida nueva.
+ bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);lightingRig.setTime(0);worldTime=0;odometer=0;spawn();journal.close()
+ saveState()
+ showStartScreen()
+ assert.equal($('start').hidden,false)
+ assert.equal($('startContinue').hidden,false)
+ assert($('startSaveInfo').textContent.includes('Partida principal'))
+ assert($('saveStatus').textContent.startsWith('Guardado'))
+ finishStartScreen();assert.equal($('start').hidden,true)
+ x=50;z=60;collected.add(0);bag.pick(patches[0]);odometer=999;lightingRig.setTime(200);missions.activate(PREGUNTAS[0].id)
+ newGame()
+ assert.equal(x,2);assert.equal(z,4);assert.equal(collected.size,0);assert.equal(bag.count,0);assert.equal(odometer,0);assert.equal(missions.active().length,0)
+ assert.equal(loadSlot('principal').state.bag.picked.length,0)
+ // Código comprimido y enlace #partida=...
+ const code=encodeSaveCode(makeSave(exportSnapshot(),123456))
+ assert(code.startsWith('MEDINA1.'))
+ const decoded=decodeSaveCode(code)
+ assert.equal(decoded.state.pose.x,2);assert.equal(decoded.state.distance,0);assert.equal(decoded.savedAt,123456)
+ const fromLink=decodeSaveCode('https://antoniojpan.github.io/gta-medina/#partida='+code)
+ assert.equal(fromLink.savedAt,123456)
+ const corrupted=code.slice(0,-1)+(code.endsWith('A')?'B':'A')
+ assert.throws(()=>decodeSaveCode(corrupted))
+ // Postura antigua v1 si no hay partida v3.
+ const mem2=new Map()
+ globalThis.localStorage={getItem:k=>mem2.get(k)??null,setItem:(k,v)=>mem2.set(k,v),removeItem:k=>mem2.delete(k)}
+ mem2.set('medina.ubicacion.1',JSON.stringify({v:1,x:2,z:4,yaw:.36,pitch:.154,first:false}))
+ assert(restoreState());assert.equal(x,2);assert.equal(z,4)
+ bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);spawn();journal.close()
+ console.log('Guardado v3: inicio, ranuras, migración, copias y códigos/enlaces OK')
 }

@@ -2,11 +2,13 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.44.0 · Puerta del Sol, plazoleta y murallas**
+**Versión 0.45.0 · Guardado persistente, partidas y copias**
 
-Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos los vecinos hablan con naturalidad: además de preguntar y dar pistas, cuentan saludos y curiosidades del pueblo, y dejan caer alguna duda o historia local relacionada con preguntas futuras sin saber nada de juegos ni de preguntas. El HUD muestra el **contador de kilómetros recorridos** (a pie o en coche) y lo conserva al volver. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos; la posición, el coche, la hora del día, los sellos, la mochila, el recorrido y el progreso se retoman al volver.
+Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos los vecinos hablan con naturalidad: además de preguntar y dar pistas, cuentan saludos y curiosidades del pueblo, y dejan caer alguna duda o historia local relacionada con preguntas futuras sin saber nada de juegos ni de preguntas. El HUD muestra el **contador de kilómetros recorridos** (a pie o en coche) y lo conserva al volver. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos. **Versión 0.45.0:** al abrir el juego aparece una pantalla de inicio con **Continuar**, **Nueva partida** y **Cargar partida**; la partida principal se guarda sola cada segundo, hay cuatro ranuras, copias `.json`, códigos comprimidos `MEDINA1…` y enlaces `#partida=…` para retomarla en otro dispositivo, y el HUD muestra cuándo se guardó. La posición, el coche, la hora del día, los sellos, la mochila, el recorrido y el progreso se retoman al volver.
 
-![Descubre Medina en la Alameda](desarrollo/referencias/descubre-medina-0.40.0.jpg)
+![Pantalla de inicio con partida guardada](desarrollo/referencias/guardado-inicio-0.45.0.jpg)
+
+[Partidas y ranuras](desarrollo/referencias/guardado-partidas-0.45.0.jpg) · [Enlace de partida recibido](desarrollo/referencias/guardado-enlace-0.45.0.jpg) · [Descubre Medina en la Alameda](desarrollo/referencias/descubre-medina-0.40.0.jpg)
 
 [Cuaderno Descubre Medina](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Plazuela de Santiago](desarrollo/referencias/santiago-plazuela-0.39.0.jpg) · [Cuaderno de Santiago](desarrollo/SANTIAGO.md)
 
