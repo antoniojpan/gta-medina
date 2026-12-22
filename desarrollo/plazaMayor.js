@@ -149,16 +149,19 @@ export function buildSquare(ctx,rubble,ring){
   bead(s,17.12,.58,.15,ochre)
  }
  // Portada de dos cuerpos. Los relieves y las figuras son aproximaciones.
- masonry(door,.6,7.2,1.14,-.38,7.71,7)
- stop(...portal)
- recess(door,0,1.26,1.68,4.12,0x462e23)
- for(let j=-5;j<=5;j++){
-  const h=4.1+Math.sqrt(1.65**2-(.30*j)**2)
-  f(door+j*.3,h/2,1.35,.278,h,.085,j%2?0x603721:0x573321)
-  for(let k=0;k<8;k++)if(.52+.65*k<h-.16)bead(door+j*.3,.52+.65*k,1.42,.043,iron)
+ // El vano queda abierto para entrar al interior desde la plaza.
+ const portalRadius=1.68,portalSpring=4.12,portalApex=portalSpring+portalRadius
+ for(const i of [-1,1])masonry(door+i*(portalRadius+(3.6-portalRadius)/2),.6,3.6-portalRadius,1.14,-.38,7.71,7)
+ masonry(door,.6,portalRadius*2,1.14,portalApex,7.71,7)
+ for(const i of [-1,1])for(let j=0;j<7;j++){
+  const y0=portalSpring+j*portalRadius/7,y1=portalSpring+(j+1)*portalRadius/7,ym=(y0+y1)/2
+  const open=Math.sqrt(Math.max(0,portalRadius*portalRadius-(ym-portalSpring)**2))
+  const w=portalRadius-open
+  if(w>.025)masonry(door+i*(open+w/2),.6,w,1.14,y0,y1,7)
  }
+ stop(door-2.665,.77,1.93,1.55)
+ stop(door+2.665,.77,1.93,1.55)
  for(const i of [-1,1]){
-  loop(door+i*.32,1.53,1.47,.104,.04,0xc49b56)
   for(const [off,r,c] of [[1.87,.48,sand],[2.25,.25,ochre],[3.32,.37,sand]]){
    const s=door+i*off
    shaft(s,3.54,1.45,r,5.83,c)

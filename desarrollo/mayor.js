@@ -15,9 +15,22 @@ export function buildMayor({frame,piece,block,height,ball,tube,cone,arch}){
   f(u,h/2-5,v,w,h+10,d,c)
   const [X,,Z]=at(u,0,v);block(X,Z,w,d,a,'Santa María')
  }
- solid(0,0,23,56.7,14.74,plaster)
+ // Cáscara hueca: se conservan las caras exteriores y se abre el paso del
+ // portal de la plaza en la nave del Evangelio (u negativa).
+ const shell=(u,v,w,d,y0,h,c)=>f(u,y0+h/2,v,w,h,d,c),fl=40.65-y,doorHalf=1.68,doorTop=fl+5.8
+ shell(-11.3,(-28.35+11.4-doorHalf)/2,.4,11.4-doorHalf+28.35,-5,19.74,plaster)
+ shell(-11.3,(11.4+doorHalf+28.35)/2,.4,28.35-11.4-doorHalf,-5,19.74,plaster)
+ shell(-11.3,11.4,.4,doorHalf*2,doorTop,14.74-doorTop,plaster)
+ shell(11.3,0,.4,56.7,-5,19.74,plaster)
+ shell(0,28.175,23,.35,-5,19.74,plaster)
+ shell(0,-28.175,23,.35,-5,19.74,plaster)
+ for(const i of [-1,1])f(i*8.6,14.74-.15,0,5.8,.3,56.7,plaster)
+ shell(-5.525,0,.35,57,14.4,18.42-14.4,plaster)
+ shell(5.525,0,.35,57,14.4,18.42-14.4,plaster)
+ shell(0,28.325,11.4,.35,-5,23.42,plaster)
+ shell(0,-28.325,11.4,.35,-5,23.42,plaster)
+ f(0,18.42-.15,0,11.4,.3,57,plaster)
  f(0,15.46,28,23,1.68,.7,plaster)
- solid(0,0,11.4,57,18.42,plaster)
  f(0,19.46,28.11,11.4,2.18,.78,plaster)
  for(const i of [-1,1]){
   f(i*2.9,19.36,-.45,6.45,.42,56,0xa75236,-i*.34)

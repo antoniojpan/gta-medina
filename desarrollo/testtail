@@ -1,3 +1,4 @@
+import {point as mpPoint,floor as mpFloor,presb as mpPresb,platform as mpPlatform,axis as mpAxis,mayorInteriorDestination as mpDest,mayorRoom as mpRoom} from './plantaMayor.js'
 import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
@@ -138,7 +139,7 @@ for(let [u,v,name] of [[0,0,'La Alameda'],[12.6,62.4,'Pasadizo del Ayuntamiento'
  [63,-99,'Calle Atahona'],[130,-81.5,'Calle Cilla'],[271,78,'Camino del castillo']]){
  assert.equal(streetName(u,v),name)
 }
-assert(!free(21,59)&&!free(196,-155)&&!free(74,-55),'Building interior accessible')
+assert(!free(21,59)&&!free(74,-55),'Building interior accessible')
 assert(!free(165,-115)&&!free(219,-100),'Shortcut through the garden or Villa Vieja')
 assert(goals[4][1]>0&&goals[4][2]>0,'Castle should be southeast of La Alameda')
 // Cada triángulo de la pasarela tiene suelo, espacio para el personaje y
@@ -264,8 +265,8 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
- assert.equal(places.length,128)
-for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor','nazareno','pulpito','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo']){
+ assert.equal(places.length,133)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,1,term)
 }
@@ -285,7 +286,8 @@ const original=waypoint
 large.onclick({clientX:14,clientY:132})
 assert.equal(waypoint,original,'Letterboxed area changed the destination')
 tapMap(196,-155)
-assert.equal(waypoint,original,'Snapped through a building')
+assert.equal(waypoint[0],'Interior de la Iglesia Mayor','El centro de Santa María abre el interior')
+selectPlace(original);assert.equal(waypoint,original)
 tapMap(...santiagoTower.slice(1));assert.equal(waypoint,santiagoTower)
 assert(scene.getObjectByName('Tejados de Santiago'))
 assert(scene.getObjectByName('Santiago · campanario y frontones'))
@@ -671,7 +673,7 @@ function resetDrive(){
 // La foto de la plaza y la de Belén muestran caras distintas de la misma torre.
 import {plazaPoint,tower} from './plazaMayor.js'
 assert(mayorMeshes.every(m=>m.boundingSphere.radius>0))
-for(const p of [[tower.s,tower.d],[11.4,1.3],[16.33,17.39],[19.5,17.92],[31.67,1.25],[6,7.6]]){
+for(const p of [[tower.s,tower.d],[16.33,17.39],[19.5,17.92],[31.67,1.25],[6,7.6]]){
  const [x,z]=plazaPoint(...p)
  assert(!free(x,z),'Falta una colisión en la plaza de la Mayor '+p)
 }
@@ -700,6 +702,114 @@ for(let j=1;j<plazaRoad.length;j++){
  }
 }
 console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
+// Interior visitable de Santa María la Coronada.
+{
+ const leafL=scene.getObjectByName('Santa María · hoja izquierda')
+ const leafR=scene.getObjectByName('Santa María · hoja derecha')
+ const floorObj=scene.getObjectByName('Santa María · piso')
+ const slabObj=scene.getObjectByName('Santa María · presbiterio')
+ const mainObj=scene.getObjectByName('Santa María · interior')
+ for(const name of ['Santa María · interior','Santa María · retablo','Santa María · ventanas','Santa María · luces','Santa María · lienzos','Santa María · piso','Santa María · presbiterio'])
+  assert(scene.getObjectByName(name),name)
+ assert(leafL&&leafR&&floorObj&&slabObj&&mainObj)
+ for(const m of mayorInterior.meshes){
+  const g=m.geometry
+  assert(g&&g.attributes.position.count>0,'Malla vacía '+m.name)
+  assert(Number.isFinite(g.boundingSphere?.radius)&&g.boundingSphere.radius<70,'Radio de '+m.name+' '+g.boundingSphere?.radius)
+ }
+ // El portal abre por proximidad desde la plaza y deja paso al túnel.
+ mayorInterior.update(140,-160,0)
+ assert(!floorObj.visible&&leafL.rotation.y===mpAxis&&leafR.rotation.y===mpAxis)
+ const [pdx,pdz]=plazaPoint(11.4,4)
+ mayorInterior.update(pdx,pdz,0)
+ assert(floorObj.visible&&leafL.rotation.y>mpAxis+1.4&&leafR.rotation.y<mpAxis-1.4)
+ for(const d of [6.2,4.5,3.5,2.5,1.5,.8,.3]){
+  const [x,z]=plazaPoint(11.4,d)
+  assert(free(x,z)&&via[idx(x,z)]>=0,'Escalinata a portada cortada '+d)
+  assert(abs(footHeight(x,z)-40.65)<.002,'Cota umbral '+d)
+ }
+ for(let u=-12.4;u<=-10.5;u+=.2){
+  const [x,z]=mpPoint(u,11.4)
+  assert(free(x,z)&&via[idx(x,z)]>=0,'Túnel de entrada cortado '+u)
+  assert(abs(footHeight(x,z)-40.65)<.002,'Cota del túnel '+u)
+ }
+ assert(mayorInterior.update(...mpPoint(0,5.2),0))
+ // Celdas interiores comunicadas con la Alameda y zonas libres principales.
+ let cells=0
+ for(let x=165;x<=225;x+=.5)for(let z=-190;z<=-120;z+=.5){
+  if(!mpRoom(x,z)||!free(x,z))continue
+  assert(via[idx(x,z)]>=0,'Celda interior sin salida '+[x,z]);cells++
+ }
+ assert(cells>2200,'Celdas interiores de Santa María: '+cells)
+ for(const [u,v] of [[0,5.2],[0,-7],[7.5,5.1],[-7.5,5.1],[7.5,-16],[-7.5,-16],[7.5,23],[-7.5,23],[2.6,-16.5],[-6.15,2.15],[1.5,-5.6],[0,12.1]]){
+  const p=mpPoint(u,v)
+  assert(free(...p)&&via[idx(...p)]>=0,'Paso interior libre en '+[u,v])
+  assert(mpRoom(...p),'Estancia sin nombre '+[u,v])
+ }
+ // Obstáculos principales.
+ for(const [u,v,label] of [[-4.45,-4.4,'pilar'],[-2.45,5,'bancos'],[0,22,'coro'],[0,-21.55,'cancel mayor'],
+  [-9.23,-7.7,'cancel Evangelio'],[9.23,5.125,'cancel Epístola'],[-9.55,24.8,'pila bautismal'],[-3.92,14.12,'pila de agua bendita'],
+  [-3.5,-4.4,'púlpito'],[-3.95,-2.7,'escalera del púlpito']]){
+  const p=mpPoint(u,v)
+  assert(!free(...p),'Falta colisión en '+label+' '+[u,v])
+ }
+ // Gradas del presbiterio, plataforma y cancel.
+ for(let k=1;k<=6;k++){
+  const v=mpPresb.stepStart-(k-.5)*mpPresb.tread
+  const p=mpPoint(0,v)
+  assert(free(...p)&&via[idx(...p)]>=0,'Grada cortada '+k)
+  assert(abs(footHeight(...p)-(mpFloor+mpPresb.rise*k))<.002,'Altura de grada '+k)
+ }
+ for(const v of [-15,-19.2,-20.5]){
+  const p=mpPoint(0,v)
+  assert(free(...p)&&via[idx(...p)]>=0,'Plataforma cortada '+v)
+  assert(abs(footHeight(...p)-(mpFloor+mpPlatform))<.002,'Cota de plataforma '+v)
+ }
+ assert(!free(...mpPoint(0,-22)))
+ // Suelo propio en las naves, el presbiterio y la plataforma.
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,4)
+ for(const [u,v,h,obj] of [[0,5,mpFloor,floorObj],[7,5,mpFloor,floorObj],[-7,-16,mpFloor,floorObj],[0,-17,mpFloor+mpPlatform,slabObj]]){
+  const [x,z]=mpPoint(u,v)
+  down.ray.origin.set(x,h+1,z)
+  const hit=down.intersectObject(obj,false)[0]
+  assert(hit&&abs(hit.point.y-h)<.02,'Falta suelo de Santa María '+[u,v])
+ }
+ // El terreno y la capa de calles no atraviesan la iglesia ni el túnel.
+ const groundRay=new T.Raycaster(new V(),new V(0,-1,0),0,9)
+ groundRay.layers.enable(1)
+ mayorInterior.update(...mpPoint(0,5.2),0)
+ for(const [u,v] of [[0,5],[7,4],[-7,-16],[0,-17],[-11.5,11.4]]){
+  const [x,z]=mpPoint(u,v)
+  groundRay.ray.origin.set(x,50,z)
+  assert(!groundRay.intersectObjects([land,...streetMeshes],false).length,'Terreno dentro de Santa María '+[u,v])
+ }
+ // Bóveda y cubierta sobre la nave: el rayo hacia arriba no sale al cielo.
+ const up=new T.Raycaster(new V(),new V(0,1,0),0,30)
+ for(const [u,v] of [[0,5],[2,-6]]){
+  const [x,z]=mpPoint(u,v)
+  up.ray.origin.set(x,mpFloor+.2,z)
+  const hit=up.intersectObject(mainObj,false)[0]
+  assert(hit&&hit.distance>8,'Techo ausente en '+[u,v])
+ }
+ // Navegación interior desde la plaza y fuera de la iglesia por el mismo vano.
+ const keep=[...collected];collected.clear();coins.forEach(c=>c.root.visible=true);spawn();plan();mapToggle()
+ tapMap(...mpPoint(0,5.2))
+ assert.equal(waypoint[0],mpDest[0][0])
+ tapMap(...mpPoint(0,12.1))
+ assert.equal(waypoint[0],'Coro y órgano de Santa María')
+ ui.go.onclick();assert(!open&&auto)
+ for(let i=0;i<20*300&&auto;i++)move(1/20)
+ assert(!auto&&!waypoint&&abs(x-mpPoint(0,12.1)[0])<.01&&abs(z-mpPoint(0,12.1)[1])<.01)
+ assert.equal(streetName(x,z),'Nave central · Santa María')
+ // Volver a la calle cruzando el portal.
+ walkThere(places.find(([n])=>n==='Retablo mayor de Santa María'))
+ assert.equal(streetName(x,z),'Crucero · Santa María')
+ walkThere(places.find(([n])=>n==='Plaza de la Iglesia Mayor'))
+ assert(!mpRoom(x,z))
+ for(const c of keep)collected.add(c);coins.forEach((c,i)=>c.root.visible=!collected.has(i))
+ console.log(cells,'celdas comunicadas en Santa María, portal, gradas, retablo, coro, capillas y cubierta OK')
+}
+
 
 // Punto de vista de Antonio y paso por Cilla en ambos sentidos.
 import {belenPoint} from './belen.js'

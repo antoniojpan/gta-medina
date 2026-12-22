@@ -11,6 +11,8 @@ import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
 import {buildMayor,garden,subida,atrio} from './mayor.js'
+import {point as mayorPoint,mayorInsideFloor,mayorRoom,mayorVisits,mayorInteriorDestination,mayorInteriorMap,mayorFootprint,openRects as mayorOpenRects,excavateMayor} from './plantaMayor.js'
+import {buildMayorInterior} from './interiorMayor.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
@@ -113,11 +115,16 @@ openPavement([plazoletaSol])
 openPavement([apronSol])
 openPavement([apronWB])
 openPavement([escaleraSol])
+// Interior de Santa María: nave, capillas, crucero, presbiterio y túnel del portal.
+for(const [u0,v0,u1,v1] of mayorOpenRects)
+ openPavement([[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>mayorPoint(u,v))])
 // La máscara de calles termina en la verja. Abrir únicamente el área pública.
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
 let castle
 function surface(x,z){
+ const insideMayorFloor=mayorInsideFloor(x,z)
+ if(insideMayorFloor!==null)return insideMayorFloor-.045
  const church=santiagoFloor(x,z)??terraceFloor(x,z)
  if(church!==null)return church-.045
  const deck=castle?.floor(x,z)
@@ -421,7 +428,7 @@ for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId&&id!==1049395
 }
 // Feet land on the stone while the camera follows the continuous terrain.
 function footHeight(x,z){
- let y=santiagoFloor(x,z,true)??saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
+ let y=mayorInsideFloor(x,z,true)??santiagoFloor(x,z,true)??saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
  for(let t of treads){
   let dx=x-t.u,dz=z-t.v
   if(abs(dx)>t.width+t.depth+.3||abs(dz)>t.width+t.depth+.3)continue
@@ -432,6 +439,7 @@ function footHeight(x,z){
  return y
 }
 buildMayor({frame,piece,block,height,ball,tube,cone,arch})
+excavateMayor([land,...streetMeshes])
 // buildBelen prolonga la muralla a partir de walls[0][2].
 for(let j=1;j<=2;j++){
  const p=walls[0],[x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v),n=Math.ceil(L/4),a=atan2(-v,u)
@@ -578,6 +586,8 @@ const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,bloc
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
+const mayorInterior=buildMayorInterior({scene,paintTex,block,poly,height,lanes})
+lanes.reserve(mayorFootprint,'Iglesia Mayor')
 const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,groundFrame,lanes})
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
@@ -1086,6 +1096,7 @@ function collect(){
    else if(name===santiagoDestination[0])msg('Santiago · Cruza la reja del patio y acércate a la puerta de madera',4900)
    else if(name===santiagoSquare[0])msg('Plazuela de Santiago · Para entrar, sube por la derecha hasta la reja del patio',5600)
    else if(name===patioVisit[0][0])msg('Patio de Santiago · Entra y gira a la derecha para ver el altar mayor',5200)
+   else if(name===mayorInteriorDestination[0])msg('Iglesia Mayor · Recorre las tres naves y sube al altar mayor',4900)
    else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
   }
  }
@@ -1450,7 +1461,7 @@ for(let button of document.querySelectorAll('[data-k]')){
  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
 const arrivalViews=new Map([
- ...castleViews,...santiagoVisits,
+ ...castleViews,...santiagoVisits,...mayorVisits,
  [goals[4],{aim:[277,79.25],first:-.12,third:.04}],
  [puntoView,{aim:[-125.2,-467.85],first:-.07,third:-.04,photo:()=>-.54}],
  [moeveView,{aim:[-143.14,-473.96],first:-.065,third:-.03,photo:()=>-1.14}],
@@ -1531,6 +1542,8 @@ function move(dt){
 }
 const mini=$('mini'),large=$('large')
 function streetName(x,z){
+ const insideMayorName=mayorRoom(x,z)
+ if(insideMayorName)return insideMayorName
  const room=santiagoRoom(x,z)
  if(room)return room
  const des=descalzasStreetName(x,z)
@@ -1567,7 +1580,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,...traders.map(t=>t.place)],nearest,streetName)
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 function selectPlace(place){
@@ -1584,6 +1597,10 @@ large.onclick=e=>{
  const item=[...traders,...patches.filter(p=>bag.available(p))].find(p=>hypot(p.place[1]-u,p.place[2]-v)<3.8)
  if(item){selectPlace(item.place);return}
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
+ if(mayorRoom(u,v)){
+  for(const [p] of mayorVisits)if(hypot(p[1]-u,p[2]-v)<2.4){selectPlace(p);return}
+  selectPlace(mayorInteriorDestination[0]);return
+ }
  if(santiagoRoom(u,v)===patioVisit[0][0]){selectPlace(patioVisit[0]);return}
  if(hypot(u-santiagoSquare[1],v-santiagoSquare[2])<3){selectPlace(santiagoSquare);return}
  if(onSantiago(u,v)||hypot(u-santiagoDestination[1],v-santiagoDestination[2])<2.45){selectPlace(santiagoDestination);return}
@@ -1678,6 +1695,7 @@ function drawMap(full){
  c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
  if(full||hypot(x+182,z+272)<140)santiagoMap(c,line)
  mayorMap(c)
+ if(full||hypot(x-196,z+155)<140)mayorInteriorMap(c,line)
  descalzasMap(c,line,full)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
@@ -1854,7 +1872,9 @@ function frameLoop(t){
   cam.position.set(px,underUmbrellas(px,pz,eye,height),pz)
   cam.lookAt(x+s*8*cos(pitch),y+(first?1.67:1.62)-8*sin(pitch)+(first?0:.62),z+c*8*cos(pitch))
  }
- if(santiago.update(x,z,sky.material.uniforms.night.value))cam.layers.disable(1)
+ const insideSantiago=santiago.update(x,z,sky.material.uniforms.night.value)
+ const insideMayor=mayorInterior.update(x,z,sky.material.uniforms.night.value)
+ if(insideSantiago||insideMayor)cam.layers.disable(1)
  else cam.layers.enable(1)
  lightingRig.headlights(driving)
  sky.position.copy(cam.position)

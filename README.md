@@ -2,7 +2,7 @@
 
 Juego 3D en el navegador (WebGL 2) por el casco histórico de Medina Sidonia: explora a pie o en coche, recoge los cinco sellos o activa el paseo guiado.
 
-**Versión 0.47.0 · Nuevo subtítulo: Un paseo jugable**
+**Versión 0.48.0 · Interior de la Iglesia Mayor**
 
 Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos los vecinos hablan con naturalidad: además de preguntar y dar pistas, cuentan saludos y curiosidades del pueblo, y dejan caer alguna duda o historia local relacionada con preguntas futuras sin saber nada de juegos ni de preguntas. El HUD muestra el **contador de kilómetros recorridos** (a pie o en coche) y lo conserva al volver. Hay 390 preguntas originales de TrivialMedina convertidas en misiones de respuesta corta: tres activas cada vez, pistas de otros vecinos y un contador de completadas y pendientes. Se conservan los dos tutoriales, los cinco sellos, los espárragos y los alfajores. La plazuela de Santiago mantiene su plataforma nivelada, muro y bancos. **Versión 0.45.0:** al abrir el juego aparece una pantalla de inicio con **Continuar**, **Nueva partida** y **Cargar partida**; la partida principal se guarda sola cada segundo, hay cuatro ranuras, copias `.json`, códigos comprimidos `MEDINA1…` y enlaces `#partida=…` para retomarla en otro dispositivo, y el HUD muestra cuándo se guardó. La posición, el coche, la hora del día, los sellos, la mochila, el recorrido y el progreso se retoman al volver.
 
@@ -11,6 +11,8 @@ Explora Medina Sidonia y responde preguntas mientras recorres el terreno. Todos 
 [Partidas y ranuras](desarrollo/referencias/guardado-partidas-0.45.0.jpg) · [Enlace de partida recibido](desarrollo/referencias/guardado-enlace-0.45.0.jpg) · [Descubre Medina en la Alameda](desarrollo/referencias/descubre-medina-0.40.0.jpg)
 
 [Cuaderno Descubre Medina](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Plazuela de Santiago](desarrollo/referencias/santiago-plazuela-0.39.0.jpg) · [Cuaderno de Santiago](desarrollo/SANTIAGO.md)
+
+**Iglesia Mayor · interior visitable.** La portada de la plaza abre sus hojas al acercarse y da paso a un túnel hasta las tres naves de Santa María la Coronada: pilares baquetonados, arcos ojivales, bóvedas de crucería, suelo de damero, bancos, púlpito de hierro, ángeles, capillas laterales con retablos, coro con sillería y órgano, y presbiterio con gradas, altar y retablo mayor plateresco. Pulsa **M**, busca **Interior de la Iglesia Mayor**, **Retablo mayor de Santa María**, **Coro y órgano de Santa María**, **Púlpito de Santa María** o **Puerta del claustro** y elige **Paseo automático**. [Nave](desarrollo/referencias/iglesia-mayor-nave-0.48.0.jpg) · [Retablo](desarrollo/referencias/iglesia-mayor-retablo-0.48.0.jpg) · [Coro y órgano](desarrollo/referencias/iglesia-mayor-coro-0.48.0.jpg) · [Claustro](desarrollo/referencias/iglesia-mayor-claustro-0.48.0.jpg) · [Portada](desarrollo/referencias/iglesia-mayor-portada-0.48.0.jpg)
 
 Pulsa **M** y elige **Paseo automático** para recorrer las calles o seleccionar un destino. Busca a los vecinos que llevan un **?** dorado: te harán una pregunta. El **!** verde señala a quien puede darte una pista. Abre **J** para ver el cuaderno, escribe la respuesta con el teclado y pulsa **Enter**. Al acertar se libera una pregunta nueva.
 
@@ -71,7 +73,7 @@ La versión 0.26.0 amplió el mapa por el noroeste. Se conservan sus encuadres h
 
 Puedes rodear la iglesia a pie. El interior está cerrado.
 
-Para ver la **portada de la Iglesia Mayor** desde la plaza, pulsa **M**, busca **Portada** y elige **Paseo automático**. La cámara se coloca en primera persona frente a la torre y la escalinata. Puedes subir los trece peldaños hasta la puerta y girarte para ver la plaza. [Vista de día](desarrollo/referencias/mayor-plaza-0.24.0.jpg) · [Vista de noche](desarrollo/referencias/mayor-noche-0.24.0.jpg)
+Para ver la **portada de la Iglesia Mayor** desde la plaza, pulsa **M**, busca **Portada** y elige **Paseo automático**. La cámara se coloca en primera persona frente a la torre y la escalinata. Puedes subir los trece peldaños hasta la puerta, girarte para ver la plaza o entrar en la iglesia. [Vista de día](desarrollo/referencias/mayor-plaza-0.24.0.jpg) · [Vista de noche](desarrollo/referencias/mayor-noche-0.24.0.jpg)
 
 Para ver la **Iglesia Mayor a través de la Puerta de Belén**, abre el mapa con **M**, busca **Vista de Belén** y elige **Paseo automático**. Al llegar, la cámara se coloca en primera persona. Avanza por Cilla para ver la fachada del rosetón.
 
