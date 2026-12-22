@@ -5,7 +5,7 @@
 import * as T from 'three'
 import {tiledSurface} from './sanjuan.js'
 
-const {PI,sin,cos,atan2,hypot,min,max}=Math
+const {PI,sin,cos,atan2,hypot,min,max,abs,floor}=Math
 
 // Corredor peatonal de Calle Alarcón desde la plazuela hasta más allá de la puerta.
 export const corredor=[
@@ -48,11 +48,13 @@ export const apronsDescalzas=[
 ]
 // Edificio al norte de la plazuela, ausente del recorte antiguo de barrio.json.
 export const casasDescalzas=[[
- [[212.54,-304.04],[203.42,-312.89],[192.27,-299.71],[176.17,-307.15],
-  [161.01,-273.17],[161.31,-273.0],[185.82,-273.0]],
+ // Giro antihorario para que los alzados miren al exterior.
+ [[185.82,-273.0],[161.31,-273.0],[161.01,-273.17],[176.17,-307.15],
+  [192.27,-299.71],[203.42,-312.89],[212.54,-304.04]],
  [0,1,2,3,4,5,6],2,[],801
 ]]
-// Muros de la ciudad que parten de la Puerta del Sol.
+// Muros de la ciudad que parten de la Puerta del Sol. El tramo entre
+// gateA y gateB coincide con la cuerda del arco de OSM (way 1047701560).
 const muros=[
  [[183.68,-334.4],[184.21,-333.16],[193.48,-326.37],[207.48,-318.55],[220.04,-306.89]],
  [[178.1,-341.86],[176.62,-343.72],[174.31,-352.5],[170,-359.28]]
@@ -60,10 +62,86 @@ const muros=[
 const puerta=[
  [178.92,-342.59],[178.1,-341.86],[176.94,-340.84],[183.68,-334.4],[185.58,-336.1]
 ]
+// Plazoleta empedrada a los pies de la Puerta del Sol (OSM 1047701563),
+// entre Calle Alarcón, la escalera de la muralla y la casa 801.
+export const plazoletaSol=[
+ [178.7,-333.1],[176.3,-328.1],[175.0,-323.7],[174.4,-319.7],[173.5,-314.5],
+ [172.1,-308.8],[176.2,-307.1],[192.3,-299.7],[203.4,-312.9],[205.2,-315.2]
+]
+// Franja empedrada entre el borde de la plazoleta y el pie del lienzo este.
+export const apronSol=[
+ [178.7,-333.1],[183.68,-334.4],[184.21,-333.16],[193.48,-326.37],
+ [207.48,-318.55],[205.2,-315.2]
+]
+// Franja empedrada al pie del lienzo oeste, entre la muralla y Calle Alarcón.
+export const apronWB=[
+ [178.1,-341.86],[176.62,-343.72],[174.31,-352.5],[170,-359.28],
+ [166.62,-357.14],[170.65,-350.9],[173.05,-341.93],[174.97,-339.37]
+]
+// Escalera ancha en abanico frente a la fachada noroeste de la casa 801.
+// Cotas relativas al origen del MDT02 (altitud 259,18 m): 287,75 y 290,35 m.
+export const fanSol={cx:198.5,cz:-307.1,rOut:14.6,rIn:5.0,a0:-PI+0.15,a1:-PI/2-0.15,
+ steps:12,bottom:28.57,top:31.17}
+// Escalera estrecha que sube pegada al lienzo de muralla (OSM 334242001).
+const escaleraEstrecha=(()=>{
+ const A=[182.35,-332.75],B=[206.18,-316.65],dx=B[0]-A[0],dz=B[1]-A[1],
+  L=hypot(dx,dz),ux=dx/L,uz=dz/L,w=2.0,nx=-uz,nz=ux,h=w/2
+ return {A,B,ux,uz,w,L,nx,nz,steps:18,bottom:26.92,top:30.42}
+})()
+export const escaleraSol=[[
+ escaleraEstrecha.A[0]+escaleraEstrecha.nx*escaleraEstrecha.w/2,
+ escaleraEstrecha.A[1]+escaleraEstrecha.nz*escaleraEstrecha.w/2
+],[
+ escaleraEstrecha.B[0]+escaleraEstrecha.nx*escaleraEstrecha.w/2,
+ escaleraEstrecha.B[1]+escaleraEstrecha.nz*escaleraEstrecha.w/2
+],[
+ escaleraEstrecha.B[0]-escaleraEstrecha.nx*escaleraEstrecha.w/2,
+ escaleraEstrecha.B[1]-escaleraEstrecha.nz*escaleraEstrecha.w/2
+],[
+ escaleraEstrecha.A[0]-escaleraEstrecha.nx*escaleraEstrecha.w/2,
+ escaleraEstrecha.A[1]-escaleraEstrecha.nz*escaleraEstrecha.w/2
+]]
 
 export const plazuelaDescalzas=['Plazuela de las Descalzas',166,-250]
 export const conventoDescalzas=['Convento de las Descalzas · Monjas de Arriba',165.8,-252.5]
-export const puertaDelSol=['Puerta del Sol',179.2,-333.5]
+export const puertaDelSol=['Puerta del Sol',171.5,-317.5]
+
+export function gradeDescalzasSol(set,height,spacing){
+ // Bajo el abanico y la escalera de la muralla la roca se rebaja para que los
+ // peldaños apoyen sin aflorar por encima de la piedra.
+ const F=fanSol,E=escaleraEstrecha
+ for(let x=178;x<=208;x+=spacing)for(let z=-336;z<=-296;z+=spacing){
+  const dx=x-F.cx,dz=z-F.cz,r=hypot(dx,dz),a=atan2(dz,dx)
+  if(r<=F.rOut+.35&&a>=F.a0-.06&&a<=F.a1+.06){
+   set(x,z,min(height(x,z),F.bottom-.12));continue
+  }
+  const px=x-E.A[0],pz=z-E.A[1],ss=px*E.ux+pz*E.uz,lat=abs(px*(-E.uz)+pz*E.ux)
+  if(ss>=-.6&&ss<=E.L+.6&&lat<=E.w/2+.75){
+   const line=E.bottom+(E.top-E.bottom)*Math.max(0,Math.min(1,ss/E.L))
+   set(x,z,min(height(x,z),line-.26))
+  }
+ }
+}
+export function descalzasFloor(x,z){
+ const F=fanSol,dx=x-F.cx,dz=z-F.cz,r=hypot(dx,dz)
+ if(r>0&&r<=F.rOut+.02){
+  const a=atan2(dz,dx)
+  if(a>=F.a0-.015&&a<=F.a1+.015){
+   if(r<=F.rIn)return F.top
+   const k=min(F.steps-1,max(0,floor((F.rOut-r)/(F.rOut-F.rIn)*F.steps)))
+   return F.bottom+(k+1)*(F.top-F.bottom)/F.steps
+  }
+ }
+ const E=escaleraEstrecha,px=x-E.A[0],pz=z-E.A[1],s=px*E.ux+pz*E.uz
+ if(s>=0&&s<=E.L){
+  const lat=abs(px*(-E.uz)+pz*E.ux)
+  if(lat<=E.w/2){
+   const k=min(E.steps-1,max(0,floor(s/E.L*E.steps)))
+   return E.bottom+(k+1)*(E.top-E.bottom)/E.steps
+  }
+ }
+ return null
+}
 
 // Diez cañones de bronce apoyados en las dos fachadas del convento.
 const fachadaSW=[[149.7,-221.6],[158.1,-233.8],[163.3,-240.6],[178.1,-258.2]]
@@ -79,21 +157,28 @@ function inside(poly,x,z){
  return hit
 }
 export function descalzasStreetName(x,z){
- if(hypot(x-181.26,z+338.5)<10||inside(explanada,x,z))return 'Puerta del Sol'
+ if(hypot(x-181.26,z+338.5)<10||inside(plazoletaSol,x,z)||inside(apronSol,x,z)||inside(apronWB,x,z)||inside(explanada,x,z))return 'Puerta del Sol'
  if(inside(corredor,x,z))return 'Calle Alarcón'
  return ''
 }
 export function descalzasMap(c,line,full){
- for(const [p,fill] of [[corredor,'#fff9e2'],[explanada,'#fff9e2']]){
+ for(const [p,fill] of [[corredor,'#fff9e2'],[explanada,'#fff9e2'],[plazoletaSol,'#fff4df']]){
   c.beginPath();line(p);c.fillStyle=fill;c.fill();c.strokeStyle='#b9a37e';c.lineWidth=.55;c.stroke()
  }
  c.beginPath();line(puerta);c.fillStyle='#cfb99a';c.fill();c.strokeStyle='#917b60';c.lineWidth=.5;c.stroke()
+ // Huella del abanico de peldaños y de la escalera de la muralla.
+ c.save();c.strokeStyle='#c5b18d';c.lineWidth=.35
+ for(const r of [fanSol.rIn,fanSol.rOut]){
+  c.beginPath();c.arc(fanSol.cx,fanSol.cz,r,fanSol.a0,fanSol.a1);c.stroke()
+ }
+ c.beginPath();line(escaleraSol);c.strokeStyle='#c0ab87';c.lineWidth=.45;c.stroke()
  c.strokeStyle='#b6a58c';c.lineWidth=1.6
  for(const w of muros){line(w);c.stroke()}
+ c.restore()
 }
 export function onDescalzas(x,z){
  return inside(plazaDescalzas,x,z)||inside(corredor,x,z)||inside(explanada,x,z)||
-  hypot(x-181.26,z+338.5)<14
+  inside(plazoletaSol,x,z)||inside(apronSol,x,z)||inside(apronWB,x,z)||hypot(x-181.26,z+338.5)<14
 }
 
 function pavingTexture(paintTex){
@@ -302,61 +387,389 @@ function buildPlaza(ctx,meshes){
  }
 }
 
+// Geometría del arco y de la muralla de la Puerta del Sol. La cuerda une
+// los dos extremos del lienzo en OSM (way 1047701560).
+const gateGeom=(()=>{
+ const A=[178.1,-341.86],B=[183.68,-334.4],dx=B[0]-A[0],dz=B[1]-A[1],L=hypot(dx,dz),
+  ux=dx/L,uz=dz/L,nx=-uz,nz=ux,cx=(A[0]+B[0])/2,cz=(A[1]+B[1])/2,yaw=atan2(-uz,ux)
+ return {A,B,L,ux,uz,nx,nz,cx,cz,yaw,thickness:.95,archU:.25,archR:1.35,spring:1.55,wallH:3.42}
+})()
+const gateBaseY=height=>min(height(gateGeom.A[0],gateGeom.A[1]),height(gateGeom.B[0],gateGeom.B[1]),height(gateGeom.cx,gateGeom.cz))-.22
+
+function rubbleTexture(paintTex,seed=7319,repeat=1){
+ return paintTex(512,c=>{
+  let s=seed;const r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
+  c.fillStyle='#7f7565';c.fillRect(0,0,512,512)
+  // Mampuestos de caliza irregulares, con juntas de mortero y desconchones.
+  let y=-8,row=0
+  while(y<520){
+   const h=36+r()*18;let x=-r()*55-row%2*18
+   while(x<520){
+    const w=44+r()*66,l=58+r()*17
+    c.fillStyle=`hsl(${34+r()*12} ${11+r()*11}% ${l}%)`
+    c.beginPath()
+    for(const [a,b] of [[.04,.12],[.5,.02],[.86,.07],[.99,.28],[.96,.78],[.8,.94],[.15,.98],[.01,.66]])
+     c.lineTo(x+a*w+r()*4,y+b*h+r()*4)
+    c.closePath();c.fill()
+    c.fillStyle='#fff4d923';c.fillRect(x+w*.1,y+h*.09,w*.7,h*.12)
+    c.fillStyle='#352a1c22';c.fillRect(x+w*.12,y+h*.82,w*.72,h*.1)
+    x+=w-.6
+   }
+   y+=h+.9;row++
+  }
+  for(let i=0;i<240;i++){
+   c.fillStyle=r()<.55?'#5d533e22':'#e4d8b02c'
+   c.beginPath();c.ellipse(r()*512,r()*512,8+r()*42,6+r()*24,r()*PI,0,2*PI);c.fill()
+  }
+  for(let i=0;i<12000;i++){
+   c.fillStyle=r()<.5?'#2f271a2e':'#fff3cf36'
+   c.fillRect(r()*512,r()*512,1+r()*2.2,1+r()*2.2)
+  }
+ },repeat)
+}
+function ashlarTexture(paintTex,seed=5141,repeat=1){
+ return paintTex(256,c=>{
+  let s=seed;const r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
+  c.fillStyle='#cbbda4';c.fillRect(0,0,256,256)
+  for(let i=0;i<210;i++){
+   const g=182+r()*38
+   c.fillStyle=`rgba(${g+10},${g+2},${g-16},${.08+r()*.12})`
+   c.beginPath();c.ellipse(r()*256,r()*256,4+r()*34,3+r()*18,r()*PI,0,2*PI);c.fill()
+  }
+  for(let i=0;i<5200;i++){
+   c.fillStyle=r()<.5?'#5d503a25':'#fff6df52'
+   c.fillRect(r()*256,r()*256,1+r()*1.7,1+r()*1.4)
+  }
+ },repeat)
+}
+function fanPavingTexture(paintTex){
+ return paintTex(512,c=>{
+  let s=91573;const r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
+  c.fillStyle='#716b62';c.fillRect(0,0,512,512)
+  const R=168,cols=7,rows=7
+  for(let j=-1;j<rows;j++)for(let i=-1;i<cols;i++){
+   const cx=i*128+(j&1)*64,cy=j*136+40
+   for(let d=0;d<1;d++){
+    for(let rad=14;rad<=R;rad+=11.5){
+     const shade=64+Math.round(5*Math.sin(rad*.21+i*1.7+j*.9))+r()*6
+     c.strokeStyle=`hsl(${33+r()*9} ${7+r()*7}% ${shade}%)`
+     c.lineWidth=9.6;c.beginPath();c.arc(cx,cy,rad,PI,2*PI);c.stroke()
+    }
+    c.strokeStyle='#5b564d66';c.lineWidth=1.05
+    for(let a=PI;a<=2*PI+1e-6;a+=PI/16){
+     c.beginPath();c.moveTo(cx+12*cos(a),cy+12*sin(a));c.lineTo(cx+R*cos(a),cy+R*sin(a));c.stroke()
+    }
+    c.strokeStyle='#f4ecda55';c.lineWidth=1.4
+    for(let rad=17;rad<=R;rad+=23){
+     c.beginPath();c.arc(cx,cy,rad,PI+.06,2*PI-.06);c.stroke()
+    }
+   }
+  }
+  for(let i=0;i<13000;i++){
+   c.fillStyle=r()<.5?'#ffffff2c':'#2d281f26'
+   c.fillRect(r()*512,r()*512,1+r()*1.8,1+r()*1.4)
+  }
+ },1)
+}
+function stepTexture(paintTex){
+ return paintTex(256,c=>{
+  let s=34781;const r=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
+  c.fillStyle='#d0ccc2';c.fillRect(0,0,256,256)
+  for(let i=0;i<120;i++){
+   c.fillStyle=r()<.5?'#ffffff22':'#4b463d1d'
+   c.beginPath();c.ellipse(r()*256,r()*256,4+r()*30,3+r()*14,r()*PI,0,2*PI);c.fill()
+  }
+  c.strokeStyle='#6e685c42';c.lineWidth=1.1
+  for(let k=0;k<3;k++){const y=r()*256;c.beginPath();c.moveTo(0,y);c.lineTo(256,y);c.stroke()}
+  for(let k=0;k<4;k++){const x=r()*256;c.beginPath();c.moveTo(x,0);c.lineTo(x,256);c.stroke()}
+  for(let i=0;i<7000;i++){
+   c.fillStyle=r()<.5?'#ffffff38':'#332f281f'
+   c.fillRect(r()*256,r()*256,1+r()*1.6,1+r()*1.4)
+  }
+ },1)
+}
+function wallRibbon(ctx,points,{topAt,thickness,texture,name,meshes}){
+ const {scene,height}=ctx,tile=2.55,pos=[],uv=[],idx=[],samples=[];let total=0
+ for(let j=1;j<points.length;j++){
+  const A=points[j-1],B=points[j],dx=B[0]-A[0],dz=B[1]-A[1],L=hypot(dx,dz),ux=dx/L,uz=dz/L,
+   n=max(1,Math.ceil(L/.7))
+  for(let k=0;k<n;k++){
+   const t=k/n,x=A[0]+dx*t,z=A[1]+dz*t
+   samples.push({x,z,ux,uz,nx:-uz,nz:ux,s:total+L*t,hb:height(x,z)-.65})
+  }
+  total+=L
+ }
+ const E=points.at(-1),P=points.at(-2),dx=E[0]-P[0],dz=E[1]-P[1],L=hypot(dx,dz)
+ samples.push({x:E[0],z:E[1],ux:dx/L,uz:dz/L,nx:-dz/L,nz:dx/L,s:total,hb:height(E[0],E[1])-.65})
+ for(const q of samples)q.top=topAt(q.x,q.z,q.s,total)
+ const addQuad=(a,b,c,d,ua,ub,uc,ud)=>{
+  const base=pos.length/3
+  pos.push(...a,...b,...c,...d);uv.push(...ua,...ub,...uc,...ud);idx.push(base,base+1,base+2,base,base+2,base+3)
+ }
+ const pt=(q,side,y)=>[q.x+q.nx*side*thickness/2,y,q.z+q.nz*side*thickness/2]
+ for(let i=0;i<samples.length-1;i++){
+  const a=samples[i],b=samples[i+1],ua=a.s/tile,ub=b.s/tile
+  for(const side of [-1,1]){
+   addQuad(pt(a,side,a.hb),pt(b,side,b.hb),pt(b,side,b.top),pt(a,side,a.top),
+    [ua,a.hb/tile],[ub,b.hb/tile],[ub,b.top/tile],[ua,a.top/tile])
+  }
+  addQuad(pt(a,1,a.top),pt(b,1,b.top),pt(b,-1,b.top),pt(a,-1,a.top),
+   [ua,.2],[ub,.2],[ub,.2+thickness/tile],[ua,.2+thickness/tile])
+ }
+ for(const [q,side,off] of [[samples[0],0,0],[samples.at(-1),0,0]]){
+  const nx=q.nx, nz=q.nz, y0=q.hb, y1=q.top
+  addQuad(pt(q,-1,y0),pt(q,1,y0),pt(q,1,y1),pt(q,-1,y1),
+   [0,y0/tile],[thickness/tile,y0/tile],[thickness/tile,y1/tile],[0,y1/tile])
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere()
+ const m=new T.Mesh(g,new T.MeshLambertMaterial({map:texture,side:T.DoubleSide}))
+ m.name=name;m.boundingSphere=g.boundingSphere;m.castShadow=m.receiveShadow=true;scene.add(m);meshes.push(m)
+ return m
+}
+
 function buildGate(ctx,meshes){
- const {scene,height,piece,unit,tube,ball,cone,block,streetSign,paintTex}=ctx
- // Marco local de la puerta: u a lo largo del lienzo, d en el sentido del paso.
- const cx=181.26,cz=-338.5
- const ux=.723,uz=.691,nx=-uz,nz=ux // (nx,nz) normal al lienzo
- const yaw=atan2(-uz,ux)
- const at=(u,d)=>[cx+ux*u+nx*d,cz+uz*u+nz*d]
- const baseY=Math.min(height(...at(-3,0)),height(...at(3,0)))-.35
- const put=(u,v,d,w,h,l,c,roll=0)=>piece(unit,at(u,d)[0],baseY+v,at(u,d)[1],w,h,l,c,yaw,0,roll)
- const stone=0xcab99e,cream=0xe6dcc7,dark=0x8d7b64,white=0xf2eee4
- // Estribos y cuerpo superior del arco.
- for(const s of [-1,1]){
-  put(s*2.34,2.25,0,1.72,4.9,2.7,white)
-  put(s*2.34,.52,0,1.82,1.0,2.78,stone)
-  put(s*2.34,4.68,0,1.88,.28,2.82,cream)
-  for(let j=0;j<10;j++)put(s*(1.56-j*.028),.2+j*.44,1.37,.32,.34,.07,j%2?cream:stone)
-  block(...at(s*2.34,0),1.72,2.7,yaw,'Puerta del Sol')
+ const {scene,height,piece,unit,tube,paintTex}=ctx
+ const G=gateGeom,tk=G.thickness,baseY=gateBaseY(height),H=G.wallH,u0=G.archU,r=G.archR,spring=G.spring
+ const group=new T.Group();group.name='Puerta del Sol · arco de piedra'
+ group.position.set(G.cx,baseY,G.cz);group.rotation.y=G.yaw;scene.add(group)
+ const at=(u,d)=>[G.cx+G.ux*u+G.nx*d,G.cz+G.uz*u+G.nz*d]
+ // Lienzo del arco con el vano de medio punto. La textura de mampostería
+ // se repite en metros sobre las caras y las jambas llevan sillería clara.
+ const shape=new T.Shape(),uL=-G.L/2,uR=G.L/2
+ shape.moveTo(uL,0);shape.lineTo(uL,H);shape.lineTo(uR,H);shape.lineTo(uR,0)
+ shape.lineTo(u0+r,0);shape.lineTo(u0+r,spring)
+ for(let i=1;i<=26;i++){const a=i*PI/26;shape.lineTo(u0+r*cos(a),spring+r*sin(a))}
+ shape.lineTo(u0-r,0);shape.closePath()
+ const geo=new T.ExtrudeGeometry(shape,{depth:tk,bevelEnabled:false,curveSegments:26})
+ geo.translate(0,0,-tk/2)
+ const wallMat=new T.MeshLambertMaterial({map:rubbleTexture(paintTex,7319,1/2.65),side:T.DoubleSide})
+ const jambMat=new T.MeshLambertMaterial({map:ashlarTexture(paintTex,5141,1/1.6),side:T.DoubleSide})
+ const body=new T.Mesh(geo,[wallMat,jambMat]);body.castShadow=body.receiveShadow=true;group.add(body)
+ const stoneMat=new T.MeshLambertMaterial({map:ashlarTexture(paintTex,6217,1/1.4)})
+ const parapetMat=new T.MeshLambertMaterial({color:0xa79c88})
+ const capMat=new T.MeshLambertMaterial({color:0xc4b7a0})
+ const localBox=(mat,u,v,z,w,h,d,rz=0)=>{
+  const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat)
+  m.position.set(u,v,z);if(rz)m.rotation.z=rz;m.castShadow=m.receiveShadow=true;group.add(m);return m
  }
- // Dovelas del arco de medio punto.
- const R=1.58,spring=2.72
- for(let j=0;j<17;j++){
-  const a=j*PI/17,b=(j+1)*PI/17,mid=(a+b)/2
-  put(R*cos(mid),spring+R*sin(mid),0,R*PI/17*.96,.48,2.6,j%3?stone:cream,mid+PI/2)
+ // Dovelas radiales salientes, con clave ligeramente mayor, por ambas caras.
+ const wedge=(ri,ro,a,b)=>{
+  const sh=new T.Shape(),n=3
+  sh.moveTo(ri*cos(a),ri*sin(a))
+  for(let i=0;i<=n;i++){const q=a+(b-a)*i/n;sh.lineTo(ro*cos(q),ro*sin(q))}
+  for(let i=n;i>=0;i--){const q=a+(b-a)*i/n;sh.lineTo(ri*cos(q),ri*sin(q))}
+  sh.closePath();return sh
  }
- // Enjutas y remate almenado.
- put(0,4.7,0,6.4,1.05,2.72,white)
- put(0,5.25,0,6.6,.22,2.86,cream)
- put(0,5.4,0,6.4,.12,2.78,stone)
- for(const u of [-2.7,-1.35,0,1.35,2.7])put(u,5.75,0,.62,.62,2.6,white)
- // Cartela con el nombre.
- streetSign('PUERTA DEL SOL',at(0,1.45)[0],baseY+4.58,at(0,1.45)[1],yaw,2.25,'#3a3129')
+ const N=15,gap=.008
+ for(let j=0;j<N;j++){
+  const a=j*PI/N+gap,b=(j+1)*PI/N-gap,key=j===7,
+   ro=r+(key?.52:.40),depth=key?.20:.14
+  const g=new T.ExtrudeGeometry(wedge(r-.03,ro,a+.006,b-.006),{depth,bevelEnabled:false})
+  for(const side of [1,-1]){
+   const m=new T.Mesh(g,stoneMat)
+   m.position.set(u0,spring,side*(tk/2-.02)-(side<0?depth:0))
+   m.castShadow=m.receiveShadow=true;group.add(m)
+  }
+ }
+ // Sillares de las jambas, alternando anchos, en las dos caras.
+ const blocks=6,bh=spring/blocks
+ for(const s of [-1,1])for(let b=0;b<blocks;b++){
+  const bw=b%2?.44:.56,u=u0+s*(r+bw/2+.01),v=bh*(b+.5)
+  for(const side of [1,-1])localBox(stoneMat,u,v,side*(tk/2+.045),bw,bh-.025,.11)
+ }
+ // Remate escalonado sobre el arco: plinto, cuerpo, albardilla y remate central.
+ localBox(parapetMat,u0,H+.075,0,4.90,.15,tk+.34)
+ localBox(parapetMat,u0,H+.15+.26,0,4.42,.52,tk*.82)
+ localBox(parapetMat,u0-2.09,H+.15+.24,0,.26,.48,tk*.94)
+ localBox(parapetMat,u0+2.09,H+.15+.24,0,.26,.48,tk*.94)
+ localBox(capMat,u0,H+.67+.055,0,4.28,.11,tk*.96)
+ localBox(capMat,u0,H+.78+.07,0,2.86,.14,tk*.52)
+ localBox(capMat,u0-1.72,H+.75+.035,0,.62,.07,tk*.72)
+ localBox(capMat,u0+1.72,H+.75+.035,0,.62,.07,tk*.72)
  // Empedrado del paso y umbral.
  const roadTex=roadTexture(paintTex)
- const pasillo=[[at(-1.55,-1.7)],[at(1.55,-1.7)],[at(1.55,1.7)],[at(-1.55,1.7)]]
- const ring=pasillo.map(([p])=>p)
- const surf=tiledSurface(ctx,[ring],roadTex,.052,[0,0],[1,0])
- surf.name='Paso de la Puerta del Sol';scene.add(surf);meshes.push(surf)
+ const pasillo=[at(u0-1.32,-1.75),at(u0+1.32,-1.75),at(u0+1.32,1.75),at(u0-1.32,1.75)]
+ const surf=tiledSurface(ctx,[pasillo],roadTex,.052,[0,0],[1,0])
+ surf.name='Paso de la Puerta del Sol';surf.material.color.setHex(0xede5d8);scene.add(surf);meshes.push(surf)
+ // Estribos macizos; el vano central queda libre para el peatón.
+ const leftW=(u0-r)-uL,rightW=uR-(u0+r)
+ for(const [uc,w] of [[(uL+u0-r)/2,leftW],[(uR+u0+r)/2,rightW]]){
+  const [x,z]=at(uc,0);ctx.block(x,z,w,tk+.08,G.yaw,'Puerta del Sol')
+ }
+ return group
 }
 
 function buildWalls(ctx,meshes){
- const {height,piece,unit,ball,block}=ctx
- const stone=0xc4b49a,cream=0xdfd4be
- for(const line of muros){
-  for(let i=1;i<line.length;i++){
-   const A=line[i-1],B=line[i],dx=B[0]-A[0],dz=B[1]-A[1],L=hypot(dx,dz),ux=dx/L,uz=dz/L
-   const yaw=atan2(-uz,ux),seg=Math.max(1,Math.ceil(L/3.6))
-   for(let k=0;k<seg;k++){
-    const t=(k+.5)/seg,x=A[0]+dx*t,z=A[1]+dz*t,y=Math.min(height(A[0],A[1]),height(B[0],B[1]))- .4
-    block(x,z,L/seg+.12,1.15,yaw,'Muralla de la Puerta del Sol')
-    piece(unit,x,y+1.35,z,L/seg+.06,3.3,1.05,stone,yaw)
-    piece(unit,x,y+3.08,z,L/seg+.12,.28,1.18,cream,yaw)
-    // Almenas alternas.
-    if(k%2===0)piece(unit,x,y+3.52,z,L/seg*.48,.62,1.08,0xf0eadf,yaw)
-   }
+ const {height,block,paintTex}=ctx
+ const G=gateGeom,baseY=gateBaseY(height),gateTop=baseY+G.wallH
+ const tex=rubbleTexture(paintTex,8123,1)
+ const [wallA,wallB]=muros
+ const topB=(x,z,s,tot)=>gateTop+.34*Math.min(1,s/tot)
+ const topA=(x,z,s)=>Math.max(gateTop-.34,height(x,z)+2.55+.16*Math.min(1,s/7))
+ wallRibbon(ctx,wallB,{topAt:topB,thickness:.95,texture:tex,name:'Muralla de la Puerta del Sol · lienzo oeste',meshes})
+ wallRibbon(ctx,wallA,{topAt:topA,thickness:.86,texture:tex,name:'Muralla de la Puerta del Sol · lienzo este',meshes})
+ // Colisiones por tramos. El lienzo este lleva una huella más estrecha para
+ // dejar libre la escalera que sube pegada a su cara interior.
+ for(const [line,depth] of [[wallA,.56],[wallB,.95]])for(let i=1;i<line.length;i++){
+  const A=line[i-1],B=line[i],dx=B[0]-A[0],dz=B[1]-A[1],L=hypot(dx,dz),ux=dx/L,uz=dz/L,
+   n=max(1,Math.ceil(L/3.2)),yaw=atan2(-uz,ux)
+  for(let k=0;k<n;k++){const t=(k+.5)/n;block(A[0]+dx*t,A[1]+dz*t,L/n+.1,depth,yaw,'Muralla de la Puerta del Sol')}
+ }
+}
+
+function buildPlazoletaSol(ctx,meshes){
+ const {scene,height,spacing,paintTex,piece,unit,tube,ball,cone,poly,paintTex:pt}=ctx
+ const F=fanSol,E=escaleraEstrecha
+ // Pavimento de adoquín en abanico.
+ const fanTex=fanPavingTexture(paintTex)
+ const paving=tiledSurface(ctx,[plazoletaSol],fanTex,.054,[0,0],[1,0])
+ paving.name='Plazuela de la Puerta del Sol · pavimento';paving.material.color.setHex(0xf3ede1);scene.add(paving);meshes.push(paving)
+ const apron=tiledSurface(ctx,[apronSol],fanTex,.051,[0,0],[1,0])
+ apron.name='Acera de la Puerta del Sol · pavimento';apron.material.color.setHex(0xe8e1d4);scene.add(apron);meshes.push(apron)
+ const apronO=tiledSurface(ctx,[apronWB],fanTex,.053,[0,0],[1,0])
+ apronO.name='Acera de la muralla oeste · pavimento';apronO.material.color.setHex(0xe4dccd);scene.add(apronO);meshes.push(apronO)
+ // Escalera ancha en abanico, con peldaños anulares de piedra clara.
+ const topMat=new T.MeshLambertMaterial({map:stepTexture(paintTex),side:T.DoubleSide})
+ const sideMat=new T.MeshLambertMaterial({map:stepTexture(paintTex),color:0xb8b1a4,side:T.DoubleSide})
+ const P=[],U=[],I=[],SP=[],SU=[],SI=[],tile=1.55,seg=30,tread=(F.rOut-F.rIn)/F.steps,rise=(F.top-F.bottom)/F.steps
+ const quad=(pos,uv,idx,pts,uvs)=>{const b=pos.length/3;for(let i=0;i<4;i++){pos.push(...pts[i]);uv.push(...uvs[i])}idx.push(b,b+1,b+2,b,b+2,b+3)}
+ const yBase=F.bottom-.28
+ for(let k=0;k<F.steps;k++){
+  const rO=F.rOut-k*tread,rI=rO-tread,y=F.bottom+(k+1)*rise,yR=k?y-rise-0.005:yBase
+  for(let j=0;j<seg;j++){
+   const a=F.a0+(F.a1-F.a0)*j/seg,b=F.a0+(F.a1-F.a0)*(j+1)/seg
+   const p=(rad,ang,yy)=>[F.cx+rad*cos(ang),yy,F.cz+rad*sin(ang)]
+   const pts=[p(rI,a,y),p(rO,a,y),p(rO,b,y),p(rI,b,y)]
+   quad(P,U,I,pts,pts.map(q=>[q[0]/tile,q[2]/tile]))
+   // Contrahuella exterior visible.
+   const u1=[p(rO,a,y),p(rO,b,y),p(rO,b,yR),p(rO,a,yR)]
+   quad(SP,SU,SI,u1,u1.map(q=>[(q[0]+q[2])/tile,q[1]/tile]))
   }
+  // Laterales de la escalera hasta el terreno.
+  for(const ang of [F.a0,F.a1]){
+   const pts=[[F.cx+rI*cos(ang),y,F.cz+rI*sin(ang)],[F.cx+rO*cos(ang),y,F.cz+rO*sin(ang)],
+    [F.cx+rO*cos(ang),yBase,F.cz+rO*sin(ang)],[F.cx+rI*cos(ang),yBase,F.cz+rI*sin(ang)]]
+   quad(SP,SU,SI,pts,pts.map(q=>[(q[0]+q[2])/tile,q[1]/tile]))
+  }
+ }
+ // Rellano superior en el arranque de la fachada.
+ for(let j=0;j<seg;j++){
+  const a=F.a0+(F.a1-F.a0)*j/seg,b=F.a0+(F.a1-F.a0)*(j+1)/seg
+  const c=[F.cx,F.top,F.cz],p1=[F.cx+F.rIn*cos(a),F.top,F.cz+F.rIn*sin(a)],
+   p2=[F.cx+F.rIn*cos(b),F.top,F.cz+F.rIn*sin(b)]
+  const base=P.length/3
+  P.push(...c,...p1,...p2);U.push(c[0]/tile,c[2]/tile,p1[0]/tile,p1[2]/tile,p2[0]/tile,p2[2]/tile);I.push(base,base+1,base+2)
+ }
+ const makeMesh=(pos,uv,idx,mat,name)=>{
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere()
+  const m=new T.Mesh(g,mat);m.name=name;m.boundingSphere=g.boundingSphere;m.castShadow=m.receiveShadow=true;scene.add(m);meshes.push(m);return m
+ }
+ makeMesh(P,U,I,topMat,'Escalera ancha de la Puerta del Sol')
+ makeMesh(SP,SU,SI,sideMat,'Escalera ancha de la Puerta del Sol · peldaños')
+ // Escalera estrecha pegada al lienzo de muralla.
+ const yawN=atan2(E.ux,E.uz),stepN=E.L/E.steps,riseN=(E.top-E.bottom)/E.steps
+ for(let k=0;k<E.steps;k++){
+  const s=(k+.5)*stepN,x=E.A[0]+E.ux*s,z=E.A[1]+E.uz*s,top=E.bottom+(k+1)*riseN
+  const col=k%2?0xc7c2b7:0xbcb6aa
+  piece(unit,x,top-.16,z,E.w,.32,stepN+.02,col,yawN)
+ }
+ // Línea amarilla desconchada al pie del lienzo oeste.
+ {
+  const p=[],uv=[],idx=[],line=muros[1],thk=.95
+  let dist=0,base=0
+  for(let i=1;i<line.length;i++){
+   const A=line[i-1],B=line[i],dx=B[0]-A[0],dz=B[1]-A[1],L=hypot(dx,dz),ux=dx/L,uz=dz/L,nx=uz,nz=-ux,
+    n=max(1,Math.ceil(L/.55))
+   for(let k=0;k<n;k++){
+    const t=k/n,tt=(k+1)/n
+    if(dist+L*t>10.6)break
+    for(const q of [t,tt]){
+     const x=A[0]+dx*q,z=A[1]+dz*q,off=thk/2+.24,y=height(x+off*nx,z+off*nz)+.09
+     p.push(x+off*nx+nx*0,y,z+off*nz+nz*0)
+     p.push(x+off*nx-nx*.07,y,z+off*nz-nz*.07)
+    }
+    const b=p.length/3-4,rr=dist+L*t
+    uv.push(rr,.0,rr,.14,rr+L/n,.0,rr+L/n,.14)
+    idx.push(b,b+1,b+2,b+1,b+3,b+2)
+   }
+   dist+=L
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere()
+  const m=new T.Mesh(g,new T.MeshLambertMaterial({color:0xc6a132,side:T.DoubleSide}));m.boundingSphere=g.boundingSphere
+  m.name='Línea amarilla de la Puerta del Sol';scene.add(m);meshes.push(m)
+ }
+ // Bolardos, jardineras y faroles de la plazoleta.
+ const smallBlock=(x,z,w,d,a=0,name='')=>{
+  const c=cos(a),s=sin(a),p=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*w/2*c+j*d/2*s,z-i*w/2*s+j*d/2*c])
+  poly(p,.07,[],true,name)
+ }
+ const q=(ang,rad)=>[F.cx+cos(ang)*rad,F.cz+sin(ang)*rad]
+ // Farol alto de forja junto al pie de la escalera ancha.
+ {
+  const [x,z]=q(-2.32,15.35),y=height(x,z)
+  smallBlock(x,z,.22,.22,0,'Farol de la Puerta del Sol')
+  for(const [v,w,h] of [[.5,.28,.95],[1.05,.19,.3],[2.9,.12,3.75],[4.85,.26,.09],[5.02,.46,.08],[5.45,.5,.06]])
+   piece(tube,x,y+v,z,w,h,w,0x202426)
+  piece(tube,x,y+5.08,z,.32,.42,.32,0xffe3a0)
+  for(const i of [-1,1])for(const j of [-1,1])piece(unit,x+i*.17,y+5.08,z+j*.17,.035,.46,.035,0x202426)
+  piece(cone,x,y+5.46,z,.56,.34,.56,0x202426)
+ }
+ // Cuatro bolardos de piedra alineados ante el abanico.
+ for(const [i,ang] of [-1.97,-1.90,-1.83,-1.76].entries()){
+  const [x,z]=q(ang,15.25),y=height(x,z),h=.66,a=ang-PI/2
+  piece(unit,x,y+h/2,z,.58,h,.58,0xd7d1c5,a)
+  piece(unit,x,y+h+.035,z,.66,.07,.66,0xbcb5a6,a)
+  smallBlock(x,z,.58,.58,a,'Bolardo de la Puerta del Sol')
+ }
+ // Dos jardineras blancas con arbustos.
+ for(const ang of [-2.18,-2.05]){
+  const [x,z]=q(ang,15.55),y=height(x,z),a=ang-PI/2
+  piece(unit,x,y+.38,z,1.15,.76,.72,0xf1ede3,a)
+  piece(unit,x,y+.76,z,1.2,.08,.77,0xe3ddd0,a)
+  for(let j=0;j<5;j++){
+   const rr=.22+.1*cos(j*1.9)
+   piece(ball,x+cos(j*2.1)*.33*cos(a)+sin(j*1.7)*.15*sin(a),y+1.02+.07*sin(j*2.3),
+    z-sin(j*2.1)*.33*cos(a)+cos(j*1.7)*.15*sin(a),rr*1.5,rr*1.3,rr*1.5,[0x466b36,0x53773d,0x3b5d30][j%3])
+  }
+  smallBlock(x,z,1.15,.72,a,'Jardinera de la Puerta del Sol')
+ }
+ // Farol de dos brazos en el rellano alto, ante la fachada encalada.
+ {
+  const x=196.8,z=-311.0,y=F.top
+  piece(tube,x,y+2.25,z,.14,4.5,.14,0x1d2124)
+  piece(tube,x,y+.22,z,.34,.44,.34,0x1d2124)
+  piece(unit,x,y+4.08,z,1.5,.07,.07,0x1d2124)
+  for(const s of [-1,1]){
+   const px=x+s*.66
+   piece(unit,px,y+3.9, z,.24,.035,.24,0x1d2124)
+   piece(tube,px,y+4.26,z,.2,.55,.2,0xffe2a2)
+   piece(cone,px,y+4.68,z,.38,.28,.38,0x1d2124)
+  }
+  piece(cone,x,y+4.63,z,.36,.26,.36,0x1d2124)
+ }
+ // Vegetación asomando tras la muralla.
+ const palm=(x,z,h)=>{
+  const y=height(x,z)
+  piece(tube,x,y+h/2,z,.24,h,.24,0x6f5a44)
+  for(let j=0;j<10;j++){
+   const a=j*2*PI/10,rr=.36+.12*cos(j*2.3),droop=(j%2?-.28:.16)
+   piece(ball,x+cos(a)*rr,y+h+.12+droop*.3,z+sin(a)*rr,1.5,.28,.46,j%3===0?0x3f6334:j%3===1?0x4a6f3b:0x557b42,a,0,droop)
+  }
+  for(let j=0;j<4;j++)piece(ball,x+cos(j*1.6)*.2,y+h+.02,z+sin(j*1.6)*.2,.6,.42,.6,0x42653a)
+ }
+ palm(194.6,-329.7,5.0)
+ palm(202.4,-323.2,4.4)
+ for(const [x,z,r] of [[189.5,-330.8,.7],[200.7,-327.2,.85],[205.1,-321.9,.7]]){
+  const y=height(x,z)
+  for(let j=0;j<5;j++)piece(ball,x+cos(j*2.4)*.35,y+r*.55+sin(j*1.8)*.12,z+sin(j*2.4)*.35,r*(.85+.15*cos(j)),r*.75,r*(.85+.15*sin(j)),j%2?0x486a37:0x3b5b2e)
  }
 }
 
@@ -373,6 +786,7 @@ export function buildDescalzas(ctx){
  buildPlaza(ctx,meshes)
  buildGate(ctx,meshes)
  buildWalls(ctx,meshes)
+ buildPlazoletaSol(ctx,meshes)
  // Una vista de conjunto de la villa alta desde la explanada.
  for(const [x,z,s] of [[187.5,-346.2,1.05],[190.2,-343.5,.8]]){
   const y=height(x,z)

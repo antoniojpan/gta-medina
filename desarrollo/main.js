@@ -28,7 +28,7 @@ import * as T from 'three'
 import {mapView,mapPoint,roadAliases,directory,searchBox,profile,createGuide,createPin} from './callejero.js'
 import relief from './relieve.json'
 import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,puntoView,moeveView,puntoMap} from './punto.js'
-import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas} from './descalzas.js'
+import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazoletaSol,apronSol,apronWB,escaleraSol,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas,descalzasFloor,gradeDescalzasSol} from './descalzas.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
 const roads=[...baseRoads,...puntoRoads]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
@@ -70,6 +70,7 @@ gradePunto((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeVictoria(limitElevation,spacing)
 gradeCastle(limitElevation,spacing)
 gradeSantiago((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
+gradeDescalzasSol((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
@@ -107,6 +108,10 @@ openPavement([plazaDescalzas])
 for(const apron of apronsDescalzas)openPavement([apron])
 openPavement([corredor])
 openPavement([explanada])
+openPavement([plazoletaSol])
+openPavement([apronSol])
+openPavement([apronWB])
+openPavement([escaleraSol])
 // La máscara de calles termina en la verja. Abrir únicamente el área pública.
 for(let x=-43;x<=-12;x+=.5)for(let z=-79;z<=-48;z+=.5)
  if(marketFloor(x,z)!==null)grid[idx(x,z)]=0
@@ -118,6 +123,8 @@ function surface(x,z){
  if(deck!=null)return deck-.045
  const salada=saladaFloor(x,z)
  if(salada!==null)return salada-.045
+ const sol=descalzasFloor(x,z)
+ if(sol!==null)return sol-.045
  const landing=mayorFloor(x,z)
  if(landing!==null)return landing-.045
  const stairs=stairSurface(x,z,height)
@@ -1214,7 +1221,7 @@ const arrivalViews=new Map([
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
  [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
  [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
- [puertaDelSol,{aim:[181.3,-338.5],first:-.05,third:-.015,photo:()=>2.66}],
+ [puertaDelSol,{aim:[190.1,-324.9],first:-.04,third:-.015,photo:()=>1.95}],
  ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
  ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],

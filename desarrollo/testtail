@@ -595,19 +595,42 @@ import {descalzasCannons} from './descalzas.js'
 {
  assert.equal(descalzasCannons.length,10)
  for(const [cx,cz] of descalzasCannons)assert(!free(cx,cz),'Cañón del convento sin colisión')
- for(const name of ['Plazuela de las Descalzas · pavimento','Cúpula de las Descalzas','Calle Alarcón · pavimento','Puerta del Sol · explanada','Paso de la Puerta del Sol'])
+ for(const name of ['Plazuela de las Descalzas · pavimento','Cúpula de las Descalzas','Calle Alarcón · pavimento','Puerta del Sol · explanada','Paso de la Puerta del Sol',
+ 'Plazuela de la Puerta del Sol · pavimento','Acera de la Puerta del Sol · pavimento','Acera de la muralla oeste · pavimento',
+ 'Escalera ancha de la Puerta del Sol','Escalera ancha de la Puerta del Sol · peldaños','Línea amarilla de la Puerta del Sol',
+ 'Muralla de la Puerta del Sol · lienzo este','Muralla de la Puerta del Sol · lienzo oeste'])
   assert(scene.children.some(m=>m.name===name),'Falta '+name)
  for(const name of ['Plazuela de las Descalzas','Convento de las Descalzas · Monjas de Arriba','Puerta del Sol'])
   assert(places.some(([n])=>n===name),'Falta el destino '+name)
  assert(arrivalViews.has(plazuelaDescalzas)&&arrivalViews.has(conventoDescalzas)&&arrivalViews.has(puertaDelSol))
  assert.equal(descalzasStreetName(181.26,-338.5),'Puerta del Sol')
- assert.equal(descalzasStreetName(176,-325),'Calle Alarcón')
+ assert.equal(descalzasStreetName(172.5,-322),'Calle Alarcón')
  assert.equal(streetName(166,-250),'Plazuela de las Descalzas')
  for(const p of [[176,-328],[177,-331],[179,-333],[181,-336],[181.26,-338.5],[183,-340],[185,-342],[187,-343],[190,-345]])
   assert(free(...p),'Paso de Calle Alarcón cortado en '+p)
- assert(!free(182.95,-336.88)&&!free(179.57,-340.12),'Los estribos de la Puerta del Sol deben ser macizos')
+ assert(!free(182.76,-335.62)&&!free(179.17,-340.44),'Los estribos de la Puerta del Sol deben ser macizos')
+ assert(free(181.04,-337.93),'El vano de la Puerta del Sol debe quedar libre')
  for(const p of [[157.5,-210.5],[154,-276],[160,-270],[161,-278]])
   assert(free(...p),'Pavimento nuevo sin paso en '+p)
+ assert.equal(descalzasStreetName(185,-320),'Puerta del Sol')
+ assert.equal(descalzasStreetName(171.5,-317.5),'Calle Alarcón')
+ assert(free(171.5,-317.5)&&free(185,-320)&&free(188,-318)&&free(190,-315),'La plazoleta de la Puerta del Sol debe ser transitable')
+ // Escalera ancha: cotas crecientes hacia la casa 801 y rellano superior.
+ const aFan=-2.356,ptFan=r=>[198.5+r*Math.cos(aFan),-307.1+r*Math.sin(aFan)]
+ const lowFan=ptFan(13.3),midFan=ptFan(7),topFan=ptFan(3)
+ const fLow=descalzasFloor(...lowFan),fMid=descalzasFloor(...midFan),fTop=descalzasFloor(...topFan)
+ assert(fLow!==null&&fMid!==null&&fTop!==null&&fLow<fMid&&fMid<fTop,'La escalera ancha debe subir en peldaños')
+ assert(abs(fTop-31.17)<.01,'El rellano alto del abanico debe quedar a la cota de la casa 801')
+ assert(free(...topFan),'El rellano alto del abanico debe quedar libre')
+ // Escalera estrecha pegada a la muralla: sube desde la plazoleta hacia Calle Méndez.
+ const nLow=descalzasFloor(182.5,-332.6),nMid=descalzasFloor(194.25,-324.7),nTop=descalzasFloor(206.0,-316.75)
+ assert(nLow!==null&&nMid!==null&&nTop!==null&&nLow<nMid&&nMid<nTop,'La escalera de la muralla debe subir en peldaños')
+ for(let t=.04;t<=.96;t+=.04){
+  const nx=182.35+t*(206.18-182.35),nz=-332.75+t*(-316.65+332.75)
+  assert(free(nx,nz),'La escalera de la muralla se corta en '+[nx.toFixed(1),nz.toFixed(1)])
+ }
+ for(let r=3;r<=14;r+=.5)assert(free(...ptFan(r)),'El abanico de la Puerta del Sol se corta a r='+r)
+ assert(free(...puertaDelSol.slice(1)),'El destino de la Puerta del Sol debe estar libre')
 }
 console.log('Convento de las Descalzas, cañones, plazuela, Calle Alarcón y Puerta del Sol OK')
 
