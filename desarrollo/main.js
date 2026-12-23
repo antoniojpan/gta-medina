@@ -849,6 +849,7 @@ for(const [u,d,r,angle,shirt,name] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c,'
 }
 bindPeople(people)
 const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
+const caballerizasDestination=['Caballerizas del Duque',134,-47.6]
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 // Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
@@ -1562,6 +1563,7 @@ const arrivalViews=new Map([
  [atahonaDestination,{aim:[32,-92.9],first:-.09,third:-.025}],
  [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
+ [caballerizasDestination,{aim:[135.2,-55],first:-.04,third:-.03}],
  [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
  [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
  [puertaDelSol,{aim:[190.1,-324.9],first:-.04,third:-.015,photo:()=>1.95}],
@@ -1684,7 +1686,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],nearest,streetName)
+const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],nearest,streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
@@ -1723,6 +1725,7 @@ large.onclick=e=>{
  }
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
+ if(hypot(u-caballerizasDestination[1],v-caballerizasDestination[2])<7||hypot(u-139.5,v+47)<11){selectPlace(caballerizasDestination);return}
  for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
  if(hypot(u-musulmanesDestination[1],v-musulmanesDestination[2])<2.8){selectPlace(musulmanesDestination);return}
  if(hypot(u-puertaDelSol[1],v-puertaDelSol[2])<8||hypot(u-181.26,v+338.5)<8){selectPlace(puertaDelSol);return}
@@ -1776,7 +1779,7 @@ const labels=[
  ['Cartaginenses',199,239,-17],['Cigarra',32,226,46],['Vejer',-18,286,5],
  ['Pasillo',97,234,-5],['Benalup',-41,199,48],['Conil',-96,195,8],
  ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126],
- ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],
+ ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],['Caballerizas',140,-46,0],
  ['Puerta del Sol',181.5,-345,0],['Alarcón',172.8,-310,71],
  ...MURALLA_LABELS
 ]

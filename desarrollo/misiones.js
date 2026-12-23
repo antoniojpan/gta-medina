@@ -133,7 +133,7 @@ const ZONAS={
  'Iglesia de la Victoria':[-13.5,-182.5],'Monasterio de San Cristóbal y Santa Rita':[-15,-118],
  'Arco de Belén':[128.5,-79],'Vista de Belén · Iglesia Mayor':[128.5,-79],
  'Arco de la Pastora':[-57.5,-389],'Fuente Salada':[-89,-414],'El Show de Tapas':[-99,-427],
- 'Escalera de las Caballerizas del Duque':[103.5,6.5],'Calle Atahona':[45.5,-97],
+ 'Caballerizas del Duque':[134,-47.6],'Calle Atahona':[45.5,-97],
  'Calle San Juan':[2,-60],'Calle Musulmanes':[109,119],'Plaza del Punto':[-116.06,-483.82],
  'Gasolinera Moeve':[-124,-483],'Pabellón Barucio Caropo':[-238.5,-1001.5],
  'El castillo':[271,78],'Calle Cilla':[128,-82],'Calle Álamo':[-67,-331],

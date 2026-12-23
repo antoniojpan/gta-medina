@@ -3,7 +3,7 @@ import {lit,windowPane} from './luz.js'
 
 const {sin,cos,hypot,PI,atan2,abs,min,max}=Math
 export const stairId=228483556
-export const arrierosDestination=['Escalera de las Caballerizas del Duque',103.5,6.5]
+export const arrierosDestination=['Escalera de Arrieros',103.5,6.5]
 
 // s recorre la subida desde Arrieros, d es positivo hacia la casa sur.
 // El eje de OSM une los cruces. La obra de piedra empieza en la acera.

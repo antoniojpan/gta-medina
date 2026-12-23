@@ -86,10 +86,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 2 y 5. Es un número de 1 cifras.",
   "pista2": "Empieza por 6 y tiene 1 cifras.",
   "dificultad": 1,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -121,9 +121,12 @@ export const PREGUNTAS = [
  },
  {
   "id": 304,
-  "pregunta": "¿Qué era este edificio?",
+  "pregunta": "¿Qué era la torre cilíndrica de mampostería que se conserva en lo alto del cerro del Castillo: un molino de viento, una iglesia o una torre vigía?",
   "respuestas": [
-   "Un molino"
+   "Un molino",
+   "Un molino de viento",
+   "Molino",
+   "Molino de viento"
   ],
   "pista": "Ve a El castillo y fíjate en lo que allí se conserva o se ve. Descarta «Una iglesia» y «Una torre vigía».",
   "pista2": "La respuesta empieza por «U» y tiene 2 palabras.",
@@ -1288,10 +1291,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «reñidero de gallos» y «lugar de reuniones». La respuesta empieza por «S» y tiene 5 palabras.",
   "pista2": "La respuesta empieza por «S» y contiene 25 letras.",
   "dificultad": 1,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1481,10 +1484,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Arazú» y «Gomita». La respuesta empieza por «B» y tiene 1 palabra.",
   "pista2": "La respuesta empieza por «B» y contiene 4 letras.",
   "dificultad": 1,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1830,10 +1833,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «la Calle Alcalá» y «la Calle Benalup». La respuesta empieza por «L» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «L» y contiene 12 letras.",
   "dificultad": 1,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1963,10 +1966,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Comendador» y «Canaleja». La respuesta empieza por «L» y tiene 1 palabra.",
   "pista2": "La respuesta empieza por «L» y contiene 7 letras.",
   "dificultad": 2,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -2233,10 +2236,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Casa de Comedias» y «Cuartel de la Guarnición Real». La respuesta empieza por «A» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «A» y contiene 16 letras.",
   "dificultad": 2,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -2728,10 +2731,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «siglo XV» y «siglo XVIII». La respuesta empieza por «S» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «S» y contiene 8 letras.",
   "dificultad": 2,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3148,10 +3151,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Alfonso XII» y «Alfonso IX». La respuesta empieza por «A» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «A» y contiene 8 letras.",
   "dificultad": 3,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3494,10 +3497,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «una mujer que se hizo monja en Gibraltar» y «una mujer que fue maestra en Medina». La respuesta empieza por «U» y tiene 8 palabras.",
   "pista2": "La respuesta empieza por «U» y contiene 30 letras.",
   "dificultad": 3,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3589,10 +3592,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «S.XX» y «S.IX». La respuesta empieza por «S» y tiene 1 palabra.",
   "pista2": "La respuesta empieza por «S» y contiene 5 letras.",
   "dificultad": 3,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3779,10 +3782,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Cuartel de guarnición» y «Corral de comedias». La respuesta empieza por «C» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «C» y contiene 9 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3896,10 +3899,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «hospital» y «casa de tragedias». La respuesta empieza por «C» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «C» y contiene 16 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -4280,10 +4283,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Caballerizas de San Pedro» y «Caballerizas del Castillo». La respuesta empieza por «C» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «C» y contiene 20 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -4603,10 +4606,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Ganadero de Medina Sidonia» y «Sacerdote de la Iglesia Mayor». La respuesta empieza por «A» y tiene 4 palabras.",
   "pista2": "La respuesta empieza por «A» y contiene 22 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5289,10 +5292,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1696 y 1669. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5988,10 +5991,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1812 y 1847. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -6675,10 +6678,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Doña Consuelo López de Aguilar» y «el terremoto de 1.750». La respuesta empieza por «L» y tiene 7 palabras.",
   "pista2": "La respuesta empieza por «L» y contiene 29 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -6982,10 +6985,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «del Obispado de Cádiz y Ceuta» y «siempre han sido del Ayuntamiento». La respuesta empieza por «D» y tiene 7 palabras.",
   "pista2": "La respuesta empieza por «D» y contiene 28 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -7020,10 +7023,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «segundo más grande» y «el cuarto más grande». La respuesta empieza por «T» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «T» y contiene 16 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -7212,10 +7215,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Cuartel de la vigilancia de contrabando» y «matadero y carnicería». La respuesta empieza por «R» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «R» y contiene 16 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,
@@ -7367,10 +7370,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «2°» y «4°». La respuesta empieza por «3» y tiene 1 palabra.",
   "pista2": "La respuesta empieza por «3» y contiene 2 letras.",
   "dificultad": 4,
-  "lugar": "Escalera de las Caballerizas del Duque",
+  "lugar": "Caballerizas del Duque",
   "coords": [
-   103.5,
-   6.5
+   134.0,
+   -47.6
   ],
   "imagen": null,
   "autorfoto": null,

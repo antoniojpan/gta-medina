@@ -2,6 +2,16 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, los sellos, la mochila, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Pregunta 304 y Caballerizas del Duque (0.53.1)
+
+**Encargo.** Antonio revisó la pregunta de Ana «¿Qué era este edificio?»: sin la foto original no tiene sentido y podía confundirse con las Caballerizas; además, «Escalera de las Caballerizas del Duque» no es un lugar real, sino la escalera de la calle Arrieros, y las Caballerizas deben ser el edificio en sí.
+
+**Pregunta 304.** La foto original de TrivialMedina (Alejandro Martínez Gautier) muestra la torre cilíndrica de mampostería del molino de viento que se conserva en lo alto del cerro del Castillo, junto a la Villa Vieja. [preparar_preguntas.py](preparar_preguntas.py) añade una reescritura para la fila 304: «¿Qué era la torre cilíndrica de mampostería que se conserva en lo alto del cerro del Castillo: un molino de viento, una iglesia o una torre vigía?», con «Un molino», «Un molino de viento», «Molino» y «Molino de viento» como respuestas aceptadas. [preguntas.js](preguntas.js) se regeneró con `python3 preparar_preguntas.py`. Ana sigue siendo quien la pregunta y la pista sigue llevando a El castillo.
+
+**Caballerizas del Duque.** «Escalera de las Caballerizas del Duque» desaparece de lugares, pistas, mapa y buscador. Las 20 preguntas que la usaban pasan a **Caballerizas del Duque** en (134, −47,6), delante del edificio en Calle Comedias, y [misiones.js](misiones.js) actualiza su zona. [main.js](main.js) añade el destino **Caballerizas del Duque**, su vista de llegada, el rótulo «Caballerizas» en el plano y la selección al tocar el edificio; el buscador «caballerizas» devuelve un único resultado, el edificio. La escalera modelada en [arrieros.js](arrieros.js) conserva su geometría y su vista, pero su destino pasa a llamarse **Escalera de Arrieros**. No se ha cambiado el modelo genérico del edificio de las Caballerizas ni su volumen de OSM.
+
+**Pruebas y compilación.** `npm test` comprueba la nueva pregunta 304 y sus respuestas, que ninguna pregunta usa el lugar antiguo, que las preguntas sobre las Caballerizas apuntan a (134, −47,6), que el mapa y el buscador llevan a **Caballerizas del Duque** y que **Escalera de Arrieros** sigue siendo transitable. `npm run build` actualiza ambos HTML, los chunks y `sw.js`.
+
 ## Muralla urbana completa y casas del Catastro (0.53.0)
 
 **Encargo.** Antonio pidió implementar todas las casas, aunque fuese de forma aproximada, implicadas en la antigua muralla completa del pueblo.
@@ -304,9 +314,9 @@ Abre el mapa con **M** y busca «Telefónica» para llegar a **Calle Atahona** o
 
 El modelo está en `atahona.js`. Las fotos del 18 de diciembre tenían los campos GPS vacíos. Antonio confirmó que ambos balcones están en la misma fachada que el portón, inmediatamente después de Telefónica. Las cámaras se estiman por perspectiva. Desde `desarrollo/`, `python3 situar_fotos.py` lee las fotos de `../FOTOS/` con Pillow, descarta las coordenadas inválidas y convierte las posiciones válidas a X y Z. Comprueba visualmente la orientación y la acera antes de ubicar objetos. La cámara puede estar a varios metros del edificio fotografiado. Las fotos quedan fuera del HTML.
 
-## Arrieros y escalera de las Caballerizas del Duque
+## Arrieros y escalera de Arrieros
 
-Busca «Caballerizas» en el mapa y elige **Paseo automático**. El personaje se detiene en Arrieros mirando hacia la subida. Pulsa **C** para verla en primera persona. Puedes subir a ambos lados del pasamanos y continuar hasta la calle Tartesos.
+La escalera modelada en [arrieros.js](arrieros.js) está en la calle Arrieros, entre esta y la calle Tartesos; no es la escalera de las Caballerizas. Busca «Escalera de Arrieros» en el mapa y elige **Paseo automático**: el personaje se detiene en Arrieros mirando hacia la subida. Pulsa **C** para verla en primera persona. Puedes subir a ambos lados del pasamanos y continuar hasta la calle Tartesos. Las preguntas sobre las Caballerizas del Duque apuntan al edificio en sí, con destino propio **Caballerizas del Duque** en (134, −47,6).
 
 En `arrieros.js` la distancia `s` sigue la escalera hacia el este. El desplazamiento `d` es positivo hacia la derecha al subir. `stepPoint(s,d)` sitúa las piezas y las pruebas. `flights` fija el número de peldaños, la huella y la prolongación del último escalón de cada tramo. Los 58 peldaños y las cotas son estimaciones visuales. `stairSurface` guía la cámara y las rutas sobre un perfil continuo. `footHeight` apoya al personaje en los bloques horizontales.
 

@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.53.1",
+    date: "2026-12-23",
+    tag: "Preguntas",
+    title: "Preguntas más claras y cada lugar en su sitio",
+    summary: "La pregunta de Ana sobre el molino del cerro del Castillo ya se entiende sin la foto, y las Caballerizas del Duque apuntan al edificio en lugar de a una escalera.",
+    bullets: [
+      "La pregunta 304 pregunta por la torre cilíndrica que se conserva en lo alto del cerro del Castillo",
+      "Las Caballerizas del Duque son un destino propio, en el edificio, con su rótulo en el plano",
+      "La escalera de la calle Arrieros se llama «Escalera de Arrieros» y ya no se confunde con las Caballerizas"
+    ]
+  },
+  {
     version: "0.53.0",
     date: "2026-12-23",
     tag: "Patrimonio",
