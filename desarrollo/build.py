@@ -69,6 +69,8 @@ self.addEventListener('fetch', event => {{
  if (url.origin !== self.location.origin) return;
  const scopeURL = new URL(scope);
  if (!url.pathname.startsWith(scopeURL.pathname)) return;
+ // La web de promoción tiene sus propios assets versionados; no la cachear aquí.
+ if (url.pathname.startsWith(scopeURL.pathname + 'promo/')) return;
  if (request.mode === 'navigate') {{
   if (url.pathname === scopeURL.pathname || url.pathname === scopeURL.pathname + 'index.html') {{
    event.respondWith(caches.match(indexURL).then(hit => hit || fetch(request)));

@@ -99,6 +99,10 @@ En `plazaPoint(s,d)`, `s` avanza por la fachada hacia Belén y `d` hacia la plaz
 
 **Regla obligatoria para ampliaciones futuras (0.49.0).** Toda escena, interior, barrio o mobiliario pesado nuevo debe ser un módulo de carga diferida: en el arranque solo se registran sus datos ligeros (colisiones, pavimento, cotas de `surface`, reservas de `lanes`) y la geometría se construye con una función `ensure…()`/`update()` al acercarse o en la precarga escalonada posterior a la pantalla inicial. Las colisiones se separan en un módulo propio como [colisionMayor.js](colisionMayor.js) o [colisionSantiago.js](colisionSantiago.js); la construcción visual recibe `block`/`poly` desactivados para no duplicarlas. Cada ampliación debe medirse con [perf.js](perf.js), mantener `listo` por debajo de 6,5 s en el test Node y añadir una prueba de que lo diferido no existe antes de `ensure`. El antes/después se anota en este README y en la entrada de `INDICE.md`. Si no cabe en el presupuesto, se optimiza o se trocea antes de publicar.
 
+### Caché de la web promocional (0.52.2)
+
+[promo/index.html](../promo/index.html) carga `styles.css`, `novedades.js` y `app.js` con `?v=0.52.2` para evitar que el navegador muestre versiones antiguas de los textos. En [build.py](build.py), el service worker generado deja pasar sin interceptar las peticiones bajo `/promo/`, de modo que el juego no sirva desde su caché los recursos de la web de promoción. [promo/novedades.js](../promo/novedades.js) añade la entrada 0.52.2.
+
 ### Ajustes de la web promocional (0.52.1)
 
 Se retiran de la galería de [promo/index.html](../promo/index.html) las imágenes de la Puerta del Sol y del convento de las Descalzas porque aún no son fieles. Se eliminan los pies de foto de las imágenes (galería y capturas del proyecto) y el visor oculta su pie cuando no hay texto. La hoja de ruta y la novedad 0.52.0 se reescriben en lenguaje para el jugador, sin referencias a sellos, recados o tutoriales retirados. `promo/novedades.js` añade la entrada 0.52.1.

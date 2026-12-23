@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.52.2",
+    date: "2026-12-23",
+    tag: "Web",
+    title: "La web se actualiza al momento",
+    summary: "Los estilos, textos y novedades de la web de promoción se cargan con versión propia para evitar que el navegador muestre contenidos antiguos.",
+    bullets: [
+      "Recursos de la web versionados para refrescar la caché",
+      "El service worker del juego deja de cachear la web de promoción",
+      "Contenidos siempre al día al recargar"
+    ]
+  },
+  {
     version: "0.52.1",
     date: "2026-12-23",
     tag: "Web",

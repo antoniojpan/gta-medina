@@ -1,5 +1,5 @@
 // Generado por desarrollo/build.py. Cachea el núcleo y los paquetes de contenido.
-const CACHE = "medina-0.52.1-fb711ab7fb";
+const CACHE = "medina-0.52.2-7cd7c48276";
 const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
 const scope = self.registration.scope;
 const urls = PRECACHE.map(p => new URL(p, scope).href);
@@ -19,6 +19,8 @@ self.addEventListener('fetch', event => {
  if (url.origin !== self.location.origin) return;
  const scopeURL = new URL(scope);
  if (!url.pathname.startsWith(scopeURL.pathname)) return;
+ // La web de promoción tiene sus propios assets versionados; no la cachear aquí.
+ if (url.pathname.startsWith(scopeURL.pathname + 'promo/')) return;
  if (request.mode === 'navigate') {
   if (url.pathname === scopeURL.pathname || url.pathname === scopeURL.pathname + 'index.html') {
    event.respondWith(caches.match(indexURL).then(hit => hit || fetch(request)));

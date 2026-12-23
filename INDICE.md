@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 23 de diciembre de 2026 · Versión 0.52.1**
+**Estado a 23 de diciembre de 2026 · Versión 0.52.2**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -596,6 +596,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Pruebas.** `npm test` comprueba que los interiores no existen antes de `ensure`, que `update` lejano no los construye, que las colisiones iniciales coinciden (2.970 celdas comunicadas en Santa María y 1.050 en Santiago), las 2.970 celdas interiores, 133 destinos, 50.472 muestras de los 159 tramos, coches y misiones, y añade un presupuesto de arranque (`listo` antes de 6,5 s en Node). `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `0ce2d4aac5869c5ad8eb0c1f5323a3b8`.
 - **Pendiente.** Medir en móvil físico y en Chrome/Firefox con GPU real; separar el núcleo de paquetes de contenido con carga dinámica y caché PWA; valorar carga diferida de monumentos exteriores lejanos; vigilar el presupuesto con cada ampliación.
 - **Directriz permanente.** La regla de carga diferida y presupuesto para ampliaciones futuras queda añadida como obligatoria en [AGENTS.md](AGENTS.md) y [desarrollo/README.md](desarrollo/README.md#rendimiento-y-carga).
+
+### Caché de la web promocional · 23 de diciembre de 2026 · versión 0.52.2
+
+- **Encargo.** Evitar que la web de promoción siguiera mostrando textos antiguos de novedades (como la mención a los espárragos de la entrada 0.52.0) por culpa de la caché del navegador o del service worker.
+- **Cambios.** [promo/index.html](../promo/index.html) versiona `styles.css`, `novedades.js` y `app.js` (`?v=0.52.2`); [build.py](desarrollo/build.py) hace que el service worker generado deje pasar sin interceptar las rutas `/promo/`; [promo/novedades.js](../promo/novedades.js) añade la entrada 0.52.2. Comprobado que las fuentes locales y la versión publicada de la web no contienen «espárrago», «alfajor», «sello», «tutorial» ni «recado» en su contenido visible.
+- **Comprobación.** `npm test` y `npm run build` superados. `sw.js` usa la caché `medina-0.52.2-7cd7c48276`; MD5 de `Medina.html` `5b5eb0a9a5438c94b20bc499d7ffaf50`, `index.html` `56ec9a4c4eed628bff5cd72720ac16af` y `sw.js` `45904ebaf9329eb189d978d6e8528beb`. Pendiente confirmar en el navegador de Antonio tras recargar.
 
 ### Ajustes de la web promocional · 23 de diciembre de 2026 · versión 0.52.1
 
