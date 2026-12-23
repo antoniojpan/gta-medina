@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 23 de diciembre de 2026 · Versión 0.50.0**
+**Estado a 23 de diciembre de 2026 · Versión 0.50.1**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -596,6 +596,14 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Pruebas.** `npm test` comprueba que los interiores no existen antes de `ensure`, que `update` lejano no los construye, que las colisiones iniciales coinciden (2.970 celdas comunicadas en Santa María y 1.050 en Santiago), las 2.970 celdas interiores, 133 destinos, 50.472 muestras de los 159 tramos, coches y misiones, y añade un presupuesto de arranque (`listo` antes de 6,5 s en Node). `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `0ce2d4aac5869c5ad8eb0c1f5323a3b8`.
 - **Pendiente.** Medir en móvil físico y en Chrome/Firefox con GPU real; separar el núcleo de paquetes de contenido con carga dinámica y caché PWA; valorar carga diferida de monumentos exteriores lejanos; vigilar el presupuesto con cada ampliación.
 - **Directriz permanente.** La regla de carga diferida y presupuesto para ampliaciones futuras queda añadida como obligatoria en [AGENTS.md](AGENTS.md) y [desarrollo/README.md](desarrollo/README.md#rendimiento-y-carga).
+
+### Destinos de preguntas sin teletransporte · 23 de diciembre de 2026 · versión 0.50.1
+
+- **Encargo.** Corregir que, algunas veces, al pulsar **Ir a la zona** o **Hablar con…** en el cuaderno para ir a un vecino con pregunta, el paseo automático teletransportara a la Alameda.
+- **Causa.** [misiones.js](desarrollo/misiones.js) guardaba `askerAt`/`clueAt` con los puntos de paso nominales de [ciudadanos.js](desarrollo/ciudadanos.js), pero [main.js](desarrollo/main.js) recoloca a los vecinos con `walkerSpot()` en el primer hueco libre. De los 51 vecinos que preguntan, 16 tenían el punto nominal bloqueado; en varios la rejilla no conectaba con la Alameda, `via` quedaba sin ruta y `move()` llamaba a `spawn()` con el aviso «Reanudamos desde la Alameda».
+- **Corrección.** `bindPeople(people)` actualiza `askerAt`, `clueAt`, zonas y marcadores del mapa a la posición real de cada vecino. `snapDestination()` recoloca cualquier destino de `travel()`, `selectPlace()`, `spawn()` y partidas guardadas al hueco libre y conectado más cercano; `plan()` tolera destinos bloqueados y `move()` recalcula o detiene el paseo con aviso, sin teletransportar.
+- **Pruebas y compilación.** `npm test` supera la batería completa, incluida una nueva sección que comprueba los 100 roles de preguntas/pistas contra los 51 vecinos reales, recorre automáticamente sus destinos sin teletransporte ni llegadas lejanas, prueba las opciones del cuaderno **Ir a la zona** y **Hablar con…**, y verifica la recolocación de un punto bloqueado. Arranque Node ~2,5 s; presupuesto respetado. `npm run build` genera Medina.html, index.html, juego/ y sw.js; MD5 de `Medina.html` `623327491e75e4587cb6616fe0706b51`, `index.html` `c0de2c6407ec15b8922b16a0caa235ef` y `sw.js` `5ef915a62286c048a6a2cd951b3e267a`. Caché del service worker `medina-0.50.1-808399434b`.
+- **Pendiente.** Comprobar en navegador visual que el marcador `?` del mapa sigue al vecino correspondiente al pulsar las opciones del cuaderno.
 
 ### Paquetes de contenido y PWA · 23 de diciembre de 2026 · versión 0.50.0
 

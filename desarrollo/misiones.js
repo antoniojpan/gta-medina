@@ -235,6 +235,18 @@ for(const q of PREGUNTAS){
  q.askerAt=[asker.x,asker.z];q.clueAt=[clue.x,clue.z]
  q.askerZone=zonaDe(asker);q.clueZone=zonaDe(clue)
 }
+// main.js coloca a cada vecino en el primer hueco libre cercano a su punto de
+// paso. Cuando ya existen, las preguntas, pistas y destinos del cuaderno deben
+// apuntar a esa posición real para no llevar el paseo a una celda bloqueada.
+export function bindPeople(people){
+ const byName=new Map()
+ for(const p of people||[])if(p&&p.name)byName.set(p.name,p)
+ for(const q of PREGUNTAS){
+  const asker=byName.get(q.asker),clue=byName.get(q.clue)
+  if(asker){q.askerAt=[asker.x,asker.z];q.askerZone=zonaDe(asker)}
+  if(clue){q.clueAt=[clue.x,clue.z];q.clueZone=zonaDe(clue)}
+ }
+}
 export const TOTAL_PREGUNTAS=PREGUNTAS.length
 export const MAX_ACTIVE=3
 export const MAX_OPEN_MISSIONS=MAX_ACTIVE
@@ -469,6 +481,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
    '<div class="mission-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'
  }
  function route(label,item){return [label,()=>{close();travel(item?.place)}]}
+ function goAsker(q){close();travel([q.askerZone,...q.askerAt])}
  function gather(){
   return bag.count===bunch?route('Vender la maceta · Ir a ver a Lola',buyer):
    route('Buscar espárragos · '+bag.count+' de '+bunch,nextPatch())
@@ -604,7 +617,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
   const available=missions.availableQuestions(),active=missions.activeQuestions()
   const clues=active.map(q=>[q,'Pista de '+q.clue+' · '+q.clueZone+(missions.hintLevel(q.id)?' (leída)':'')])
   const options=[]
-  for(const q of available)options.push(['Hablar con '+q.asker+' · '+q.askerZone,()=>{close();travel([q.askerZone,...q.askerAt])}])
+  for(const q of available)options.push(['Hablar con '+q.asker+' · '+q.askerZone,()=>goAsker(q)])
   for(const [q,label] of clues)options.push([label,()=>showQuestion(q)])
   show('Descubre Medina','¿A quién preguntar?',
    options.length?'Estas son las personas y pistas que tienes localizadas. El signo ? dorado marca a quien aún no te ha preguntado; el ! verde, a quien puede darte una pista de una pregunta activa.':
@@ -619,7 +632,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
   for(const q of available)tasks.push(['Disponible · Habla con '+q.asker+' en '+q.askerZone,
    ()=>show('Pregunta por escuchar','Habla con '+q.asker+' en '+q.askerZone,
     'Todavía no has escuchado esta pregunta. Ve a buscar a '+q.asker+' para que te la haga y quede anotada entre tus tres preguntas activas.',
-    [['Ir a la zona',()=>{close();travel([q.askerZone,...q.askerAt])}],['Volver al cuaderno',menu]]),
+    [['Ir a la zona',()=>goAsker(q)],['Volver al cuaderno',menu]]),
    {className:'mission-card saved'}])
   tasks.push(['¿A quién preguntar?',contacts])
   for(const m of TUTORIALS)tasks.push(['Tutorial · '+m.title+(missions.has(m.id)?' · ✓':''),()=>showTutorial(m),{className:'mission-card'+(missions.has(m.id)?' completed':'')}])

@@ -17,7 +17,7 @@ import {registeredPackage,loadPackage} from './paquetes.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
-import {outfits,inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
+import {outfits,inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions,bindPeople,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
 import {CIUDADANOS} from './ciudadanos.js'
 import {shopFronts,buildErrands} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
@@ -787,6 +787,7 @@ for(const [u,d,r,angle,shirt,name] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c,'
  const [px,pz]=marketPoint(u,d)
  people.push({name,npc:person(shirt,0xcf8d62,false),x:px,z:pz,r,a:angle})
 }
+bindPeople(people)
 const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
@@ -877,7 +878,7 @@ function applySnapshot(data){
   coins.forEach((c,i)=>c.root.visible=!collected.has(i))
  }
  if(typeof data.showGuide==='boolean')showGuide=data.showGuide
- if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=data.waypoint
+ if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=snapDestination(data.waypoint)
  else waypoint=null
  const ok=data.pose?applyPose(data.pose):false
  if(typeof dress==='function')dress()
@@ -910,10 +911,7 @@ function spawn(){
  for(const car of cars)car.reset()
  x=2;z=4;yaw=.36;pitch=first?.04:.154;auto=false;keys={};viewOffset=0
  refreshGrid()
- if(waypoint&&!free(waypoint[1],waypoint[2])){
-  const q=nearest(waypoint[1],waypoint[2],4)
-  waypoint=q?[waypoint[0],...q]:null
- }
+ if(waypoint)waypoint=snapDestination(waypoint)
  plan();saveState()
 }
 function newGame(){
@@ -1119,7 +1117,16 @@ function plan(){
  if(waypoint||boarding||driving)waiting=null
  goal=goals.findIndex((g,i)=>!collected.has(i))
  via=new Int32Array(W*H);via.fill(-1);if(!destination()){auto=false;return}
- const [,gx,gz]=destination(),start=idx(gx,gz)
+ const [,gx,gz]=destination()
+ let start=idx(gx,gz)
+ // Si un destino antiguo o externo cayera en una celda cerrada, arrancar la
+ // búsqueda desde el hueco libre más cercano en vez de dejar la ruta vacía.
+ if(!inside(gx,gz)||grid[start]){
+  let spot=inside(gx,gz)?nearest(gx,gz,8):null
+  if(!spot)spot=nearest(gx,gz,64)
+  if(!spot){auto=false;return}
+  start=idx(spot[0],spot[1])
+ }
  const costs=new Int32Array(W*H).fill(2147483647),buckets=Array.from({length:bucketCount},()=>[])
  costs[start]=0;via[start]=start;buckets[0].push(start)
  let pending=1,d=0
@@ -1300,10 +1307,16 @@ function nextPatch(){
  return patches.filter(p=>bag.available(p)).sort((a,b)=>d(a)-d(b))[0]
 }
 function travel(place){
- waypoint=place||null;plan()
- if(driving){mapToggle();return}
- if(!destination()){journal.menu();return}
- follow()
+ const target=place?snapDestination(place):null
+ if(place&&!target){
+  waypoint=null;auto=false;plan()
+  msg('No se encontró un paso libre cerca de '+place[0])
+  return false
+ }
+ waypoint=target;plan()
+ if(driving){mapToggle();return true}
+ if(!destination()){journal.menu();return false}
+ follow();return true
 }
 function finish(item){
  waiting=null
@@ -1615,7 +1628,12 @@ function move(dt){
  let u=sin(yaw)*f-cos(yaw)*r,v=cos(yaw)*f+sin(yaw)*r
  if(auto&&destination()){
  let k=idx(x,z),p=via[k]
- if(p<0){spawn();msg('Reanudamos desde la Alameda');auto=true;return}
+ if(p<0){
+  // Recalcular una vez; si sigue sin haber ruta, detener el paseo sin
+  // teletransportar al jugador a la Alameda.
+  plan();p=via[idx(x,z)]
+  if(p<0){auto=false;msg('No hay un paso libre hasta el destino. Elige otro lugar en el mapa.');return}
+ }
  let a=eastOf(p),b=southOf(p)
  u=a-x;v=b-z
  let look=p;for(let i=0;i<10;i++)look=via[look]
@@ -1678,6 +1696,17 @@ function streetName(x,z){
  return name||((x>-35&&x<30&&z<57&&z>-36)?'Plaza de España':'Medina Sidonia')
 }
 // Snap only to the connected grid, never through an entire block.
+function snapDestination(place){
+ if(!place||place.length<3)return null
+ const [name,u,v]=place
+ if(!Number.isFinite(u)||!Number.isFinite(v))return null
+ if(inside(u,v)&&free(u,v))return place
+ for(const r of [4,8,16,32,64]){
+  const q=nearest(u,v,r)
+  if(q)return [name,...q]
+ }
+ return null
+}
 function nearest(u,v,radius){
  let point=null,best=Infinity
  for(let a=max(west,Math.ceil((u-radius)*2)/2);a<=min(east,u+radius);a+=.5)
@@ -1694,7 +1723,7 @@ const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 mark('guía y buscador')
 function selectPlace(place){
- clearSearch();waypoint=place;auto=false
+ clearSearch();waypoint=place?snapDestination(place):null;auto=false
  $('mapStatus').textContent=place?'Destino marcado en el plano':'Cinco sellos por descubrir'
  plan();drawMap(true)
 }

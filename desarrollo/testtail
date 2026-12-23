@@ -1686,6 +1686,69 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Cuaderno Descubre Medina, respuestas por teclado, pistas, vecinos, charlas y contador OK')
 }
 
+// Destinos del cuaderno: los vecinos reales, no sus puntos de paso bloqueados.
+{
+ const memory=new Map()
+ globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}
+ bag.reset();missions.reset();spawn();journal.close()
+ const roles=new Map()
+ for(const q of PREGUNTAS)for(const [name,at,zone] of [[q.asker,q.askerAt,q.askerZone],[q.clue,q.clueAt,q.clueZone]]){
+  const person=people.find(p=>p.name===name)
+  assert(person,'Falta el vecino '+name)
+  assert.deepEqual(at,[person.x,person.z],'El cuaderno debe apuntar al vecino real: '+name)
+  assert(free(at[0],at[1]),'Celda bloqueada para '+name)
+  if(!roles.has(name))roles.set(name,{x:at[0],z:at[1],zone})
+ }
+ assert.equal(roles.size,new Set(PREGUNTAS.flatMap(x=>[x.asker,x.clue])).size)
+ // Todos los destinos de pregunta se planean y llegan sin reiniciar en la Alameda.
+ for(const [name,pos] of roles){
+  spawn();x=2;z=4
+  travel([pos.zone,pos.x,pos.z])
+  assert(waypoint&&free(waypoint[1],waypoint[2]),'Destino sin paso libre: '+name)
+  assert(auto&&via[idx(x,z)]>=0,'Ruta sin salida hacia '+name)
+  updatePath()
+  assert.deepEqual(route.at(-1),[waypoint[1],waypoint[2]])
+  const target=waypoint
+  let reset=false
+  for(let i=0;i<20*240&&auto;i++){
+   move(1/20)
+   if(String(ui.toast.textContent||'').includes('Reanudamos'))reset=true
+  }
+  assert(!reset,'Teletransporte a la Alameda al ir a '+name)
+  assert(!auto&&!waypoint,'No se llegó a '+name)
+  assert(hypot(x-target[1],z-target[2])<1.3,'Llegada lejos de '+name)
+ }
+ // Desde el cuaderno: "Ir a la zona" y "Hablar con..." usan esos destinos.
+ const q=missions.availableQuestions()[0]
+ spawn();journal.menu()
+ const disponible=ui.choices.children.find(b=>String(b.textContent||'').startsWith('Disponible · Habla con '+q.asker))
+ assert(disponible)
+ disponible.onclick()
+ const ir=ui.choices.children.find(b=>String(b.textContent||'')==='Ir a la zona')
+ assert(ir)
+ ir.onclick()
+ assert(auto&&waypoint&&waypoint[1]===q.askerAt[0]&&waypoint[2]===q.askerAt[1])
+ for(let i=0;i<20*240&&auto;i++)move(1/20)
+ assert(!auto&&!waypoint&&hypot(x-q.askerAt[0],z-q.askerAt[1])<1.3)
+ spawn();journal.menu()
+ const aQuien=ui.choices.children.find(b=>String(b.textContent||'')==='¿A quién preguntar?')
+ assert(aQuien);aQuien.onclick()
+ const hablar=ui.choices.children.find(b=>String(b.textContent||'').startsWith('Hablar con '+q.asker))
+ assert(hablar);hablar.onclick()
+ assert(auto&&waypoint&&waypoint[1]===q.askerAt[0]&&waypoint[2]===q.askerAt[1])
+ for(let i=0;i<20*240&&auto;i++)move(1/20)
+ assert(!auto&&!waypoint&&hypot(x-q.askerAt[0],z-q.askerAt[1])<1.3)
+ // Un punto de paso bloqueado se recoloca al hueco libre más cercano.
+ spawn()
+ travel(['Punto bloqueado',-178,-275])
+ assert(waypoint&&free(waypoint[1],waypoint[2])&&auto)
+ const snapped=waypoint
+ for(let i=0;i<20*240&&auto;i++)move(1/20)
+ assert(!auto&&!waypoint&&hypot(x-snapped[1],z-snapped[2])<1.3)
+ bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);journal.close();spawn()
+ console.log('Destinos de preguntas y pistas al vecino real, sin teletransporte a la Alameda OK')
+}
+
 // Guardado v3: inicio, ranuras, migración, copias JSON y códigos/enlaces.
 {
  const mem=new Map()

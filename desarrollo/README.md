@@ -99,6 +99,12 @@ En `plazaPoint(s,d)`, `s` avanza por la fachada hacia Belén y `d` hacia la plaz
 
 **Regla obligatoria para ampliaciones futuras (0.49.0).** Toda escena, interior, barrio o mobiliario pesado nuevo debe ser un módulo de carga diferida: en el arranque solo se registran sus datos ligeros (colisiones, pavimento, cotas de `surface`, reservas de `lanes`) y la geometría se construye con una función `ensure…()`/`update()` al acercarse o en la precarga escalonada posterior a la pantalla inicial. Las colisiones se separan en un módulo propio como [colisionMayor.js](colisionMayor.js) o [colisionSantiago.js](colisionSantiago.js); la construcción visual recibe `block`/`poly` desactivados para no duplicarlas. Cada ampliación debe medirse con [perf.js](perf.js), mantener `listo` por debajo de 6,5 s en el test Node y añadir una prueba de que lo diferido no existe antes de `ensure`. El antes/después se anota en este README y en la entrada de `INDICE.md`. Si no cabe en el presupuesto, se optimiza o se trocea antes de publicar.
 
+### Destinos de preguntas sin teletransporte (0.50.1)
+
+Las preguntas asignan `askerAt` y `clueAt` a partir de los puntos de paso de [ciudadanos.js](ciudadanos.js), pero [main.js](main.js) coloca a cada vecino con `walkerSpot()` en el primer hueco libre cercano y puede desplazarlo varios metros. Al pulsar **Ir a la zona** o **Hablar con…** en el cuaderno, `travel()` recibía el punto nominal; si caía en una celda cerrada el planificador dejaba `via` sin ruta y `move()` llamaba a `spawn()`, devolviendo al jugador a la Alameda. Entre los 51 vecinos que preguntan, 16 tenían el punto nominal bloqueado (varios sin ningún hueco libre a 4 m).
+
+Ahora `bindPeople(people)` en [misiones.js](misiones.js) actualiza `askerAt`, `clueAt`, las zonas y los marcadores del mapa a la posición real colocada de cada vecino. `snapDestination()` en [main.js](main.js) garantiza que todo destino de `travel()`, `selectPlace()`, `spawn()` y las partidas guardadas esté en una celda libre y conectada (si no, busca el hueco más cercano hasta 64 m); `plan()` también arranca desde un hueco libre si el destino quedara bloqueado, y `move()` ya no reinicia en la Alameda: recalcula una vez y, si no hay ruta, detiene el paseo con aviso. Las pruebas de `testtail` recorren los 51 destinos de vecinos y piden que todos los destinos de preguntas y pistas de los 51 vecinos estén libres y comunicados.
+
 ### Paquetes de contenido y PWA (0.50.0)
 
 `build.py` genera dos compilaciones desde las mismas fuentes:
