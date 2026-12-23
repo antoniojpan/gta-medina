@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 23 de diciembre de 2026 · Versión 0.54.1**
+**Estado a 23 de diciembre de 2026 · Versión 0.54.2**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -676,6 +676,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Encargo.** Evitar que la pregunta de Miriam «¿Cómo se llama esta fuente?» se confunda con la rotonda del Punto, que también tiene un chorro de agua.
 - **Cambios.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) reescribe las filas 305 y 330 para nombrar la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora, y aceptar «Fuente Salada», «La Fuente Salada» y «Fuente de la Salada»; [preguntas.js](desarrollo/preguntas.js) se regeneró. [ciudadanos.js](desarrollo/ciudadanos.js) traslada a Miriam de la Plaza del Punto a la Fuente Salada (−96, −420, paseo de 3 m) y [misiones.js](desarrollo/misiones.js) la mantiene como preguntona de la 305 (`ASKER_OVERRIDE`). La 330, preguntada por Rocío, comparte el enunciado sin ambigüedad.
 - **Pruebas y compilación.** `npm test` y `npm run build` superados: Miriam a menos de 20 m de la Fuente Salada y sobre suelo libre, preguntona de la 305, enunciados 305 y 330 sin «esta fuente» ni «de la imagen» y respuestas aceptadas. `sw.js` usa caché `medina-0.54.1-4c8632c5ce`; MD5 de `Medina.html` `4ee88fe8c37a53697f332935cff15ca3`, `index.html` `531e7e0e3cfac57607c753701b15060b` y `sw.js` `5d03e1746a974574c328cc112a8dc618`.
+
+### Pregunta 306: el instituto San Juan de Dios · 23 de diciembre de 2026 · versión 0.54.2
+
+- **Encargo.** La pregunta de Rosa «¿Qué lugar es este?» se hacía desde la Alameda y la gente respondía «La Alameda», pero la respuesta original era «instituto San Juan» y la pregunta dependía de una fotografía.
+- **Cambios.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) reescribe la fila 306 como «¿Cómo se llama el instituto de Medina Sidonia que ocupa el antiguo convento-hospital de San Juan de Dios?», con variantes aceptadas «instituto San Juan», «Instituto San Juan», «Instituto San Juan de Dios», «IES San Juan de Dios» e «Instituto de Educación Secundaria San Juan de Dios», pista propia y lugar La Alameda; [preguntas.js](desarrollo/preguntas.js) se regeneró. [misiones.js](desarrollo/misiones.js) mantiene a Rosa como preguntona (`ASKER_OVERRIDE`). La foto original de Ahinoa Fernández muestra la pista deportiva del instituto.
+- **Pruebas y compilación.** `npm test` y `npm run build` superados: 306 sin «¿Qué lugar es este?», con instituto y San Juan de Dios en el enunciado, variantes aceptadas, «La Alameda» rechazada y Rosa como preguntona. `sw.js` usa caché `medina-0.54.2-b4906d6f53`; MD5 de `Medina.html` `5061090a8906c011b52f5a8c60764876`, `index.html` `4eaf2204355cddc8b3a46fd041f99880` y `sw.js` `be6f981d679cb3ebec6e8c99dad2ea51`.
 
 ## 5. Trabajo pendiente y continuidad
 

@@ -164,17 +164,21 @@ export const PREGUNTAS = [
  },
  {
   "id": 306,
-  "pregunta": "¿Qué lugar es este?",
+  "pregunta": "¿Cómo se llama el instituto de Medina Sidonia que ocupa el antiguo convento-hospital de San Juan de Dios?",
   "respuestas": [
-   "instituto San Juan"
+   "instituto San Juan",
+   "Instituto San Juan",
+   "Instituto San Juan de Dios",
+   "IES San Juan de Dios",
+   "Instituto de Educación Secundaria San Juan de Dios"
   ],
-  "pista": "Ve a Calle San Juan y fíjate en lo que allí se conserva o se ve. Descarta «instituto Sidón» y «El llano de la feria».",
+  "pista": "Rosa se refiere al centro educativo que ocupa el antiguo convento-hospital de San Juan de Dios. Descarta «instituto Sidón» y «El llano de la feria».",
   "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "La Alameda",
   "coords": [
-   2,
-   -60
+   -7,
+   -23
   ],
   "imagen": "https://farm2.staticflickr.com/1544/26707552945_d58bce086d_o.png",
   "autorfoto": "Ahinoa Fernández",

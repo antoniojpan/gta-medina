@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.54.2",
+    date: "2026-12-23",
+    tag: "Preguntas",
+    title: "El instituto San Juan de Dios, sin depender de la foto",
+    summary: "La pregunta de Rosa ya no dice «¿Qué lugar es este?»: ahora pregunta por el instituto que ocupa el antiguo convento-hospital de San Juan de Dios.",
+    bullets: [
+      "La pregunta 306 se entiende sin la fotografía original",
+      "Se aceptan «Instituto San Juan», «Instituto San Juan de Dios» e «IES San Juan de Dios»",
+      "Rosa sigue preguntándola desde la Alameda"
+    ]
+  },
+  {
     version: "0.54.1",
     date: "2026-12-23",
     tag: "Preguntas",

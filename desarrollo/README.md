@@ -2,6 +2,14 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, los sellos, la mochila, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Pregunta 306: el instituto San Juan de Dios (0.54.2)
+
+**Encargo.** Rosa preguntaba «¿Qué lugar es este?» desde la Alameda; al no mostrarse la fotografía original del patio del instituto, la respuesta «La Alameda» fallaba.
+
+**Cambios.** [preparar_preguntas.py](preparar_preguntas.py) reescribe la fila 306 como «¿Cómo se llama el instituto de Medina Sidonia que ocupa el antiguo convento-hospital de San Juan de Dios?», con «instituto San Juan», «Instituto San Juan», «Instituto San Juan de Dios», «IES San Juan de Dios» e «Instituto de Educación Secundaria San Juan de Dios» como respuestas aceptadas, pista propia y lugar La Alameda. [preguntas.js](preguntas.js) se regeneró. [misiones.js](misiones.js) mantiene a Rosa como preguntona de la 306 (`ASKER_OVERRIDE`). La fotografía original de Ahinoa Fernández muestra la pista deportiva del centro; no se incrusta en el juego.
+
+**Pruebas y compilación.** `npm test` comprueba que la 306 no dice «¿Qué lugar es este?», nombra el instituto y San Juan de Dios, acepta las variantes y rechaza «La Alameda», y que Rosa sigue siendo quien pregunta. `npm run build` actualiza ambos HTML, los chunks y `sw.js`.
+
 ## Miriam y la Fuente Salada (0.54.1)
 
 **Encargo.** Miriam preguntaba «¿Cómo se llama esta fuente?» desde la rotonda del Punto, que también tiene un chorro de agua; podía parecer que se refería a la rotonda y no a la Fuente Salada.

@@ -161,7 +161,7 @@ function hash(n,k=0){
  h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13
  return h>>>0
 }
-const ASKER_OVERRIDE={304:'Ana',305:'Miriam'}
+const ASKER_OVERRIDE={304:'Ana',305:'Miriam',306:'Rosa'}
 for(const q of PREGUNTAS){
  const [qx,qz]=q.coords
  const near=personaPool.map(p=>({p,d:Math.hypot(p.x-qx,p.z-qz)})).sort((a,b)=>a.d-b.d)
