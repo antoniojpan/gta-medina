@@ -1,6 +1,6 @@
 // Generado por desarrollo/build.py. Cachea el núcleo y los paquetes de contenido.
-const CACHE = "medina-0.52.2-7cd7c48276";
-const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
+const CACHE = "medina-0.53.0-fbab172d02";
+const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-2OR2VCYC.js", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/chunks/muralla-ZVOO5SD5.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
 const scope = self.registration.scope;
 const urls = PRECACHE.map(p => new URL(p, scope).href);
 const indexURL = new URL('./index.html', scope).href;

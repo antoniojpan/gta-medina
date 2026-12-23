@@ -35,8 +35,12 @@ import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,punt
 import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazoletaSol,apronSol,apronWB,escaleraSol,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas,descalzasFloor,gradeDescalzasSol} from './descalzas.js'
 import {PRIMARY_SLOT,SLOT_IDS,SLOT_NAMES,SAVE_VERSION,CANONICAL_URL,LEGACY_POSE_KEY,slotKey,loadSlot,saveToSlot,writeSlot,deleteSlot,listSlots,makeSave,migrateSave,summarizeSave,formatAgo,encodeSaveCode,decodeSaveCode,extractCode,requestPersistence} from './guardado.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
+import {MURALLA_ROADS,MURALLA_LABELS,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
+import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
+import {murallaMap} from './murallaMap.js'
 import {showPerfPanel,mark,measure} from './perf.js'
 const roads=[...baseRoads,...puntoRoads]
+const namedRoads=[...roads,...MURALLA_ROADS]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
 const houses=pastoraHouses(rawHouses).filter(h=>h[4]!==683).concat(casasDescalzas)
 const $=s=>document.getElementById(s),{sin,cos,hypot,PI,abs,round,floor,max,min,atan2}=Math,clamp=(n,a,b)=>min(b,max(a,n)), V=T.Vector3
@@ -137,6 +141,7 @@ openPavement([plazoletaSol])
 openPavement([apronSol])
 openPavement([apronWB])
 openPavement([escaleraSol])
+openMurallaPavement(openPavement)
 // Interior de Santa María: nave, capillas, crucero, presbiterio y túnel del portal.
 for(const [u0,v0,u1,v1] of mayorOpenRects)
  openPavement([[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>mayorPoint(u,v))])
@@ -478,6 +483,9 @@ sagWire([-1.0,height(-1.0,-86.6)+5.5,-86.6],[-17.3,height(-17.3,-84.2)+5.1,-84.2
 if(cablePos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cablePos,3));scene.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x2d2f31,transparent:true,opacity:.85})))}
 if(numberPos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(numberPos,3));g.setAttribute('uv',new T.Float32BufferAttribute(numberUv,2));g.setIndex(numberIdx);scene.add(new T.Mesh(g,new T.MeshBasicMaterial({map:numberTex,transparent:true,side:T.DoubleSide,depthWrite:false})))}
 flush()
+// Muralla completa: casas que faltaban y lienzos nuevos. La geometría se
+// construye en el paquete diferido muralla.js; aquí solo se registran colisiones.
+murallaCollision({poly})
 // Abrir el suelo interior de la Victoria y limpiar su máscara sólida; los
 // muros y pilares se registran después con el resto de colisiones.
 for(const [u0,d0,u1,d1] of victoriaOpenRects)
@@ -713,6 +721,40 @@ const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,
 const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
 const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
 const descalzasMeshes=buildDescalzas({scene,height,spacing,piece,unit,tube,ball,cone,cyl,block,poly,paintTex,streetSign,descalzasTop})
+// Paquete diferido de la muralla completa: no se construye en el arranque.
+let murallaBuilt=null,murallaPromise=null
+const murallaBuildArgs=()=>({scene,paintTex,height,spacing})
+function buildMurallaPackage(mod){
+ murallaBuilt=measure('muralla completa',()=>mod.buildMuralla(murallaBuildArgs()))
+ renderer.shadowMap.needsUpdate=true
+ return murallaBuilt
+}
+function ensureMuralla(){
+ if(murallaBuilt)return murallaBuilt
+ const ready=registeredPackage('muralla')
+ if(ready)return buildMurallaPackage(ready)
+ if(!murallaPromise){
+  murallaPromise=loadPackage('muralla',()=>import('./muralla.js')).then(mod=>{
+   murallaPromise=null;return murallaBuilt||buildMurallaPackage(mod)
+  }).catch(err=>{murallaPromise=null;throw err})
+ }
+ return murallaPromise
+}
+const muralla={
+ get meshes(){return murallaBuilt?.meshes??[]},
+ ensure:ensureMuralla,
+ update(x,z){
+  if(!murallaBuilt){
+   if(distanciaMuralla(x,z)>95)return false
+   try{
+    const pending=ensureMuralla()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Muralla completa:',err))
+   }catch(err){console.warn('Muralla completa:',err)}
+   if(!murallaBuilt)return false
+  }
+  return true
+ }
+}
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
  perimeter:monuments[3],boundary:walls[1],inner:walls[2],road:roads.find(r=>r.id===1320132830).p})
@@ -1523,6 +1565,9 @@ const arrivalViews=new Map([
  [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
  [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
  [puertaDelSol,{aim:[190.1,-324.9],first:-.04,third:-.015,photo:()=>1.95}],
+ [puertaJerez,{aim:[-17.4,-536.7],first:-.04,third:-.02}],
+ [postiguillo,{aim:[149.4,-401.4],first:-.04,third:-.02}],
+ [puertaCarniceria,{aim:[29.5,-238.9],first:-.04,third:-.02}],
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
  ...victoriaVisits,
  [monasteryDestination,{aim:[monasteryPoint(-3.65,0)[0],monasteryPoint(-3.65,0)[1]],first:-.56,third:-.55}],
@@ -1610,7 +1655,7 @@ function streetName(x,z){
   }
   if(hit)return label
  }
- for(let r of roads)for(let j=1;j<r.p.length;j++){
+ for(let r of namedRoads)for(let j=1;j<r.p.length;j++){
   let [a,b]=r.p[j-1],u=r.p[j][0]-a,v=r.p[j][1]-b,t=clamp(((x-a)*u+(z-b)*v)/(u*u+v*v||1),0,1)
   let d=hypot(a+t*u-x,b+t*v-z)
   if(d<closest&&d<=(r.id===391412814?9:r.width/2+1.35)){closest=d;name=r.name||roadAliases[r.id]||(r.kind==='steps'?'Escaleras':'')}
@@ -1639,7 +1684,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol],nearest,streetName)
+const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],nearest,streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
@@ -1681,6 +1726,9 @@ large.onclick=e=>{
  for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
  if(hypot(u-musulmanesDestination[1],v-musulmanesDestination[2])<2.8){selectPlace(musulmanesDestination);return}
  if(hypot(u-puertaDelSol[1],v-puertaDelSol[2])<8||hypot(u-181.26,v+338.5)<8){selectPlace(puertaDelSol);return}
+ if(hypot(u-puertaJerez[1],v-puertaJerez[2])<5||hypot(u+17.4,v+536.7)<6){selectPlace(puertaJerez);return}
+ if(hypot(u-postiguillo[1],v-postiguillo[2])<5||hypot(u-149.4,v+401.4)<6){selectPlace(postiguillo);return}
+ if(hypot(u-puertaCarniceria[1],v-puertaCarniceria[2])<5||hypot(u-29.5,v+238.9)<6){selectPlace(puertaCarniceria);return}
  if(hypot(u-conventoDescalzas[1],v-conventoDescalzas[2])<8||hypot(u-170,v+249)<7){selectPlace(conventoDescalzas);return}
  if(hypot(u-plazuelaDescalzas[1],v-plazuelaDescalzas[2])<8||hypot(u-165,v+255)<9){selectPlace(plazuelaDescalzas);return}
  const q=nearest(u,v,8)
@@ -1729,7 +1777,8 @@ const labels=[
  ['Pasillo',97,234,-5],['Benalup',-41,199,48],['Conil',-96,195,8],
  ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126],
  ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],
- ['Puerta del Sol',181.5,-345,0],['Alarcón',172.8,-310,71]
+ ['Puerta del Sol',181.5,-345,0],['Alarcón',172.8,-310,71],
+ ...MURALLA_LABELS
 ]
 function drawMap(full){
  let map=full?large:mini,c=map.getContext('2d'),size=map.width,h=map.height,scale=full?mapView.scale(size,h):size/100
@@ -1760,6 +1809,7 @@ function drawMap(full){
  if(full||hypot(x-196,z+155)<140)mayorInteriorMap(c,line)
  if(full||hypot(x-victoriaPoint(0,-13)[0],z-victoriaPoint(0,-13)[1])<140)victoriaInteriorMap(c,line)
  descalzasMap(c,line,full)
+ murallaMap(c,line,trace,full)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
  c.strokeStyle='#936948';c.lineWidth=2;line(walls[0]);c.stroke()
@@ -1779,7 +1829,7 @@ function drawMap(full){
  else guide.update(route,showGuide&&!driving)
  if(waypoint&&full){
   c.strokeStyle='#f6aa40';c.lineWidth=full?4.8:2.5
-  for(let r of roads)if((r.name||roadAliases[r.id])===waypoint[0]){line(r.p);c.stroke()}
+  for(let r of namedRoads)if((r.name||roadAliases[r.id])===waypoint[0]){line(r.p);c.stroke()}
  }
  if(route.length){
   line(route);c.lineJoin='round';c.lineCap='round'
@@ -1921,6 +1971,7 @@ function frameLoop(t){
  const insideSantiago=santiago.update(x,z,sky.material.uniforms.night.value)
  const insideMayor=mayorInterior.update(x,z,sky.material.uniforms.night.value)
  const insideVictoria=victoria.update(x,z,sky.material.uniforms.night.value)
+ muralla.update(x,z)
  if(insideSantiago||insideMayor||insideVictoria)cam.layers.disable(1)
  else cam.layers.enable(1)
  lightingRig.headlights(driving)
@@ -1959,6 +2010,10 @@ if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
    setTimeout(()=>{
     try{const r=victoria.ensureInterior();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
     catch(err){console.warn('Precarga:',err)}
+    setTimeout(()=>{
+     try{const r=ensureMuralla();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+     catch(err){console.warn('Precarga:',err)}
+    },200)
    },180)
   },180)
  }

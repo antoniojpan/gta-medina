@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.53.0",
+    date: "2026-12-23",
+    tag: "Patrimonio",
+    title: "La muralla completa y las casas que faltaban",
+    summary: "El casco antiguo se completa con la cerca medieval aproximada y las casas del Catastro que aún no estaban modeladas al norte de la Alameda.",
+    bullets: [
+      "Circuito completo de la muralla: Fuente Salada, Puerta de Jerez, el Postiguillo, Puerta del Sol, la iglesia Mayor, Belén, Tintoreros y Calle Muro",
+      "96 casas del Catastro y doce calles nuevas del barrio de Santa María, con pavimento y paso practicable",
+      "Restos aproximados de Puerta de Jerez, el Postiguillo y la Puerta de la Carnicería, con torres desmochadas"
+    ]
+  },
+  {
     version: "0.52.2",
     date: "2026-12-23",
     tag: "Web",

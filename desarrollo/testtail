@@ -3,6 +3,7 @@ import {point as vpPoint,local as vpLocal,floor as vpFloor,sanctuary as vpSanct,
 import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
+import {MURALLA_CASAS,MURALLA_TRAZADO} from './murallaDatos.js'
 const assert=require('node:assert/strict')
 if(typeof finishStartScreen==='function')finishStartScreen()
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
@@ -267,7 +268,7 @@ console.log("Move, wall, camera, map, reset OK")
 
 // Los destinos gratuitos se pueden cambiar sin sellos ni premios.
 spawn();plan();mapToggle()
- assert.equal(places.length,136)
+ assert.equal(places.length,151)
 for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,term==='iglesia victoria'?2:1,term)
@@ -1853,12 +1854,41 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(restoreState());assert.equal(x,2);assert.equal(z,4)
  missions.reset();spawn();journal.close()
  console.log('Guardado v3: inicio, ranuras, migración, copias y códigos/enlaces OK')
+
+// Muralla urbana completa: casas y calles nuevas, colisiones y paquete diferido.
+{
+ assert.equal(MURALLA_CASAS.casas.length,96)
+ assert(MURALLA_CASAS.casas.reduce((n,h)=>n+h.parts.length,0)>=350)
+ assert(MURALLA_TRAZADO.tramos.filter(t=>t.tipo==='nueva').every(t=>t.piezas&&t.piezas.length))
+ // Antes de ensure no existe la geometría de la muralla.
+ assert(!scene.children.some(m=>m.name==='Casas de la muralla'||m.name.startsWith('Muralla completa')))
+ // Las colisiones ya están registradas al arrancar.
+ const h0=MURALLA_CASAS.casas[0].parts[0][0],hx=h0.reduce((s,p)=>s+p[0],0)/h0.length,hz=h0.reduce((s,p)=>s+p[1],0)/h0.length
+ assert(!free(hx,hz),'Casa nueva de la muralla sin colisión')
+ assert(free(-17.4,-530),'Puerta de Jerez debe dejar paso')
+ assert(free(145.8,-398.7),'Postiguillo debe dejar paso')
+ assert(free(29.4,-231.6),'Puerta de la Carnicería debe dejar paso')
+ assert(free(-38.7,-398.8)&&free(47.08,-396.91)&&free(94.33,-436.33)&&free(136.82,-311.64),'Calle nueva cortada')
+ assert(free(2,4),'Alameda intacta')
+ assert(!free(-76,-482)&&!free(5,-552),'La muralla norte debe tener colisión')
+ assert(free(-16.1,-532.9),'El hueco de Puerta de Jerez debe quedar libre')
+ // El paquete visual se construye bajo demanda una sola vez.
+ const built=muralla.ensure()
+ assert(built&&muralla.meshes.length>=20)
+ const names=muralla.meshes.map(m=>m.name)
+ for(const name of ['Casas de la muralla','Pavimento de la muralla · calles del casco antiguo','Torre de la muralla','Puerta de Jerez · jamba oeste','Postiguillo · jamba oeste','Puerta de la Carnicería · jamba oeste'])
+  assert(names.includes(name),'Falta malla de la muralla: '+name)
+ assert(names.some(n=>n.startsWith('Muralla completa · Muralla norte')))
+ assert(muralla.meshes.every(m=>m.geometry.attributes.position.count>0))
+ assert(window.__medinaPerf.marks.some(m=>m.name==='muralla completa'),'Sin marca de rendimiento de la muralla')
+ console.log('Muralla completa:',MURALLA_CASAS.casas.length,'casas nuevas,',muralla.meshes.length,'mallas y calles del casco antiguo OK')
+}
 {
  const perf=window.__medinaPerf
  assert(perf&&perf.marks.length>=8,'Sin marcas de rendimiento')
  const ready=perf.marks.find(m=>m.name==='listo')
  assert(ready&&ready.at<6500,'Presupuesto de arranque superado: '+ready?.at+' ms')
  assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago')&&perf.marks.some(m=>m.name==='interior de la Victoria'),'Faltan marcas de interiores diferidos')
- console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago y',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria')
+ console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria y',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla')
 }
 }
