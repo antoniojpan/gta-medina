@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 23 de diciembre de 2026 · Versión 0.54.0**
+**Estado a 23 de diciembre de 2026 · Versión 0.54.1**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -670,6 +670,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Modelo, camino y carga diferida.** [colisionMolino.js](desarrollo/colisionMolino.js) y [molinoRed.js](desarrollo/molinoRed.js) guardan la torre (centro 267,06, −76,11; radio 3,62 m; muro 0,92 m; portillo al oeste), el camino y el rellano que enlaza el Paseo de las Civilizaciones con el camino de servicio. [molino.js](desarrollo/molino.js) es un paquete diferido (`molino-*.js`) con torre de mampostería, corona rota, portillo, cuatro mechinales, cascotes y pavimento. Colisiones y pavimento se registran al arrancar; la geometría se construye al acercarse o en la precarga posterior.
 - **Ana, pregunta y destino.** [ciudadanos.js](desarrollo/ciudadanos.js) traslada a Ana al rellano del molino (259,4, −75,8, paseo de 1,5 m). [misiones.js](desarrollo/misiones.js) mantiene a Ana como preguntona de la 304 (`ASKER_OVERRIDE`) y añade la zona del molino. [preparar_preguntas.py](desarrollo/preparar_preguntas.py) cambia el lugar de la 304 a **Molino del cerro del Castillo** y regenera [preguntas.js](desarrollo/preguntas.js). [main.js](desarrollo/main.js) añade `molinoDestination` en (257,4, −74,5), vista de llegada, rótulo «Molino del cerro» y selección al tocar la torre. El directorio pasa a 153 destinos.
 - **Pruebas y compilación.** `npm test` y `npm run build` superados: Ana en el molino y sobre suelo libre, 304 con lugar y preguntona Ana, 153 destinos, camino/portillo/interior libres, muro con colisión, paquete ausente antes de `ensure` y presente después (3 mallas), marca `molino del cerro` (~58 ms) y arranque ~2,85 s Node. `sw.js` usa caché `medina-0.54.0-002886088a`; MD5 de `Medina.html` `df0228dab5da4b622d5ff3ecdc8008b1`, `index.html` `0f2d620bc0f37ddc9c00b160816c219c` y `sw.js` `f92da2b08b25b7fe57532b067957afd5`. Vistas: [molino y Ana](desarrollo/referencias/molino-cerro-0.54.0.jpg) y [molino desde el camino](desarrollo/referencias/molino-cerro-lado-0.54.0.jpg).
+
+### Miriam y la Fuente Salada · 23 de diciembre de 2026 · versión 0.54.1
+
+- **Encargo.** Evitar que la pregunta de Miriam «¿Cómo se llama esta fuente?» se confunda con la rotonda del Punto, que también tiene un chorro de agua.
+- **Cambios.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) reescribe las filas 305 y 330 para nombrar la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora, y aceptar «Fuente Salada», «La Fuente Salada» y «Fuente de la Salada»; [preguntas.js](desarrollo/preguntas.js) se regeneró. [ciudadanos.js](desarrollo/ciudadanos.js) traslada a Miriam de la Plaza del Punto a la Fuente Salada (−96, −420, paseo de 3 m) y [misiones.js](desarrollo/misiones.js) la mantiene como preguntona de la 305 (`ASKER_OVERRIDE`). La 330, preguntada por Rocío, comparte el enunciado sin ambigüedad.
+- **Pruebas y compilación.** `npm test` y `npm run build` superados: Miriam a menos de 20 m de la Fuente Salada y sobre suelo libre, preguntona de la 305, enunciados 305 y 330 sin «esta fuente» ni «de la imagen» y respuestas aceptadas. `sw.js` usa caché `medina-0.54.1-4c8632c5ce`; MD5 de `Medina.html` `4ee88fe8c37a53697f332935cff15ca3`, `index.html` `531e7e0e3cfac57607c753701b15060b` y `sw.js` `5d03e1746a974574c328cc112a8dc618`.
 
 ## 5. Trabajo pendiente y continuidad
 

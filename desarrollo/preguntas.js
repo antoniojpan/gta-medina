@@ -143,9 +143,11 @@ export const PREGUNTAS = [
  },
  {
   "id": 305,
-  "pregunta": "¿Cómo se llama esta fuente?",
+  "pregunta": "¿Cómo se llama la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora: Fuente Salada, Fuente Chica o Fuente Grande?",
   "respuestas": [
-   "Fuente Salada"
+   "Fuente Salada",
+   "La Fuente Salada",
+   "Fuente de la Salada"
   ],
   "pista": "Ve a Fuente Salada y fíjate en lo que allí se conserva o se ve. Descarta «Fuente de los limoneros» y «Fuente grande».",
   "pista2": "La respuesta empieza por «F» y tiene 2 palabras.",
@@ -629,10 +631,11 @@ export const PREGUNTAS = [
  },
  {
   "id": 330,
-  "pregunta": "¿Qué nombre recibe la fuente de la imagen: Fuente Salada, Fuente Chica o Fuente Grande?",
+  "pregunta": "¿Qué nombre recibe la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora: Fuente Salada, Fuente Chica o Fuente Grande?",
   "respuestas": [
    "La Fuente Salada",
-   "Fuente Salada"
+   "Fuente Salada",
+   "Fuente de la Salada"
   ],
   "pista": "Ve a Fuente Salada y fíjate en lo que allí se conserva o se ve. Descarta «La Fuente Chica» y «La Fuente Grande».",
   "pista2": "La respuesta empieza por «L» y tiene 3 palabras.",

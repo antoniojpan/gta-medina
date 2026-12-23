@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.54.1",
+    date: "2026-12-23",
+    tag: "Preguntas",
+    title: "La Fuente Salada, sin confusión con la rotonda",
+    summary: "Miriam pregunta ahora por la Fuente Salada desde la propia fuente y las preguntas 305 y 330 explican que nace al pie de la muralla, junto al Arco de la Pastora.",
+    bullets: [
+      "Miriam se traslada de la rotonda del Punto a la Fuente Salada",
+      "Las preguntas 305 y 330 ya no dicen «esta fuente» ni «la fuente de la imagen»",
+      "Se aceptan «Fuente Salada», «La Fuente Salada» y «Fuente de la Salada»"
+    ]
+  },
+  {
     version: "0.54.0",
     date: "2026-12-23",
     tag: "Castillo",

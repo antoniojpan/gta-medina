@@ -2,6 +2,14 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, los sellos, la mochila, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Miriam y la Fuente Salada (0.54.1)
+
+**Encargo.** Miriam preguntaba «¿Cómo se llama esta fuente?» desde la rotonda del Punto, que también tiene un chorro de agua; podía parecer que se refería a la rotonda y no a la Fuente Salada.
+
+**Cambios.** [preparar_preguntas.py](preparar_preguntas.py) reescribe las filas 305 y 330 para que no dependan de una foto ni de un demostrativo: «¿Cómo se llama la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora: Fuente Salada, Fuente Chica o Fuente Grande?» (y su variante «¿Qué nombre recibe…?»). Se aceptan «Fuente Salada», «La Fuente Salada» y «Fuente de la Salada»; [preguntas.js](preguntas.js) se regeneró. [ciudadanos.js](ciudadanos.js) traslada a Miriam de la Plaza del Punto a la Fuente Salada (−96, −420; paseo de 3 m), y [misiones.js](misiones.js) mantiene a Miriam como preguntona de la 305 (`ASKER_OVERRIDE`). La 330 sigue preguntándola Rocío, pero su enunciado ya identifica la fuente sin ambigüedad.
+
+**Pruebas y compilación.** `npm test` comprueba que Miriam está a menos de 20 m de la Fuente Salada y sobre suelo libre, que sigue preguntando la 305, que 305 y 330 no dicen «esta fuente» ni «de la imagen», que mencionan la muralla de la Salada y el Arco de la Pastora y que aceptan las respuestas previstas. `npm run build` actualiza ambos HTML, los chunks y `sw.js`.
+
 ## Molino de viento del cerro del Castillo y Ana (0.54.0)
 
 **Encargo.** Antonio pidió implementar en 3D las ruinas del molino de viento en su localización y que Ana estuviera allí.

@@ -1651,6 +1651,13 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const q304=PREGUNTAS.find(q=>q.id===304)
  assert(!/este edificio/i.test(q304.pregunta)&&/molino/i.test(q304.pregunta)&&/cerro del castillo/i.test(q304.pregunta))
  assert(comprobarRespuesta(q304,'Un molino')&&comprobarRespuesta(q304,'Un molino de viento')&&comprobarRespuesta(q304,'Molino de viento')&&!comprobarRespuesta(q304,'Una iglesia'))
+ const q305=PREGUNTAS.find(q=>q.id===305),q330=PREGUNTAS.find(q=>q.id===330)
+ for(const q of [q305,q330]){
+  assert(!/esta fuente|de la imagen/i.test(q.pregunta),'Fuente sin contexto en '+q.id)
+  assert(/fuente p.blica/i.test(q.pregunta)&&/muralla de la salada/i.test(q.pregunta)&&/arco de la pastora/i.test(q.pregunta),'Falta contexto de Fuente Salada en '+q.id)
+  assert(comprobarRespuesta(q,'Fuente Salada')&&comprobarRespuesta(q,'La Fuente Salada')&&!comprobarRespuesta(q,'Fuente Grande'))
+ }
+ assert.equal(q305.asker,'Miriam')
  assert(!PREGUNTAS.some(q=>q.lugar==='Escalera de las Caballerizas del Duque'))
  assert(PREGUNTAS.filter(q=>/caballerizas/i.test(q.pregunta)).every(q=>q.lugar==='Caballerizas del Duque'&&q.coords[0]===134&&q.coords[1]===-47.6))
  console.log('390 preguntas originales, 20 con lugar 3D, respuestas cortas y variantes OK')
@@ -1867,6 +1874,14 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  missions.reset();spawn();journal.close()
  console.log('Guardado v3: inicio, ranuras, migración, copias y códigos/enlaces OK')
 
+// Miriam pregunta por la Fuente Salada desde la propia fuente, no desde la rotonda.
+{
+ const miriam=people.find(p=>p.name==='Miriam')
+ assert(miriam&&hypot(miriam.x+89,miriam.z+414)<20,'Miriam debe estar junto a la Fuente Salada: '+JSON.stringify(miriam))
+ assert(free(miriam.x,miriam.z)&&via[idx(miriam.x,miriam.z)]>=0,'Miriam debe estar sobre suelo transitable')
+ assert.equal(PREGUNTAS.find(q=>q.id===305).asker,'Miriam')
+ console.log('Fuente Salada: Miriam junto a la fuente y preguntas 305 y 330 sin ambigüedad OK')
+}
 // Ruinas del molino de viento del cerro del Castillo y Ana en la torre.
 {
  assert.equal(PREGUNTAS.find(q=>q.id===304).lugar,'Molino del cerro del Castillo')
