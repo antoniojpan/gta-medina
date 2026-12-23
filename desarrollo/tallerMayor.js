@@ -78,7 +78,7 @@ export function batch(scene,name,map=null,light=1,grain=false){
   g.setIndex(indices);g.computeBoundingSphere()
   const m=new T.Mesh(g,mat)
   if(place){const [x,z]=point(0);m.position.set(x,base,z);m.rotation.y=axis}
-  m.name=name;scene.add(m)
+  m.name=name;m.updateMatrixWorld(true);scene.add(m)
   return m
  }
  return {frame,quad,rod,shape,finish,mat,pos,rgb,indices}

@@ -4,8 +4,10 @@ import * as T from 'three'
 import {facades} from './fachadasSantiago.js'
 import {square,frontage} from './plazuelaSantiago.js'
 import {interiorSantiago} from './interiorSantiago.js'
+import {santiagoInteriorCollision} from './colisionSantiago.js'
 import {excavateSantiago,axis as a,point,rectangle,base,gate,leaf,patio} from './plantaSantiago.js'
 import {lit} from './luz.js'
+import {mark,measure} from './perf.js'
 const {cos,sin,PI,hypot,atan2}=Math
 const [X,Z]=point(0,8.15),Y=-13,C=cos(a),S=sin(a)
 const at=(u,d)=>point(u,d+8.15)
@@ -321,6 +323,19 @@ export function buildSantiago(ctx){
  mesh('Tejados de Santiago',roof,tiles,tileMap)
  mesh('Santiago · campanario y frontones',vertices,uv,null,colors)
  excavateSantiago([ctx.land,...ctx.streetMeshes])
- const update=interiorSantiago(ctx)
- return {meshes:parts,update}
+ let interiorUpdate=null
+ const [cx,cz]=point(17,0)
+ santiagoInteriorCollision({block:ctx.block})
+ function ensureInterior(){
+  if(!interiorUpdate)interiorUpdate=measure('interior de Santiago',()=>interiorSantiago({...ctx,block:()=>{}}))
+  return interiorUpdate
+ }
+ function lazyUpdate(x,z,night){
+  if(!interiorUpdate){
+   if(hypot(x-cx,z-cz)>95)return false
+   ensureInterior()
+  }
+  return interiorUpdate(x,z,night)
+ }
+ return {meshes:parts,update:lazyUpdate,ensureInterior}
 }

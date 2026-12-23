@@ -79,6 +79,7 @@ function gates(scene,grit,base){
   const m=b.finish(false)
   const [hx,hz]=point(uPlane,hingeV)
   m.position.set(hx,FLOOR,hz);m.rotation.y=axis
+  m.updateMatrixWorld(true)
   return m
  }
  return [make('Santa María · hoja izquierda',door.v-door.r+.04,1),

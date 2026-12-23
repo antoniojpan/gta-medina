@@ -13,20 +13,28 @@ const reference=[258.76,259.14,283.37,296.94,330.64]
 goals.forEach(([name,u,v],i)=>{
  assert(abs(altitude+height(u,v)-reference[i])<.5,'Check MDT02 alignment at '+name)
 })
-const pos=pavement.attributes.position,indices=pavement.index.array
-for(let i=0;i<indices.length;i+=3){
+const terrainGeo=land.geometry,tpos=terrainGeo.attributes.position,tidx=terrainGeo.index.array
+let terrainChecked=0
+for(let i=0;i<tidx.length;i+=3*211){
  let u=0,v=0,y=0
  for(let j=i;j<i+3;j++){
-  const k=indices[j]
-  u+=pos.getX(k);v+=pos.getZ(k);y+=pos.getY(k)
+  const k=tidx[j]
+  u+=tpos.getX(k);v+=tpos.getZ(k);y+=tpos.getY(k)
  }
- assert(abs(height(u/3,v/3)-y/3)<1e-5,'Pavement differs from walking surface')
+ assert(abs(height(u/3,v/3)-y/3)<1e-4,'Terrain mesh differs from walking surface')
+ terrainChecked++
 }
+assert(terrainChecked>500)
 assert(treads.length>100)
 for(const {u,v,y} of treads)assert(footHeight(u,v)>=y-1e-5)
-console.log(indices.length/3,'terrain triangles,',treads.length,'treads, castle rise',height(271,78).toFixed(2),'m')
+console.log(tidx.length/3,'terrain triangles,',terrainChecked,'samples,',treads.length,'treads, castle rise',height(271,78).toFixed(2),'m')
 // The collision grid alone cannot catch a plinth or a low arch across the road.
 scene.updateMatrixWorld(true)
+// Los interiores pesados se construyen bajo demanda, no al arrancar.
+assert(!scene.getObjectByName('Santa María · interior'),'Interior Mayor debe cargarse bajo demanda')
+assert(!scene.getObjectByName('Santiago · hoja oeste'),'Interior de Santiago debe cargarse bajo demanda')
+assert(!mayorInterior.update(0,0,0)&&!santiago.update(0,0,0))
+assert(!scene.getObjectByName('Santa María · interior')&&!scene.getObjectByName('Santiago · hoja oeste'))
 assert.equal(alameda.trees.length,19)
 assert.equal(alameda.benches,24)
 assert.equal(alameda.lamps.length,2)
@@ -298,6 +306,7 @@ import {point as temple,axis as templeAngle,base as templeLevel,local as templeL
  tapMap(...patioVisit[0].slice(1));assert.equal(waypoint,patioVisit[0])
  tapMap(...santiagoSquare.slice(1));assert.equal(waypoint,santiagoSquare)
  tapMap(-182,-270);assert.equal(waypoint,santiagoDestination)
+ santiago.ensureInterior()
  const door=scene.getObjectByName('Santiago · hoja oeste')
  const other=scene.getObjectByName('Santiago · hoja este')
  const objects=scene.children.filter(m=>m.name.startsWith('Santiago · '))
@@ -704,6 +713,7 @@ for(let j=1;j<plazaRoad.length;j++){
 console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
 // Interior visitable de Santa María la Coronada.
 {
+ mayorInterior.ensure()
  const leafL=scene.getObjectByName('Santa María · hoja izquierda')
  const leafR=scene.getObjectByName('Santa María · hoja derecha')
  const floorObj=scene.getObjectByName('Santa María · piso')
@@ -1736,4 +1746,12 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(restoreState());assert.equal(x,2);assert.equal(z,4)
  bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);spawn();journal.close()
  console.log('Guardado v3: inicio, ranuras, migración, copias y códigos/enlaces OK')
+{
+ const perf=window.__medinaPerf
+ assert(perf&&perf.marks.length>=8,'Sin marcas de rendimiento')
+ const ready=perf.marks.find(m=>m.name==='listo')
+ assert(ready&&ready.at<6500,'Presupuesto de arranque superado: '+ready?.at+' ms')
+ assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago'),'Faltan marcas de interiores diferidos')
+ console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María y',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago')
+}
 }

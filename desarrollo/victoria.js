@@ -95,7 +95,7 @@ function brickwork(c){
 
 // Solo se copian los triángulos del MDT bajo la plaza. La textura local
 // recorta la acera, las bandas de mármol y los adoquines de la calzada.
-function paving({scene,pavement,paintTex}){
+function paving({scene,height,paintTex,terrain}){
  const map=paintTex(1024,c=>{
   c.scale(40,40);c.translate(6,5)
   c.beginPath();c.moveTo(-4.3,3.8);c.lineTo(-2.5,15.9);c.lineTo(9,15.5);c.lineTo(12,13.4);c.lineTo(14.1,5.6);c.lineTo(14.9,1.3);c.lineTo(8,.32);c.lineTo(8,-.4);c.lineTo(-5.5,-.4);c.closePath();c.clip()
@@ -115,16 +115,22 @@ function paving({scene,pavement,paintTex}){
   }
   c.restore()
  },1)
- // Coordenadas de las esquinas de cada triángulo en el plano de San Francisco.
- const coords=[],uv=[],pos=pavement.attributes.position,indices=pavement.index.array
- for(let k=0;k<indices.length;k+=3){
-  const n=indices[k]
-  if(Math.abs(pos.getX(n)-x0)>31||Math.abs(pos.getZ(n)-z0)>27)continue
-  for(let j=k;j<k+3;j++){
-   const i=indices[j],x=pos.getX(i),z=pos.getZ(i)
-   const u=cos(angle)*(x-x0)-sin(angle)*(z-z0),d=sin(angle)*(x-x0)+cos(angle)*(z-z0)
-   coords.push(x,pos.getY(i)+.064,z);uv.push((u+6)/25.6,1-(d+5)/25.6)
+ // Se replica la rejilla del MDT solo bajo la plaza de la Victoria, con la
+ // misma diagonal que groundMesh, en vez de recorrer todo el relieve.
+ const coords=[],uv=[]
+ const step=terrain.spacing,left=terrain.cx-terrain.half,top=terrain.cz-terrain.half
+ const i0=Math.floor((x0-32-left)/step),i1=Math.ceil((x0+32-left)/step)
+ const j0=Math.floor((z0-28-top)/step),j1=Math.ceil((z0+28-top)/step)
+ const P=(i,j)=>{const x=left+i*step,z=top+j*step;return [x,height(x,z)+.064,z]}
+ const push=(p,q,r)=>{
+  for(const v of [p,q,r]){
+   const u=cos(angle)*(v[0]-x0)-sin(angle)*(v[2]-z0),d=sin(angle)*(v[0]-x0)+cos(angle)*(v[2]-z0)
+   coords.push(v[0],v[1],v[2]);uv.push((u+6)/25.6,1-(d+5)/25.6)
   }
+ }
+ for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){
+  const A=P(i,j),B=P(i+1,j),C=P(i,j+1),D=P(i+1,j+1)
+  push(A,C,B);push(C,D,B)
  }
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute(coords,3))

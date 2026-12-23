@@ -74,7 +74,7 @@ export function batch(scene,name,map=null,light=1,grain=false){
   if(map)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
   g.setIndex(indices);g.computeBoundingSphere()
   const m=new T.Mesh(g,mat),[x,z]=point(0)
-  m.position.set(x,base,z);m.rotation.y=axis;m.name=name
+  m.position.set(x,base,z);m.rotation.y=axis;m.updateMatrixWorld(true);m.name=name
   scene.add(m)
   return m
  }
