@@ -9,7 +9,7 @@ El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.x
 - **390 preguntas jugables**: se descarta la fila 246, duplicado exacto de la 36. El original sigue teniendo las 391.
 - Las preguntas que dependían de opciones incrustan ahora las tres opciones en el enunciado para poder responderse en formato corto.
 - Las respuestas con varias partes se guardan como listas: deben aparecer todas, en cualquier orden.
-- Cada pregunta conserva dificultad, lugar del juego y coordenadas. Las 20 preguntas con fotografía original se han llevado a lugares del modelo 3D (19 imágenes únicas; las filas 305 y 330 compartían URL). No se incrustan las fotos de Flickr: se usan solo como referencia local.
+- Cada pregunta conserva dificultad, lugar del juego y coordenadas. Las 20 preguntas con fotografía original se han llevado a lugares del modelo 3D (19 imágenes únicas; las filas 305 y 330 compartían URL). No se incrustan las fotos de Flickr: se usan solo como referencia local. En la versión 0.50.2 el enunciado de la fila 303 se corrigió a «¿Qué iglesia es esta?» porque en el juego se muestra el modelo 3D, no una foto; también se aceptan «Santa María la Coronada» y sus variantes.
 - Cada pregunta recibe de forma determinista un vecino que la pregunta y otro distinto que da la pista. La pista descarta las dos opciones incorrectas originales y añade una ayuda de letra o número; hay una segunda pista más concreta.
 
 ## Cómo se juega

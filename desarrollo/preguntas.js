@@ -98,10 +98,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 303,
-  "pregunta": "¿Qué iglesia es la de la foto: la Iglesia Mayor, la de San Juan de Dios o la de la Victoria?",
+  "pregunta": "¿Qué iglesia es esta?",
   "respuestas": [
    "La Iglesia Mayor",
-   "Iglesia Mayor"
+   "Iglesia Mayor",
+   "Santa María la Coronada",
+   "La Iglesia de Santa María la Coronada",
+   "Iglesia de Santa María la Coronada"
   ],
   "pista": "Ve a Portada de la Iglesia Mayor y fíjate en lo que allí se conserva o se ve. Descarta «La Iglesia San Juan de Dios» y «La Iglesia Victoria».",
   "pista2": "La respuesta empieza por «L» y tiene 3 palabras.",

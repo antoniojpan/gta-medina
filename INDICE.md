@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 23 de diciembre de 2026 · Versión 0.50.1**
+**Estado a 23 de diciembre de 2026 · Versión 0.50.2**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -596,6 +596,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Pruebas.** `npm test` comprueba que los interiores no existen antes de `ensure`, que `update` lejano no los construye, que las colisiones iniciales coinciden (2.970 celdas comunicadas en Santa María y 1.050 en Santiago), las 2.970 celdas interiores, 133 destinos, 50.472 muestras de los 159 tramos, coches y misiones, y añade un presupuesto de arranque (`listo` antes de 6,5 s en Node). `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `0ce2d4aac5869c5ad8eb0c1f5323a3b8`.
 - **Pendiente.** Medir en móvil físico y en Chrome/Firefox con GPU real; separar el núcleo de paquetes de contenido con carga dinámica y caché PWA; valorar carga diferida de monumentos exteriores lejanos; vigilar el presupuesto con cada ampliación.
 - **Directriz permanente.** La regla de carga diferida y presupuesto para ampliaciones futuras queda añadida como obligatoria en [AGENTS.md](AGENTS.md) y [desarrollo/README.md](desarrollo/README.md#rendimiento-y-carga).
+
+### Enunciado de la pregunta de la Iglesia Mayor · 23 de diciembre de 2026 · versión 0.50.2
+
+- **Encargo.** Corregir el enunciado de la pregunta de la foto de la Iglesia Mayor: en el juego se muestra el modelo 3D, no una foto, así que debe decir «¿Qué iglesia es esta?».
+- **Cambio.** La fila 303 de TrivialMedina se reescribía en [preparar_preguntas.py](desarrollo/preparar_preguntas.py) como «¿Qué iglesia es la de la foto: la Iglesia Mayor, la de San Juan de Dios o la de la Victoria?». El override pasa a «¿Qué iglesia es esta?» y se mantienen «La Iglesia Mayor» e «Iglesia Mayor» como respuestas, añadiendo «Santa María la Coronada» y sus variantes con artículo. [preguntas.js](desarrollo/preguntas.js) se regeneró con `python3 preparar_preguntas.py` (390 preguntas, 20 con imagen localizada). El libro original no se modifica.
+- **Pruebas y compilación.** `npm test` comprueba el nuevo enunciado y la variante «Santa María la Coronada», además de toda la batería (arranque Node ~2,5 s). `npm run build` regenera Medina.html, index.html, juego/ y sw.js; MD5 de `Medina.html` `58f4dd671b014c000fc06a4c7fd8caf5`, `index.html` `f380fac7ce6b7b5b6811ca37683012a8` y `sw.js` `75fdca6fdae7322e9a42f8b7f837f156`. Pendiente de comprobar el texto en la interfaz del navegador.
 
 ### Destinos de preguntas sin teletransporte · 23 de diciembre de 2026 · versión 0.50.1
 

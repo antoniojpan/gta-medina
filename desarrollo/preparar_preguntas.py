@@ -125,7 +125,7 @@ OVERRIDES = {
     249: {"pregunta": "¿Cuál de estas órdenes NO tuvo convento en Medina Sidonia: Mínimos, Carmelitas descalzos o Jesuitas?", "respuestas": ["Jesuitas"]},
     251: {"pregunta": "Entre Vejer de la Frontera, Barbate y Tarifa, ¿con cuál NO limita Medina Sidonia?", "respuestas": ["Barbate"]},
     262: {"pregunta": "¿Qué uso NO han tenido las Caballerizas del Duque: Archivo Municipal, Casa de Comedias o Cuartel de la Guarnición Real?", "respuestas": ["Archivo Municipal"]},
-    303: {"pregunta": "¿Qué iglesia es la de la foto: la Iglesia Mayor, la de San Juan de Dios o la de la Victoria?", "respuestas": ["La Iglesia Mayor", "Iglesia Mayor"]},
+    303: {"pregunta": "¿Qué iglesia es esta?", "respuestas": ["La Iglesia Mayor", "Iglesia Mayor", "Santa María la Coronada", "La Iglesia de Santa María la Coronada", "Iglesia de Santa María la Coronada"]},
     308: {"pregunta": "¿Qué monumento NO se ve en esta foto: el Arco de la Pastora, la Iglesia de Santiago o la Iglesia de la Victoria?", "respuestas": ["La Iglesia de Santiago", "Iglesia de Santiago"]},
     314: {"pregunta": "¿Cuál de estas ciudades está al norte de Medina Sidonia: Jerez de la Frontera, Tarifa o Vejer de la Frontera?", "respuestas": ["Jerez de la Frontera"]},
     329: {"pregunta": "¿Qué NO tiene Medina Sidonia: monumentos históricos, playas o biblioteca pública?", "respuestas": ["Playas"]},
