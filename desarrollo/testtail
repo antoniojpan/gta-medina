@@ -1,4 +1,5 @@
 import {point as mpPoint,floor as mpFloor,presb as mpPresb,platform as mpPlatform,axis as mpAxis,mayorInteriorDestination as mpDest,mayorRoom as mpRoom} from './plantaMayor.js'
+import {point as vpPoint,local as vpLocal,floor as vpFloor,sanctuary as vpSanct,platform as vpPlatform,axis as vpAxis,victoriaInteriorDestination as vpDest,victoriaRoom as vpRoom,door as vpDoor,inside as vpInside,victoriaVisits as vpVisits,pierRows as vpPiers,pulpit as vpPulpit,retablo as vpRetablo,font as vpFont} from './plantaVictoria.js'
 import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
@@ -35,6 +36,8 @@ assert(!scene.getObjectByName('Santa María · interior'),'Interior Mayor debe c
 assert(!scene.getObjectByName('Santiago · hoja oeste'),'Interior de Santiago debe cargarse bajo demanda')
 assert(!mayorInterior.update(0,0,0)&&!santiago.update(0,0,0))
 assert(!scene.getObjectByName('Santa María · interior')&&!scene.getObjectByName('Santiago · hoja oeste'))
+assert(!scene.getObjectByName('Victoria · interior'),'Interior de la Victoria debe cargarse bajo demanda')
+assert(!victoria.update(0,0,0)&&!scene.getObjectByName('Victoria · interior'))
 assert.equal(alameda.trees.length,19)
 assert.equal(alameda.benches,24)
 assert.equal(alameda.lamps.length,2)
@@ -273,10 +276,10 @@ console.log("Move, pickup, wall, camera, map, reset OK")
 
 // A free destination is independent of the next seal and the player can change it.
 spawn();plan();mapToggle()
- assert.equal(places.length,133)
-for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro']){
+ assert.equal(places.length,139)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria']){
  ui.search.value=term;ui.search.oninput()
- assert.equal(ui.results.children.length,1,term)
+ assert.equal(ui.results.children.length,term==='iglesia victoria'?2:1,term)
 }
 for(const r of roads)if(r.name)assert(places.some(([n])=>n===r.name),r.name)
 ui.search.value='fermin salvochea';ui.search.oninput()
@@ -439,7 +442,7 @@ assert(arrivalViews.has(musulmanesDestination))
 tapMap(103.3,6.6);assert.equal(waypoint,arrierosDestination)
 tapMap(-36,-108);assert.equal(waypoint,monasteryDestination)
 tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
-tapMap(...victoriaPoint(0,-14));assert.equal(waypoint,victoriaDestination)
+tapMap(...vpPoint(0,-9));assert.equal(waypoint[0],vpDest[0][0])
 tapMap(...pabellonDestination.slice(1));assert.equal(waypoint,pabellonDestination)
 assert(arrivalViews.has(pabellonDestination))
 tapMap(-125.2,-467.85);assert.equal(waypoint,puntoView)
@@ -820,6 +823,100 @@ console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
  console.log(cells,'celdas comunicadas en Santa María, portal, gradas, retablo, coro, capillas y cubierta OK')
 }
 
+
+// Interior visitable de la Iglesia de la Victoria.
+{
+ victoria.ensureInterior()
+ const names=['Victoria · interior','Victoria · retablo mayor','Victoria · capillas y altares','Victoria · piso','Victoria · presbiterio','Victoria · luces','Victoria · hoja izquierda','Victoria · hoja derecha']
+ for(const name of names)assert(scene.getObjectByName(name),name)
+ const mainObj=scene.getObjectByName('Victoria · interior')
+ const floorObj=scene.getObjectByName('Victoria · piso')
+ const slabObj=scene.getObjectByName('Victoria · presbiterio')
+ const leafL=scene.getObjectByName('Victoria · hoja izquierda')
+ const leafR=scene.getObjectByName('Victoria · hoja derecha')
+ for(const name of names){
+  const m=scene.getObjectByName(name),g=m.geometry
+  assert(g&&g.attributes.position.count>0,'Malla vacía '+name)
+  assert(Number.isFinite(g.boundingSphere?.radius)&&g.boundingSphere.radius<40,'Radio de '+name+' '+g.boundingSphere?.radius)
+ }
+ // Portal y hojas por proximidad.
+ victoria.update(140,-160,0)
+ assert(!floorObj.visible&&!leafL.visible&&!leafR.visible)
+ victoria.update(...vpPoint(0,1.5),0)
+ assert(floorObj.visible&&leafL.visible&&leafL.parent.rotation.y>vpAxis+1.4&&leafR.parent.rotation.y<vpAxis-1.4)
+ for(const d of [1.05,.7,.3,0,-.3,-.7]){
+  const p=vpPoint(0,d)
+  assert(free(...p)&&via[idx(...p)]>=0,'Portal de la Victoria cortado en '+d)
+  assert(abs(footHeight(...p)-vpFloor)<.002,'Cota del portal de la Victoria en '+d)
+ }
+ assert(victoria.update(...vpPoint(0,-8),0))
+ // Celdas interiores comunicadas.
+ let cells=0
+ for(let x=-20;x<=12;x+=.5)for(let z=-182;z<=-145;z+=.5){
+  if(!vpRoom(x,z)||!free(x,z))continue
+  assert(via[idx(x,z)]>=0,'Celda de la Victoria sin salida '+[x,z]);cells++
+ }
+ assert(cells>800,'Celdas interiores de la Victoria: '+cells)
+ for(const [u,d,label] of [[0,-1.2,'bajo el coro'],[0,-6,'nave central'],[-6,-6,'nave del Evangelio'],[6,-10,'nave de la Epístola'],
+  [0,-17.2,'crucero'],[-5.6,-19.5,'capilla del Evangelio'],[5.6,-19.5,'capilla de la Epístola'],[0,-24.3,'capilla mayor']]){
+  const p=vpPoint(u,d)
+  assert(free(...p)&&via[idx(...p)]>=0,'Paso interior de la Victoria en '+label)
+  assert(vpRoom(...p),'Estancia sin nombre: '+label)
+ }
+ // Obstáculos y mobiliario.
+ for(const [u,d,label] of [[-4.15,-5.8,'pilar'],[4.15,-9.4,'pilar'],[2.1,-8,'bancos'],[-7.3,-7.6,'altar lateral'],
+  [7.3,-11.2,'altar lateral'],[vpPulpit.u,vpPulpit.d,'púlpito'],[-7.3,-20.2,'retablo del Evangelio'],
+  [0,-26.2,'retablo mayor'],[vpFont.u,vpFont.d,'pila bautismal']]){
+  const p=vpPoint(u,d)
+  assert(!free(...p),'Falta colisión en '+label+' de la Victoria '+[u,d])
+ }
+ // Gradas y plataforma del presbiterio.
+ for(let k=1;k<=vpSanct.steps;k++){
+  const d=vpSanct.dEdge-(k-.5)*vpSanct.tread,p=vpPoint(0,d)
+  assert(free(...p)&&via[idx(...p)]>=0,'Grada de la Victoria cortada '+k)
+  assert(abs(footHeight(...p)-(vpFloor+vpSanct.rise*k))<.002,'Altura de grada de la Victoria '+k)
+ }
+ for(const d of [-24.2,-25.2]){
+  const p=vpPoint(0,d)
+  assert(free(...p)&&via[idx(...p)]>=0,'Plataforma de la Victoria cortada '+d)
+  assert(abs(footHeight(...p)-(vpFloor+vpPlatform))<.002,'Cota de plataforma de la Victoria '+d)
+ }
+ // Suelo propio en naves, presbiterio y túnel.
+ const down=new T.Raycaster(new V(),new V(0,-1,0),0,4)
+ for(const [u,d,h,obj] of [[0,-5,vpFloor,floorObj],[6,-10,vpFloor,floorObj],[-6,-10,vpFloor,floorObj],[0,-25.2,vpFloor+vpPlatform,slabObj]]){
+  const [x,z]=vpPoint(u,d)
+  down.ray.origin.set(x,h+1,z)
+  const hit=down.intersectObject(obj,false)[0]
+  assert(hit&&abs(hit.point.y-h)<.02,'Falta suelo de la Victoria '+[u,d])
+ }
+ const groundRay=new T.Raycaster(new V(),new V(0,-1,0),0,14)
+ groundRay.layers.enable(1)
+ for(const [u,d] of [[0,-5],[6,-10],[-6,-10],[0,-20],[0,-25]]){
+  const [x,z]=vpPoint(u,d)
+  groundRay.ray.origin.set(x,vpFloor+8,z)
+  assert(!groundRay.intersectObjects([land,...streetMeshes],false).length,'Terreno dentro de la Victoria '+[u,d])
+ }
+ const up=new T.Raycaster(new V(),new V(0,1,0),0,30)
+ for(const [u,d] of [[0,-8],[0,-20.2]]){
+  const [x,z]=vpPoint(u,d)
+  up.ray.origin.set(x,vpFloor+.2,z)
+  const hit=up.intersectObject(mainObj,false)[0]
+  assert(hit&&hit.distance>6,'Techo ausente en la Victoria '+[u,d])
+ }
+ // Navegación interior desde la plaza, visitas y regreso.
+ const keep=[...collected];collected.clear();coins.forEach(c=>c.root.visible=true);spawn();journal.close()
+ walkThere(vpDest[0])
+ assert.equal(streetName(x,z),'Nave central · Victoria')
+ walkThere(places.find(([n])=>n==='Retablo mayor de la Victoria'))
+ assert.equal(streetName(x,z),'Crucero · Victoria')
+ walkThere(places.find(([n])=>n==='Capilla del Evangelio · Victoria'))
+ assert.equal(streetName(x,z),'Capilla del Evangelio · Victoria')
+ walkThere(places.find(([n])=>n==='Púlpito de la Victoria'))
+ walkThere(places.find(([n])=>n==='Plaza de la Cruz'))
+ assert(!vpRoom(x,z))
+ for(const c of keep)collected.add(c);coins.forEach((c,i)=>c.root.visible=!collected.has(i))
+ console.log(cells,'celdas comunicadas en la Victoria, portal, gradas, retablo, cúpula, púlpito y capillas OK')
+}
 
 // Punto de vista de Antonio y paso por Cilla en ambos sentidos.
 import {belenPoint} from './belen.js'
@@ -1254,7 +1351,7 @@ assert.equal(lanes.obstacle({x:-23.9,z:-123.9,yaw:0}),'San Juan peatonal')
 for(const [u,v] of [[-22.5,-124],[-24,-125.5],[-23,-126]]){
  assert(free(u,v)&&via[idx(u,v)]>=0,'Paso cortado junto al Doctor Thebussem')
 }
-for(const p of [[0,-.8],[7.94,6.35],[4.3,4.85]])assert(!free(...victoriaPoint(...p)))
+for(const p of [[0,-27.6],[7.94,6.35],[4.3,4.85]])assert(!free(...victoriaPoint(...p)))
 for(let i=0;i<=40;i++)assert(free(...victoriaPoint(1.5*i/40,1+10.3*i/40)))
 for(const [u,d,U,D] of [[-2,1.9,10,3.54],[10,3.54,15.2,3.63],[18.8,-1,14.4,13.3]]){
  const [a,b]=victoriaPoint(u,d),[c,e]=victoriaPoint(U,D)
@@ -1816,7 +1913,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(perf&&perf.marks.length>=8,'Sin marcas de rendimiento')
  const ready=perf.marks.find(m=>m.name==='listo')
  assert(ready&&ready.at<6500,'Presupuesto de arranque superado: '+ready?.at+' ms')
- assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago'),'Faltan marcas de interiores diferidos')
- console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María y',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago')
+ assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago')&&perf.marks.some(m=>m.name==='interior de la Victoria'),'Faltan marcas de interiores diferidos')
+ console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago y',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria')
 }
 }

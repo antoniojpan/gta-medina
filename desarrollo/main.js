@@ -23,6 +23,7 @@ import {shopFronts,buildErrands} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
 import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
 import {victoriaDestination,victoriaPoint,victoriaMap,onVictoria,cruzPavement,buildVictoria} from './victoria.js'
+import {victoriaFloor,victoriaRoom,victoriaVisits,victoriaInteriorDestination,victoriaInteriorMap,openRects as victoriaOpenRects,excavateVictoria} from './plantaVictoria.js'
 import {marketPatio,marketPoint,marketHeading,hitsMarketLintel,marketDestination,marketFloor,marketMap,buildMarket} from './mercado.js'
 import {parking,vehicle,traffic,outline,covers,local,drive,collision} from './coches.js'
 import {lighting,lit,windowPane} from './luz.js'
@@ -91,7 +92,7 @@ const eastOf=k=>west+(k%W-1)/2,southOf=k=>north+(floor(k/W)-1)/2
 const inside=(x,z)=>x>=west&&x<=east&&z>=north&&z<=south
 // Half-metre cells. Fill the same even-odd polygon used by both maps.
 const grid=new Uint8Array(W*H).fill(1),solidGrid=new Uint8Array(W*H)
-function openPavement(rings){
+function openPavement(rings,clearSolid=false){
  // Agrupar aristas por filas de la rejilla: antes se recorrían todos los
  // segmentos en cada una de las 2.805 filas de medio metro.
  const maxK=Math.floor((south-north)*2+1e-9),rows=new Map()
@@ -117,7 +118,7 @@ function openPavement(rings){
   const base=W*(k+1)
   for(let i=0;i+1<cuts.length;i+=2){
    const s=Math.max(1,Math.ceil(cuts[i]*2)-2*west+1),e=Math.min(W-1,Math.ceil(cuts[i+1]*2)-2*west+1)
-   if(e>s)grid.fill(0,base+s,base+e)
+   if(e>s){grid.fill(0,base+s,base+e);if(clearSolid)solidGrid.fill(0,base+s,base+e)}
   }
  }
 }
@@ -146,6 +147,8 @@ let castle
 function surface(x,z){
  const insideMayorFloor=mayorInsideFloor(x,z)
  if(insideMayorFloor!==null)return insideMayorFloor-.045
+ const vFloor=victoriaFloor(x,z)
+ if(vFloor!==null)return vFloor-.045
  const church=santiagoFloor(x,z)??terraceFloor(x,z)
  if(church!==null)return church-.045
  const deck=castle?.floor(x,z)
@@ -379,11 +382,21 @@ for(let [p,fac,floors,holes,id] of houses){
  let {wall,trim,plinth,door,shutter,roof}=styles.get(id)
  if(id===158)plinth=0x777b78
  let [outer,...inner]=rings.map(r=>r.map(([x,z])=>new T.Vector2(x,z)))
- for(let face of T.ShapeUtils.triangulateShape(outer,inner))
-  tri(...face.map(n=>[points[n][0],top,points[n][1]]),roof)
+ if(!(id===172&&floors===1))
+  for(let face of T.ShapeUtils.triangulateShape(outer,inner))
+   tri(...face.map(n=>[points[n][0],top,points[n][1]]),roof)
  for(let ring of rings)ring.forEach(([x,z],i)=>{
  let [X,Z]=ring[(i+1)%ring.length],b=bottom
- tri([x,b,z],[x,top,z],[X,b,Z],wall);tri([X,b,Z],[x,top,z],[X,top,Z],wall)
+ if(id===172&&floors===1&&i===4){
+  const seg=(ax,az,bx,bz)=>{
+   tri([ax,b,az],[ax,top,az],[bx,b,bz],wall);tri([bx,b,bz],[ax,top,az],[bx,top,bz],wall)
+  }
+  const at=t=>[x+(X-x)*t,z+(Z-z)*t]
+  const [g1x,g1z]=at(.6782),[g2x,g2z]=at(.9455)
+  seg(x,z,g1x,g1z);seg(g2x,g2z,X,Z)
+ }else{
+  tri([x,b,z],[x,top,z],[X,b,Z],wall);tri([X,b,Z],[x,top,z],[X,top,Z],wall)
+ }
  if(ring!==p||(!fac.includes(i)&&!(id===71&&i===0)))return
  let cx=(x+X)/2,cz=(z+Z)/2,a=PI+atan2(z-Z,X-x),w=hypot(x-X,z-Z),f=frame(cx,cz,a,0)
  // Sustituir solo estos alzados. Consumir los mismos números aleatorios
@@ -465,6 +478,10 @@ sagWire([-1.0,height(-1.0,-86.6)+5.5,-86.6],[-17.3,height(-17.3,-84.2)+5.1,-84.2
 if(cablePos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cablePos,3));scene.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x2d2f31,transparent:true,opacity:.85})))}
 if(numberPos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(numberPos,3));g.setAttribute('uv',new T.Float32BufferAttribute(numberUv,2));g.setIndex(numberIdx);scene.add(new T.Mesh(g,new T.MeshBasicMaterial({map:numberTex,transparent:true,side:T.DoubleSide,depthWrite:false})))}
 flush()
+// Abrir el suelo interior de la Victoria y limpiar su máscara sólida; los
+// muros y pilares se registran después con el resto de colisiones.
+for(const [u0,d0,u1,d1] of victoriaOpenRects)
+ openPavement([[[u0,d0],[u1,d0],[u1,d1],[u0,d1]].map(([u,d])=>victoriaPoint(u,d))],true)
 mark('casas y fachadas')
 function arch(f,u,v,r,h,d,color,open=false){
  for(let i of [-1,1]){f(u+i*(r+.18),v+h/2,d,.36,h,.48,color);f(u+i*(r+.18),v+h,d,.56,.24,.63,cream)}
@@ -494,7 +511,7 @@ for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId&&id!==1049395
 }
 // Feet land on the stone while the camera follows the continuous terrain.
 function footHeight(x,z){
- let y=mayorInsideFloor(x,z,true)??santiagoFloor(x,z,true)??saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
+ let y=mayorInsideFloor(x,z,true)??victoriaFloor(x,z,true)??santiagoFloor(x,z,true)??saladaFloor(x,z,true)??surface(x,z)+.045+kerbRise(x,z)
  for(let t of treads){
   let dx=x-t.u,dz=z-t.v
   if(abs(dx)>t.width+t.depth+.3||abs(dz)>t.width+t.depth+.3)continue
@@ -506,6 +523,7 @@ function footHeight(x,z){
 }
 buildMayor({frame,piece,block,height,ball,tube,cone,arch})
 excavateMayor([land,...streetMeshes])
+excavateVictoria([land,...streetMeshes])
 // buildBelen prolonga la muralla a partir de walls[0][2].
 for(let j=1;j<=2;j++){
  const p=walls[0],[x,z]=p[j-1],u=p[j][0]-x,v=p[j][1]-z,L=hypot(u,v),n=Math.ceil(L/4),a=atan2(-v,u)
@@ -644,7 +662,7 @@ for(let {id,p,width} of baseRoads)if(width>=4.5&&id!==188035976&&!musulmanesRoad
 const savedSeed=seed
 mark('alameda y entorno')
 const marketTrees=buildMarket({scene,frame,piece,cyl,ball,block,poly,tri,paintTex,height,bench,lamp,crowns:alameda.crowns},houses.find(h=>h[4]===21)[0])
-const victoria=buildVictoria({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns,terrain:{cx:cxDEM,cz:czDEM,half,spacing},cruzFronts})
+const victoria=buildVictoria({scene,frame,piece,cyl,ball,block,poly,paintTex,height,groundFrame,crowns:alameda.crowns,terrain:{cx:cxDEM,cz:czDEM,half,spacing},cruzFronts})
 const monasteryMeshes=buildMonastery({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns})
 shopFronts({scene,houses,frame,height,box})
 const arrierosMeshes=buildArrieros({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,cyl,poly,treads,lanes,tri})
@@ -701,7 +719,7 @@ castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
 mark('monumentos y castillo')
 flush()
 seed=savedSeed
-const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiago.meshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...descalzasMeshes,...gardens,...castle.meshes]
+const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria.meshes,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiago.meshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...descalzasMeshes,...gardens,...castle.meshes]
 for(let {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
@@ -1211,6 +1229,7 @@ function collect(){
    else if(name===santiagoSquare[0])msg('Plazuela de Santiago · Para entrar, sube por la derecha hasta la reja del patio',5600)
    else if(name===patioVisit[0][0])msg('Patio de Santiago · Entra y gira a la derecha para ver el altar mayor',5200)
    else if(name===mayorInteriorDestination[0])msg('Iglesia Mayor · Recorre las tres naves y sube al altar mayor',4900)
+   else if(name===victoriaInteriorDestination[0])msg('Iglesia de la Victoria · Recorre las tres naves y sube al altar mayor',4900)
    else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
   }
  }
@@ -1605,6 +1624,7 @@ const arrivalViews=new Map([
  ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
  ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
+ ...victoriaVisits,
  [monasteryDestination,{aim:[monasteryPoint(-3.65,0)[0],monasteryPoint(-3.65,0)[1]],first:-.56,third:-.55}],
  [musulmanesDestination,{aim:[100,88],first:.09,third:.08}]
 ])
@@ -1672,6 +1692,8 @@ function streetName(x,z){
  if(insideMayorName)return insideMayorName
  const room=santiagoRoom(x,z)
  if(room)return room
+ const vRoom=victoriaRoom(x,z)
+ if(vRoom)return vRoom
  const des=descalzasStreetName(x,z)
  if(des)return des
  if(hypot(x+125.2,z+467.85)<14.4)return puntoView[0]
@@ -1717,7 +1739,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,...traders.map(t=>t.place)],nearest,streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
@@ -1752,6 +1774,10 @@ large.onclick=e=>{
  if(hypot(u-showDestination[1],v-showDestination[2])<5||hypot(u+106,v+419)<6.5){selectPlace(showDestination);return}
  if(onArco(u,v)){selectPlace(arcoPastoraDestination);return}
  if(onMonastery(u,v)){selectPlace(monasteryDestination);return}
+ if(victoriaRoom(u,v)){
+  for(const [p] of victoriaVisits)if(hypot(p[1]-u,p[2]-v)<2.4){selectPlace(p);return}
+  selectPlace(victoriaInteriorDestination[0]);return
+ }
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
  for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
@@ -1835,6 +1861,7 @@ function drawMap(full){
  if(full||hypot(x+182,z+272)<140)santiagoMap(c,line)
  mayorMap(c)
  if(full||hypot(x-196,z+155)<140)mayorInteriorMap(c,line)
+ if(full||hypot(x-victoriaPoint(0,-13)[0],z-victoriaPoint(0,-13)[1])<140)victoriaInteriorMap(c,line)
  descalzasMap(c,line,full)
  c.strokeStyle='#fff9e2';c.lineWidth=3.5
  for(let r of roads)if(r.id===289203475||r.id===334246699){line(r.p);c.stroke()}
@@ -2013,7 +2040,8 @@ function frameLoop(t){
  }
  const insideSantiago=santiago.update(x,z,sky.material.uniforms.night.value)
  const insideMayor=mayorInterior.update(x,z,sky.material.uniforms.night.value)
- if(insideSantiago||insideMayor)cam.layers.disable(1)
+ const insideVictoria=victoria.update(x,z,sky.material.uniforms.night.value)
+ if(insideSantiago||insideMayor||insideVictoria)cam.layers.disable(1)
  else cam.layers.enable(1)
  lightingRig.headlights(driving)
  sky.position.copy(cam.position)
@@ -2054,6 +2082,10 @@ if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
   setTimeout(()=>{
    try{const r=mayorInterior.ensure();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
    catch(err){console.warn('Precarga:',err)}
+   setTimeout(()=>{
+    try{const r=victoria.ensureInterior();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+    catch(err){console.warn('Precarga:',err)}
+   },180)
   },180)
  }
  setTimeout(prewarm,350)

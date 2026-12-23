@@ -1,13 +1,16 @@
 import * as T from 'three'
 import {lit} from './luz.js'
+import {victoriaInteriorCollision} from './colisionVictoria.js'
+import {registeredPackage,loadPackage} from './paquetes.js'
+import {measure} from './perf.js'
+import {axis as angle,X as x0,Z as z0,point as victoriaPoint} from './plantaVictoria.js'
 
 // Fachada de la parcela 172, de los vértices 8 a 4. Desde la plaza,
 // u crece hacia el campanario y d hacia el fondo de la Plaza de la Cruz.
-const {PI,atan2,cos,sin}=Math
-const angle=atan2(-7.87,-14.37),x0=-6.985,z0=-173.105
+const {PI,atan2,cos,sin,hypot}=Math
+export {victoriaPoint}
 const xyz=([x,z],y)=>[x,y,z]
 const local=(x,z,a)=>(u,d)=>[x+cos(a)*u+sin(a)*d,z-sin(a)*u+cos(a)*d]
-export const victoriaPoint=local(x0,z0,angle)
 export const victoriaDestination=['Iglesia de la Victoria',...victoriaPoint(1.5,11.3).map(v=>Math.round(v*2)/2)]
 const apron=[[-4.3,3.8],[-2.5,15.9],[9,15.5],[12,13.4],[14.1,5.6],[8,5.28],[-1,3.86]]
 export const cruzPavement=apron.map(p=>victoriaPoint(...p))
@@ -163,9 +166,19 @@ export function buildVictoria(ctx){
   face(u,v+.24,d+.39,.21,.08,.21,iron)
   face(u,v-.26,d+.39,.09,.13,.09,iron)
  }
- // Naves escalonadas con aleros y cubierta de teja.
- f(0,3.17,-13.45,16.33,8.4,27.15,white)
- f(0,6.73,-13.4,8.5,7.36,27.14,white)
+ // Naves escalonadas con aleros y cubierta de teja. La cáscara deja hueco
+ // interior y abre la portada para que el interior sea visitable.
+ const doorHalf=1.35,doorTop=4.1,wallT=.345,frontD=-.0475
+ f(-7.9925,3.17,-13.45,wallT,8.4,27.15,white)
+ f(7.9925,3.17,-13.45,wallT,8.4,27.15,white)
+ f(0,3.17,-26.8725,16.33,8.4,.305,white)
+ f(-(8.165+doorHalf)/2,3.17,frontD,8.165-doorHalf,8.4,wallT,white)
+ f((8.165+doorHalf)/2,3.17,frontD,8.165-doorHalf,8.4,wallT,white)
+ f(0,(doorTop+7.37)/2,frontD,doorHalf*2,7.37-doorTop,wallT,white)
+ f(-4.08,8.89,-13.4,.34,3.04,27.14,white)
+ f(4.08,8.89,-13.4,.34,3.04,27.14,white)
+ f(0,8.89,-26.8,8.5,3.04,.34,white)
+ f(0,8.89,-.0025,8.5,3.04,wallT,white)
  for(let s of [-1,1]){
   for(let [u,v,w,r] of [[2.19,10.94,4.59,.23],[6.2,7.89,4.33,.27]]){
    f(s*u,v,-13.53,w,.21,27.38,0xb35e39,-s*r)
@@ -187,23 +200,14 @@ export function buildVictoria(ctx){
  piece(new T.SphereGeometry(1,20,10,0,2*PI,0,PI/2),dx,y+11,dz,3.67,3.7,3.67,0xbf6943)
  cyl(dx,y+10.98,dz,7.57,.52,ochre);cyl(dx,y+14.76,dz,.85,.67,white)
  f(0,15.67,-20.3,.09,1.28,.09,iron);f(0,15.9,-20.3,.69,.08,.09,iron)
- // Portada adintelada, con hojas de madera claveteadas y molduras superpuestas.
- f(0,.15,.22,4.14,.36,.56,0xcac1ae)
- f(0,2.14,.195,3.09,3.96,.14,0x151d1a)
- for(let i=0;i<16;i++){
-  const u=(i-7.5)*.174
-  f(u,2.17,.284,.166,3.76,.062,i%3?0x293d32:0x34483b)
-  for(let j=0;j<8;j++)f(u,.54+j*.466,.326,.032,.032,.021,0x988362)
- }
+ // Portada adintelada; las hojas de madera pertenecen al paquete interior.
+ f(0,.02,.22,4.14,.18,.56,0xcac1ae)
  for(let s of [-1,1]){
   f(s*1.7,2.21,.23,.55,4.34,.3,ochre)
   f(s*1.71,2.2,.39,.33,3.85,.09,honey)
   f(s*1.44,2.25,.354,.085,3.86,.13,shade)
   f(s*1.72,.42,.29,.69,.79,.51,0xc7ab83)
   f(s*1.72,4.09,.34,.78,.2,.44,honey)
-  f(s*.18,1.85,.327,.15,.28,.05,iron)
-  const [x,z]=pt(s*.18,.4)
-  piece(ball,x,y+1.86,z,.072,.072,.072,0xb9975a)
   sconce(f,s*2.36,3.18,.19)
  }
  for(const [v,w,h,d,col] of [[4.26,4.03,.29,.38,ochre],[4.5,4.29,.17,.48,honey],[4.71,4.04,.29,.42,ochre],[4.92,4.51,.15,.65,honey],[5.04,4.73,.11,.72,shade]])f(0,v,.26,w,h,d,col)
@@ -404,5 +408,36 @@ export function buildVictoria(ctx){
    }
   }
  }
- return [...meshes,leaf]
+ const parts=[...meshes,leaf]
+ // Colisiones interiores registradas al arrancar; la geometría se difiere.
+ victoriaInteriorCollision({poly:ctx.poly})
+ let interior=null,interiorPromise=null
+ function buildInterior(mod){
+  interior=measure('interior de la Victoria',()=>mod.interiorVictoria({scene,paintTex,block:()=>{},poly:()=>{}}))
+  return interior
+ }
+ function ensureInterior(){
+  if(interior)return interior
+  const ready=registeredPackage('interior-victoria')
+  if(ready)return buildInterior(ready)
+  if(!interiorPromise){
+   interiorPromise=loadPackage('interior-victoria',()=>import('./interiorVictoria.js')).then(mod=>{
+    interiorPromise=null;return interior||buildInterior(mod)
+   }).catch(err=>{interiorPromise=null;throw err})
+  }
+  return interiorPromise
+ }
+ const [cx,cz]=pt(0,-13)
+ function update(x,z,night){
+  if(!interior){
+   if(hypot(x-cx,z-cz)>90)return false
+   try{
+    const pending=ensureInterior()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Interior de la Victoria:',err))
+   }catch(err){console.warn('Interior de la Victoria:',err)}
+   if(!interior)return false
+  }
+  return interior.update(x,z,night)
+ }
+ return {meshes:parts,update,ensureInterior}
 }
