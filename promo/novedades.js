@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.54.0",
+    date: "2026-12-23",
+    tag: "Castillo",
+    title: "El molino del cerro del Castillo y Ana",
+    summary: "Las ruinas del molino de viento ya se levantan en 3D en lo alto del cerro, junto al camino de subida, y Ana te espera allí para preguntarte qué era.",
+    bullets: [
+      "Torre cilíndrica de mampostería con corona rota, portillo al oeste, mechinales y cascotes",
+      "Camino y rellano transitables entre el Paseo de las Civilizaciones y los depósitos",
+      "Ana está junto al molino y sigue siendo quien pregunta por él"
+    ]
+  },
+  {
     version: "0.53.1",
     date: "2026-12-23",
     tag: "Preguntas",

@@ -5,7 +5,7 @@ export const CIUDADANOS = [
  {name:'Paco',x:4,z:2,r:9,a:.29,shirt:0x39659b},
  {name:'María',x:2.8,z:-55,r:8,a:.235,shirt:0xeba432},
  {name:'Manuel',x:24,z:-93,r:9,a:1.78,shirt:0x3f8f6b},
- {name:'Ana',x:106,z:-1,r:6,a:-.19,shirt:0xb25b3c},
+ {name:'Ana',x:259.4,z:-75.8,r:1.5,a:0,shirt:0xb25b3c},
  {name:'Juan',x:150,z:-128,r:4,a:-.79,shirt:0x2d6872},
  {name:'Rosario',x:239,z:-112,r:7,a:.18,shirt:0x9b442f},
  {name:'Pepe',x:51,z:91,r:9,a:1.57,shirt:0x6d5aa8},

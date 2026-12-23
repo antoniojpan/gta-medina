@@ -144,7 +144,7 @@ const ZONAS={
  'Calle Cuna':[132,-182],'Paseo de la Feria':[-205,-1015],
  'Calle Fermín Salvochea':[30,-110],'Calle Altamirano':[55,-184],
  'Plazuela de las Descalzas':[166,-250],'Convento de las Descalzas · Monjas de Arriba':[165.8,-252.5],
- 'Puerta del Sol':[179.2,-333.5]
+ 'Puerta del Sol':[179.2,-333.5],'Molino del cerro del Castillo':[267.06,-76.11]
 }
 const ZONAS_LIST=Object.entries(ZONAS)
 function zonaDe(p){
@@ -161,14 +161,17 @@ function hash(n,k=0){
  h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13
  return h>>>0
 }
+const ASKER_OVERRIDE={304:'Ana'}
 for(const q of PREGUNTAS){
  const [qx,qz]=q.coords
  const near=personaPool.map(p=>({p,d:Math.hypot(p.x-qx,p.z-qz)})).sort((a,b)=>a.d-b.d)
  const pool=near.slice(0,Math.min(5,near.length)).map(e=>e.p)
  const h=hash(q.id,17)
- const asker=pool[h%pool.length]
+ let asker=pool[h%pool.length]
  let clue=pool[(h%pool.length+1+((h>>>5)%Math.max(1,pool.length-1)))%pool.length]
- if(clue.name===asker.name)clue=pool[(pool.indexOf(asker)+1)%pool.length]
+ const forced=ASKER_OVERRIDE[q.id]&&personaPool.find(p=>p.name===ASKER_OVERRIDE[q.id])
+ if(forced)asker=forced
+ if(clue.name===asker.name)clue=pool.find(p=>p.name!==asker.name)||pool[(pool.indexOf(asker)+1)%pool.length]
  q.asker=asker.name;q.clue=clue.name
  q.askerAt=[asker.x,asker.z];q.clueAt=[clue.x,clue.z]
  q.askerZone=zonaDe(asker);q.clueZone=zonaDe(clue)

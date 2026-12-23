@@ -1,6 +1,6 @@
 // Generado por desarrollo/build.py. Cachea el núcleo y los paquetes de contenido.
-const CACHE = "medina-0.53.1-d81b633876";
-const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-2OR2VCYC.js", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/chunks/muralla-ZVOO5SD5.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
+const CACHE = "medina-0.54.0-002886088a";
+const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-2OR2VCYC.js", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-GAUUX3IR.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/chunks/molino-QRSBLNFX.js", "./juego/chunks/muralla-ZVOO5SD5.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
 const scope = self.registration.scope;
 const urls = PRECACHE.map(p => new URL(p, scope).href);
 const indexURL = new URL('./index.html', scope).href;

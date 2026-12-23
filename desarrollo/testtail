@@ -268,10 +268,10 @@ console.log("Move, wall, camera, map, reset OK")
 
 // Los destinos gratuitos se pueden cambiar sin sellos ni premios.
 spawn();plan();mapToggle()
- assert.equal(places.length,152)
-for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria']){
+ assert.equal(places.length,153)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria','molino']){
  ui.search.value=term;ui.search.oninput()
- assert.equal(ui.results.children.length,term==='iglesia victoria'?2:1,term)
+ assert.equal(ui.results.children.length,term==='iglesia victoria'||term==='cerro del castillo'?2:1,term)
 }
 for(const r of roads)if(r.name)assert(places.some(([n])=>n===r.name),r.name)
 ui.search.value='fermin salvochea';ui.search.oninput()
@@ -433,6 +433,8 @@ tapMap(...musulmanesDestination.slice(1));assert.equal(waypoint,musulmanesDestin
 assert(arrivalViews.has(musulmanesDestination))
 tapMap(103.3,6.6);assert.equal(waypoint,arrierosDestination)
 tapMap(140,-46);assert.equal(waypoint,caballerizasDestination)
+tapMap(267,-76);assert.equal(waypoint,molinoDestination)
+assert(arrivalViews.has(molinoDestination))
 assert(arrivalViews.has(caballerizasDestination))
 tapMap(-36,-108);assert.equal(waypoint,monasteryDestination)
 tapMap(...monasteryPoint(0,-5));assert.equal(waypoint,monasteryDestination)
@@ -1865,6 +1867,30 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  missions.reset();spawn();journal.close()
  console.log('Guardado v3: inicio, ranuras, migración, copias y códigos/enlaces OK')
 
+// Ruinas del molino de viento del cerro del Castillo y Ana en la torre.
+{
+ assert.equal(PREGUNTAS.find(q=>q.id===304).lugar,'Molino del cerro del Castillo')
+ assert.equal(PREGUNTAS.find(q=>q.id===304).asker,'Ana')
+ const ana=people.find(p=>p.name==='Ana')
+ assert(ana&&hypot(ana.x-267.06,ana.z+76.11)<12,'Ana debe estar en el molino: '+JSON.stringify(ana))
+ assert(free(ana.x,ana.z)&&via[idx(ana.x,ana.z)]>=0,'Ana debe estar sobre suelo transitable')
+ assert(free(molinoDestination[1],molinoDestination[2]),'Destino del molino bloqueado')
+ assert(free(259.4,-75.8),'Ana debe tener sitio libre en el molino')
+ for(const p of [[246,-88.5],[258,-75],[267,-38],[259,-71],[265,-51],[267,-46],[263.5,-76.1],[266.5,-76.1],[267.5,-76.1]])
+  assert(free(...p),'Camino o interior del molino cortado en '+p)
+ for(const p of [[270.6,-76.1],[267.06,-79.6],[267.06,-72.7]])
+  assert(!free(...p),'Muro del molino sin colisión en '+p)
+ assert(!scene.children.some(m=>m.name==='Molino del cerro · torre'))
+ const builtMolino=molino.ensure()
+ assert(builtMolino&&molino.meshes.length>=3)
+ const molinoNames=molino.meshes.map(m=>m.name)
+ for(const name of ['Molino del cerro · torre','Molino del cerro · camino y rellano','Molino del cerro · derrumbes'])
+  assert(molinoNames.includes(name),'Falta malla del molino: '+name)
+ assert(molino.meshes.every(m=>m.geometry.attributes.position.count>0))
+ assert(window.__medinaPerf.marks.some(m=>m.name==='molino del cerro'),'Sin marca de rendimiento del molino')
+ console.log('Molino del cerro:',molino.meshes.length,'mallas, torre, camino y Ana en su sitio OK')
+}
+
 // Muralla urbana completa: casas y calles nuevas, colisiones y paquete diferido.
 {
  assert.equal(MURALLA_CASAS.casas.length,96)
@@ -1899,6 +1925,6 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const ready=perf.marks.find(m=>m.name==='listo')
  assert(ready&&ready.at<6500,'Presupuesto de arranque superado: '+ready?.at+' ms')
  assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago')&&perf.marks.some(m=>m.name==='interior de la Victoria'),'Faltan marcas de interiores diferidos')
- console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria y',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla')
+ console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria,',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla y',perf.marks.find(m=>m.name==='molino del cerro').ms.toFixed(0),'ms molino')
 }
 }

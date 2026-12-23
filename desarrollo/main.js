@@ -38,6 +38,7 @@ import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,p
 import {MURALLA_ROADS,MURALLA_LABELS,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
 import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
 import {murallaMap} from './murallaMap.js'
+import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
 import {showPerfPanel,mark,measure} from './perf.js'
 const roads=[...baseRoads,...puntoRoads]
 const namedRoads=[...roads,...MURALLA_ROADS]
@@ -142,6 +143,7 @@ openPavement([apronSol])
 openPavement([apronWB])
 openPavement([escaleraSol])
 openMurallaPavement(openPavement)
+openMolinoPavement(openPavement)
 // Interior de Santa María: nave, capillas, crucero, presbiterio y túnel del portal.
 for(const [u0,v0,u1,v1] of mayorOpenRects)
  openPavement([[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>mayorPoint(u,v))])
@@ -486,6 +488,7 @@ flush()
 // Muralla completa: casas que faltaban y lienzos nuevos. La geometría se
 // construye en el paquete diferido muralla.js; aquí solo se registran colisiones.
 murallaCollision({poly})
+molinoCollision({poly})
 // Abrir el suelo interior de la Victoria y limpiar su máscara sólida; los
 // muros y pilares se registran después con el resto de colisiones.
 for(const [u0,d0,u1,d1] of victoriaOpenRects)
@@ -755,6 +758,40 @@ const muralla={
   return true
  }
 }
+// Paquete diferido de las ruinas del molino de viento del cerro del Castillo.
+let molinoBuilt=null,molinoPromise=null
+const molinoBuildArgs=()=>({scene,paintTex,height,spacing})
+function buildMolinoPackage(mod){
+ molinoBuilt=measure('molino del cerro',()=>mod.buildMolino(molinoBuildArgs()))
+ renderer.shadowMap.needsUpdate=true
+ return molinoBuilt
+}
+function ensureMolino(){
+ if(molinoBuilt)return molinoBuilt
+ const ready=registeredPackage('molino')
+ if(ready)return buildMolinoPackage(ready)
+ if(!molinoPromise){
+  molinoPromise=loadPackage('molino',()=>import('./molino.js')).then(mod=>{
+   molinoPromise=null;return molinoBuilt||buildMolinoPackage(mod)
+  }).catch(err=>{molinoPromise=null;throw err})
+ }
+ return molinoPromise
+}
+const molino={
+ get meshes(){return molinoBuilt?.meshes??[]},
+ ensure:ensureMolino,
+ update(x,z){
+  if(!molinoBuilt){
+   if(hypot(x-MOLINO.center[0],z-MOLINO.center[1])>105)return false
+   try{
+    const pending=ensureMolino()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Molino del cerro:',err))
+   }catch(err){console.warn('Molino del cerro:',err)}
+   if(!molinoBuilt)return false
+  }
+  return true
+ }
+}
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
  perimeter:monuments[3],boundary:walls[1],inner:walls[2],road:roads.find(r=>r.id===1320132830).p})
@@ -850,6 +887,7 @@ for(const [u,d,r,angle,shirt,name] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c,'
 bindPeople(people)
 const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
 const caballerizasDestination=['Caballerizas del Duque',134,-47.6]
+const molinoDestination=['Molino del cerro del Castillo',257.4,-74.5]
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 // Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
@@ -1564,6 +1602,7 @@ const arrivalViews=new Map([
  [umbrellaDestination,{aim:[23.9,-91.7],first:.114,third:.093}],
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
  [caballerizasDestination,{aim:[135.2,-55],first:-.04,third:-.03}],
+ [molinoDestination,{aim:[267.06,-76.11],first:-.065,third:-.04}],
  [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
  [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
  [puertaDelSol,{aim:[190.1,-324.9],first:-.04,third:-.015,photo:()=>1.95}],
@@ -1686,7 +1725,7 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],nearest,streetName)
+const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],nearest,streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
@@ -1726,6 +1765,7 @@ large.onclick=e=>{
  if(onVictoria(u,v)){selectPlace(victoriaDestination);return}
  if(hypot(u-arrierosDestination[1],v-arrierosDestination[2])<2.6){selectPlace(arrierosDestination);return}
  if(hypot(u-caballerizasDestination[1],v-caballerizasDestination[2])<7||hypot(u-139.5,v+47)<11){selectPlace(caballerizasDestination);return}
+ if(hypot(u-molinoDestination[1],v-molinoDestination[2])<6||hypot(u-MOLINO.center[0],v-MOLINO.center[1])<11){selectPlace(molinoDestination);return}
  for(const place of [umbrellaDestination,atahonaDestination])if(hypot(u-place[1],v-place[2])<2){selectPlace(place);return}
  if(hypot(u-musulmanesDestination[1],v-musulmanesDestination[2])<2.8){selectPlace(musulmanesDestination);return}
  if(hypot(u-puertaDelSol[1],v-puertaDelSol[2])<8||hypot(u-181.26,v+338.5)<8){selectPlace(puertaDelSol);return}
@@ -1779,7 +1819,7 @@ const labels=[
  ['Cartaginenses',199,239,-17],['Cigarra',32,226,46],['Vejer',-18,286,5],
  ['Pasillo',97,234,-5],['Benalup',-41,199,48],['Conil',-96,195,8],
  ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126],
- ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],['Caballerizas',140,-46,0],
+ ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],['Caballerizas',140,-46,0],['Molino del cerro',268.5,-79.8,0],
  ['Puerta del Sol',181.5,-345,0],['Alarcón',172.8,-310,71],
  ...MURALLA_LABELS
 ]
@@ -1975,6 +2015,7 @@ function frameLoop(t){
  const insideMayor=mayorInterior.update(x,z,sky.material.uniforms.night.value)
  const insideVictoria=victoria.update(x,z,sky.material.uniforms.night.value)
  muralla.update(x,z)
+ molino.update(x,z)
  if(insideSantiago||insideMayor||insideVictoria)cam.layers.disable(1)
  else cam.layers.enable(1)
  lightingRig.headlights(driving)
@@ -2016,6 +2057,10 @@ if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
     setTimeout(()=>{
      try{const r=ensureMuralla();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
      catch(err){console.warn('Precarga:',err)}
+     setTimeout(()=>{
+      try{const r=ensureMolino();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+      catch(err){console.warn('Precarga:',err)}
+     },200)
     },200)
    },180)
   },180)

@@ -128,13 +128,13 @@ export const PREGUNTAS = [
    "Molino",
    "Molino de viento"
   ],
-  "pista": "Ve a El castillo y fíjate en lo que allí se conserva o se ve. Descarta «Una iglesia» y «Una torre vigía».",
+  "pista": "Ve a Molino del cerro del Castillo y fíjate en lo que allí se conserva o se ve. Descarta «Una iglesia» y «Una torre vigía».",
   "pista2": "La respuesta empieza por «U» y tiene 2 palabras.",
   "dificultad": 1,
-  "lugar": "El castillo",
+  "lugar": "Molino del cerro del Castillo",
   "coords": [
-   271,
-   78
+   267.06,
+   -76.11
   ],
   "imagen": "https://farm8.staticflickr.com/7597/26205149423_e3fd3b63e7_o.png",
   "autorfoto": "Alejandro Martínez Gautier",
