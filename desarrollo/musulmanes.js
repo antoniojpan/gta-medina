@@ -3,6 +3,7 @@ import {tiledSurface} from './sanjuan.js'
 import {lit,windowPane} from './luz.js'
 
 const {sin,cos,hypot,PI,atan2,abs,min,max,round,ceil}=Math
+let pieceGlobal=null
 export const musulmanesRoadIds=[186301305,370727136]
 // Llegada al tramo alto, mirando cuesta abajo hacia el cruce de Arrieros.
 export const musulmanesDestination=['Calle Musulmanes',109,119]

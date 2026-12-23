@@ -1,3 +1,8 @@
+import {registerPackage} from './paquetes.js'
+import * as interiorMayorPkg from './interiorMayor.js'
+import * as interiorSantiagoPkg from './interiorSantiago.js'
+registerPackage('interior-mayor',interiorMayorPkg)
+registerPackage('interior-santiago',interiorSantiagoPkg)
 const noop=()=>{},ui={},ctx=new Proxy({},{get:()=>noop})
 function element(){return {getContext:()=>ctx,classList:{add:noop,remove:noop,toggle:noop},focus:noop,blur:noop,scrollIntoView:noop,
  children:[],append(b){this.children.push(b)},replaceChildren(){this.children=[]}}}

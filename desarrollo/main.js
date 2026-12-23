@@ -12,8 +12,8 @@ import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
 import {buildMayor,garden,subida,atrio} from './mayor.js'
 import {point as mayorPoint,mayorInsideFloor,mayorRoom,mayorVisits,mayorInteriorDestination,mayorInteriorMap,mayorFootprint,openRects as mayorOpenRects,excavateMayor} from './plantaMayor.js'
-import {buildMayorInterior} from './interiorMayor.js'
 import {mayorInteriorCollision} from './colisionMayor.js'
+import {registeredPackage,loadPackage} from './paquetes.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
@@ -654,11 +654,23 @@ const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tub
 const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
 mark('calles, plazas y templos exteriores')
-let mayorInteriorBuilt=null
+let mayorInteriorBuilt=null,mayorInteriorPromise=null
+const mayorBuildArgs=()=>({scene,paintTex,block:()=>{},poly:()=>{},height,lanes})
+function buildMayorPackage(mod){
+ mayorInteriorBuilt=measure('interior de Santa María',()=>mod.buildMayorInterior(mayorBuildArgs()))
+ return mayorInteriorBuilt
+}
 function ensureMayorInterior(){
  if(mayorInteriorBuilt)return mayorInteriorBuilt
- mayorInteriorBuilt=measure('interior de Santa María',()=>buildMayorInterior({scene,paintTex,block:()=>{},poly:()=>{},height,lanes}))
- return mayorInteriorBuilt
+ const ready=registeredPackage('interior-mayor')
+ if(ready)return buildMayorPackage(ready)
+ if(!mayorInteriorPromise){
+  mayorInteriorPromise=loadPackage('interior-mayor',()=>import('./interiorMayor.js')).then(mod=>{
+   mayorInteriorPromise=null
+   return mayorInteriorBuilt||buildMayorPackage(mod)
+  }).catch(err=>{mayorInteriorPromise=null;throw err})
+ }
+ return mayorInteriorPromise
 }
 const mayorInterior={
  get meshes(){return mayorInteriorBuilt?.meshes??[]},
@@ -666,7 +678,11 @@ const mayorInterior={
  update(x,z,night){
   if(!mayorInteriorBuilt){
    if(hypot(x-196,z+155)>78)return false
-   ensureMayorInterior()
+   try{
+    const pending=ensureMayorInterior()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Interior de Santa María:',err))
+   }catch(err){console.warn('Interior de Santa María:',err)}
+   if(!mayorInteriorBuilt)return false
   }
   return mayorInteriorBuilt.update(x,z,night)
  }
@@ -2003,11 +2019,18 @@ decodeHashLink()
 if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
  // Precarga escalonada tras mostrar la pantalla inicial: el primer fotograma
  // llega antes y los interiores quedan listos sin bloquear la entrada.
- const prewarm=(fn)=>()=>{try{fn()}catch(err){console.warn('Precarga:',err)}}
- setTimeout(prewarm(()=>{
-  try{santiago.ensureInterior()}catch(err){console.warn('Precarga:',err)}
-  setTimeout(prewarm(()=>mayorInterior.ensure()),180)
- }),350)
+ const prewarm=()=>{
+  try{const r=santiago.ensureInterior();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+  catch(err){console.warn('Precarga:',err)}
+  setTimeout(()=>{
+   try{const r=mayorInterior.ensure();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+   catch(err){console.warn('Precarga:',err)}
+  },180)
+ }
+ setTimeout(prewarm,350)
+}
+if(typeof location!=='undefined'&&typeof window.addEventListener==='function'&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.__MEDINA_PWA__){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err))})
 }
 if(typeof window.addEventListener==='function')window.addEventListener('hashchange',decodeHashLink)
 requestAnimationFrame(frameLoop)

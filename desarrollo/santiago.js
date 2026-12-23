@@ -3,8 +3,8 @@
 import * as T from 'three'
 import {facades} from './fachadasSantiago.js'
 import {square,frontage} from './plazuelaSantiago.js'
-import {interiorSantiago} from './interiorSantiago.js'
 import {santiagoInteriorCollision} from './colisionSantiago.js'
+import {registeredPackage,loadPackage} from './paquetes.js'
 import {excavateSantiago,axis as a,point,rectangle,base,gate,leaf,patio} from './plantaSantiago.js'
 import {lit} from './luz.js'
 import {mark,measure} from './perf.js'
@@ -323,17 +323,33 @@ export function buildSantiago(ctx){
  mesh('Tejados de Santiago',roof,tiles,tileMap)
  mesh('Santiago · campanario y frontones',vertices,uv,null,colors)
  excavateSantiago([ctx.land,...ctx.streetMeshes])
- let interiorUpdate=null
+ let interiorUpdate=null,interiorPromise=null
  const [cx,cz]=point(17,0)
  santiagoInteriorCollision({block:ctx.block})
- function ensureInterior(){
-  if(!interiorUpdate)interiorUpdate=measure('interior de Santiago',()=>interiorSantiago({...ctx,block:()=>{}}))
+ function buildSantiagoInterior(mod){
+  interiorUpdate=measure('interior de Santiago',()=>mod.interiorSantiago({...ctx,block:()=>{}}))
   return interiorUpdate
+ }
+ function ensureInterior(){
+  if(interiorUpdate)return interiorUpdate
+  const ready=registeredPackage('interior-santiago')
+  if(ready)return buildSantiagoInterior(ready)
+  if(!interiorPromise){
+   interiorPromise=loadPackage('interior-santiago',()=>import('./interiorSantiago.js')).then(mod=>{
+    interiorPromise=null
+    return interiorUpdate||buildSantiagoInterior(mod)
+   }).catch(err=>{interiorPromise=null;throw err})
+  }
+  return interiorPromise
  }
  function lazyUpdate(x,z,night){
   if(!interiorUpdate){
    if(hypot(x-cx,z-cz)>95)return false
-   ensureInterior()
+   try{
+    const pending=ensureInterior()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Interior de Santiago:',err))
+   }catch(err){console.warn('Interior de Santiago:',err)}
+   if(!interiorUpdate)return false
   }
   return interiorUpdate(x,z,night)
  }
