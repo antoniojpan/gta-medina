@@ -164,7 +164,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 306,
-  "pregunta": "¿Cómo se llama el instituto de Medina Sidonia que ocupa el antiguo convento-hospital de San Juan de Dios?",
+  "pregunta": "¿Cómo se llama el instituto que ocupa este antiguo convento-hospital, junto a la iglesia?",
   "respuestas": [
    "instituto San Juan",
    "Instituto San Juan",
@@ -172,13 +172,13 @@ export const PREGUNTAS = [
    "IES San Juan de Dios",
    "Instituto de Educación Secundaria San Juan de Dios"
   ],
-  "pista": "Rosa se refiere al centro educativo que ocupa el antiguo convento-hospital de San Juan de Dios. Descarta «instituto Sidón» y «El llano de la feria».",
+  "pista": "Rosa señala el instituto que ocupa el antiguo convento-hospital, junto a la iglesia. Descarta «instituto Sidón» y «El llano de la feria».",
   "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
   "dificultad": 1,
-  "lugar": "La Alameda",
+  "lugar": "San Juan de Dios",
   "coords": [
-   -7,
-   -23
+   -288,
+   -912
   ],
   "imagen": "https://farm2.staticflickr.com/1544/26707552945_d58bce086d_o.png",
   "autorfoto": "Ahinoa Fernández",
@@ -411,10 +411,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Santiago» y «Iglesia Mayor». La respuesta empieza por «S» y tiene 4 palabras.",
   "pista2": "La respuesta empieza por «S» y contiene 13 letras.",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1238,10 +1238,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «el claustro» y «dormitorios». La respuesta empieza por «L» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «L» y contiene 9 letras.",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1257,10 +1257,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1990 y 2000. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1276,10 +1276,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1870 y 2000. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -1393,10 +1393,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «hospital» y «casa de vecinos». La respuesta empieza por «C» y tiene 1 palabra.",
   "pista2": "La respuesta empieza por «C» y contiene 8 letras.",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3484,10 +3484,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1512 y 1608. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 3,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3808,10 +3808,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Sida» y «Ébola». La respuesta empieza por «M» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «M» y contiene 12 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -3846,10 +3846,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «actual mercadona» y «actual cementerio». La respuesta empieza por «A» y tiene 5 palabras.",
   "pista2": "La respuesta empieza por «A» y contiene 25 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -4328,10 +4328,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Un colegio» y «El cuartel de la Guardia Civil». La respuesta empieza por «U» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «U» y contiene 10 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5147,10 +5147,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1975 y 1471. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5166,10 +5166,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «el Padre Agustino de la Vega» y «Padre Fray Paco Bueno». La respuesta empieza por «P» y tiene 4 palabras.",
   "pista2": "La respuesta empieza por «P» y contiene 20 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5223,10 +5223,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1778 y 1640. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5375,10 +5375,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1936 y 1979. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5577,10 +5577,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «don Manuel García» y «don Juan Candón y ordoñez». La respuesta empieza por «D» y tiene 6 palabras.",
   "pista2": "La respuesta empieza por «D» y contiene 18 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -5767,10 +5767,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «San Juan de Dios» y «San Sebastián». La respuesta empieza por «S» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «S» y contiene 13 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -6036,10 +6036,10 @@ export const PREGUNTAS = [
   "pista": "Descarta 1597 y 1612. Es un número de 4 cifras.",
   "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,
@@ -6055,10 +6055,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «San Juan de Dios» y «San Juan Coronado». La respuesta empieza por «S» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «S» y contiene 13 letras.",
   "dificultad": 4,
-  "lugar": "Calle San Juan",
+  "lugar": "San Juan de Dios",
   "coords": [
-   2,
-   -60
+   -288,
+   -912
   ],
   "imagen": null,
   "autorfoto": null,

@@ -4,11 +4,13 @@ import * as interiorSantiagoPkg from './interiorSantiago.js'
 import * as interiorVictoriaPkg from './interiorVictoria.js'
 import * as murallaPkg from './muralla.js'
 import * as molinoPkg from './molino.js'
+import * as sanJuanDiosPkg from './sanJuanDios.js'
 registerPackage('interior-mayor',interiorMayorPkg)
 registerPackage('interior-santiago',interiorSantiagoPkg)
 registerPackage('interior-victoria',interiorVictoriaPkg)
 registerPackage('muralla',murallaPkg)
 registerPackage('molino',molinoPkg)
+registerPackage('san-juan-dios',sanJuanDiosPkg)
 const noop=()=>{},ui={},ctx=new Proxy({},{get:()=>noop})
 function element(){return {getContext:()=>ctx,classList:{add:noop,remove:noop,toggle:noop},focus:noop,blur:noop,scrollIntoView:noop,
  children:[],append(b){this.children.push(b)},replaceChildren(){this.children=[]}}}

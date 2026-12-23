@@ -9,7 +9,7 @@ export const CIUDADANOS = [
  {name:'Juan',x:150,z:-128,r:4,a:-.79,shirt:0x2d6872},
  {name:'Rosario',x:239,z:-112,r:7,a:.18,shirt:0x9b442f},
  {name:'Pepe',x:51,z:91,r:9,a:1.57,shirt:0x6d5aa8},
- {name:'Rosa',x:-8,z:-28,r:7,a:.9,shirt:0xc76b8a},
+ {name:'Rosa',x:-288,z:-912,r:3,a:-2.7,shirt:0xc76b8a},
  {name:'José',x:12,z:-14,r:7,a:-.6,shirt:0x4a7c8c},
  {name:'Antonia',x:-18,z:-27,r:6,a:1.1,shirt:0xd18b4a},
  {name:'Luis',x:12,z:34,r:7,a:.2,shirt:0x546a9b},

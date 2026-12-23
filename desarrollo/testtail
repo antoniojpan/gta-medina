@@ -4,6 +4,7 @@ import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
 import {MURALLA_CASAS,MURALLA_TRAZADO} from './murallaDatos.js'
+import {SJD_IGLESIA as SJDIglesia,SJD_INSTITUTO as SJDInstituto,SJD_PABELLON as SJDPabellon,SJD_ANEXO_NORTE as SJDAnexoNorte,SJD_ANEXO_PATIO as SJDAnexoPatio} from './sjdDatos.js'
 const assert=require('node:assert/strict')
 if(typeof finishStartScreen==='function')finishStartScreen()
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
@@ -268,10 +269,14 @@ console.log("Move, wall, camera, map, reset OK")
 
 // Los destinos gratuitos se pueden cambiar sin sellos ni premios.
 spawn();plan();mapToggle()
- assert.equal(places.length,153)
+ assert.equal(places.length,155)
 for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria','molino']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,term==='iglesia victoria'||term==='cerro del castillo'?2:1,term)
+}
+for(const [term,count] of [['iglesia de san juan de dios',1],['instituto san juan de dios',1],['san juan de dios',3]]){
+ ui.search.value=term;ui.search.oninput()
+ assert.equal(ui.results.children.length,count,term)
 }
 for(const r of roads)if(r.name)assert(places.some(([n])=>n===r.name),r.name)
 ui.search.value='fermin salvochea';ui.search.oninput()
@@ -1660,10 +1665,13 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(q305.asker,'Miriam')
  const q306=PREGUNTAS.find(q=>q.id===306)
  assert(!/qué lugar es este/i.test(q306.pregunta),'La pregunta 306 no puede depender de la foto')
- assert(/instituto/i.test(q306.pregunta)&&/San Juan de Dios/i.test(q306.pregunta),'La pregunta 306 debe nombrar el instituto')
- assert(comprobarRespuesta(q306,'Instituto San Juan')&&comprobarRespuesta(q306,'Instituto San Juan de Dios')&&comprobarRespuesta(q306,'IES San Juan de Dios'))
- assert(!comprobarRespuesta(q306,'La Alameda'))
+ assert(!/san juan de dios/i.test(q306.pregunta),'La pregunta 306 no debe revelar el nombre en el enunciado')
+ assert(/instituto/i.test(q306.pregunta)&&/convento-hospital/i.test(q306.pregunta)&&/iglesia/i.test(q306.pregunta),'La pregunta 306 debe apoyarse en el edificio y la iglesia')
+ assert(comprobarRespuesta(q306,'Instituto San Juan')&&comprobarRespuesta(q306,'Instituto San Juan de Dios')&&comprobarRespuesta(q306,'IES San Juan de Dios')&&comprobarRespuesta(q306,'Instituto de Educación Secundaria San Juan de Dios'))
+ assert(!comprobarRespuesta(q306,'La Alameda')&&!comprobarRespuesta(q306,'La iglesia'))
  assert.equal(q306.asker,'Rosa')
+ assert.equal(q306.lugar,'San Juan de Dios')
+ assert.deepEqual(q306.coords,[-288,-912])
  assert(!PREGUNTAS.some(q=>q.lugar==='Escalera de las Caballerizas del Duque'))
  assert(PREGUNTAS.filter(q=>/caballerizas/i.test(q.pregunta)).every(q=>q.lugar==='Caballerizas del Duque'&&q.coords[0]===134&&q.coords[1]===-47.6))
  console.log('390 preguntas originales, 20 con lugar 3D, respuestas cortas y variantes OK')
@@ -1912,6 +1920,39 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Molino del cerro:',molino.meshes.length,'mallas, torre, camino y Ana en su sitio OK')
 }
 
+// Conjunto de San Juan de Dios: exteriores, plaza, Rosa y pregunta 306.
+{
+ assert.deepEqual([SJDIglesia.length,SJDInstituto.length,SJDPabellon.length,SJDAnexoNorte.length,SJDAnexoPatio.length],[8,37,8,5,4])
+ for(const p of [[-288,-912],[-285.5,-911],[-290,-910.5],[-286,-911],[-283,-916],[-280,-920],[-274.5,-897.5],[-295.7,-909.8],[-299,-915],[-304,-917]])
+  assert(free(...p)&&via[idx(...p)]>=0,'Plaza de San Juan de Dios cortada en '+p)
+ assert.equal(streetName(-288,-912),'San Juan de Dios')
+ for(const p of [[-298.49,-931.59],[-326.69,-923.99],[-409.97,-937.65],[-369.36,-887.8],[-346.76,-904.49]])
+  assert(!free(...p),'Edificio de San Juan de Dios sin colisión en '+p)
+ assert.equal(lanes.obstacle({x:-288,z:-912,yaw:0}),'San Juan de Dios peatonal')
+ assert(places.includes(iglesiaSJDDest)&&places.includes(institutoSJDDest))
+ assert(arrivalViews.has(iglesiaSJDDest)&&arrivalViews.has(institutoSJDDest))
+ tapMap(-298.5,-931.6);assert.equal(waypoint,iglesiaSJDDest)
+ tapMap(-326.7,-924);assert.equal(waypoint,institutoSJDDest)
+ tapMap(...iglesiaSJDDest.slice(1));assert.equal(waypoint,iglesiaSJDDest)
+ const rosa=people.find(p=>p.name==='Rosa')
+ assert(rosa&&hypot(rosa.x+288,rosa.z+912)<8,'Rosa debe estar en San Juan de Dios: '+JSON.stringify(rosa&&{x:rosa.x,z:rosa.z}))
+ assert(free(rosa.x,rosa.z)&&via[idx(rosa.x,rosa.z)]>=0,'Rosa debe estar sobre suelo transitable')
+ const q306b=PREGUNTAS.find(q=>q.id===306)
+ assert.equal(q306b.asker,'Rosa');assert.equal(q306b.askerZone,'San Juan de Dios')
+ assert.deepEqual(q306b.askerAt,[rosa.x,rosa.z])
+ assert(!scene.children.some(m=>m.name&&m.name.startsWith('San Juan de Dios')))
+ assert.equal(sanJuanDios.meshes.length,0)
+ assert(!sanJuanDios.update(2,4))
+ const builtSJD=sanJuanDios.ensure()
+ assert(builtSJD&&sanJuanDios.meshes.length>=8)
+ const sjdNames=sanJuanDios.meshes.map(m=>m.name)
+ for(const name of ['San Juan de Dios · muros encalados','San Juan de Dios · huecos y carpintería','San Juan de Dios · portada y sillares','San Juan de Dios · cubiertas de teja','San Juan de Dios · torre de ladrillo','San Juan de Dios · azulejos','San Juan de Dios · rótulo del instituto','San Juan de Dios · plaza'])
+  assert(sjdNames.includes(name),'Falta malla de San Juan de Dios: '+name)
+ assert(sanJuanDios.meshes.every(m=>m.geometry.attributes.position.count>0))
+ assert(window.__medinaPerf.marks.some(m=>m.name==='San Juan de Dios'),'Sin marca de rendimiento de San Juan de Dios')
+ console.log('San Juan de Dios:',sanJuanDios.meshes.length,'mallas, iglesia, instituto, torre, plaza y Rosa en su sitio OK')
+}
+
 // Muralla urbana completa: casas y calles nuevas, colisiones y paquete diferido.
 {
  assert.equal(MURALLA_CASAS.casas.length,96)
@@ -1946,6 +1987,6 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const ready=perf.marks.find(m=>m.name==='listo')
  assert(ready&&ready.at<6500,'Presupuesto de arranque superado: '+ready?.at+' ms')
  assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago')&&perf.marks.some(m=>m.name==='interior de la Victoria'),'Faltan marcas de interiores diferidos')
- console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria,',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla y',perf.marks.find(m=>m.name==='molino del cerro').ms.toFixed(0),'ms molino')
+ console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria,',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla,',perf.marks.find(m=>m.name==='molino del cerro').ms.toFixed(0),'ms molino y',perf.marks.find(m=>m.name==='San Juan de Dios').ms.toFixed(0),'ms San Juan de Dios')
 }
 }

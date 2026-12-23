@@ -17,7 +17,7 @@ def coords(p):
 def outline(poly):
     return coords(poly.exterior)[:-1]
 
-bounds=[-310,-1080,335,322]
+bounds=[-450,-1080,335,322]
 # Ampliaciones acotadas: Santiago al noroeste y ruta mínima al pabellón.
 extent=box(-94,-260,335,322).union(box(-236,-302,-30,20)).union(corridor()).union(arco_area())
 # Widths in metres are estimates when the source has no width tag.

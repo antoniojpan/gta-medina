@@ -144,7 +144,8 @@ const ZONAS={
  'Calle Cuna':[132,-182],'Paseo de la Feria':[-205,-1015],
  'Calle Fermín Salvochea':[30,-110],'Calle Altamirano':[55,-184],
  'Plazuela de las Descalzas':[166,-250],'Convento de las Descalzas · Monjas de Arriba':[165.8,-252.5],
- 'Puerta del Sol':[179.2,-333.5],'Molino del cerro del Castillo':[267.06,-76.11]
+ 'Puerta del Sol':[179.2,-333.5],'Molino del cerro del Castillo':[267.06,-76.11],
+ 'San Juan de Dios':[-288,-912]
 }
 const ZONAS_LIST=Object.entries(ZONAS)
 function zonaDe(p){

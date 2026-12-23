@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.55.0",
+    date: "2026-12-23",
+    tag: "San Juan de Dios",
+    title: "San Juan de Dios y su iglesia, en 3D",
+    summary: "El antiguo convento-hospital, hoy IES San Juan de Dios, y la iglesia de San Juan de Dios ya se levantan en el extremo noroeste, con plaza transitable desde Calle San Juan de Dios. Rosa te espera allí para preguntarte por el instituto.",
+    bullets: [
+      "Exteriores aproximados del instituto, los anexos y la iglesia, con torre de ladrillo y azulejos",
+      "Plaza y apeadero transitables; el paquete visual se carga bajo demanda",
+      "Rosa se traslada a San Juan de Dios y la pregunta 306 ya no revela el nombre"
+    ]
+  },
+  {
     version: "0.54.2",
     date: "2026-12-23",
     tag: "Preguntas",
