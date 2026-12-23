@@ -180,13 +180,7 @@ assert(goals[4][1]>0&&goals[4][2]>0,'Castle should be southeast of La Alameda')
  assert(height(278,41)<height(271,78)-6,'Foso cubierto')
  assert(!free(278,41)&&!free(276,85),'Foso o cisterna transitables')
  assert(!lanes.clear({x:271,z:78,yaw:0}),'Coches en el yacimiento')
- assert(abs(coins[4].root.position.y-surface(271,78)-1.4)<.001)
- for(const p of patches){
-  const [,u,v]=p.place
-  assert(free(u,v)&&!castle.floor(p.x,p.z),'Esparraguera bajo pavimento')
-  for(let i=1;i<=10;i++)assert(!solidGrid[idx(u+(p.x-u)*i/10,v+(p.z-v)*i/10)],'Mata oculta por un muro')
- }
- console.log('Castillo, paso libre en',samples,'celdas, foso, cisternas, cinco paneles, ocho matas y sello OK')
+ console.log('Castillo, paso libre en',samples,'celdas, foso, cisternas y cinco paneles OK')
 }
 console.log('Meshes',chunks.length,'objects',chunks.reduce((a,m)=>a+m.count,0),goals.map(([n,x,z])=>[n,free(x,z),via[idx(x,z)]]))
 frameLoop(16);assert(ui.altitude.innerText.includes("259,"));console.log('HUD',ui.task.innerText,ui.distance.innerText)
@@ -225,7 +219,6 @@ lightingRig.advance(72)
 assert.equal(lightingRig.time,'00:00')
 assert.equal(shader.uniforms.evening.value,1)
 assert([...bulbs.values()].every(m=>m.emissiveIntensity>0))
-assert(coins[0].m.children[0].material.emissive.r>0)
 lightingRig.advance(108)
 assert.equal(lightingRig.time,'06:00')
 assert(morning.distanceTo(sun.position)<1e-6)
@@ -241,15 +234,14 @@ assert.equal(lightingRig.time,'06:00')
 assert.equal(ui.clock.textContent,'06:00')
 prev=null;uiTime=-200
 console.log('Ciclo automático de 7 + 3 minutos, luces, medianoche y pausas OK')
-for(let fps of [13,20,30,60,120]){
- spawn();collected.clear();plan();follow();let last=0
- for(let i=0;i<fps*210&&auto;i++){move(1/fps);if(collected.size!==last){last=collected.size;console.log(fps,last,Math.round(i/fps))}}
- assert.equal(collected.size,5,`Route stalled at ${fps} fps`)
+// Sin sellos no hay ruta por defecto: el paseo automático pide un destino.
+for(const fps of [13,20,30,60,120]){
+ spawn();plan();const ox=x,oz=z
+ follow();assert(!auto)
+ for(let i=0;i<fps*2;i++)move(1/fps)
+ assert(abs(x-ox)<1e-9&&abs(z-oz)<1e-9)
+ assert(ui.toast.textContent.includes('Elige un destino'))
 }
-assert.equal(collected.size,5)
-follow()
-assert.equal(collected.size,0)
-assert.equal(auto,false)
 const oldZ=z
 onkeydown({code:'ArrowUp',preventDefault:noop})
 for(let i=0;i<20;i++)move(.05)
@@ -271,13 +263,12 @@ spawn()
 keys.ArrowUp=true
 for(let i=0;i<300;i++)move(.04)
 assert(z<55&&z>45)
-assert(collected.has(0))
-console.log("Move, pickup, wall, camera, map, reset OK")
+console.log("Move, wall, camera, map, reset OK")
 
-// A free destination is independent of the next seal and the player can change it.
+// Los destinos gratuitos se pueden cambiar sin sellos ni premios.
 spawn();plan();mapToggle()
- assert.equal(places.length,139)
-for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','lola','vender maceta','sobrina trejas','nuestra paz','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria']){
+ assert.equal(places.length,136)
+for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,term==='iglesia victoria'?2:1,term)
 }
@@ -505,9 +496,9 @@ ui.manual.onclick();assert(!auto&&!open&&guide.mesh.visible)
 frameLoop(300);assert(pin.visible)
 mapToggle();ui.guide.onchange({target:{checked:false}});ui.manual.onclick()
 assert(!guide.mesh.visible)
-mapToggle();ui.guide.onchange({target:{checked:true}});ui.seals.onclick()
-assert(!waypoint&&destination()===goals[1]&&collected.has(0))
-ui.again.onclick();assert(!collected.size&&!waypoint&&!open)
+mapToggle();ui.guide.onchange({target:{checked:true}});selectPlace(null)
+assert(!waypoint&&!destination())
+mapToggle();assert(!open)
 function walkThere(place){
  mapToggle();selectPlace(place);assert(free(place[1],place[2]),'Destino no libre: '+place[0]+' '+[place[1],place[2]])
  assert.deepEqual(route.at(-1),place.slice(1))
@@ -520,10 +511,9 @@ function walkThere(place){
   if(place!==patioVisit[0])assert(through(8.15),'El paseo debe entrar por el sur')
  }
  ui.go.onclick();assert(!open&&auto)
- const current=waypoint,progress=[...collected]
+ const current=waypoint
  lightingRig.advance(15)
  assert(waypoint===current&&auto)
- assert.deepEqual([...collected],progress)
  for(let i=0;i<20*180&&auto;i++)move(1/20)
  assert(!auto&&!waypoint&&hypot(x-place[1],z-place[2])<1.3,'Arrival failed at '+place[0])
 }
@@ -535,11 +525,9 @@ assert(santiagoRoom(x,z)==='Nave central de Santiago')
 walkThere(santiagoSquare)
 assert(!santiagoRoom(x,z))
 spawn()
-walkThere(goals[1]);assert(collected.has(1)&&goal===0)
+walkThere(goals[1]);assert(!waypoint&&!destination())
 walkThere(places.find(([n])=>n==='Pasadizo del Ayuntamiento'))
-assert(collected.has(1))
-for(let i=0;i<5;i++){collected.add(i);coins[i].root.visible=false}
-plan();assert(!destination())
+assert(!destination())
 walkThere(marketDestination)
 assert.equal(streetName(x,z),'Plaza de Abastos')
 assert(pitch<0&&cos(yaw-marketHeading)<-.95)
@@ -554,9 +542,9 @@ assert(pitch<-.35&&cos(yaw-atan2(portalX-x,portalZ-z))>.9)
 walkThere(arrierosDestination)
 assert(pitch<-.13&&sin(yaw)>.9)
 walkThere(places.find(([n])=>n==='Calle San Juan'))
-assert(collected.size===5&&!destination())
+assert(!destination())
 for(const place of places){
- spawn();collected.clear();coins.forEach(c=>c.root.visible=true)
+ spawn()
  walkThere(place)
  if(castleViews.some(([p])=>p===place)){
   const view=arrivalViews.get(place)
@@ -680,7 +668,7 @@ function runKeys(state,frames,fps=20){
  keys={}
 }
 function resetDrive(){
- waypoint=null;collected.clear();coins.forEach(c=>c.root.visible=true);spawn()
+ waypoint=null;spawn()
 }
 // La foto de la plaza y la de Belén muestran caras distintas de la misma torre.
 import {plazaPoint,tower} from './plazaMayor.js'
@@ -805,7 +793,7 @@ console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
   assert(hit&&hit.distance>8,'Techo ausente en '+[u,v])
  }
  // Navegación interior desde la plaza y fuera de la iglesia por el mismo vano.
- const keep=[...collected];collected.clear();coins.forEach(c=>c.root.visible=true);spawn();plan();mapToggle()
+ spawn();plan();mapToggle()
  tapMap(...mpPoint(0,5.2))
  assert.equal(waypoint[0],mpDest[0][0])
  tapMap(...mpPoint(0,12.1))
@@ -819,7 +807,6 @@ console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
  assert.equal(streetName(x,z),'Crucero · Santa María')
  walkThere(places.find(([n])=>n==='Plaza de la Iglesia Mayor'))
  assert(!mpRoom(x,z))
- for(const c of keep)collected.add(c);coins.forEach((c,i)=>c.root.visible=!collected.has(i))
  console.log(cells,'celdas comunicadas en Santa María, portal, gradas, retablo, coro, capillas y cubierta OK')
 }
 
@@ -904,7 +891,7 @@ console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
   assert(hit&&hit.distance>6,'Techo ausente en la Victoria '+[u,d])
  }
  // Navegación interior desde la plaza, visitas y regreso.
- const keep=[...collected];collected.clear();coins.forEach(c=>c.root.visible=true);spawn();journal.close()
+ spawn();journal.close()
  walkThere(vpDest[0])
  assert.equal(streetName(x,z),'Nave central · Victoria')
  walkThere(places.find(([n])=>n==='Retablo mayor de la Victoria'))
@@ -914,7 +901,6 @@ console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
  walkThere(places.find(([n])=>n==='Púlpito de la Victoria'))
  walkThere(places.find(([n])=>n==='Plaza de la Cruz'))
  assert(!vpRoom(x,z))
- for(const c of keep)collected.add(c);coins.forEach((c,i)=>c.root.visible=!collected.has(i))
  console.log(cells,'celdas comunicadas en la Victoria, portal, gradas, retablo, cúpula, púlpito y capillas OK')
 }
 
@@ -934,7 +920,7 @@ for(const side of [-1,1]){
  resetDrive()
  first=true;x=cx-3*sx;z=cz-3*sz;yaw=heading
  runKeys({KeyW:true},30)
- assert((x-cx)*sx+(z-cz)*sz>2.7&&collected.has(2),'Paso a pie por Belén')
+ assert((x-cx)*sx+(z-cz)*sz>2.7,'Paso a pie por Belén')
  const car=cars[0]
  Object.assign(car,{x:cx-4*sx,z:cz-4*sz,yaw:heading})
  for(let j=0;j<37;j++){
@@ -977,11 +963,10 @@ for(const fps of [13,30,60,120]){
  resetDrive()
  waypoint=places.find(([n])=>n==='Calle Atahona')
  const saved=waypoint
- collected.add(1);coins[1].root.visible=false
  plan()
  ui.action.onclick()
  for(let j=0;j<fps*14&&boarding;j++)move(1/fps)
- assert(driving===cars[1]&&!auto&&waypoint===saved&&collected.has(1))
+ assert(driving===cars[1]&&!auto&&waypoint===saved)
  frameLoop(400);assert(!hero.m.visible&&shader.uniforms.headlamps.value.w===1)
  cameraToggle();assert(first);cameraToggle();assert(!first)
  mapToggle();assert(ui.go.hidden);mapToggle()
@@ -994,7 +979,7 @@ for(const fps of [13,30,60,120]){
  runKeys({ArrowDown:true},fps,fps)
  assert(z>limit+1&&driving.speed<0&&!driving.blocked)
  onkeydown({code:'KeyR'});onkeyup({code:'KeyR'})
- assert(!driving&&x===2&&z===4&&waypoint===saved&&collected.has(1))
+ assert(!driving&&x===2&&z===4&&waypoint===saved)
 }
 resetDrive()
 ;[x,z]=door(cars[0])
@@ -1471,7 +1456,7 @@ console.log('10 cars, approach, boarding, driving, brakes, reverse, parking, col
 people.push(...parkedPeople)
 people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
 
-// Jugar los recados desde los botones reales, sin modificar la mochila.
+// Solo preguntas: sin sellos, recados, espárragos, alfajores ni tutoriales.
 {
  const press=code=>onkeydown({code,preventDefault:noop})
  const choose=term=>{
@@ -1479,18 +1464,10 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert(option&&journal.open,'Falta la opción '+term+' en '+ui.chapter.textContent)
   option.onclick()
  }
- function arrive(){
-  assert(auto&&waypoint)
-  const target=errandAt(waypoint)
-  for(let i=0;i<5000&&auto;i++)move(.05)
-  assert(!auto&&!waypoint,'Recorrido incompleto a '+target.place[0])
-  assert.equal(nearby(),target,'No se puede interactuar con '+target.place[0])
-  hud(400)
-  assert.equal(ui.actionText.textContent,target.npc?'Hablar':'Recoger')
-  return target
- }
  const memory=new Map()
  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}
+ for(const name of ['coins','collected','bag','patches','bunch','errandAt','inventory','harvest','TUTORIALS','MISSIONS','updateMissions'])
+  assert.equal(typeof globalThis[name]==='undefined'&&eval('typeof '+name),'undefined','Debe desaparecer '+name)
  spawn();frameLoop(700)
  const neighbour=people[0].npc.m.position
  x=neighbour.x;z=neighbour.z
@@ -1498,43 +1475,26 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const previousX=x
  press('ArrowUp');move(.05);assert.equal(x,previousX)
  press('Escape');assert(!journal.open)
- // El punto de referencia de Antonio queda en la calzada, frente a la puerta.
+ // Los vecinos fijos de los comercios conversan sin vender ni comprar nada.
  x=-20.2;z=-145
  assert(free(x,z)&&abs(surface(x,z)-1.8)<.05)
- assert.equal(nearby(),shops[0])
- const sign=scene.getObjectByName(shops[0].place[0])
+ assert.equal(nearby().name,'Carmen')
+ const sign=scene.getObjectByName('Nuestra Señora de la Paz')
  assert(sign&&sign.position.x>x&&abs(sign.position.z-z)<.5)
- x=-5;z=-79;assert.notEqual(nearby(),shops[0])
- travel(shops[0].place);arrive();action()
- assert(journal.open&&ui.story.textContent.includes('dinero'))
- assert(!bag.buy()&&!bag.sell()&&!bag.cash)
+ action();assert(journal.open)
+ assert(!/alfajor|espárrago|dinero|comprar|vender/i.test(ui.story.textContent))
+ assert(!ui.choices.children.some(b=>/alfajor|espárrago|comprar|vender/i.test(b.textContent)))
  press('Escape')
- travel(buyer.place);arrive();action()
- assert(ui.story.textContent.includes('Te faltan'))
- choose('Buscar espárragos')
- for(let n=1;n<=bunch;n++){
-  const p=arrive()
-  ui.action.onclick()
-  assert.equal(bag.count,n);assert(!p.plant.visible&&!bag.pick(p))
-  assert.equal(inventory().count,n)
-  if(n<bunch){assert(!bag.sell());follow()}
- }
- assert.equal(waypoint,buyer.place)
- assert(!patches.some(p=>bag.available(p)))
- follow();arrive();press('KeyE');choose('Vender la maceta')
- assert.equal(bag.cash,6);assert(!bag.sell()&&bag.sold===1&&bag.count===0)
- assert(patches.every(p=>bag.available(p)))
- choose('Sobrina');arrive();action();choose('Comprar un alfajor')
- assert.equal(bag.cash,4);assert.equal(bag.bought,1)
- choose('Volver al cuaderno');choose('Comprar alfajores');choose('Nuestra Señora')
- arrive();action();choose('Comprar un alfajor')
- assert.equal(bag.cash,2);choose('Pedir otro');choose('Comprar un alfajor')
- assert.equal(bag.cash,0);assert(!bag.buy());assert.equal(inventory().bought,3)
- press('Escape');spawn();assert.equal(bag.bought,3)
- press('KeyJ');choose('Buscar espárragos');arrive();press('KeyE')
- assert.equal(bag.count,1);assert.equal(bag.sold,1)
- bag.reset();assert.equal(inventory().bought,0)
- console.log('Conversación, recolección, maceta, venta, las dos pastelerías, saldo, guardado y repetición OK')
+ x=-25;z=-64;action();assert(journal.open)
+ assert(!/alfajor|espárrago|maceta|vender/i.test(ui.story.textContent))
+ press('Escape')
+ press('KeyJ');assert(journal.open)
+ const menuText=ui.choices.children.map(b=>b.textContent).join(' | ')
+ assert(menuText.includes('¿A quién preguntar?')&&menuText.includes('Completadas')&&menuText.includes('Pendientes'))
+ assert(!/espárrago|alfajor|Tutorial|Cambiar de ropa/i.test(menuText))
+ press('Escape')
+ spawn();journal.close()
+ console.log('Solo preguntas: conversación vecinal y cuaderno sin sellos, recados ni tutoriales OK')
 }
 
 // Dos vueltas desde el pie de la Pastora, con paso por ambos lados de la Alameda.
@@ -1583,27 +1543,26 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Patinete, barba corta, dos vueltas Pastora–Alameda, frenada y giro OK')
 }
 
-// Estado completo: postura, coche, hora, sellos, mochila y preguntas.
+// Estado completo: postura, coche, hora y preguntas.
 {
  const mem=new Map(),key=slotKey('principal')
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
- bag.reset();missions.reset();bag.pick(patches[0]);bag.pick(patches[1])
+ missions.reset()
  resetDrive();x=104.5;z=103.5;yaw=.4;pitch=-.1;first=true
- collected.clear();collected.add(2);coins.forEach((c,i)=>c.root.visible=!collected.has(i))
  lightingRig.setTime(300);worldTime=123.5;odometer=2500
  assert(missions.activate(PREGUNTAS[0].id))
  saveState()
  const raw=JSON.parse(mem.get(key))
- assert.equal(raw.v,3);assert.equal(raw.state.pose.mode,'walk');assert.deepEqual(raw.state.seals,[2])
- assert.equal(raw.state.bag.picked.length,2);assert.equal(raw.state.time,300);assert.equal(raw.state.worldTime,123.5);assert.equal(raw.state.distance,2500)
+ assert.equal(raw.v,3);assert.equal(raw.state.pose.mode,'walk')
+ assert.equal(raw.state.seals,undefined);assert.equal(raw.state.bag,undefined)
+ assert.equal(raw.state.time,300);assert.equal(raw.state.worldTime,123.5);assert.equal(raw.state.distance,2500)
  assert.equal(raw.state.missions.active[0],PREGUNTAS[0].id)
- assert.equal(raw.summary.seals,1);assert.equal(raw.summary.questions,0)
- missions.reset();bag.reset();collected.clear();coins.forEach(c=>c.root.visible=true)
+ assert.equal(raw.summary.questions,0);assert.equal(raw.summary.seals,undefined)
+ missions.reset()
  lightingRig.setTime(10);worldTime=0;odometer=0;x=2;z=4;yaw=0;pitch=0;first=false
  assert(restoreState())
  assert.equal(x,104.5);assert.equal(z,103.5);assert.equal(yaw,.4);assert.equal(pitch,-.1);assert(first)
  assert(abs(lightingRig.seconds-300)<1e-6);assert.equal(worldTime,123.5);assert.equal(odometer,2500)
- assert(collected.has(2)&&!coins[2].root.visible);assert.equal(bag.count,2)
  assert.equal(missions.active()[0],PREGUNTAS[0].id)
  mem.set(key,'{mal');x=7;z=8;assert(!restoreState()&&x===7&&z===8)
  mem.set(key,JSON.stringify({v:3,savedAt:Date.now(),state:{pose:{mode:'walk',x:99999,z:99999,yaw:0,pitch:0,first:false}}}))
@@ -1621,15 +1580,15 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(first&&pitch>=.05&&ui.camera.innerText==='Exterior')
  mem.set(key,JSON.stringify(saved));const before=mem.get(key)
  mem.set(key,before);spawn();assert(!driving)
- missions.reset();bag.reset();collected.clear();coins.forEach(c=>c.root.visible=true);lightingRig.setTime(0);worldTime=0;odometer=0
- console.log('Estado completo: posición, coche, hora, sellos, mochila y preguntas restaurados OK')
+ missions.reset();lightingRig.setTime(0);worldTime=0;odometer=0
+ console.log('Estado completo: posición, coche, hora y preguntas restaurados OK')
 }
 
 // Contador de kilómetros recorridos.
 {
  const mem=new Map(),key=slotKey('principal')
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
- bag.reset();missions.reset();spawn();journal.close();odometer=0;keys={}
+ missions.reset();spawn();journal.close();odometer=0;keys={}
  keys.ArrowUp=true
  for(let i=0;i<20;i++)move(.05)
  keys={}
@@ -1684,11 +1643,11 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('390 preguntas originales, 20 con lugar 3D, respuestas cortas y variantes OK')
 }
 
-// Tres preguntas activas, desbloqueo, pistas y tutoriales.
+// Tres preguntas activas, desbloqueo y pistas.
 {
  const mem=new Map()
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
- bag.reset();missions.reset()
+ missions.reset()
  assert.equal(missions.questionDoneCount(),0)
  assert.equal(missions.availableQuestions().length,3)
  const [q1,q2,q3]=missions.availableQuestions()
@@ -1705,30 +1664,16 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const restored=missionStore()
  assert(restored.has(q1.id));assert.equal(restored.active().length,2)
  assert.deepEqual(restored.availableQuestions().map(q=>q.id),missions.availableQuestions().map(q=>q.id))
- assert.equal(MISSIONS.length,2)
- const resolve=name=>places.find(p=>p[0]===name)||null
- bag.reset();missions.reset()
- for(let i=0;i<bunch;i++)bag.pick(patches[i])
- assert(bag.sell())
- let change=updateMissions({store:missions,x:0,z:0,bag,resolvePlace:resolve})
- assert(change.some(c=>c.id==='recado-lola'));assert(missions.has('recado-lola'))
- assert(!missions.has('postales'))
- const step=MISSIONS[1].steps[0],pt=resolve(step.place)
- change=updateMissions({store:missions,x:pt[1],z:pt[2],bag,resolvePlace:resolve})
- assert.equal(change[0].kind,'step');assert.equal(missions.progress('postales'),1)
- const step2=MISSIONS[1].steps[1],pt2=resolve(step2.place)
- change=updateMissions({store:missions,x:pt2[1],z:pt2[2],bag,resolvePlace:resolve})
- assert.equal(change[0].kind,'complete');assert(missions.has('postales'))
- missions.reset();bag.reset()
+ missions.reset()
  assert.equal(missions.count(),0);assert.equal(missions.questionDoneCount(),0)
- console.log('Preguntas activas, cupo de tres, desbloqueo, pistas y dos tutoriales OK')
+ console.log('Preguntas activas, cupo de tres, desbloqueo y pistas OK')
 }
 
 // Cuaderno Descubre Medina, conversaciones, teclado y contador.
 {
  const memory=new Map()
  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}
- bag.reset();missions.reset();spawn();journal.close()
+ missions.reset();spawn();journal.close()
  assert(people.length>=40,'Deben caminar bastantes más vecinos')
  assert.equal(new Set(people.map(p=>p.name)).size,people.length)
  assert(PREGUNTAS.every(q=>people.some(p=>p.name===q.asker)&&people.some(p=>p.name===q.clue)))
@@ -1777,11 +1722,11 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(journal.markers().length>=2)
  // Persistencia de la partida activa.
  saveState()
- missions.reset();bag.reset();lightingRig.setTime(50)
+ missions.reset();lightingRig.setTime(50)
  assert(restoreState())
  assert(missions.has(q.id));assert.equal(missions.active().length,missions.active().length)
  assert(missions.hintLevel(q2.id)>=1)
- missions.reset();bag.reset();spawn();lightingRig.setTime(0)
+ missions.reset();spawn();lightingRig.setTime(0)
  console.log('Cuaderno Descubre Medina, respuestas por teclado, pistas, vecinos, charlas y contador OK')
 }
 
@@ -1789,7 +1734,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
 {
  const memory=new Map()
  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}
- bag.reset();missions.reset();spawn();journal.close()
+ missions.reset();spawn();journal.close()
  const roles=new Map()
  for(const q of PREGUNTAS)for(const [name,at,zone] of [[q.asker,q.askerAt,q.askerZone],[q.clue,q.clueAt,q.clueZone]]){
   const person=people.find(p=>p.name===name)
@@ -1844,7 +1789,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const snapped=waypoint
  for(let i=0;i<20*240&&auto;i++)move(1/20)
  assert(!auto&&!waypoint&&hypot(x-snapped[1],z-snapped[2])<1.3)
- bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);journal.close();spawn()
+ missions.reset();journal.close();spawn()
  console.log('Destinos de preguntas y pistas al vecino real, sin teletransporte a la Alameda OK')
 }
 
@@ -1859,12 +1804,12 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const migrated=loadSlot('principal')
  assert(migrated&&migrated.v===3&&migrated.migrated&&migrated.state.pose.x===104.5)
  assert.equal(JSON.parse(mem.get(slotKey('principal'))).v,3)
- assert.equal(migrated.summary.seals,1)
+ assert.equal(migrated.summary.questions,0);assert.equal(migrated.summary.seals,undefined)
  // Ranuras manuales independientes de la principal.
- bag.reset();missions.reset();spawn();journal.close();collected.clear();coins.forEach(c=>c.root.visible=true);odometer=111
+ missions.reset();spawn();journal.close();odometer=111
  const s1=saveToSlot('ranura-1',exportSnapshot())
  assert(s1&&s1.v===3&&s1.summary.distance===111)
- odometer=222;collected.add(3);saveState()
+ odometer=222;saveState()
  assert.equal(loadSlot('principal').state.distance,222)
  assert.equal(loadSlot('ranura-1').state.distance,111)
  assert(deleteSlot('ranura-1')&&!loadSlot('ranura-1'))
@@ -1880,7 +1825,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(formatAgo(Date.now()-5000),'hace unos segundos')
  assert(formatAgo(Date.now()-120000).startsWith('hace 2 min'))
  // Pantalla inicial, aviso visible y partida nueva.
- bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);lightingRig.setTime(0);worldTime=0;odometer=0;spawn();journal.close()
+ missions.reset();lightingRig.setTime(0);worldTime=0;odometer=0;spawn();journal.close()
  saveState()
  showStartScreen()
  assert.equal($('start').hidden,false)
@@ -1888,10 +1833,10 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert($('startSaveInfo').textContent.includes('Partida principal'))
  assert($('saveStatus').textContent.startsWith('Guardado'))
  finishStartScreen();assert.equal($('start').hidden,true)
- x=50;z=60;collected.add(0);bag.pick(patches[0]);odometer=999;lightingRig.setTime(200);missions.activate(PREGUNTAS[0].id)
+ x=50;z=60;odometer=999;lightingRig.setTime(200);missions.activate(PREGUNTAS[0].id)
  newGame()
- assert.equal(x,2);assert.equal(z,4);assert.equal(collected.size,0);assert.equal(bag.count,0);assert.equal(odometer,0);assert.equal(missions.active().length,0)
- assert.equal(loadSlot('principal').state.bag.picked.length,0)
+ assert.equal(x,2);assert.equal(z,4);assert.equal(odometer,0);assert.equal(missions.active().length,0)
+ assert.equal(loadSlot('principal').state.bag,undefined)
  // Código comprimido y enlace #partida=...
  const code=encodeSaveCode(makeSave(exportSnapshot(),123456))
  assert(code.startsWith('MEDINA1.'))
@@ -1906,7 +1851,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  globalThis.localStorage={getItem:k=>mem2.get(k)??null,setItem:(k,v)=>mem2.set(k,v),removeItem:k=>mem2.delete(k)}
  mem2.set('medina.ubicacion.1',JSON.stringify({v:1,x:2,z:4,yaw:.36,pitch:.154,first:false}))
  assert(restoreState());assert.equal(x,2);assert.equal(z,4)
- bag.reset();missions.reset();collected.clear();coins.forEach(c=>c.root.visible=true);spawn();journal.close()
+ missions.reset();spawn();journal.close()
  console.log('Guardado v3: inicio, ranuras, migración, copias y códigos/enlaces OK')
 {
  const perf=window.__medinaPerf

@@ -16,12 +16,10 @@ function storage(){
 export function slotKey(id){return SLOT_KEY_PREFIX+id}
 
 export function summarizeSave(state={}){
- const seals=Array.isArray(state.seals)?new Set(state.seals.filter(i=>Number.isInteger(i)&&i>=0&&i<5)).size:0
  const completed=Array.isArray(state.missions?.completed)?state.missions.completed:[]
  const questions=completed.filter(id=>typeof id==='number'&&Number.isInteger(id)).length
  const distance=Number.isFinite(state.distance)&&state.distance>0?state.distance:0
- const picked=Array.isArray(state.bag?.picked)?state.bag.picked.length:0
- return {seals,questions,distance,picked,sold:Number.isInteger(state.bag?.sold)?state.bag.sold:0,bought:Number.isInteger(state.bag?.bought)?state.bag.bought:0}
+ return {questions,distance}
 }
 
 export function makeSave(state,savedAt=Date.now(),label=''){
@@ -46,7 +44,7 @@ export function migrateSave(raw){
  }
  // Formato v1 de postura suelta: se envuelve como estado mínimo válido.
  if(raw.v===1&&Number.isFinite(raw.x)&&Number.isFinite(raw.z)){
-  return makeSave({pose:raw,time:0,worldTime:0,distance:0,seals:[],bag:{picked:[],sold:0,bought:0},missions:{completed:[],active:[],hints:{},progress:{}},showGuide:true,waypoint:null},0,'migrada v1')
+  return makeSave({pose:raw,time:0,worldTime:0,distance:0,missions:{completed:[],active:[],hints:{}},showGuide:true,waypoint:null},0,'migrada v1')
  }
  return null
 }

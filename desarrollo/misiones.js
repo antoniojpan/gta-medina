@@ -3,77 +3,15 @@ import {CIUDADANOS,FRASES} from './ciudadanos.js'
 export {PREGUNTAS}
 
 // ---------------------------------------------------------------------------
-// Recados de siempre: espárragos, maceta, Lola y las dos pastelerías.
+// Vecinos fijos en los comercios del pueblo. Ya no hay recados ni monedero:
+// solo conversan y participan en la vida del cuaderno.
 // ---------------------------------------------------------------------------
-export const bunch=6,sale=6,price=2
-export const patches=[
- [256,26,254.85,26],[260,34,261.25,34],[263,42,261.35,42],
- [261.5,51,259.85,51],[263,59,261.8,59],[272,64,273.18,64],
- [270.5,72,269.35,72],[272,84,273.2,84]
-].map(([u,v,x,z],i)=>({id:i,place:['Espárragos · '+(i+1),u,v],x,z}))
 export const buyer={name:'Lola',place:['Lola · Frutería del mercado',-26.5,-63.5],x:-25,z:-64,shirt:0x9b442f}
 export const shops=[
  {name:'Carmen',place:['Nuestra Señora de la Paz',-20,-145],x:-17.95,z:-145,shirt:0x166a64,address:'San Juan, 14'},
  {name:'Rafael',place:['Sobrina de las Trejas',17.5,10],x:19.1,z:10,shirt:0x703046,address:'Plaza de España, 3'}
 ]
 export const traders=[buyer,...shops]
-export const errands=[...traders,...patches]
-export const errandAt=place=>place&&errands.find(item=>item.place===place)
-export const neighbours=[
- ['Inés','¿Conoces el camino del castillo? En las cunetas crecen espárragos silvestres.'],
- ['Paco','Con seis espárragos se hace una buena maceta; Lola la compra en la Plaza de Abastos.'],
- ['María','Para alfajores, Nuestra Señora de la Paz en San Juan y Sobrina de las Trejas en la Alameda.'],
- ['Manuel','A Lola la verás con delantal en el patio del mercado, junto a la verja de San Juan.'],
- ['Ana','Subir al castillo temprano es un gusto; yo suelo ir por la primera curva.'],
- ['Juan','Un alfajor de vez en cuando no viene mal; yo guardo unos euros para el paseo.'],
- ['Rosario','Si vas por espárragos, fíjate bien en las cunetas del camino.'],
- ['Pepe','Cada recado te lleva a un rincón distinto del pueblo.'],
- ['Rosa','Lola es muy apañada; si le llevas una maceta entera, te paga seis euros.'],
- ['José','Con lo que da Lola por una maceta te llega para unos cuantos alfajores.']
-]
-
-// El saldo se deduce de los intercambios completados, también al recargar.
-export function inventory(){
- const key='medina.recados.1',picked=new Set()
- let sold=0,bought=0
- try{
-  const data=JSON.parse(localStorage.getItem(key))
-  if(data&&Number.isSafeInteger(data.sold)&&data.sold>=0&&Number.isSafeInteger(data.sold*sale)
-    &&Number.isSafeInteger(data.bought)&&data.bought>=0&&data.bought*price<=data.sold*sale
-    &&Array.isArray(data.picked)&&data.picked.length<=bunch&&data.picked.every(i=>Number.isInteger(i)&&patches[i])){
-   sold=data.sold;bought=data.bought;data.picked.forEach(i=>picked.add(i))
-  }
- }catch{}
- function save(){
-  try{localStorage.setItem(key,JSON.stringify({sold,bought,picked:[...picked]}))}catch{}
-  return true
- }
- return {
-  get count(){return picked.size},get sold(){return sold},get bought(){return bought},
-  get cash(){return sold*sale-bought*price},
-  available:p=>picked.size<bunch&&!picked.has(p.id),
-  pick(p){
-   if(!patches.includes(p)||!this.available(p))return false
-   picked.add(p.id);return save()
-  },
-  sell(){
-   if(picked.size!==bunch)return false
-   picked.clear();sold++;return save()
-  },
-  buy(){
-   if(this.cash<price)return false
-   bought++;return save()
-  },
-  reset(){picked.clear();sold=bought=0;save()},
-  snapshot(){return {sold,bought,picked:[...picked]}},
-  restore(data){
-   if(!data||!Number.isSafeInteger(data.sold)||data.sold<0||!Number.isSafeInteger(data.bought)
-     ||data.bought<0||!Array.isArray(data.picked))return false
-   picked.clear();for(const i of data.picked)if(Number.isInteger(i)&&patches[i])picked.add(i)
-   sold=data.sold;bought=data.bought;save();return true
-  }
- }
-}
 
 // ---------------------------------------------------------------------------
 // Respuestas cortas: normalización, números en palabra y tolerancia razonable.
@@ -252,38 +190,15 @@ export const MAX_ACTIVE=3
 export const MAX_OPEN_MISSIONS=MAX_ACTIVE
 
 // ---------------------------------------------------------------------------
-// Dos tutoriales y el sistema de preguntas activas.
+// Sistema de preguntas activas: solo preguntas, sin tutoriales ni recados.
 // ---------------------------------------------------------------------------
-export const TUTORIALS=[
- {
-  id:'recado-lola',order:1,title:'El recado de Lola',zone:'Plaza de Abastos',
-  summary:'Lola necesita seis espárragos del camino del castillo para su frutería.',
-  reward:'Aprende a usar el mapa y el monedero.',
-  steps:[{type:'errand',name:'Espárragos y maceta',
-   hint:'Los espárragos crecen junto al camino del castillo. Cuando reúnas seis, lleva la maceta a Lola, en el patio de la Plaza de Abastos.'}]
- },
- {
-  id:'postales',order:2,title:'El paseo del fotógrafo',zone:'Belén y la Mayor',
-  requires:'recado-lola',
-  summary:'Visita dos miradores para descubrir Medina con calma y ver sus encuadres en primera persona.',
-  reward:'Aprende a usar M y el paseo automático.',
-  steps:[
-   {type:'visit',name:'Vista de Belén',place:'Vista de Belén · Iglesia Mayor',
-    hint:'Busca «Vista de Belén» en el mapa (M) y elige Paseo automático.'},
-   {type:'visit',name:'Portada de la Iglesia Mayor',place:'Portada de la Iglesia Mayor',
-    hint:'Busca «Portada» en el mapa (M) y elige Paseo automático.'}
-  ]
- }
-]
-export const MISSIONS=TUTORIALS
 export const outfits=[['base','Camiseta original','#137677']]
 
 const STORE_KEY='medina.descubre.1'
 export function missionStore(){
- const completed=new Set(),active=[],hints={},progress={}
+ const completed=new Set(),active=[],hints={}
  let outfit='base',gold=false
  const question=id=>PREGUNTAS.find(q=>q.id===id)
- const tutorial=id=>TUTORIALS.find(m=>m.id===id)
  const questionsDone=()=>PREGUNTAS.reduce((n,q)=>n+(completed.has(q.id)?1:0),0)
  const unlockedCount=()=>Math.min(PREGUNTAS.length,MAX_ACTIVE+questionsDone())
  const isUnlocked=q=>{const i=PREGUNTAS.indexOf(q);return i>=0&&i<unlockedCount()}
@@ -292,7 +207,7 @@ export function missionStore(){
    const data=JSON.parse(localStorage.getItem(STORE_KEY))
    if(!data||data.v!==1)return
    if(Array.isArray(data.completed))for(const id of data.completed){
-    if(question(id)||tutorial(id))completed.add(id)
+    if(question(id))completed.add(id)
    }
    if(Array.isArray(data.active))for(const id of data.active){
     const q=question(id)
@@ -301,15 +216,11 @@ export function missionStore(){
    if(data.hints&&typeof data.hints==='object')for(const [id,n] of Object.entries(data.hints)){
     if(question(+id)&&Number.isInteger(n)&&n>0)hints[+id]=Math.min(2,n)
    }
-   if(data.progress&&typeof data.progress==='object')for(const [id,n] of Object.entries(data.progress)){
-    const m=tutorial(id)
-    if(m&&Number.isInteger(n)&&n>=0&&n<m.steps.length)progress[id]=n
-   }
   }catch{}
  }
  function save(){
   try{localStorage.setItem(STORE_KEY,JSON.stringify({
-   v:1,completed:[...completed],active:[...active],hints,progress,outfit,gold
+   v:1,completed:[...completed],active:[...active],hints,outfit,gold
   }))}catch{}
  }
  load()
@@ -325,9 +236,7 @@ export function missionStore(){
    const n=unlockedCount()
    return PREGUNTAS.slice(0,n).filter(q=>!completed.has(q.id)&&!active.includes(q.id))
   },
-  unlocked:m=>m&&m.id?(question(m.id)?isUnlocked(question(m.id)):!!tutorial(m.id)&&(!m.requires||completed.has(m.requires))):false,
-  heard:id=>active.includes(id)||!!progress[id]||completed.has(id),
-  progress:id=>progress[id]||0,
+  heard:id=>active.includes(id)||completed.has(id),
   slots:()=>MAX_ACTIVE-active.length,
   activate(id){
    const q=question(id)
@@ -348,15 +257,6 @@ export function missionStore(){
    completed.add(id);const i=active.indexOf(id);if(i>=0)active.splice(i,1)
    delete hints[id];save();return true
   },
-  completeTutorial(id){
-   if(!tutorial(id)||completed.has(id))return false
-   completed.add(id);delete progress[id];save();return true
-  },
-  setProgress(id,n){
-   const m=tutorial(id)
-   if(!m||completed.has(id)||!Number.isInteger(n)||n<0||n>=m.steps.length)return false
-   progress[id]=n;save();return true
-  },
   answer(id,text){
    const q=question(id)
    if(!q||completed.has(id))return false
@@ -368,54 +268,27 @@ export function missionStore(){
   earned:id=>id==='base',
   wear:id=>id==='base',
   toggleCap:()=>false,
-  reset(){completed.clear();active.length=0;for(const k in hints)delete hints[k];for(const k in progress)delete progress[k];outfit='base';gold=false;save()},
-  snapshot(){return {completed:[...completed],active:[...active],hints:{...hints},progress:{...progress},outfit,gold}},
+  reset(){completed.clear();active.length=0;for(const k in hints)delete hints[k];outfit='base';gold=false;save()},
+  snapshot(){return {completed:[...completed],active:[...active],hints:{...hints},outfit,gold}},
   restore(data){
    if(!data||typeof data!=='object')return false
-   completed.clear();active.length=0;for(const k in hints)delete hints[k];for(const k in progress)delete progress[k]
-   if(Array.isArray(data.completed))for(const id of data.completed)if(question(id)||tutorial(id))completed.add(id)
+   completed.clear();active.length=0;for(const k in hints)delete hints[k]
+   if(Array.isArray(data.completed))for(const id of data.completed)if(question(id))completed.add(id)
    if(Array.isArray(data.active))for(const id of data.active){
     const q=question(id)
     if(q&&!completed.has(id)&&!active.includes(id)&&active.length<MAX_ACTIVE&&isUnlocked(q))active.push(id)
    }
    if(data.hints&&typeof data.hints==='object')for(const [id,n] of Object.entries(data.hints))
     if(question(+id)&&Number.isInteger(n)&&n>0)hints[+id]=Math.min(2,n)
-   if(data.progress&&typeof data.progress==='object')for(const [id,n] of Object.entries(data.progress)){
-    const m=tutorial(id);if(m&&Number.isInteger(n)&&n>=0&&n<m.steps.length)progress[id]=n
-   }
    outfit='base';gold=false;save();return true
   }
  }
  return api
 }
-export function missionPoint(step,resolvePlace){
- if(Array.isArray(step.point))return step.point
- const p=resolvePlace&&resolvePlace(step.place)
- return p?[p[1],p[2]]:null
-}
-export function updateMissions({store,x,z,bag,resolvePlace}){
- if(!store.has('recado-lola')&&bag.sold>0){
-  store.completeTutorial('recado-lola')
-  return [{kind:'complete',id:'recado-lola'}]
- }
- for(const m of TUTORIALS){
-  if(m.id!=='postales'||store.has(m.id)||(m.requires&&!store.has(m.requires)))continue
-  const steps=m.steps,i=store.progress(m.id),step=steps[i]
-  if(!step||step.type!=='visit')continue
-  const pt=missionPoint(step,resolvePlace)
-  if(!pt)continue
-  if(Math.hypot(x-pt[0],z-pt[1])<=(step.radius??2.6)){
-   if(i+1>=steps.length){store.completeTutorial(m.id);return [{kind:'complete',id:m.id}]}
-   store.setProgress(m.id,i+1);return [{kind:'step',id:m.id,step:i+1}]
-  }
- }
- return []
-}
-
 // ---------------------------------------------------------------------------
 // Cuaderno, conversaciones y formulario de respuesta por teclado.
 // ---------------------------------------------------------------------------
-export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,travel,finish,ring,pause,save=()=>{},dress=()=>{},clock=()=>'12:00'}){
+export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()=>'12:00'}){
  const panel=$('journal')
  const byId=id=>PREGUNTAS.find(q=>q.id===id)
  const truncate=(s,n=58)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s
@@ -444,8 +317,6 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
    'Cada rincón de Medina tiene su historia; yo preguntaría a la gente del barrio.'
   const opciones=[
    ['Otra charla',()=>talk(person)],
-   gather(),
-   ['¿Dónde venden alfajores?',shopList],
    ['Ver cuaderno',menu],
    ['Seguir paseando',close]
   ]
@@ -460,7 +331,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
  function show(label,title,text,options=[]){
   pause()
   $('speaker').textContent=label;$('chapter').textContent=title;$('story').textContent=text
-  $('purse').textContent=bag.count+'/'+bunch+' espárragos   ·   '+bag.cash+' €   ·   '+bag.bought+' alfajor'+(bag.bought===1?'':'es')
+  $('purse').textContent=''
   const buttons=$('choices');buttons.replaceChildren()
   for(const [name,fn,opt={}] of options){
    const b=document.createElement('button')
@@ -480,45 +351,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
   $('purse').innerHTML='<div class="mission-summary"><span><b>'+label+'</b></span><span>'+info+'</span></div>'+
    '<div class="mission-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'
  }
- function route(label,item){return [label,()=>{close();travel(item?.place)}]}
  function goAsker(q){close();travel([q.askerZone,...q.askerAt])}
- function gather(){
-  return bag.count===bunch?route('Vender la maceta · Ir a ver a Lola',buyer):
-   route('Buscar espárragos · '+bag.count+' de '+bunch,nextPatch())
- }
- function quickGather(){const item=bag.count===bunch?buyer:nextPatch();close();travel(item?.place)}
- function bakeries(){return shops.map(shop=>route(shop.place[0]+' · '+shop.address.replace(', ', ', '),shop))}
- function shopList(){
-  show('Recado   /   Alfajores de Medina','Elige una pastelería',
-   'Cada alfajor cuesta '+price+' €. Te marco el camino hasta el mostrador. Allí pulsa Hablar para comprar.',
-   [...bakeries(),['Volver al cuaderno',menu]])
- }
- function tutorialObjective(m){
-  if(m.id==='recado-lola'){
-   if(bag.sold>0)return {text:'Completada',hint:''}
-   if(bag.count<bunch)return {text:'Recoge espárragos · '+bag.count+'/'+bunch,hint:m.steps[0].hint}
-   return {text:'Vende la maceta a Lola en la Plaza de Abastos',hint:'Entra al mercado por San Juan y busca a Lola en el patio.'}
-  }
-  const i=missions.progress(m.id),step=m.steps[i]
-  if(!step)return {text:'Completada',hint:''}
-  return {text:step.name+(m.steps.length>1?' · paso '+(i+1)+' de '+m.steps.length:''),hint:step.hint||''}
- }
- function showTutorial(m){
-  const done=missions.has(m.id),obj=tutorialObjective(m)
-  const lines=[m.summary,'']
-  if(m.steps[0].type==='visit')m.steps.forEach((step,i)=>{
-   const ok=done||i<missions.progress(m.id)
-   lines.push((ok?'✓':'○')+' '+(i+1)+'. '+step.name)
-  })
-  lines.push('Objetivo: '+obj.text)
-  if(obj.hint)lines.push('Pista: '+obj.hint)
-  lines.push('Recompensa: '+m.reward)
-  if(done)lines.push('','Tutorial completado.')
-  const options=[]
-  if(!done)options.push(['Ir al objetivo',()=>{close();goMission(m)}])
-  options.push(['Volver al cuaderno',menu])
-  show('Tutorial · '+m.zone,m.title,lines.join('\n\n'),options)
- }
  function stats(){
   const done=missions.questionDoneCount(),total=missions.totalQuestions(),pending=total-done
   const ranks=[[0,'Visitante'],[1,'Curioso'],[5,'Callejero'],[10,'Vecino'],[25,'Guía de Medina'],
@@ -571,7 +404,7 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
    return false
   }
   missions.completeQuestion(q.id)
-  save();dress();ring()
+  save();ring()
   const done=missions.questionDoneCount(),total=missions.totalQuestions(),pending=total-done
   const next=missions.availableQuestions()[0]
   const extra=next?'Nueva pregunta disponible: habla con '+next.asker+' en '+next.askerZone+'.':
@@ -635,12 +468,8 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
     [['Ir a la zona',()=>goAsker(q)],['Volver al cuaderno',menu]]),
    {className:'mission-card saved'}])
   tasks.push(['¿A quién preguntar?',contacts])
-  for(const m of TUTORIALS)tasks.push(['Tutorial · '+m.title+(missions.has(m.id)?' · ✓':''),()=>showTutorial(m),{className:'mission-card'+(missions.has(m.id)?' completed':'')}])
   tasks.push(['Completadas · '+missions.questionDoneCount(),()=>archive('completed'),{className:'mission-quick'}])
   tasks.push(['Pendientes · '+missions.pendingCount(),()=>archive('pending'),{className:'mission-quick'}])
-  tasks.push(['Cambiar de ropa',()=>show('Vestuario','Camiseta original','Solo tienes la camiseta original.',[['Volver al cuaderno',menu]]),{className:'mission-quick'}])
-  tasks.push(['Buscar espárragos · '+bag.count+'/'+bunch,quickGather,{className:'mission-quick'}])
-  tasks.push(['Comprar alfajores · '+price+' €',shopList,{className:'mission-quick'}])
   const summary='Llevas '+st.done+' de '+st.total+' preguntas respondidas. Quedan '+st.pending+' pendientes y tienes '+st.active+' activas de 3. '+
    (st.done>=st.total?'¡Has completado Medina!':'Responde o pide pistas para liberar nuevas preguntas.')
   show('Descubre Medina · Cuaderno','Descubre Medina',summary,tasks)
@@ -665,51 +494,25 @@ export function createJournal({$,bag,missions,resolvePlace,goMission,nextPatch,t
  }
  function talk(person){
   const name=person.name??person.index%3
-  const roleOptions=person.name?talkQuestionOptions(person):[]
-  if(person===buyer){
-   const full=bag.count===bunch,left=bunch-bag.count
-   show('Plaza de Abastos   /   Frutería','Lola',full?
-    '¡Qué buena maceta! Te doy '+sale+' € por los '+bunch+' espárragos. ¿Hacemos trato?':
-    'Te compro la maceta entera por '+sale+' €. '+(left===1?'Te falta un espárrago.':'Te faltan '+left+' espárragos.')+' Búscalos junto al camino del castillo.',
-    [...roleOptions,full?['Vender la maceta   +'+sale+' €',()=>{
-     if(!bag.sell())return
-     finish(buyer);ring()
-     show('Venta   /   +'+sale+' €','¡Maceta vendida!',
-      'Gracias, me vienen de maravilla para el revuelto. Si te apetece un alfajor, ¿a qué pastelería vas a ir?',bakeries())
-    }]:gather(),['Preguntar por los alfajores',shopList],['Volver al cuaderno',menu]])
-  }else if(shops.includes(person)){
-   const canBuy=bag.cash>=price
-   show(person.place[0],person.name,canBuy?
-    '¡Buenas! Son '+price+' € por alfajor. ¿Te envuelvo uno?':
-    'El alfajor cuesta '+price+' €. Si necesitas dinero, Lola compra macetas de espárragos en la Plaza de Abastos.',
-    [...roleOptions,canBuy?['Comprar un alfajor   −'+price+' €',()=>{
-     if(!bag.buy())return
-     finish(person);ring()
-     show('Compra   /   −'+price+' €','¡Que lo disfrutes!',
-      'Te llevas un alfajor de '+person.place[0]+'. Te quedan '+bag.cash+' €.',
-      [...(bag.cash>=price?[['Pedir otro',()=>talk(person)]]:[]),['Volver al cuaderno',menu]])
-    }]:gather(),['Preguntar por la otra pastelería',shopList],['Volver al cuaderno',menu]])
-  }else{
-   const askable=missions.availableQuestions().find(q=>q.asker===name)
-   if(askable){askAvailable(askable);return}
-   const activeAsk=missions.activeQuestions().find(q=>q.asker===name)
-   if(activeAsk){showQuestion(activeAsk,{mode:'ask'});return}
-   const clueQs=missions.activeQuestions().filter(q=>q.clue===name)
-   if(clueQs.length){
-    const q=clueQs[0],level=missions.markHint(q.id);save()
-    const extra=clueQs.slice(1).map(other=>['Otra pista · '+truncate(other.pregunta,34),()=>{
-     const lv=missions.markHint(other.id);save()
-     show('Pista de '+name+' · '+other.clueZone,'Pregunta '+other.orden,
-      (lv>=2?other.pista+'\n\n'+other.pista2:other.pista)+'\n\nSeguro que con esto das con ello.',
-      [['Responder ahora',()=>showQuestion(other)],['Seguir buscando',close]])
-    }])
-    show('Pista de '+name+' · '+q.clueZone,'Pregunta '+q.orden,
-     (level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSeguro que con esto das con ello.',
-     [['Responder ahora',()=>showQuestion(q)],...extra,['Seguir buscando',close]])
-    return
-   }
-   mostrarCharla(person)
+  const askable=missions.availableQuestions().find(q=>q.asker===name)
+  if(askable){askAvailable(askable);return}
+  const activeAsk=missions.activeQuestions().find(q=>q.asker===name)
+  if(activeAsk){showQuestion(activeAsk,{mode:'ask'});return}
+  const clueQs=missions.activeQuestions().filter(q=>q.clue===name)
+  if(clueQs.length){
+   const q=clueQs[0],level=missions.markHint(q.id);save()
+   const extra=clueQs.slice(1).map(other=>['Otra pista · '+truncate(other.pregunta,34),()=>{
+    const lv=missions.markHint(other.id);save()
+    show('Pista de '+name+' · '+other.clueZone,'Pregunta '+other.orden,
+     (lv>=2?other.pista+'\n\n'+other.pista2:other.pista)+'\n\nSeguro que con esto das con ello.',
+     [['Responder ahora',()=>showQuestion(other)],['Seguir buscando',close]])
+   }])
+   show('Pista de '+name+' · '+q.clueZone,'Pregunta '+q.orden,
+    (level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSeguro que con esto das con ello.',
+    [['Responder ahora',()=>showQuestion(q)],...extra,['Seguir buscando',close]])
+   return
   }
+  mostrarCharla(person)
  }
  function newCount(person){
   if(!person?.name)return 0

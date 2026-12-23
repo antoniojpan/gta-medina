@@ -1,6 +1,6 @@
 // Generado por desarrollo/build.py. Cachea el núcleo y los paquetes de contenido.
-const CACHE = "medina-0.51.0-d5589edbcc";
-const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-GNFYXBUQ.js", "./juego/chunks/chunk-I6MEZ7ZD.js", "./juego/chunks/chunk-NOC6WWRR.js", "./juego/chunks/chunk-UDMI7NZG.js", "./juego/chunks/interiorMayor-LTB46NUQ.js", "./juego/chunks/interiorSantiago-EAQOE254.js", "./juego/chunks/interiorVictoria-BBP7CDAP.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
+const CACHE = "medina-0.52.0-cfd19e322b";
+const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
 const scope = self.registration.scope;
 const urls = PRECACHE.map(p => new URL(p, scope).href);
 const indexURL = new URL('./index.html', scope).href;

@@ -17,9 +17,9 @@ import {registeredPackage,loadPackage} from './paquetes.js'
 import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
-import {outfits,inventory,bunch,patches,traders,buyer,shops,errandAt,createJournal,MISSIONS,missionStore,updateMissions,bindPeople,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
+import {outfits,traders,createJournal,missionStore,bindPeople,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
 import {CIUDADANOS} from './ciudadanos.js'
-import {shopFronts,buildErrands} from './recados3d.js'
+import {shopFronts,buildNeighbors} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
 import {monasteryRing,monasteryLamp,monasteryPoint,monasteryDestination,onMonastery,monasteryMap,buildMonastery} from './monjas.js'
 import {victoriaDestination,victoriaPoint,victoriaMap,onVictoria,cruzPavement,buildVictoria} from './victoria.js'
@@ -808,27 +808,20 @@ for(const [u,d,r,angle,shirt,name] of [[-2.57,-13.7,5.9,marketHeading,0xb25b3c,'
 bindPeople(people)
 const belenView=['Vista de Belén · Iglesia Mayor',128.5,-79]
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
+// Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
-const coins=goals.map(([name,x,z])=>{
- let root=group(scene,x,surface(x,z)+1.4,z),m=group(root)
- model(m,tube,0,0,0,1.12,.18,1.12,0xffaf12).rotation.x=PI/2
- for(let s of [-1,1]){model(m,tube,0,0,s*.105,.9,.047,.9,0xf58516).rotation.x=PI/2
- for(let a of [0,PI/4])model(m,unit,0,0,s*.14,.45,.45,.04,0xffef91).rotation.z=a}
- let ring=new T.Mesh(new T.TorusGeometry(1.13,.052,6,36),new T.MeshBasicMaterial({color:0xffc12d}));ring.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,1));ring.position.y=-1.24;root.add(ring)
- return {root,m,ring}})
-const bag=inventory()
-const updateErrands=buildErrands({scene,person,model,unit,tube,cone,paintTex,height,bag,hero})
+const updateNeighbors=buildNeighbors({person,model,unit})
 const scooter=buildScooter(scene,height)
 const residents=[...people,...traders,{npc:scooter}]
 const walkers=residents.map(p=>p.npc)
-const lightingRig=lighting({scene,sun,renderer,height,cx:cxDEM,cz:czDEM,half,points:sources,bulbs,coins,walkers:[hero,...walkers]})
+const lightingRig=lighting({scene,sun,renderer,height,cx:cxDEM,cz:czDEM,half,points:sources,bulbs,walkers:[hero,...walkers]})
 const {sky}=lightingRig
 mark('vecinos, luces y horneado')
 let odometer=0
-let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},collected=new Set(),goal=-1,via,route=[],toastEnd=0,audio
-let waypoint=null,showGuide=true,waiting=null
-const destination=()=>boarding?.target||waypoint||goals[goal]
-// Estado completo de la partida: postura, coche, hora, sellos, misiones y mochila.
+let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},via,route=[],toastEnd=0,audio
+let waypoint=null,showGuide=true
+const destination=()=>boarding?.target||waypoint
+// Estado completo de la partida: postura, coche, hora y preguntas.
 // Formato v3 en guardado.js: partida principal, ranuras manuales, migración v2,
 // copias JSON y códigos/enlaces comprimidos.
 let lastSavedAt=0,lastSaveOk=true,startOpen=true,savesOpen=false
@@ -841,7 +834,7 @@ function currentPose(){
 }
 function exportSnapshot(){
  return {pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
-  distance:+odometer.toFixed(3),seals:[...collected],bag:bag.snapshot(),missions:missions.snapshot(),
+  distance:+odometer.toFixed(3),missions:missions.snapshot(),
   showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
 }
 function updateSaveStatus(){
@@ -861,7 +854,7 @@ function applyPose(data){
   if(car&&inside(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inside)){
    for(const other of cars)other.reset()
    Object.assign(car,{x:data.x,z:data.z,yaw:data.yaw})
-   driving=car;boarding=null;auto=false;keys={};drag=null;viewOffset=0;shoulder=null;waiting=null
+   driving=car;boarding=null;auto=false;keys={};drag=null;viewOffset=0;shoulder=null
    x=car.x;z=car.z;yaw=car.yaw;first=savedFirst
    pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-.55,.87)
    car.active(true);refreshGrid(car);plan();setDrivingUI()
@@ -879,22 +872,16 @@ function applyPose(data){
  for(const car of cars)car.reset()
  x=px;z=pz;yaw=num(data.yaw)?data.yaw:.36;first=savedFirst
  pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-1.28,.87)
- auto=false;keys={};drag=null;viewOffset=0;step=0;waiting=null
+ auto=false;keys={};drag=null;viewOffset=0;step=0
  refreshGrid();plan();setDrivingUI();hero.m.rotation.y=yaw
  return true
 }
 function applySnapshot(data){
  if(!data||typeof data!=='object')return false
- if(data.bag)bag.restore(data.bag)
  if(data.missions)missions.restore(data.missions)
  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
  if(typeof data.distance==='number'&&Number.isFinite(data.distance)&&data.distance>=0)odometer=data.distance
- if(Array.isArray(data.seals)){
-  collected.clear()
-  for(const i of data.seals)if(Number.isInteger(i)&&goals[i])collected.add(i)
-  coins.forEach((c,i)=>c.root.visible=!collected.has(i))
- }
  if(typeof data.showGuide==='boolean')showGuide=data.showGuide
  if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=snapDestination(data.waypoint)
  else waypoint=null
@@ -924,7 +911,6 @@ function loadSaveObject(save,asPrimary=true){
  return true
 }
 function spawn(){
- waiting=null
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
  for(const car of cars)car.reset()
  x=2;z=4;yaw=.36;pitch=first?.04:.154;auto=false;keys={};viewOffset=0
@@ -934,8 +920,7 @@ function spawn(){
 }
 function newGame(){
  waypoint=null;auto=false;showGuide=true;first=false;step=0
- collected.clear();coins.forEach(c=>c.root.visible=true)
- bag.reset();missions.reset();lightingRig.setTime(0);worldTime=0;odometer=0
+ missions.reset();lightingRig.setTime(0);worldTime=0;odometer=0
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
  for(const car of cars)car.reset()
  if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
@@ -944,7 +929,7 @@ function newGame(){
 function saveSummaryLine(save){
  const s=save.summary||summarizeSave(save.state)
  const dist=(s.distance/1000).toFixed(2).replace('.',',')+' km'
- return s.seals+'/5 sellos · '+s.questions+'/390 preguntas · '+dist
+ return s.questions+'/390 preguntas · '+dist
 }
 function describeSave(save){
  if(!save)return 'Vacía'
@@ -1132,9 +1117,7 @@ function refreshGrid(except=null){
 refreshGrid()
 mark('rejilla y relleno')
 function plan(){
- if(waypoint||boarding||driving)waiting=null
- goal=goals.findIndex((g,i)=>!collected.has(i))
- via=new Int32Array(W*H);via.fill(-1);if(!destination()){auto=false;return}
+ via=new Int32Array(W*H);via.fill(-1);if(!destination()){for(let k=0;k<via.length;k++)if(!grid[k])via[k]=k;auto=false;return}
  const [,gx,gz]=destination()
  let start=idx(gx,gz)
  // Si un destino antiguo o externo cayera en una celda cerrada, arrancar la
@@ -1193,21 +1176,18 @@ mark('planificación inicial')
 function msg(s,d=3100){$('toast').textContent=s;$('toast').classList.add('show');toastEnd=performance.now()+d}
 function ding(){
  try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()
- for(let [i,h] of (goal<0?[523,659,784,1046,1318]:[659,988]).entries()){
+ for(let [i,h] of [659,988].entries()){
  let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.111;o.frequency.value=h;g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.5)}}catch{}
 }
 function collect(){
- goals.forEach(([s,a,b],i)=>{if(collected.has(i)||hypot(a-x,b-z)>2.05)return
- collected.add(i);coins[i].root.visible=false;plan();ding();saveState();msg(goal<0?'¡Ruta completa! Ya tienes los cinco sellos.':s+'  ·  Sello conseguido',goal<0?6400:2600)})
  // Check graph proximity too, so a thin wall cannot count as arrival.
- if(waiting&&hypot(waiting.x-x,waiting.z-z)>2.5)waiting=null
  const photo=arrivalViews.get(waypoint)?.photo
- const arrivalRadius=auto&&photo ? .37 : waypoint&&!driving&&errandAt(waypoint) ? .43 : 1.25
+ const arrivalRadius=auto&&photo ? .37 : 1.25
  if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<arrivalRadius){
   let k=idx(x,z)
   for(let i=0;i<3;i++)k=via[k]
   if(k===idx(waypoint[1],waypoint[2])){
-   const name=waypoint[0],item=errandAt(waypoint)
+   const name=waypoint[0]
    if(photo&&auto&&!driving){
     // Repetir el encuadre de la foto con independencia de la celda de llegada.
     x=waypoint[1];z=waypoint[2]
@@ -1215,27 +1195,19 @@ function collect(){
     yaw=hero.m.rotation.y=photo(cam.aspect)
     pitch=arrivalViews.get(waypoint).first
    }
-   if(item&&!driving){
-    waiting=item
-    if(auto){
-     yaw=hero.m.rotation.y=atan2(item.x-x,item.z-z)
-     pitch=item.npc?(first?.21:.16):(first?.7:.34)
-    }
-   }
    waypoint=null;auto=false;plan()
-   if(item&&!driving)msg(item.npc?'Pulsa Hablar para conversar con '+item.name:'Espárrago a tu alcance · Pulsa Recoger')
-   else if(!driving&&investigations().length)msg('Pulsa Investigar para seguir la pista')
+   if(!driving&&investigations().length)msg('Pulsa Investigar para seguir la pista')
    else if(name===santiagoDestination[0])msg('Santiago · Cruza la reja del patio y acércate a la puerta de madera',4900)
    else if(name===santiagoSquare[0])msg('Plazuela de Santiago · Para entrar, sube por la derecha hasta la reja del patio',5600)
    else if(name===patioVisit[0][0])msg('Patio de Santiago · Entra y gira a la derecha para ver el altar mayor',5200)
    else if(name===mayorInteriorDestination[0])msg('Iglesia Mayor · Recorre las tres naves y sube al altar mayor',4900)
    else if(name===victoriaInteriorDestination[0])msg('Iglesia de la Victoria · Recorre las tres naves y sube al altar mayor',4900)
-   else msg('Has llegado a '+name+(collected.size===5?' · Cinco sellos conseguidos':''),3900)
+   else msg('Has llegado a '+name,3900)
   }
  }
 }
-// Acción contextual. El destino temporal se mantiene separado de los sellos
-// y del marcador elegido por el jugador.
+// Acción contextual. El destino temporal se mantiene separado del marcador
+// elegido por el jugador.
 function setDrivingUI(){
  const active=!!driving
  $('hud').classList.toggle('driving',active)
@@ -1291,7 +1263,7 @@ function leaveCar(){
  if(abs(driving.speed)>.1){msg('Frena antes de bajar.');return}
  refreshGrid()
  const point=door(driving)
- if(!point||[...goals,...places,...patches.map(p=>p.place),waypoint].some(p=>p&&!free(p[1],p[2]))){
+ if(!point||[...goals,...places,waypoint].some(p=>p&&!free(p[1],p[2]))){
   refreshGrid(driving);msg('No hay espacio para bajar o bloqueas el paso. Mueve el coche.');return
  }
  driving.active(false);driving=null
@@ -1310,8 +1282,7 @@ function inReach(u,v,range){
  return true
 }
 function nearby(){
- for(const p of patches)if(bag.available(p)&&inReach(p.x,p.z,2.4))return p
- for(const t of traders)if(inReach(t.x,t.z,2.5))return t
+ for(const t of traders)if(inReach(t.x,t.z,2.5))return {name:t.name,street:t.street||t.place[0],npc:t.npc,place:t.place}
  let best=null,dist=2.35
  people.forEach(({npc,name},index)=>{
   const {x:u,z:v}=npc.m.position
@@ -1320,10 +1291,6 @@ function nearby(){
   }
  })
  return best
-}
-function nextPatch(){
- const d=p=>hypot(x-p.place[1],z-p.place[2])
- return patches.filter(p=>bag.available(p)).sort((a,b)=>d(a)-d(b))[0]
 }
 function travel(place){
  const target=place?snapDestination(place):null
@@ -1337,52 +1304,11 @@ function travel(place){
  if(!destination()){journal.menu();return false}
  follow();return true
 }
-function finish(item){
- waiting=null
- if(waypoint===item.place){waypoint=null;plan()}
- uiTime=-200
-}
 const missions=missionStore()
 const dress=()=>hero.dress(missions.outfit(),missions.gold())
 dress()
-function resolveMissionPlace(place){
- if(!place)return null
- if(Array.isArray(place))return place
- return places.find(p=>p[0]===place)||null
-}
 function investigations(){return []}
-function missionTarget(m){
- if(m.id==='recado-lola'){
-  if(bag.sold>0)return null
-  const item=bag.count>=bunch?buyer:nextPatch()
-  return item?.place||null
- }
- const i=missions.progress(m.id),step=m.steps&&m.steps[i]
- if(!step)return null
- if(Array.isArray(step.point))return [step.name,...step.point]
- return resolveMissionPlace(step.place)
-}
-function goMission(m){
- const target=missionTarget(m)
- if(!target){msg('Esta misión ya está completada.');return}
- if(driving){waypoint=target;plan();msg('Aparca y baja del coche para seguir la misión a pie.');return}
- auto=false;travel(target)
-}
-function announceMissions(changes){
- for(const c of changes){
-  const m=MISSIONS.find(x=>x.id===c.id);if(!m)continue
-  if(c.kind==='step'){
-   const step=m.steps[c.step]
-   ding();msg('Tutorial · Ahora visita '+step.name,3600)
-  }else{
-   const next=MISSIONS.find(x=>x.requires===m.id)
-   ding();msg('¡Tutorial completado! '+m.title+(next?' · Nuevo tutorial: '+next.title:''),4600)
-  }
- }
- uiTime=-200
-}
-const journal=createJournal({$,bag,missions,dress,save:saveState,clock:()=>lightingRig.time,resolvePlace:resolveMissionPlace,goMission,nextPatch,travel,finish,ring:ding,
- progress:()=>({seals:collected.size,driving:!!driving}),
+const journal=createJournal({$,missions,save:saveState,clock:()=>lightingRig.time,travel,ring:ding,
  pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
 })
 // Una textura por estado, compartida por todos los interlocutores.
@@ -1415,24 +1341,6 @@ function updateBubbles(){
   sprite.visible=!!(original||lead||fresh)
  }
 }
-$('resetBag').onclick=()=>{
- if(!window.confirm('¿Borrar los espárragos, las ventas, el dinero y los alfajores de esta partida?'))return
- bag.reset();waiting=null
- if(errandAt(waypoint))selectPlace(null)
- saveState();mapToggle();msg('Mochila y monedero vacíos')
-}
-function harvest(p){
- if(!bag.pick(p))return
- waiting=null
- p.plant.visible=false;ding();cancelApproach()
- // Encadenar solo el encargo de recolección. Respetar otros destinos.
- if(!waypoint||patches.some(q=>q.place===waypoint)){
-  waypoint=(bag.count===bunch?buyer:nextPatch()).place;plan()
- }
- msg(bag.count===bunch?'¡Maceta completa! Véndesela a Lola en la Plaza de Abastos.':
-  'Espárragos · '+bag.count+' de '+bunch+' · Pulsa G o Paseo automático para seguir',3200)
- uiTime=-200
-}
 function action(){
  if(open||journal.open)return
  if(driving){leaveCar();return}
@@ -1440,11 +1348,7 @@ function action(){
  const clues=investigations()
  if(clues.length){journal.investigate(clues);return}
  const item=nearby()
- if(item){
-  if(item.npc)journal.talk(item)
-  else harvest(item)
-  return
- }
+ if(item){journal.talk(item);return}
  const near=nearCar()
  if(near){enterCar(near);return}
  let distance=Infinity
@@ -1494,10 +1398,9 @@ function driveCamera(y,dt){
  }
 }
 function follow(){
- waiting=null
  if(driving){msg('Aparca y baja para usar el paseo automático.');return}
  if(boarding){cancelApproach();return}
- if(!destination()){collected.clear();coins.forEach(c=>c.root.visible=true);spawn();plan();msg('Comienza una nueva ruta');return}
+ if(!destination()){msg('Elige un destino en el mapa (M) para usar el paseo automático.');return}
  auto=!auto;keys={};if(auto){pitch=.197;msg('Paseo automático. Usa las flechas para tomar el control.')}
 }
 function mapToggle(){
@@ -1515,7 +1418,6 @@ function mapToggle(){
 function cameraToggle(){first=!first;pitch=first?.04:.154;viewOffset=0;setDrivingUI()}
 $('walk').onclick=follow;$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
-$('again').onclick=()=>{waypoint=null;collected.clear();spawn();plan();coins.forEach(c=>c.root.visible=true);saveState();mapToggle()}
 // Inicio, partidas, ranuras, copias JSON y códigos/enlaces de partida.
 $('startContinue').onclick=()=>{
  const save=loadSlot(PRIMARY_SLOT)
@@ -1621,8 +1523,6 @@ const arrivalViews=new Map([
  [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
  [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
  [puertaDelSol,{aim:[190.1,-324.9],first:-.04,third:-.015,photo:()=>1.95}],
- ...traders.map(t=>[t.place,{aim:[t.x,t.z],first:.16,third:.15}]),
- ...patches.map(p=>[p.place,{aim:[p.x,p.z],first:.55,third:.28}]),
  [victoriaDestination,{aim:victoriaPoint(3.2,0),first:-.57,third:-.555}],
  ...victoriaVisits,
  [monasteryDestination,{aim:[monasteryPoint(-3.65,0)[0],monasteryPoint(-3.65,0)[1]],first:-.56,third:-.55}],
@@ -1663,7 +1563,7 @@ function move(dt){
  const marketView=waypoint===marketDestination&&marketFloor(x,z)!==null
  const near=waypoint&&hypot(x-waypoint[1],z-waypoint[2])<6
  const view=near?arrivalViews.get(waypoint):null
- const lift=marketView?(first?.26:.31):!waypoint&&goal===3?.16:0
+ const lift=marketView?(first?.26:.31):0
  const targetPitch=view?(first?view.first:view.third):clamp((first?.04:.154)-incline-lift,-.55,.87)
  pitch+=(targetPitch-pitch)*min(1,dt*4)
  const lookingIn=marketView&&hypot(x-waypoint[1],z-waypoint[2])<5
@@ -1739,24 +1639,22 @@ function nearest(u,v,radius){
  }
  return point
 }
-const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,...traders.map(t=>t.place)],nearest,streetName)
+const places=directory(roads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol],nearest,streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 mark('guía y buscador')
 function selectPlace(place){
  clearSearch();waypoint=place?snapDestination(place):null;auto=false
- $('mapStatus').textContent=place?'Destino marcado en el plano':'Cinco sellos por descubrir'
+ $('mapStatus').textContent=place?'Destino marcado en el plano':'Elige una calle, plaza o monumento'
  plan();drawMap(true)
 }
 large.onclick=e=>{
  const point=mapPoint(large,e.clientX,e.clientY)
  if(!point)return
  const [u,v]=point
- const seal=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
- if(seal){selectPlace(seal);return}
- const item=[...traders,...patches.filter(p=>bag.available(p))].find(p=>hypot(p.place[1]-u,p.place[2]-v)<3.8)
- if(item){selectPlace(item.place);return}
+ const landmark=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
+ if(landmark){selectPlace(landmark);return}
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
  if(mayorRoom(u,v)){
   for(const [p] of mayorVisits)if(hypot(p[1]-u,p[2]-v)<2.4){selectPlace(p);return}
@@ -1792,15 +1690,14 @@ large.onclick=e=>{
 $('panel').onpointerdown=e=>{
  if(!e.target.closest('.finder'))clearSearch()
 }
-$('seals').onclick=()=>selectPlace(null)
 $('guide').onchange=e=>{showGuide=e.target.checked}
 $('go').onclick=()=>{auto=false;mapToggle();follow()}
 $('manual').onclick=()=>{auto=false;mapToggle()}
 function itinerary(){
  const dest=destination(),stats=profile($('profile'),route,(u,v)=>altitude+surface(u,v))
  $('where').textContent=dest?dest[0]:'Ruta completada'
- $('kind').textContent=driving?'Referencia del recorrido a pie':waypoint?'Destino libre':dest?'Siguiente sello':'Cinco sellos conseguidos'
- $('seals').hidden=!waypoint;$('stats').hidden=!stats;$('go').hidden=!stats||!!driving
+ $('kind').textContent=driving?'Referencia del recorrido a pie':waypoint?'Destino libre':'Sin destino'
+ $('stats').hidden=!stats;$('go').hidden=!stats||!!driving
  $('manual').textContent=driving?'Seguir conduciendo':stats?'Ir a pie':'Explorar'
  if(!stats)return
  $('length').textContent=round(stats.distance)+' m'
@@ -1879,12 +1776,12 @@ function drawMap(full){
  }
  updatePath()
  if(full)itinerary()
- else guide.update(route,showGuide&&!driving&&!waiting)
+ else guide.update(route,showGuide&&!driving)
  if(waypoint&&full){
   c.strokeStyle='#f6aa40';c.lineWidth=full?4.8:2.5
   for(let r of roads)if((r.name||roadAliases[r.id])===waypoint[0]){line(r.p);c.stroke()}
  }
- if(route.length&&(full||!waiting)){
+ if(route.length){
   line(route);c.lineJoin='round';c.lineCap='round'
   c.strokeStyle='#fffcec';c.lineWidth=full?4.6:2.7;c.stroke()
   c.strokeStyle='#00736c';c.lineWidth=full?2.6:1.55;c.stroke()
@@ -1901,19 +1798,6 @@ function drawMap(full){
   c.fillStyle='#15353e';c.strokeStyle='#fff7d9';c.lineWidth=.65
   c.beginPath();c.roundRect(-1.48,-2.62,2.96,5.24,.68);c.fill();c.stroke()
   c.fillStyle='#ffce72';c.fillRect(-1,.52,2,.87);c.restore()
- }
- goals.forEach(([s,a,b],i)=>{
- c.beginPath();c.arc(a,b,full?5:3.3,0,2*PI);c.fillStyle=collected.has(i)?'#168578':!waypoint&&i===goal?'#ed811c':'#f6bc32';c.fill();c.strokeStyle='#fff';c.lineWidth=1.1;c.stroke()
- if(full){c.fillStyle='#213944';c.font='bold 8px sans-serif';c.lineWidth=2;c.strokeStyle='#fff8dc';let u=a+[7,7,9,-59,8][i],v=b+[2,12,8,-2,2][i];c.strokeText(s,u,v);c.fillText(s,u,v)}
- })
- for(const item of [...traders,...patches]){
-  if(!item.npc&&!bag.available(item))continue
-  const [,u,v]=item.place
-  if(!full&&hypot(u-x,v-z)>55)continue
-  c.save();c.translate(u,v);c.rotate(PI/4)
-  const r=item.npc?3.1:1.75
-  c.fillStyle=item.npc?'#983854':'#34843e';c.strokeStyle='#fff9e0';c.lineWidth=.85
-  c.fillRect(-r,-r,r*2,r*2);c.strokeRect(-r,-r,r*2,r*2);c.restore()
  }
  // Personas con pregunta disponible o con pista de una pregunta activa.
  if(typeof journal!=='undefined'&&journal.markers){
@@ -1962,11 +1846,10 @@ function hud(t){
  $('clock').textContent=lightingRig.time
  $('phase').textContent=lightingRig.name
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
- $('count').innerText=collected.size+' / 5';$('walk').innerText=!destination()?'Jugar otra vez':auto?'Detener paseo':'Paseo automático'
+ $('count').innerText=missions.questionDoneCount()+' / '+TOTAL_PREGUNTAS;$('walk').innerText=auto?'Detener paseo':'Paseo automático'
  const clue=!driving&&!boarding&&investigations()[0]
  const item=!clue&&!driving&&!boarding&&nearby()
  const close=clue||item||!driving&&!boarding&&nearCar()
- $('wallet').textContent=bag.count+'/'+bunch+' · '+bag.cash+' €'
  $('missionCount').textContent=missions.questionDoneCount()+'/'+TOTAL_PREGUNTAS
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
@@ -1974,10 +1857,9 @@ function hud(t){
  $('action').classList.toggle('lead',!!lead)
  $('action').classList.toggle('inspect',!!clue)
  $('action').classList.toggle('talk',!!item?.npc)
- $('action').classList.toggle('pick',!!item&&!item.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
- $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':clue?'Investigar':item?.npc?'Hablar':item?'Recoger':close?'Entrar':'Acción'
- $('task').innerText=clue?.title||waiting?.place[0]||destination()?.[0]||'Ruta completada'
+ $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':clue?'Investigar':item?'Hablar':close?'Entrar':'Acción'
+ $('task').innerText=clue?.title||destination()?.[0]||'Descubre Medina'
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   driving.blockedBy+(driving.blocked>0?' · Retrocede':' · Avanza')
@@ -1986,8 +1868,8 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waiting?(waiting.npc?'Habla con '+waiting.name:'Recoge el espárrago'):errandAt(waypoint)?'Misiones':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):goal<0?'Cinco sellos':'Recoge los sellos'
- $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||waiting||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
+ $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina · '+missions.questionDoneCount()+'/'+TOTAL_PREGUNTAS
+ $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
@@ -2015,11 +1897,9 @@ function frameLoop(t){
  const dt=min(.08,elapsed)
  worldTime+=dt
  move(dt)
- const mchanges=updateMissions({store:missions,x,z,bag,resolvePlace:resolveMissionPlace})
- if(mchanges.length)announceMissions(mchanges)
  if(t-saveTime>1000){saveTime=t;saveState()}
  let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=worldTime
- updateErrands(x,z,time)
+ updateNeighbors(x,z,time)
  hero.m.visible=!first&&!driving
  if(driving)driveCamera(y,dt)
  else{
@@ -2045,7 +1925,7 @@ function frameLoop(t){
  else cam.layers.enable(1)
  lightingRig.headlights(driving)
  sky.position.copy(cam.position)
- pin.visible=!!waypoint&&!coins.some((c,i)=>c.root.visible&&goals[i]===waypoint)
+ pin.visible=!!waypoint
  if(pin.visible){
   const [,u,v]=waypoint
   pin.position.set(u,footHeight(u,v)+.65+.08*sin(time*3),v)
@@ -2053,12 +1933,6 @@ function frameLoop(t){
  }
  if(hypot(x-lightX,z-lightZ)>23){lightX=x;lightZ=z;lightingRig.follow(x,y,z);renderer.shadowMap.needsUpdate=true
  for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;m.visible=hypot(p.x-x,p.z-z)<(m.userData.range??130)+r}}
- coins.forEach(({m,ring},i)=>{m.rotation.y=time*2.1;m.position.y=.2*sin(time*3+i);ring.scale.setScalar(1+sin(time*4)*.11)})
- // Dejar libre la línea de visión entre la puerta y la Mayor. El aro
- // del sello sigue en su sitio y se conserva la distancia de recogida.
- const clearView=first&&!driving?clamp((6-hypot(x-belenView[1],z-belenView[2]))/3,0,1):0
- coins[2].m.position.y-=clearView*.87
- coins[2].m.scale.setScalar(1-.65*clearView)
  people.forEach(({npc,x,z,r,a,offset=0},i)=>{
  const phase=time*1.14/r+i*2.1+offset,d=sin(phase)*r,u=x+sin(a)*d,v=z+cos(a)*d
  // Al llegar a un coche, invertir la marcha en el mismo punto de la acera.

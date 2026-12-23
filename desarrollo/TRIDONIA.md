@@ -1,6 +1,6 @@
 # Descubre Medina · preguntas originales de TrivialMedina
 
-Guía del sistema de preguntas de la versión 0.40.0. El juego conserva los dos tutoriales (`El recado de Lola` y `El paseo del fotógrafo`), los cinco sellos y los recados de espárragos y alfajores. Las antiguas historias y encargos inventados se han retirado.
+Guía del sistema de preguntas. Desde la versión 0.52.0 el juego se concentra **solo en las preguntas**: se retiraron los cinco sellos, los dos tutoriales (`El recado de Lola` y `El paseo del fotógrafo`) y los recados de espárragos, maceta, alfajores y monedero. Quedan el paseo, los vecinos, las 390 preguntas de Descubre Medina y sus pistas.
 
 ## De dónde salen las preguntas
 

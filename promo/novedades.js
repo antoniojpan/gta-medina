@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.52.0",
+    date: "2026-12-23",
+    tag: "Reto",
+    title: "Solo preguntas: el reto de Descubre Medina",
+    summary: "El juego se concentra en las 390 preguntas de Descubre Medina. Desaparecen los cinco sellos, los espárragos, los alfajores y los tutoriales; la pantalla de bienvenida y la web anuncian ahora el reto de demostrar cuánto sabes del pueblo.",
+    bullets: [
+      "Fuera sellos, recados, mochila, monedero y tutoriales",
+      "La bienvenida y esta web preguntan: ¿Podrás descubrir todos sus secretos?",
+      "Nueva sección de secretos futuros: viajar al pasado, el castillo y las cloacas romanas"
+    ]
+  },
+  {
     version: "0.47.0",
     date: "2026-12-22",
     tag: "Marca",
@@ -94,7 +106,7 @@ window.MEDINA_NEWS = [
     bullets: [
       "Vista al foso, las cisternas y la muralla oeste",
       "Mirador del Cerro y pasarela de acceso",
-      "Quinto sello de la ruta junto al desvío de subida"
+      "Mirador del Cerro y pasarela de acceso al recinto"
     ]
   }
 ];

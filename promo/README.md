@@ -4,7 +4,7 @@ Carpeta de la web pública de promoción del proyecto, servida por GitHub Pages 
 
 https://antoniojpan.github.io/gta-medina/promo/
 
-De momento **no enlaza al juego** (`../index.html`): es una web independiente para presentar el proyecto, su tráiler, sus rincones y sus novedades. Cuando se convierta en la web del producto, se podrá mover al raíz del repositorio y el juego a una ruta propia (por ejemplo `/jugar/`), conservando el mismo origen de GitHub Pages para no perder el almacenamiento local.
+De momento **no enlaza al juego** (`../index.html`): es una web independiente que presenta el reto de **Descubre Medina** («¿Podrás descubrir todos sus secretos?»), sus secretos futuros, su tráiler, sus rincones y sus novedades. Cuando se convierta en la web del producto, se podrá mover al raíz del repositorio y el juego a una ruta propia (por ejemplo `/jugar/`), conservando el mismo origen de GitHub Pages para no perder el almacenamiento local.
 
 ## Archivos
 

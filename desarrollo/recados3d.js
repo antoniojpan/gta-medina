@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {lit} from './luz.js'
-import {bunch,shops,traders,patches} from './misiones.js'
+import {shops,traders} from './misiones.js'
 
 const {sin,cos,PI,atan2}=Math
 // El local de la plaza conserva su toldo. En San Juan se superpone el
@@ -55,69 +55,16 @@ export function shopFronts({scene,houses,frame,height,box}){
  }
 }
 
-export function buildErrands({scene,person,model,unit,tube,cone,paintTex,height,bag,hero}){
- // Se ven los tallos que lleva el jugador y el cordel al cerrar la maceta.
- const bundle=new T.Group()
- hero.m.add(bundle);bundle.position.set(.165,1.08,-.32);bundle.rotation.z=-.37
- const spears=[]
- for(let i=0;i<bunch;i++){
-  const stalk=new T.Group(),h=.61+.055*sin(i*7)
-  const a=i*2*PI/bunch
-  stalk.position.set(.051*cos(a),0,.051*sin(a))
-  model(stalk,tube,0,h/2,0,.048,h,.048,i%2?0x78a640:0x507822)
-  model(stalk,cone,0,h+.053,0,.069,.136,.069,0x354f2e)
-  bundle.add(stalk);spears.push(stalk)
- }
- const tie=model(bundle,tube,0,.355,0,.172,.051,.172,0xd3a058)
- const badge=paintTex(128,c=>{
-  c.fillStyle='#fff4d7';c.beginPath();c.roundRect(7,12,114,85,32);c.fill()
-  c.beginPath();c.moveTo(41,81);c.lineTo(39,118);c.lineTo(81,81);c.fill()
-  c.fillStyle='#154644'
-  for(const x of [37,64,91]){c.beginPath();c.arc(x,55,8,0,PI*2);c.fill()}
- },1)
- const talk=new T.SpriteMaterial({map:badge,depthWrite:false})
+export function buildNeighbors({person,model,unit}){
  for(const trader of traders){
-  const {x,z,shirt,place:[,u,v]}=trader,npc=person(shirt,0xc98e69,false)
+  const {x,z,shirt}=trader,place=trader.place,[,u,v]=place,npc=person(shirt,0xc98e69,false)
   npc.m.rotation.y=atan2(u-x,v-z);npc.place(x,z);npc.pose(0,0)
   model(npc.m,unit,0,.91,.182,.455,.66,.025,0xfce6be)
   model(npc.m,unit,0,.83,.202,.26,.16,.02,shirt)
   model(npc.m,unit,0,1.86,0,.47,.12,.43,0xffefd7)
-  const sprite=new T.Sprite(talk)
-  sprite.position.set(0,2.19,0);sprite.scale.setScalar(.51);npc.m.add(sprite)
-  trader.npc=npc
+  trader.npc=npc;trader.street=place[0]
  }
- // Tallos con puntas y hojas en una sola llamada de dibujo por mata.
- const geometry=new T.CylinderGeometry(.13,.5,1,7)
- const material=new T.MeshLambertMaterial(),dummy=new T.Object3D()
- const diamond=new T.OctahedronGeometry(.17)
- const glow=new T.MeshBasicMaterial({color:0xb8ff65})
- for(const p of patches){
-  const plant=new T.InstancedMesh(geometry,material,35)
-  plant.position.set(p.x,height(p.x,p.z)-.09,p.z)
-  function stem(i,x,y,z,w,h,angle,tilt,color){
-   dummy.position.set(x,y,z);dummy.scale.set(w,h,w);dummy.rotation.set(tilt,angle,0,'YXZ')
-   dummy.updateMatrix();plant.setMatrixAt(i,dummy.matrix);plant.setColorAt(i,new T.Color(color))
-  }
-  for(let j=0;j<25;j++){
-   const a=j*2.4,r=.17+.07*cos(j*71)
-   stem(j,sin(a)*r,.16,cos(a)*r,.08,.54+.2*sin(j*9),a,.67+.4*sin(j*8),[0x356236,0x7d9835,0x508245][j%3])
-  }
-  for(let j=0;j<5;j++){
-   const h=.65+.11*cos(j*5),x=.13*sin(j*2.5),z=.12*cos(j*2.5)
-   stem(25+j,x,h/2,z,.085,h,0,0,0x7db143)
-   stem(30+j,x,h,z,.075,.16,0,0,0x41572e)
-  }
-  const mark=new T.Mesh(diamond,glow)
-  mark.scale.y=1.6;plant.add(mark);scene.add(plant)
-  p.plant=plant
- }
- return (x,z,time)=>{
-  spears.forEach((s,i)=>s.visible=i<bag.count)
-  tie.visible=bag.count===bunch
-  for(const p of patches){
-   p.plant.visible=bag.available(p)&&Math.hypot(x-p.x,z-p.z)<85
-   p.plant.children[0].position.y=1.26+.09*sin(time*3+p.id)
-  }
+ return (x,z)=>{
   for(const t of traders)t.npc.m.visible=Math.hypot(x-t.x,z-t.z)<65
  }
 }

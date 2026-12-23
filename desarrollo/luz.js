@@ -173,7 +173,7 @@ function lanternGlow(points,evening){
  return m
 }
 
-export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coins,walkers}){
+export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coins=[],walkers}){
  const hemi=new T.HemisphereLight(),sky=skyDome(),evening={value:0}
  const glow=lanternGlow(points,evening)
  const headlamps={value:new T.Vector4(0,0,0,0)},beam={value:new T.Vector2()}
@@ -188,7 +188,7 @@ export function lighting({scene,sun,renderer,height,cx,cz,half,points,bulbs,coin
  for(const {m} of walkers)m.traverse(obj=>{
   if(obj.material?.isMeshLambertMaterial){obj.receiveShadow=true;peopleMats.add(obj.material)}
  })
- for(const {m} of coins)m.traverse(obj=>{if(obj.material?.emissive)coinMats.add(obj.material)})
+ for(const {m} of coins||[])m.traverse(obj=>{if(obj.material?.emissive)coinMats.add(obj.material)})
  for(const [kind,m] of bulbs)m.emissive.setHex(lamps[kind])
  let seconds=0,phase,shadowAge=Infinity
  function advance(elapsed){
