@@ -2,15 +2,27 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.52.1",
+    date: "2026-12-23",
+    tag: "Web",
+    title: "Una galería más cuidada y textos para el jugador",
+    summary: "La web de promoción estrena una galería más seleccionada y textos centrados en el reto y en los secretos por descubrir.",
+    bullets: [
+      "Galería sin imágenes provisionales ni pies de foto que no encajaban",
+      "Portada, reto y hoja de ruta escritos pensando en quien va a jugar",
+      "Nuevos secretos futuribles: viajar al pasado, el castillo y las cloacas romanas"
+    ]
+  },
+  {
     version: "0.52.0",
     date: "2026-12-23",
     tag: "Reto",
-    title: "Solo preguntas: el reto de Descubre Medina",
-    summary: "El juego se concentra en las 390 preguntas de Descubre Medina. Desaparecen los cinco sellos, los espárragos, los alfajores y los tutoriales; la pantalla de bienvenida y la web anuncian ahora el reto de demostrar cuánto sabes del pueblo.",
+    title: "¿Podrás descubrir todos sus secretos?",
+    summary: "Descubre Medina estrena un nuevo reto: 390 preguntas para demostrar cuánto sabes del pueblo, con tres interiores visitables y una web renovada.",
     bullets: [
-      "Fuera sellos, recados, mochila, monedero y tutoriales",
-      "La bienvenida y esta web preguntan: ¿Podrás descubrir todos sus secretos?",
-      "Nueva sección de secretos futuros: viajar al pasado, el castillo y las cloacas romanas"
+      "Un reto de 390 preguntas con tres activas, pistas y cuaderno",
+      "Tres interiores visitables: Santa María, Santiago y la Victoria",
+      "Bienvenida y web centradas en el reto y en los próximos secretos"
     ]
   },
   {

@@ -126,7 +126,9 @@
       var thumb = item.querySelector('img');
       img.src = item.getAttribute('data-full') || (thumb ? thumb.src : '');
       img.alt = thumb ? thumb.alt : '';
-      caption.textContent = item.getAttribute('data-caption') || (thumb ? thumb.alt : '');
+      var captionText = item.getAttribute('data-caption') || '';
+      caption.textContent = captionText;
+      caption.hidden = !captionText;
     }
 
     function open(index) {

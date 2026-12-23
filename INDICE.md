@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 23 de diciembre de 2026 · Versión 0.52.0**
+**Estado a 23 de diciembre de 2026 · Versión 0.52.1**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -596,6 +596,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Pruebas.** `npm test` comprueba que los interiores no existen antes de `ensure`, que `update` lejano no los construye, que las colisiones iniciales coinciden (2.970 celdas comunicadas en Santa María y 1.050 en Santiago), las 2.970 celdas interiores, 133 destinos, 50.472 muestras de los 159 tramos, coches y misiones, y añade un presupuesto de arranque (`listo` antes de 6,5 s en Node). `npm run build` y `md5sum ../Medina.html ../index.html` dan dos HTML idénticos con MD5 `0ce2d4aac5869c5ad8eb0c1f5323a3b8`.
 - **Pendiente.** Medir en móvil físico y en Chrome/Firefox con GPU real; separar el núcleo de paquetes de contenido con carga dinámica y caché PWA; valorar carga diferida de monumentos exteriores lejanos; vigilar el presupuesto con cada ampliación.
 - **Directriz permanente.** La regla de carga diferida y presupuesto para ampliaciones futuras queda añadida como obligatoria en [AGENTS.md](AGENTS.md) y [desarrollo/README.md](desarrollo/README.md#rendimiento-y-carga).
+
+### Ajustes de la web promocional · 23 de diciembre de 2026 · versión 0.52.1
+
+- **Encargo.** Quitar de la web promocional las imágenes todavía poco fieles (Puerta del Sol y convento de las Descalzas), retirar los subtítulos o pies de foto de las imágenes y eliminar los textos que hablaban de decisiones internas del juego («solo preguntas», «desaparecen los sellos») para dirigirse al jugador.
+- **Cambios.** [promo/index.html](../promo/index.html) elimina las dos imágenes de la galería, los pies de foto de galería y capturas y `data-caption`; [promo/styles.css](../promo/styles.css) retira el degradado superpuesto de la galería; [promo/app.js](../promo/app.js) oculta el pie del visor cuando no hay texto. La hoja de ruta y [promo/novedades.js](../promo/novedades.js) reescriben la entrada 0.52.0 en lenguaje para el jugador y añaden la 0.52.1. Sin cambios de mecánicas del juego.
+- **Comprobación.** `npm test` y `npm run build` superados; comprobada la web renderizando `promo/index.html` en Chrome sin interfaz (galería con cinco imágenes y sin pies de foto). `sw.js` usa la caché `medina-0.52.1-fb711ab7fb`; MD5 de `Medina.html` `7a51d4106d148167f3755b350266773b`, `index.html` `397e92a4f3bfc1e5176319b3cb6f291a` y `sw.js` `a6271fceb056757d2dddf506607a2a19`. Pendiente revisión en móvil real.
 
 ### Solo preguntas y nuevo reto · 23 de diciembre de 2026 · versión 0.52.0
 
