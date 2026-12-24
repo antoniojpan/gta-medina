@@ -2,6 +2,12 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.57.0 el juego arranca en el nivel 1 y solo está abierta la zona de La Alameda y alrededores. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Minimapa: lo no accesible en negro (0.57.2)
+
+**Cambio.** En [main.js](main.js) se ha movido el pintado de la zona cerrada al final de `drawMap()`, después de coches, marcadores y waypoint, y antes de la brújula y el jugador. En el minimapa (`full=false`, mapa circular superior derecho) todo lo que cae fuera del polígono `NIVEL_1.polygon` se pinta con `#000` opaco; así la parte no accesible del mundo se ve en negro y no deja ver vehículos ni rótulos de zonas cerradas. El borde de la zona abierta se mantiene en dorado discontinuo. El plano grande (`full=true`) conserva el sombreado tenue `#0b222a66` para seguir leyendo el callejero.
+
+**Pruebas y compilación.** `npm test` supera toda la batería sin cambios funcionales. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.57.2-eca5c1a6c0`; MD5 de `Medina.html` `ade3cc4449824a24b627c3041ab043bd`, `index.html` `5fb2a2fe0d767eb5b89654f9637cb0bc` y `sw.js` `f9d6edf86adcc90b48ae73a3dd8fac09`. Vista en Chrome sin interfaz con SwiftShader: [minimapa con la zona cerrada en negro](referencias/nivel-1-minimap-0.57.2.jpg).
+
 ## Pregunta 321: La Alameda y los álamos (0.57.1)
 
 **Problema.** La pregunta 321 («¿Por qué "La Alameda" recibe este nombre?») tenía una respuesta canónica larga, «Por la presencia de álamos rodeando la plaza», con pocas variantes aceptadas. Aunque el jugador entendiera la respuesta, cualquier paráfrasis («por los álamos que rodean la plaza», «por la presencia de álamos alrededor de la plaza», etc.) se rechazaba; además, las pistas automáticas pedían una respuesta de 8 palabras y 37 letras, lo que hacía la pregunta prácticamente imposible de descubrir.

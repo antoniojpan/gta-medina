@@ -1,10 +1,10 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 24 de diciembre de 2026 · Versión 0.57.1**
+**Estado a 24 de diciembre de 2026 · Versión 0.57.2**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
-**Nivel 1 · La Alameda** · [Juego en La Alameda](desarrollo/referencias/nivel-1-alameda-0.57.0.jpg) · [Mapa con la zona abierta](desarrollo/referencias/nivel-1-mapa-0.57.0.jpg)
+**Nivel 1 · La Alameda** · [Juego en La Alameda](desarrollo/referencias/nivel-1-alameda-0.57.0.jpg) · [Minimapa con zona cerrada en negro](desarrollo/referencias/nivel-1-minimap-0.57.2.jpg) · [Mapa con la zona abierta](desarrollo/referencias/nivel-1-mapa-0.57.0.jpg)
 
 **Guardado y copias** · [Inicio con partida](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Partidas y ranuras](desarrollo/referencias/guardado-partidas-0.45.0.jpg) · [Enlace de partida](desarrollo/referencias/guardado-enlace-0.45.0.jpg)
 
@@ -730,6 +730,12 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Problema.** La pregunta 321 tenía una respuesta canónica larga («Por la presencia de álamos rodeando la plaza») con pocas variantes y pistas automáticas que pedían 8 palabras y 37 letras; muchas paráfrasis correctas se rechazaban y la pregunta resultaba imposible de descubrir.
 - **Cambios.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) admite `canonica` en `OVERRIDES` y reformula la 321: enunciado con las tres opciones (los álamos que la rodean, el alcalde Miguel Alameda o Jesús Alameda), respuesta canónica **«Por los álamos»**, pistas que descartan las explicaciones por personas y señalan a los árboles, y respuestas `[["álamos"]]` para aceptar cualquier frase que contenga «álamos» (con o sin tilde, rodeando la plaza, alrededor de la plaza, etc.). Se rechazan las respuestas que solo dicen «Alameda». Se conservan lugar **La Alameda**, coordenadas `(-7,-23)` y dificultad 1. [preguntas.js](desarrollo/preguntas.js) se regeneró.
 - **Pruebas y compilación.** `npm test` supera toda la batería: la 321 acepta las variantes previstas, rechaza las incorrectas y mantiene lugar, coordenadas y dificultad; las pruebas del nivel 1 siguen pasando. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.57.1-e89f58275c`; MD5 de `Medina.html` `825ae8c2a44a36423e2004bc02f7c36d`, `index.html` `b032e3f0ab96cfbb5c46b8b75402342b` y `sw.js` `0187da2e876688885c89ec3f94f288cd`.
+
+### Minimapa: la parte no accesible en negro · 24 de diciembre de 2026 · versión 0.57.2
+
+- **Encargo.** Antonio pidió que la parte no accesible del mundo se viera en negro en el mapa circular superior derecho.
+- **Cambio.** [main.js](desarrollo/main.js) mueve el pintado de la zona cerrada al final de `drawMap()`, después de coches, marcadores y waypoint. En el minimapa (`full=false`) todo lo que queda fuera de `NIVEL_1.polygon` se pinta con `#000` opaco, de modo que no se transparentan vehículos ni rótulos de zonas cerradas; el borde dorado discontinuo marca el límite accesible. El plano grande conserva el sombreado tenue para poder leer el callejero.
+- **Pruebas y compilación.** `npm test` supera toda la batería. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.57.2-eca5c1a6c0`; MD5 de `Medina.html` `ade3cc4449824a24b627c3041ab043bd`, `index.html` `5fb2a2fe0d767eb5b89654f9637cb0bc` y `sw.js` `f9d6edf86adcc90b48ae73a3dd8fac09`. Vista en Chrome sin interfaz con SwiftShader: [minimapa con la zona cerrada en negro](desarrollo/referencias/nivel-1-minimap-0.57.2.jpg).
 
 ## 5. Trabajo pendiente y continuidad
 

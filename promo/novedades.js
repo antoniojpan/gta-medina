@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.57.2",
+    date: "2026-12-24",
+    tag: "Mapa",
+    title: "Las zonas cerradas, en negro en el minimapa",
+    summary: "El mapa circular de la esquina superior derecha ya no difumina las zonas cerradas: todo lo que queda fuera de La Alameda y alrededores se ve en negro opaco, con el borde dorado de la zona accesible. El plano grande mantiene el sombreado para seguir leyendo el callejero.",
+    bullets: [
+      "En el minimapa superior derecho, la parte no accesible del mundo se pinta en negro",
+      "El borde dorado delimita la zona abierta del nivel 1",
+      "El plano grande conserva el sombreado tenue y el resto de la interfaz no cambia"
+    ]
+  },
+  {
     version: "0.57.1",
     date: "2026-12-24",
     tag: "Preguntas",

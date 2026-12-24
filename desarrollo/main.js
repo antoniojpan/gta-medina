@@ -2002,18 +2002,6 @@ function drawMap(full){
    c.strokeText(title,0,2.4);c.fillText(title,0,2.4);c.restore()
   }
  }
- // Zona abierta del nivel 1: el resto de la ciudad queda sombreado y con
- // el borde marcado, igual en el plano grande y en el minimapa.
- {
-  const ring=NIVEL_1.polygon
-  c.save()
-  c.beginPath();c.rect(-700,-1300,1800,2200)
-  c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
-  c.fillStyle='#0b222a66';c.fill('evenodd')
-  c.beginPath();c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
-  c.strokeStyle='#ffcf70';c.lineWidth=full?2.4:1.05;c.setLineDash(full?[1.6,1.1]:[3.2,2.2]);c.stroke();c.setLineDash([])
-  c.restore()
- }
  for(const car of cars)if(car!==driving){
   c.save();c.translate(car.x,car.z);c.rotate(-car.yaw)
   c.fillStyle='#15353e';c.strokeStyle='#fff7d9';c.lineWidth=.65
@@ -2043,6 +2031,20 @@ function drawMap(full){
   c.beginPath();c.moveTo(0,0);c.lineTo(-.8,-1.15);c.arc(0,-1.75,1,PI*.8,PI*2.2);c.closePath()
   c.fillStyle='#bd412b';c.fill();c.lineWidth=.21;c.strokeStyle='#fffdf2';c.stroke()
   c.beginPath();c.arc(0,-1.75,.39,0,PI*2);c.fillStyle='#fffdf2';c.fill()
+  c.restore()
+ }
+ // Zona abierta del nivel 1: en el minimapa (mapa superior derecho) todo
+ // lo que queda fuera de la zona se pinta en negro opaco; en el plano
+ // grande se sombrea para poder seguir leyendo el callejero. El borde
+ // dorado marca el límite accesible en ambos.
+ {
+  const ring=NIVEL_1.polygon
+  c.save()
+  c.beginPath();c.rect(-700,-1300,1800,2200)
+  c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
+  c.fillStyle=full?'#0b222a66':'#000';c.fill('evenodd')
+  c.beginPath();c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
+  c.strokeStyle='#ffcf70';c.lineWidth=full?2.4:1.05;c.setLineDash(full?[1.6,1.1]:[3.2,2.2]);c.stroke();c.setLineDash([])
   c.restore()
  }
  if(full){
