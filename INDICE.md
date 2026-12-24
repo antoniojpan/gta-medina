@@ -22,6 +22,8 @@
 
 **Cerro del Castillo** · [Registro local, referencias y pasos para continuar](desarrollo/CASTILLO.md)
 
+**Plan de niveles y expansiones** · [Niveles, desbloqueo de zonas, patinete y expansiones](desarrollo/NIVELES.md)
+
 El juego se llama *Medina Sidonia · Descubre Medina* y propone un reto: **¿Podrás descubrir todos sus secretos?** Abre [Medina.html](Medina.html) con un navegador con WebGL 2. Funciona sin conexión. El jugador puede explorar el casco histórico a pie o en coche, responder 390 preguntas originales de TrivialMedina con tres activas a la vez, pedir pistas a otros vecinos, charlar con todos los viandantes (que saludan y adelantan curiosidades de preguntas futuras) y consultar los kilómetros recorridos en el HUD. Desde la 0.52.0 no hay sellos, espárragos, alfajores, mochila, monedero ni tutoriales: solo preguntas, paseo y descubrimiento. La posición, la hora del día y las preguntas completadas se retoman al volver. Puede activar un paseo guiado. La web de promoción anuncia el reto y los secretos futuros (viajar al pasado, el castillo, las cloacas romanas).
 
 **Prioridad indicada por Antonio** — Mejorar la correspondencia con las calles reales de Medina Sidonia. Al corregir un cruce, contrasta su trazado, sus salidas y sus desniveles con una fuente identificable. Comprueba después que el jugador puede recorrerlo y que el mapa lo representa igual.
@@ -714,6 +716,8 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Pruebas y compilación.** `npm test` y `npm run build` superados: nueva planta del instituto, plaza ampliada y conectada, tres árboles, jardinera, banco y alumnos con colisión, HUD con X e Y en el suelo, arranque ~2,84 s Node y paquete diferido ~33 ms. `npm run build` genera `juego/chunks/sanJuanDios-HN7M6MG7.js`, 14 chunks y `sw.js` con caché `medina-0.56.1-9ba58700f7`; MD5 de `Medina.html` `4fe42f2be476fb60a3ef8c5f9a366b80`, `index.html` `d0e1531e944d260ce683a4167c2a2405` y `sw.js` `67ab47da448ae2bad37f781dec5669c7`. Vistas en Chrome sin interfaz con SwiftShader: [calle](desarrollo/referencias/san-juan-dios-calle-0.56.1.jpg), [iglesia](desarrollo/referencias/san-juan-dios-iglesia-0.56.1.jpg), [instituto y banco](desarrollo/referencias/san-juan-dios-instituto-0.56.1.jpg) y [plaza](desarrollo/referencias/san-juan-dios-plaza-0.56.1.jpg).
 
 ## 5. Trabajo pendiente y continuidad
+
+**Plan acordado, aún sin implementar:** [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta los niveles consecutivos, el desbloqueo de zonas, los paquetes de diez preguntas, el patinete eléctrico a partir del nivel 5, el joystick táctil y las expansiones futuras (viaje al pasado y cloacas del castillo).
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 

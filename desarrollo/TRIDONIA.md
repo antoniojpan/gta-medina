@@ -31,3 +31,7 @@ El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.x
 ## Créditos
 
 Las preguntas proceden del proyecto original TrivialMedina de Antonio. Las imágenes referenciadas en el libro original tenían autores colaboradores (Julia Mesa, Teresa Gutierrez, María del Rocío Santiago Sánchez, Francisco Pérez Vélez, Trompiz Mota, Alejandro Martínez Gautier, Juana María Marchante García, Ahinoa Fernández, Paulina Morón Astorga, Pedro Aparicio Rivero, Rosa Llamas, Vero Alfonso Soler, Miriam Gutiérrez de la Flor, Daniel Acedo Castrillón y Lucía Espejo). No se han incluido en el repositorio.
+
+## Niveles y zonas (plan futuro)
+
+El plan vigente para organizar las preguntas en niveles consecutivos, con paquetes de diez preguntas y zonas bloqueadas hasta resolver cada nivel, está documentado en [NIVELES.md](NIVELES.md). **Todavía no está implementado**: hasta que se programe, sigue funcionando el desbloqueo lineal actual de las 390 preguntas.
