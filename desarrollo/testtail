@@ -6,6 +6,10 @@ import {comprobarRespuesta,normalizar} from './misiones.js'
 import {MURALLA_CASAS,MURALLA_TRAZADO} from './murallaDatos.js'
 import {SJD_IGLESIA as SJDIglesia,SJD_INSTITUTO as SJDInstituto,SJD_PABELLON as SJDPabellon,SJD_ANEXO_NORTE as SJDAnexoNorte} from './sjdDatos.js'
 const assert=require('node:assert/strict')
+// Las pruebas heredadas recorren toda la ciudad. Se abre la máscara del nivel
+// solo durante esa batería; al final se restaura y se comprueba el nivel 1.
+const zonaFisica=zonaGrid.slice()
+zonaGrid.fill(1);refreshGrid();plan()
 if(typeof finishStartScreen==='function')finishStartScreen()
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
 assert.deepEqual(relief.origin,require('./centro.json').origin)
@@ -1563,20 +1567,21 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  missions.reset()
  resetDrive();x=104.5;z=103.5;yaw=.4;pitch=-.1;first=true
  lightingRig.setTime(300);worldTime=123.5;odometer=2500
- assert(missions.activate(PREGUNTAS[0].id))
+ const q0=missions.availableQuestions()[0]
+ assert(missions.activate(q0.id))
  saveState()
  const raw=JSON.parse(mem.get(key))
  assert.equal(raw.v,3);assert.equal(raw.state.pose.mode,'walk')
  assert.equal(raw.state.seals,undefined);assert.equal(raw.state.bag,undefined)
  assert.equal(raw.state.time,300);assert.equal(raw.state.worldTime,123.5);assert.equal(raw.state.distance,2500)
- assert.equal(raw.state.missions.active[0],PREGUNTAS[0].id)
+ assert.equal(raw.state.missions.active[0],q0.id)
  assert.equal(raw.summary.questions,0);assert.equal(raw.summary.seals,undefined)
  missions.reset()
  lightingRig.setTime(10);worldTime=0;odometer=0;x=2;z=4;yaw=0;pitch=0;first=false
  assert(restoreState())
  assert.equal(x,104.5);assert.equal(z,103.5);assert.equal(yaw,.4);assert.equal(pitch,-.1);assert(first)
  assert(abs(lightingRig.seconds-300)<1e-6);assert.equal(worldTime,123.5);assert.equal(odometer,2500)
- assert.equal(missions.active()[0],PREGUNTAS[0].id)
+ assert.equal(missions.active()[0],q0.id)
  mem.set(key,'{mal');x=7;z=8;assert(!restoreState()&&x===7&&z===8)
  mem.set(key,JSON.stringify({v:3,savedAt:Date.now(),state:{pose:{mode:'walk',x:99999,z:99999,yaw:0,pitch:0,first:false}}}))
  assert(!restoreState()&&x===7&&z===8)
@@ -1723,7 +1728,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const askers=new Set(PREGUNTAS.map(x=>x.asker));assert(askers.size>=40&&askers.size<=55)
  journal.menu()
  assert.equal(ui.chapter.textContent,'Descubre Medina')
- assert(ui.story.textContent.includes('0 de 390')&&ui.story.textContent.includes('Quedan 390 pendientes'))
+ assert(ui.story.textContent.includes('0 de 10')&&ui.story.textContent.includes('Quedan 10 pendientes')&&ui.story.textContent.includes('Nivel 1 · La Alameda'))
  assert(ui.choices.children.some(b=>b.textContent.includes('Disponible · Habla con')))
  const q=missions.availableQuestions()[0]
  const asker=people.find(p=>p.name===q.asker)
@@ -1741,7 +1746,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  form.onsubmit({preventDefault:noop})
  assert(missions.has(q.id));assert(ui.chapter.textContent.includes('resuelta'))
  assert(ui.story.textContent.includes('Respuesta:'))
- hud(1000);assert.equal(ui.missionCount.textContent,'1/390')
+ hud(1000);assert.equal(ui.missionCount.textContent,'1/10');assert.equal(ui.count.innerText,'1 / 10');assert.equal(ui.level.textContent,'Nivel 1 · La Alameda')
  const q2=missions.availableQuestions()[0];assert(q2);assert(missions.activate(q2.id))
  const clue=people.find(p=>p.name===q2.clue)
  assert(clue)
@@ -1867,7 +1872,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert($('startSaveInfo').textContent.includes('Partida principal'))
  assert($('saveStatus').textContent.startsWith('Guardado'))
  finishStartScreen();assert.equal($('start').hidden,true)
- x=50;z=60;odometer=999;lightingRig.setTime(200);missions.activate(PREGUNTAS[0].id)
+ x=50;z=60;odometer=999;lightingRig.setTime(200);assert(missions.activate(missions.availableQuestions()[0].id))
  newGame()
  assert.equal(x,2);assert.equal(z,4);assert.equal(odometer,0);assert.equal(missions.active().length,0)
  assert.equal(loadSlot('principal').state.bag,undefined)
@@ -1990,4 +1995,186 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago')&&perf.marks.some(m=>m.name==='interior de la Victoria'),'Faltan marcas de interiores diferidos')
  console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria,',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla,',perf.marks.find(m=>m.name==='molino del cerro').ms.toFixed(0),'ms molino y',perf.marks.find(m=>m.name==='San Juan de Dios').ms.toFixed(0),'ms San Juan de Dios')
 }
+}
+
+// Nivel 1: La Alameda y alrededores, paquete de 10 preguntas y zona cerrada.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ // Restaurar la máscara real del nivel 1 tras la batería heredada.
+ zonaGrid.set(zonaFisica);refreshGrid();plan();missions.reset();journal.close();spawn()
+ const qs=missions.levelQuestions()
+ assert.equal(qs.length,10)
+ assert.deepEqual(qs.map(q=>q.id),NIVEL_1.preguntas)
+ assert.equal(new Set(qs.map(q=>q.id)).size,10)
+ assert.deepEqual(NIVEL_1.lugares,['La Alameda','Ayuntamiento','Plaza de Abastos'])
+ assert.deepEqual(qs.map(q=>q.id),[311,320,321,335,338,345,360,371,372,390])
+ for(const q of qs){
+  assert.equal(q.dificultad,1,'La pregunta '+q.id+' del nivel 1 debe ser de dificultad 1')
+  assert(NIVEL_1.lugares.includes(q.lugar),'Lugar fuera del nivel 1: '+q.lugar)
+  assert(inZone(q.coords[0],q.coords[1]),'Pregunta fuera de la zona 1: '+q.id)
+ }
+ // La zona es el rectángulo acordado: dentro los cuatro vértices y fuera el resto.
+ for(const p of [[-47,-81],[39,-81],[39,94],[-47,94]])assert(inZone(...p),'Vértice del nivel 1 fuera de zona: '+p)
+ for(const p of [[18,46],[-7,-23],[-27,-62.5],[2,4],[1,-60]])
+  assert(inZone(...p)&&free(...p),'Punto transitable del nivel 1 bloqueado: '+p)
+ for(const p of [[-49,-50],[41,-50],[-10,-83],[-10,96],[128.5,-79],[161,-148],[271,78],[-288,-912],[-57.5,-389],[-17.4,-530]])
+  assert(!inZone(...p),'Punto de zona cerrada abierto: '+p)
+ // Hay pavimento físico en zonas cerradas, pero el nivel 1 no deja usarlo.
+ for(const p of [[2,-88.6],[35,-108],[-17.4,-530]]){
+  assert.equal(groundGrid[idx(...p)],0,'Sin pavimento físico en '+p)
+  assert(!free(...p),'Se puede caminar por zona cerrada en '+p)
+ }
+ // Información de nivel y HUD.
+ const li=missions.levelInfo()
+ assert.deepEqual({id:li.id,nombre:li.nombre,zona:li.zona,total:li.total,done:li.done,pending:li.pending,revealed:li.revealed,complete:li.complete},
+  {id:1,nombre:'La Alameda',zona:'La Alameda y alrededores',total:10,done:0,pending:10,revealed:3,complete:false})
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),[311,320,321])
+ hud(1000)
+ assert.equal(ui.level.textContent,'Nivel 1 · La Alameda')
+ assert.equal(ui.count.innerText,'0 / 10')
+ assert.equal(ui.missionCount.textContent,'0/10')
+ assert.equal(ui.mode.innerText,'Descubre Medina')
+ journal.menu()
+ assert(ui.story.textContent.includes('Nivel 1 · La Alameda')&&ui.story.textContent.includes('0 de 10')&&ui.story.textContent.includes('Quedan 10 pendientes'))
+ journal.close()
+ // Solo se revelan y responden las 10 preguntas del nivel; el resto sigue bloqueado.
+ const outside=PREGUNTAS.find(q=>q.id===4)
+ assert(outside&&!missions.activate(outside.id)&&!missions.completeQuestion(outside.id))
+ assert(!missions.answer(outside.id,outside.respuesta_canonica))
+ for(let i=0;i<20;i++)assert(qs.includes(missions.futureQuestion(i)),'Curiosidad fuera del nivel 1')
+ assert.equal(missions.questionDoneCount(),0)
+ for(const q of qs){
+  assert(missions.activate(q.id),'No se pudo activar '+q.id)
+  assert(!missions.activate(outside.id))
+  assert(missions.answer(q.id,q.respuesta_canonica),'No se pudo resolver '+q.id)
+ }
+ const done=missions.levelInfo()
+ assert.equal(done.done,10);assert.equal(done.pending,0);assert.equal(done.revealed,10);assert(done.complete)
+ assert.equal(missions.availableQuestions().length,0);assert.equal(missions.active().length,0)
+ assert.equal(missions.questionCount===undefined,true)
+ assert.equal(missions.questionDoneCount(),10)
+ assert.equal(missions.futureQuestion(0),null)
+ console.log('Nivel 1: 10 preguntas fáciles dentro de la zona, revelado y nivel completado OK')
+
+ // Los 10 vecinos del nivel están dentro de la zona, son alcanzables y no salen de ella.
+ missions.reset();spawn();journal.close()
+ const roles1=new Map()
+ for(const q of qs)for(const [name,at] of [[q.asker,q.askerAt],[q.clue,q.clueAt]]){
+  assert(inZone(at[0],at[1])&&free(at[0],at[1]),'Vecino de nivel 1 fuera de zona: '+name)
+  const p=people.find(x=>x.name===name)
+  assert(p,'Falta vecino '+name)
+  assert.deepEqual(at,[p.x,p.z])
+  for(let j=-20;j<=20;j+=2){
+   const u=p.x+sin(p.a)*p.r*j/20,v=p.z+cos(p.a)*p.r*j/20
+   assert(inZone(u,v),'El vecino '+name+' se sale de la zona al pasear')
+  }
+  if(!roles1.has(name))roles1.set(name,{x:at[0],z:at[1],zone:q.asker===name?q.askerZone:q.clueZone})
+ }
+ assert.equal(roles1.size,new Set(qs.flatMap(q=>[q.asker,q.clue])).size)
+ for(const [name,pos] of roles1){
+  spawn();x=2;z=4
+  travel([pos.zone,pos.x,pos.z])
+  assert(waypoint&&inZone(waypoint[1],waypoint[2])&&free(waypoint[1],waypoint[2]),'Destino del nivel 1 sin paso: '+name)
+  assert(auto&&via[idx(x,z)]>=0,'Ruta sin salida hacia '+name)
+  updatePath()
+  assert(route.length&&route.every(([u,v])=>inZone(u,v)),'Ruta de '+name+' fuera de la zona 1')
+  assert.deepEqual(route.at(-1),[waypoint[1],waypoint[2]])
+  const target=waypoint
+  for(let i=0;i<20*240&&auto;i++){
+   move(1/20)
+   assert(inZone(x,z),'El paseo a '+name+' salió de la zona 1')
+  }
+  assert(!auto&&!waypoint,'No se llegó a '+name)
+  assert(hypot(x-target[1],z-target[2])<1.3,'Llegada lejos de '+name)
+ }
+ console.log('Nivel 1: vecinos, pistas y rutas dentro de la zona OK')
+
+ // No se puede marcar ni viajar a destinos de zonas cerradas.
+ missions.reset();spawn();journal.close();waypoint=null;plan()
+ for(const locked of [['El castillo',271,78],['Iglesia de Santiago',-184.19,-254.81],['Puerta del Sol',190.1,-324.9],['San Juan de Dios',-288,-912]]){
+  assert.equal(snapDestination(locked),null,'Destino bloqueado aceptado: '+locked[0])
+  selectPlace(locked)
+  assert.equal(waypoint,null,'Se marcó un destino bloqueado: '+locked[0])
+  assert(ui.mapStatus.textContent.includes('Zona bloqueada'),'Sin aviso de zona bloqueada al elegir '+locked[0])
+  assert(!travel(locked),'Se viajó a zona cerrada: '+locked[0])
+  assert.equal(waypoint,null)
+  assert(ui.toast.textContent.includes('Zona bloqueada'))
+ }
+ // El mapa tampoco marca destinos al tocar fuera de la zona.
+ const rect={left:13,top:21,width:560,height:290}
+ large.getBoundingClientRect=()=>rect
+ const tap=(u,v)=>{
+  const scale=min(rect.width/large.width,rect.height/large.height)*mapView.scale(large.width,large.height)
+  large.onclick({clientX:rect.left+rect.width/2+(u-mapView.x)*scale,clientY:rect.top+rect.height/2+(v-mapView.z)*scale})
+ }
+ tap(196,-155)
+ assert.equal(waypoint,null,'El mapa marcó Santa María en zona cerrada')
+ assert(ui.mapStatus.textContent.includes('Zona bloqueada'))
+ // Los destinos del nivel 1 sí se marcan.
+ selectPlace(['La Alameda',-7,-23])
+ assert(waypoint&&waypoint[0]==='La Alameda'&&inZone(waypoint[1],waypoint[2]))
+ selectPlace(['Ayuntamiento',18,46])
+ assert(waypoint&&waypoint[0]==='Ayuntamiento'&&inZone(waypoint[1],waypoint[2]))
+ waypoint=null;auto=false;plan()
+ console.log('Nivel 1: destinos y mapa bloqueados fuera de La Alameda OK')
+
+ // A pie: un intento de salir se detiene en el borde y avisa.
+ let walkEdge=null
+ searchEdge: for(let xx=-47.5;xx<=39.5;xx+=.5)for(let zz=-81.5;zz<=94.5;zz+=.5){
+  if(!free(xx,zz))continue
+  for(const [dx,dz,yaw] of [[-1,0,-PI/2],[1,0,PI/2],[0,-1,PI],[0,1,0]])
+   if(!inZone(xx+dx,zz+dz)){walkEdge={x:xx,z:zz,yaw};break searchEdge}
+ }
+ assert(walkEdge,'No se encontró borde transitable de la zona 1')
+ spawn();x=walkEdge.x;z=walkEdge.z;yaw=walkEdge.yaw;auto=false;keys={ArrowUp:true};zoneWarnAt=0
+ const beforeEdge=[x,z]
+ for(let i=0;i<30;i++)move(.05)
+ assert(inZone(x,z),'El jugador cruzó el borde caminando')
+ assert(hypot(x-beforeEdge[0],z-beforeEdge[1])<.5)
+ assert(ui.toast.textContent.includes('Zona bloqueada'),'Sin aviso al tocar el borde a pie')
+ keys={}
+ console.log('Nivel 1: bloqueo a pie en el borde de la zona OK')
+
+ // En coche: collision rechaza cualquier pose fuera de la zona y drive se detiene.
+ let carEdge=null
+ searchCar: for(const [nx,nz] of [[-1,0],[1,0],[0,-1],[0,1]])for(let xx=-47.5;xx<=39.5&&!carEdge;xx+=.5)for(let zz=-81.5;zz<=94.5;zz+=.5){
+  if(!inZone(xx,zz)||inZone(xx+nx,zz+nz))continue
+  const yaw=atan2(nx,nz)
+  const pose={x:xx,z:zz,yaw}
+  if(!lanes.clear(pose))continue
+  if(collision(pose,null,cars,residents,lanes,inZone))continue
+  carEdge={x:xx,z:zz,yaw,dx:nx,dz:nz};break
+ }
+ assert(carEdge,'No se encontró borde rodable de la zona 1')
+ const outsideCar={x:carEdge.x+carEdge.dx*1.5,z:carEdge.z+carEdge.dz*1.5,yaw:carEdge.yaw}
+ assert(!inZone(outsideCar.x,outsideCar.z))
+ assert.equal(collision(outsideCar,null,cars,residents,lanes,inZone),'Límite del mapa')
+ const tester={x:carEdge.x,z:carEdge.z,yaw:carEdge.yaw,speed:0,steer:0,blocked:0,blockedBy:'',braking:false,pose:noop}
+ let carBlocked=false
+ for(let i=0;i<160;i++){
+  drive(tester,.05,{KeyW:true},p=>collision(p,null,cars,residents,lanes,inZone))
+  assert(inZone(tester.x,tester.z),'El coche atravesó el borde de la zona 1')
+  if(tester.blocked&&tester.blockedBy==='Límite del mapa')carBlocked=true
+ }
+ assert(carBlocked,'El coche no llegó a tocar el límite de la zona')
+ // En la HUD el límite se muestra como zona bloqueada.
+ driving=cars[0];cars[0].active(true);cars[0].x=carEdge.x;cars[0].z=carEdge.z;cars[0].yaw=carEdge.yaw
+ cars[0].blocked=1;cars[0].blockedBy='Límite del mapa';x=cars[0].x;z=cars[0].z;yaw=cars[0].yaw
+ hud(1100);assert(ui.mode.innerText.includes('Zona bloqueada'))
+ cars[0].reset();driving=null;setDrivingUI()
+ console.log('Nivel 1: bloqueo en coche y aviso de zona bloqueada OK')
+
+ // Partidas antiguas: una pose en zona cerrada se recoloca dentro del nivel.
+ spawn()
+ assert(applyPose({mode:'walk',x:104.5,z:103.5,yaw:.4,pitch:-.1,first:true}))
+ assert(inZone(x,z)&&free(x,z),'Pose antigua fuera de zona no recolocada')
+ assert.equal(x,2);assert.equal(z,4)
+ assert(applyPose({mode:'walk',x:46,z:50,yaw:.4,pitch:-.1,first:false}))
+ assert(inZone(x,z)&&free(x,z),'Pose antigua cercana no recolocada en el borde')
+ assert(applyPose({mode:'drive',car:0,x:271,z:78,yaw:0,pitch:.1,first:false}))
+ assert(!driving&&inZone(x,z)&&free(x,z),'Pose antigua en coche fuera de zona no recolocada')
+ spawn();assert(x===2&&z===4&&inZone(x,z)&&free(x,z))
+ console.log('Nivel 1: migración de poses antiguas a la zona abierta OK')
+ missions.reset();journal.close();spawn();waypoint=null;auto=false;plan()
 }

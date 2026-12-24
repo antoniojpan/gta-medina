@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.57.0",
+    date: "2026-12-24",
+    tag: "Niveles",
+    title: "Nivel 1: La Alameda y alrededores",
+    summary: "El juego arranca en el nivel 1. Solo está abierta la zona de La Alameda, Plaza de España-Ayuntamiento y Plaza de Abastos, con un paquete de 10 preguntas de dificultad 1 situadas dentro de ella. El resto de la ciudad y de las preguntas queda bloqueado hasta los próximos niveles.",
+    bullets: [
+      "Zona 1 transitable: La Alameda, Plaza de España con el Ayuntamiento, Plaza de la Libertad y Plaza de Abastos",
+      "10 preguntas fáciles del nivel 1, con preguntones y pistas dentro de la zona; las demás quedan bloqueadas",
+      "El HUD y el cuaderno muestran Nivel 1 · La Alameda y X/10; el mapa sombrea las zonas cerradas"
+    ]
+  },
+  {
     version: "0.56.1",
     date: "2026-12-24",
     tag: "San Juan de Dios",

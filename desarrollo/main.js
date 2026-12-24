@@ -18,6 +18,7 @@ import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
 import {outfits,traders,createJournal,missionStore,bindPeople,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
+import {NIVEL_1} from './nivelesDatos.js'
 import {CIUDADANOS} from './ciudadanos.js'
 import {shopFronts,buildNeighbors} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
@@ -101,6 +102,30 @@ const eastOf=k=>west+(k%W-1)/2,southOf=k=>north+(floor(k/W)-1)/2
 const inside=(x,z)=>x>=west&&x<=east&&z>=north&&z<=south
 // Half-metre cells. Fill the same even-odd polygon used by both maps.
 const grid=new Uint8Array(W*H).fill(1),solidGrid=new Uint8Array(W*H)
+// Zona transitable del nivel 1. Se calcula una sola vez sobre la misma
+// rejilla de medio metro que usa el peatón; el resto de la ciudad queda
+// cerrado hasta que se implanten los niveles siguientes.
+const zonaGrid=new Uint8Array(W*H)
+function fillZone(ring){
+ const maxK=Math.floor((south-north)*2+1e-9),zs=ring.map(p=>p[1])
+ const k0=Math.max(0,Math.ceil((Math.min(...zs)-north)*2-1e-9))
+ const k1=Math.min(maxK,Math.floor((Math.max(...zs)-north)*2+1e-9))
+ for(let k=k0;k<=k1;k++){
+  const z=north+k*.5,cuts=[]
+  for(let i=0;i<ring.length;i++){
+   const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length]
+   if((az>z)!==(bz>z))cuts.push(ax+(z-az)*(bx-ax)/(bz-az))
+  }
+  if(cuts.length<2)continue
+  cuts.sort((a,b)=>a-b)
+  const base=W*(k+1)
+  for(let j=0;j+1<cuts.length;j+=2){
+   const s=Math.max(1,Math.ceil(cuts[j]*2)-2*west+1),e=Math.min(W-1,Math.ceil(cuts[j+1]*2)-2*west+1)
+   if(e>s)zonaGrid.fill(1,base+s,base+e)
+  }
+ }
+}
+fillZone(NIVEL_1.polygon)
 function openPavement(rings,clearSolid=false){
  // Agrupar aristas por filas de la rejilla: antes se recorrían todos los
  // segmentos en cada una de las 2.805 filas de medio metro.
@@ -222,7 +247,9 @@ function block(x,z,w,d,a=0,name){
  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*w/2*cos(a)+j*d/2*sin(a),z-i*w/2*sin(a)+j*d/2*cos(a)])
  poly(corners,.47,[],true,name)
 }
-const free=(x,z)=>inside(x,z)&&!grid[idx(x,z)]
+const rawFree=(x,z)=>inside(x,z)&&!grid[idx(x,z)]
+const inZone=(x,z)=>inside(x,z)&&!!zonaGrid[idx(x,z)]
+const free=(x,z)=>rawFree(x,z)&&inZone(x,z)
 const mat=new T.MeshLambertMaterial({side:T.DoubleSide}),unit=new T.BoxGeometry(),ball=new T.DodecahedronGeometry(1,0),tube=new T.CylinderGeometry(.5,.5,1,10),cone=new T.CylinderGeometry(.05,.5,1,10),meshData=new Map(),tmp=new T.Object3D()
 function piece(g,x,y,z,w,h,d,c,a=0,tilt=0,roll=0){
  tmp.position.set(x,y,z);tmp.rotation.set(tilt,a,roll,'YXZ');tmp.scale.set(w,h,d);tmp.updateMatrix()
@@ -648,7 +675,7 @@ seed=2550461774 // La vegetación exterior mantiene su distribución anterior.
 }
 const alameda=paseo.finish()
 frontage({scene,height,box,groundFrame,block,cyl,iron},plazaFronts)
-for(let [x,z] of [[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!free(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
+for(let [x,z] of [[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!rawFree(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
 // Plaza del cruce de Calle San Juan con Calle Atahona.
 topiary(-15.27,-87.56,.94)
 topiary(-15.3,-90.4,1.0)
@@ -675,7 +702,7 @@ for(let {id,p,width} of baseRoads)if(width>=4.5&&id!==188035976&&!musulmanesRoad
  let a=x+u/2+v/L*(width/2-.55),b=z+v/2-u/L*(width/2-.55)
  // La farola del monasterio se sitúa junto a la portada.
  if(a<-155&&a>-235&&b<-247||b<-432&&b>-505&&a<-95&&a>-170)continue
- if(free(a,b)&&hypot(a-monasteryLamp[0],b-monasteryLamp[1])>5)lamp(a,b)
+ if(rawFree(a,b)&&hypot(a-monasteryLamp[0],b-monasteryLamp[1])>5)lamp(a,b)
 }
 const savedSeed=seed
 mark('alameda y entorno')
@@ -906,8 +933,8 @@ function walkerSpot(c){
    const n=ring?Math.max(8,Math.ceil(ring*2)):1
    for(let k=0;k<n;k++){
     const ang=k*2*PI/n,px=c.x+cos(ang)*ring,pz=c.z+sin(ang)*ring
-    if(!free(px,pz))continue
-    if(Array.from({length:41},(_,j)=>r*(j/20-1)).every(d=>free(px+sin(c.a)*d,pz+cos(c.a)*d)))
+    if(!rawFree(px,pz))continue
+    if(Array.from({length:41},(_,j)=>r*(j/20-1)).every(d=>rawFree(px+sin(c.a)*d,pz+cos(c.a)*d)))
      return {x:px,z:pz,r,a:c.a}
    }
   }
@@ -974,7 +1001,7 @@ function applyPose(data){
  const num=v=>typeof v==='number'&&Number.isFinite(v),savedFirst=!!data.first
  if(data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
   const car=Number.isInteger(data.car)?cars[data.car]:null
-  if(car&&inside(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inside)){
+  if(car&&inZone(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inZone)){
    for(const other of cars)other.reset()
    Object.assign(car,{x:data.x,z:data.z,yaw:data.yaw})
    driving=car;boarding=null;auto=false;keys={};drag=null;viewOffset=0;shoulder=null
@@ -985,10 +1012,14 @@ function applyPose(data){
   }
  }
  if(!num(data.x)||!num(data.z))return false
+ if(!inside(data.x,data.z))return false
  let px=data.x,pz=data.z
- if(!inside(px,pz)||!free(px,pz)){
-  const q=nearest(px,pz,4)
-  if(!q)return false
+ if(!free(px,pz)){
+  let q=null
+  for(const r of [4,8,16]){q=nearest(px,pz,r);if(q)break}
+  // Una partida antigua con la pose en una zona que aún no está abierta se
+  // recoloca en el punto de partida del nivel 1.
+  if(!q)q=[2,4]
   px=q[0];pz=q[1]
  }
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
@@ -1052,7 +1083,9 @@ function newGame(){
 function saveSummaryLine(save){
  const s=save.summary||summarizeSave(save.state)
  const dist=(s.distance/1000).toFixed(2).replace('.',',')+' km'
- return s.questions+'/390 preguntas · '+dist
+ const completed=save.state?.missions?.completed
+ const done=Array.isArray(completed)?completed.filter(id=>NIVEL_1.preguntas.includes(id)).length:s.questions
+ return 'Nivel 1 · '+Math.min(done,missions.totalQuestions())+'/'+missions.totalQuestions()+' preguntas · '+dist
 }
 function describeSave(save){
  if(!save)return 'Vacía'
@@ -1225,7 +1258,7 @@ function refreshGrid(except=null){
   const k=queue[head]
   for(let i=0;i<4;i++){
    const j=k+steps[i]
-   if(!grid[j]&&!connected[j]){connected[j]=1;queue[count++]=j}
+   if(!grid[j]&&zonaGrid[j]&&!connected[j]){connected[j]=1;queue[count++]=j}
   }
  }
  for(let k=0;k<grid.length;k++)if(!connected[k])grid[k]=1
@@ -1245,9 +1278,9 @@ function plan(){
  let start=idx(gx,gz)
  // Si un destino antiguo o externo cayera en una celda cerrada, arrancar la
  // búsqueda desde el hueco libre más cercano en vez de dejar la ruta vacía.
- if(!inside(gx,gz)||grid[start]){
-  let spot=inside(gx,gz)?nearest(gx,gz,8):null
-  if(!spot)spot=nearest(gx,gz,64)
+ if(!inZone(gx,gz)||grid[start]){
+  let spot=inZone(gx,gz)?nearest(gx,gz,8):null
+  if(!spot&&inZone(gx,gz))spot=nearest(gx,gz,64)
   if(!spot){auto=false;return}
   start=idx(spot[0],spot[1])
  }
@@ -1386,7 +1419,7 @@ function leaveCar(){
  if(abs(driving.speed)>.1){msg('Frena antes de bajar.');return}
  refreshGrid()
  const point=door(driving)
- if(!point||[...goals,...places,waypoint].some(p=>p&&!free(p[1],p[2]))){
+ if(!point||[...goals,...places,waypoint].some(p=>p&&inZone(p[1],p[2])&&!free(p[1],p[2]))){
   refreshGrid(driving);msg('No hay espacio para bajar o bloqueas el paso. Mueve el coche.');return
  }
  driving.active(false);driving=null
@@ -1419,7 +1452,9 @@ function travel(place){
  const target=place?snapDestination(place):null
  if(place&&!target){
   waypoint=null;auto=false;plan()
-  msg('No se encontró un paso libre cerca de '+place[0])
+  if(place.length>=3&&!inZone(place[1],place[2]))
+   msg('Zona bloqueada · '+place[0]+' se abrirá en un nivel posterior. Ahora solo está abierta La Alameda y alrededores.')
+  else msg('No se encontró un paso libre cerca de '+place[0])
   return false
  }
  waypoint=target;plan()
@@ -1531,7 +1566,7 @@ function mapToggle(){
  open=!open;$('overlay').hidden=!open;keys={};drag=null;clearSearch()
  for(const id of ['missions','tools','atlas','pad','pedals'])$(id).inert=open
  if(open){
-  $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino.':'Elige una calle o toca el plano'
+  $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel 1 · La Alameda y alrededores. Elige una calle o toca el plano dentro de la zona dorada.'
   drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
  }else{
   $('search').blur();$('atlas').focus({preventScroll:true})
@@ -1658,13 +1693,21 @@ const arrivalViews=new Map([
  [monasteryDestination,{aim:[monasteryPoint(-3.65,0)[0],monasteryPoint(-3.65,0)[1]],first:-.56,third:-.55}],
  [musulmanesDestination,{aim:[100,88],first:.09,third:.08}]
 ])
+let zoneWarnAt=0
+function zoneWarn(){
+ const now=typeof performance!=='undefined'?performance.now():Date.now()
+ if(now<zoneWarnAt)return
+ zoneWarnAt=now+2600
+ msg('Zona bloqueada · Nivel 1: La Alameda y alrededores')
+}
 function move(dt){
  if(journal.open)return
  if(driving){
   const fromX=x,fromZ=z
-  drive(driving,dt,keys,p=>collision(p,driving,cars,residents,lanes,inside))
+  drive(driving,dt,keys,p=>collision(p,driving,cars,residents,lanes,inZone))
   x=driving.x;z=driving.z;yaw=driving.yaw
   odometer+=hypot(x-fromX,z-fromZ)
+  if(driving.blocked&&driving.blockedBy==='Límite del mapa')zoneWarn()
   if(!drag)viewOffset*=Math.exp(-dt*5)
   collect()
   return
@@ -1707,8 +1750,15 @@ function move(dt){
  let fromX=x,fromZ=z
  let travel=min(dt*speed,auto?l:1),rise=surface(x+u*travel/l,z+v*travel/l)-surface(x,z)
  let d=travel/l*travel/hypot(travel,rise),dx=u*d,dz=v*d
- let n=Math.ceil(max(abs(dx),abs(dz))/.24)
- for(let j=0;j<n;j++){if(free(x+dx/n,z))x+=dx/n;if(free(x,z+dz/n))z+=dz/n}
+ let n=Math.ceil(max(abs(dx),abs(dz))/.24),hitZone=false
+ for(let j=0;j<n;j++){
+  const nx=x+dx/n,nz=z+dz/n
+  if(free(nx,z))x=nx
+  else if(!inZone(nx,z))hitZone=true
+  if(free(x,nz))z=nz
+  else if(!inZone(x,nz))hitZone=true
+ }
+ if(hitZone)zoneWarn()
  odometer+=hypot(x-fromX,z-fromZ)
  step+=speed*dt*2.14}
  const faceTarget=auto&&arrivalViews.has(waypoint)&&hypot(x-waypoint[1],z-waypoint[2])<2
@@ -1754,37 +1804,52 @@ function snapDestination(place){
  if(!place||place.length<3)return null
  const [name,u,v]=place
  if(!Number.isFinite(u)||!Number.isFinite(v))return null
- if(inside(u,v)&&free(u,v))return place
+ if(!inZone(u,v))return null
+ if(free(u,v))return place
  for(const r of [4,8,16,32,64]){
   const q=nearest(u,v,r)
   if(q)return [name,...q]
  }
  return null
 }
-function nearest(u,v,radius){
+// `physical` busca en toda la ciudad pavimentada sin aplicar la máscara del
+// nivel: el callejero conserva todos los destinos y luego se comprueba su zona.
+function nearest(u,v,radius,physical=false){
  let point=null,best=Infinity
  for(let a=max(west,Math.ceil((u-radius)*2)/2);a<=min(east,u+radius);a+=.5)
  for(let b=max(north,Math.ceil((v-radius)*2)/2);b<=min(south,v+radius);b+=.5){
-  if(!free(a,b))continue
+  const open=physical?inside(a,b)&&!groundGrid[idx(a,b)]:free(a,b)
+  if(!open)continue
   let d=hypot(a-u,b-v),cost=d+edgeCost[idx(a,b)]*.08
   if(d<=radius&&cost<best){point=[a,b];best=cost}
  }
  return point
 }
-const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,iglesiaSJDDest,institutoSJDDest,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],nearest,streetName)
+const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,iglesiaSJDDest,institutoSJDDest,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],(u,v,r)=>nearest(u,v,r,true),streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
 mark('guía y buscador')
 function selectPlace(place){
- clearSearch();waypoint=place?snapDestination(place):null;auto=false
- $('mapStatus').textContent=place?'Destino marcado en el plano':'Elige una calle, plaza o monumento'
+ clearSearch();auto=false
+ if(place&&!inZone(place[1],place[2])){
+  waypoint=null;plan();drawMap(true)
+  $('mapStatus').textContent='Zona bloqueada · '+place[0]+' se abrirá en un nivel posterior. Ahora solo está abierta La Alameda y alrededores.'
+  return
+ }
+ waypoint=place?snapDestination(place):null
+ $('mapStatus').textContent=place?(waypoint?'Destino marcado en el plano':'No se encontró un paso libre cerca de '+place[0]):'Elige una calle, plaza o monumento'
  plan();drawMap(true)
 }
 large.onclick=e=>{
  const point=mapPoint(large,e.clientX,e.clientY)
  if(!point)return
  const [u,v]=point
+ if(!inZone(u,v)){
+  waypoint=null;auto=false;plan();drawMap(true)
+  $('mapStatus').textContent='Zona bloqueada · Solo está abierta La Alameda y alrededores (nivel 1).'
+  return
+ }
  const landmark=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
  if(landmark){selectPlace(landmark);return}
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
@@ -1937,6 +2002,18 @@ function drawMap(full){
    c.strokeText(title,0,2.4);c.fillText(title,0,2.4);c.restore()
   }
  }
+ // Zona abierta del nivel 1: el resto de la ciudad queda sombreado y con
+ // el borde marcado, igual en el plano grande y en el minimapa.
+ {
+  const ring=NIVEL_1.polygon
+  c.save()
+  c.beginPath();c.rect(-700,-1300,1800,2200)
+  c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
+  c.fillStyle='#0b222a66';c.fill('evenodd')
+  c.beginPath();c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
+  c.strokeStyle='#ffcf70';c.lineWidth=full?2.4:1.05;c.setLineDash(full?[1.6,1.1]:[3.2,2.2]);c.stroke();c.setLineDash([])
+  c.restore()
+ }
  for(const car of cars)if(car!==driving){
   c.save();c.translate(car.x,car.z);c.rotate(-car.yaw)
   c.fillStyle='#15353e';c.strokeStyle='#fff7d9';c.lineWidth=.65
@@ -1990,11 +2067,14 @@ function hud(t){
  $('clock').textContent=lightingRig.time
  $('phase').textContent=lightingRig.name
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
- $('count').innerText=missions.questionDoneCount()+' / '+TOTAL_PREGUNTAS;$('walk').innerText=auto?'Detener paseo':'Paseo automático'
+ const level=missions.levelInfo()
+ $('count').innerText=level.done+' / '+level.total;$('walk').innerText=auto?'Detener paseo':'Paseo automático'
+ const levelText='Nivel '+level.id+' · '+level.nombre
+ if($('level'))$('level').textContent=levelText
  const clue=!driving&&!boarding&&investigations()[0]
  const item=!clue&&!driving&&!boarding&&nearby()
  const close=clue||item||!driving&&!boarding&&nearCar()
- $('missionCount').textContent=missions.questionDoneCount()+'/'+TOTAL_PREGUNTAS
+ $('missionCount').textContent=level.done+'/'+level.total
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
  $('action').classList.toggle('fresh',!!topics&&!lead)
@@ -2006,13 +2086,13 @@ function hud(t){
  $('task').innerText=clue?.title||destination()?.[0]||'Descubre Medina'
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
-  driving.blockedBy+(driving.blocked>0?' · Retrocede':' · Avanza')
+  (driving.blockedBy==='Límite del mapa'?'Zona bloqueada':driving.blockedBy)+(driving.blocked>0?' · Retrocede':' · Avanza')
  else if(driving&&abs(driving.speed)>.1){
   // Avisar antes de que el coche toque el límite, también marcha atrás.
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina · '+missions.questionDoneCount()+'/'+TOTAL_PREGUNTAS
+ $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))

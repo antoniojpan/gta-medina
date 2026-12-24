@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Plan acordado con Antonio el 24 de diciembre de 2026. Estado: documentado, sin implementar.** La versión publicada al documentar el plan es la 0.56.1 (`ff994c2`). Este cuaderno fija la dirección que seguirá el juego; no cambia todavía el comportamiento de la versión actual.
+**Plan acordado con Antonio el 24 de diciembre de 2026. Estado: nivel 1 implantado en la versión 0.57.0 (24 de diciembre de 2026).** Los niveles 2–9, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen documentados como plan futuro. Hasta la 0.56.1 el plan estaba solo documentado; este cuaderno fija la dirección del juego y recoge lo ya implantado.
 
 ## Idea general
 
@@ -17,7 +17,7 @@ El orden acordado es el siguiente. Los nombres de zona son los del plan; la deli
 
 | Nivel | Zona desbloqueada | Preguntas | Notas |
 |---:|---|---:|---|
-| 1 | **La Alameda** | paquete de 10 | Zona inicial; único acceso al empezar. |
+| 1 | **La Alameda y alrededores** | paquete de 10 | **Implantado en 0.57.0.** Zona inicial: La Alameda, Plaza de España/Ayuntamiento, Plaza de la Libertad y Plaza de Abastos. Único acceso al empezar. |
 | 2 | **Calle San Juan e Iglesia de la Victoria** | paquete de 10 | Se abre al avanzar el nivel 1. |
 | 3 | **La Iglesia Mayor, incluyendo el Arco de Belén** | paquete de 10 | Incluye el entorno de la Iglesia Mayor y Belén. |
 | 4 | **Convento de las Descalzas y Puerta del Sol** | paquete de 10 | La Puerta del Sol queda en este nivel, no en el 7. |
@@ -36,7 +36,43 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 - **Tamaño base: 10 huecos de pregunta por nivel.** Las preguntas existentes (390 en TrivialMedina) se irán clasificando y asignando a niveles; las que sobren podrán ampliar paquetes, crear niveles adicionales o quedar como reserva. Las preguntas nuevas podrán ocupar huecos libres.
 - **Huecos reservados:** un nivel puede empezar con menos de 10 preguntas ocupadas. El hueco vacío no bloquea el juego; simplemente queda disponible para crecer más adelante. Al implementar, cada nivel debe tener al menos las preguntas necesarias para poder resolver su cuota y pasar al siguiente.
 - **Preguntas de un nivel:** una pregunta pertenece al nivel de su lugar/zona. No se muestra ni se puede preguntar si su nivel no está abierto. Las respuestas, pistas y preguntones asociados también deben estar en zonas ya abiertas.
-- **Ritmo de revelado y cuota de desbloqueo (a fijar al programar):** el estudio técnico previo propone revelar dentro de cada nivel las `3 + resueltasEnEseNivel` primeras preguntas (empezando con 3 disponibles, como ahora) y abrir el siguiente nivel al resolver la cuota del nivel actual, por ejemplo **10 preguntas** (configurable: 5 o 10, o distinta por nivel). Habrá que decidir si la apertura ocurre al resolver 10 preguntas del nivel o al llegar a la décima pregunta revelada; se documentará la decisión antes de programar.
+- **Ritmo de revelado y cuota de desbloqueo:** en el nivel 1 (0.57.0) se ha fijado el criterio propuesto por el estudio técnico: se revelan las `3 + resueltasEnEseNivel` primeras preguntas del paquete (empezando con 3 disponibles, como antes) y el nivel se considera completado al resolver las **10 preguntas**. Entonces se muestra el aviso de nivel completado; el nivel 2 y su código de nivel aún no existen en esta versión. Para los niveles siguientes queda por decidir si se abre el siguiente al resolver 10 preguntas o al llegar a la décima pregunta revelada.
+
+
+## Nivel 1 implantado en la 0.57.0: La Alameda y alrededores
+
+### Zona y bloqueo
+
+- **Datos del nivel:** [nivelesDatos.js](nivelesDatos.js) define `NIVEL_1` con `id: 1`, nombre **La Alameda**, zona **La Alameda y alrededores**, los lugares del paquete (`La Alameda`, `Ayuntamiento`, `Plaza de Abastos`) y el polígono rectangular `[[-48,-82],[40,-82],[40,95],[-48,95]]`. Incluye La Alameda, Plaza de España/Ayuntamiento, Plaza de la Libertad y Plaza de Abastos con sus calles de enlace; deja fuera Calle San Juan alta, Victoria, Santiago, castillo, San Juan de Dios, etc.
+- **Máscara de zona:** [main.js](main.js) construye una sola vez `zonaGrid` sobre la rejilla de medio metro (`fillZone(NIVEL_1.polygon)`), independiente de la rejilla física. `inZone(x,z)` consulta la máscara; `rawFree(x,z)` es la comprobación física de siempre; `free(x,z) = rawFree(x,z) && inZone(x,z)`. El entorno (árboles, farolas) y la colocación de vecinos (`walkerSpot`) usan `rawFree` para que la ciudad siga existiendo y los viandantes no desaparezcan por estar en zona cerrada.
+- **A pie, rutas, coche y guardado:** `refreshGrid()` limita el relleno conexo a `zonaGrid`; `plan()` y `nearest()` solo buscan celdas abiertas de la zona; `snapDestination()`, `travel()`, `selectPlace()` y el toque en el mapa rechazan destinos de zonas cerradas con un aviso; `collision()` recibe `inZone` para los coches y `drive()` se detiene en el borde mostrando «Zona bloqueada». Al intentar cruzar a pie el borde aparece el aviso «Zona bloqueada · Nivel 1: La Alameda y alrededores».
+- **Partidas antiguas:** `applyPose()` rechaza poses fuera del mapa, recoloca las poses guardadas en zona cerrada en el hueco abierto más cercano (o en el punto de partida `(2,4)` si no hay ninguno cerca) y una pose en coche fuera de zona cae a pie dentro del nivel. Los marcadores antiguos de zonas cerradas se descartan al cargar.
+- **Interfaz y mapa:** el HUD añade la línea **Nivel 1 · La Alameda** y muestra el progreso `X / 10`; el botón del cuaderno muestra `X/10`; el cuaderno trabaja con la información del nivel (`levelInfo()`, `levelQuestions()`, `levelPosition()`). El plano grande y el minimapa sombrean la ciudad fuera de la zona y dibujan su borde dorado.
+
+### Paquete de 10 preguntas
+
+Todas son de **dificultad 1** (la más baja del banco), están en el orden original de TrivialMedina y su lugar/casa está dentro del polígono de la zona 1. Se descartaron preguntas de dificultad 1 cuya respuesta remite a zonas futuras (`El Caminillo`, `Puerta del Sol`) o cuyo enunciado, fecha u opciones era problemático (por ejemplo, la 381 y la 326, con la respuesta «Ambas son correctas»). El paquete se cerró en 10; otras preguntas de dificultad 1 de la zona (325 y 344) quedan como reserva para futuras revisiones o ampliaciones.
+
+| ID | Orden | Lugar | Pregunta | Respuesta | Pregunta / pista |
+|---:|---:|---|---|---|---|
+| 311 | 14 | Ayuntamiento | ¿Qué significa la inscripción que hay en la fachada del Ayuntamiento? | La Muy Noble y Muy Leal Ciudad de Medina Sidonia | Celia / Luis |
+| 320 | 23 | Ayuntamiento | ¿Dónde se encuentra el ayuntamiento de Medina Sidonia? | En la Plaza de España | Paco / José |
+| 321 | 24 | La Alameda | ¿Por qué "La Alameda" recibe este nombre? | Por la presencia de álamos rodeando la plaza | Andrés / Inés |
+| 335 | 38 | Plaza de Abastos | El alfajor es un postre... | árabe | Tomás / Lucía |
+| 338 | 41 | Plaza de Abastos | ¿Cuál es el ingrediente principal del alfajor? | Miel | Lucía / Antonia |
+| 345 | 48 | Plaza de Abastos | ¿Cuál es el término municipal más grande de la provincia de Cádiz? | Jerez de la Frontera | María / Tomás |
+| 360 | 63 | La Alameda | ¿Hacia qué imagen había gran devoción en Medina Sidonia? | Virgen de la Salud | Antonia / Paco |
+| 371 | 74 | Ayuntamiento | ¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII? | plenos y actos solemnes | Luis / Celia |
+| 372 | 75 | La Alameda | ¿Qué árboles se plantaron alrededor de la alameda de Medina Sidonia de 1837? | álamos | Inés / Andrés |
+| 390 | 93 | Ayuntamiento | ¿Cómo se llama la plaza situada detrás del Ayuntamiento? | Plaza de la Libertad | José / María |
+
+- **Revelado:** al empezar hay 3 preguntas disponibles (`311, 320, 321`); cada acierto revela la siguiente del paquete (`3 + resueltasDelNivel`). Las preguntas fuera del paquete no se pueden activar, completar ni responder; tampoco aparecen en las curiosidades de los vecinos.
+- **Preguntones y pistas:** `NIVEL1_ROLES` en [misiones.js](misiones.js) asigna los 10 vecinos de la zona (Celia, Luis, Paco, José, Andrés, Inés, Tomás, Lucía, María y Antonia) como preguntones o pistas; todos quedan dentro de la zona, son alcanzables y su paseo no sale de ella. Se conservan los overrides históricos 304 Ana, 305 Miriam y 306 Rosa para el banco global, aunque sus preguntas están bloqueadas hasta que existan sus niveles.
+- **Al completar las 10:** el cuaderno muestra «¡Nivel 1 completado! Los siguientes niveles se añadirán en próximas versiones». No se abre ninguna zona nueva ni se genera código todavía.
+
+### Pruebas de la 0.57.0
+
+La batería de `testtail` mantiene las pruebas heredadas de todo el mapa abriendo temporalmente la máscara y, al final, la restaura para comprobar el nivel 1: paquete exacto de 10 preguntas de dificultad 1 dentro de la zona, revelado secuencial y bloqueo de las demás; polígono y pavimento físico cerrado fuera; vecinos y rutas dentro; destinos, buscador y mapa rechazan zonas cerradas con aviso; bloqueo a pie y en coche en el borde; aviso en el HUD; migración de poses antiguas; y HUD/cuaderno con `Nivel 1 · La Alameda` y `X/10`. El resto de la batería sigue cubriendo el mapa físico completo. Vistas de la versión en Chrome sin interfaz con SwiftShader: [Nivel 1 en La Alameda](referencias/nivel-1-alameda-0.57.0.jpg) y [mapa con la zona abierta y el resto sombreado](referencias/nivel-1-mapa-0.57.0.jpg).
 
 ## Códigos de nivel (continuación tipo juego antiguo)
 
@@ -79,10 +115,10 @@ Además de los niveles de la ciudad actual, el plan contempla **expansiones** qu
 
 ## Decisiones pendientes antes de implementar
 
-1. Delimitación exacta de las zonas de cada nivel sobre el mapa (y definición de **El Caminillo**).
-2. Reparto de las 390 preguntas actuales en los paquetes de 10 y huecos reservados; longitud final de cada paquete.
-3. Cuota exacta de desbloqueo (¿10 preguntas resueltas? ¿5 o 10? ¿al llegar a la pregunta 10 revelada?) y si el revelado dentro del nivel es secuencial o completo.
-4. Diseño visual de fronteras, mapa de zonas bloqueadas y avisos al jugador.
+1. Delimitación exacta de las zonas de los niveles 2–9 sobre el mapa (y definición de **El Caminillo**). La zona 1 ya está delimitada e implantada.
+2. Reparto de las 390 preguntas actuales en los paquetes de 10 y huecos reservados para los niveles 2–9; el paquete del nivel 1 ya está cerrado. Longitud final de cada paquete.
+3. Cuota exacta de desbloqueo para los niveles 2–9 y si al completar el nivel 1 debe abrirse ya el nivel 2 o esperar a que exista su contenido.
+4. Diseño visual de las fronteras y avisos de los siguientes niveles (el nivel 1 ya tiene sombreado, borde dorado y avisos de zona bloqueada).
 5. Detalles del patinete eléctrico del jugador y del joystick táctil.
 6. Contenido y numeración de las expansiones de viaje al pasado y cloacas del castillo.
 7. Códigos de nivel: formato exacto, si al introducirlos las preguntas de niveles anteriores cuentan como resueltas o quedan pendientes, y si se aplican sobre partida nueva o sobre la partida en curso.

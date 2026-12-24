@@ -1,6 +1,6 @@
 # Descubre Medina · preguntas originales de TrivialMedina
 
-Guía del sistema de preguntas. Desde la versión 0.52.0 el juego se concentra **solo en las preguntas**: se retiraron los cinco sellos, los dos tutoriales (`El recado de Lola` y `El paseo del fotógrafo`) y los recados de espárragos, maceta, alfajores y monedero. Quedan el paseo, los vecinos, las 390 preguntas de Descubre Medina y sus pistas.
+Guía del sistema de preguntas. Desde la versión 0.52.0 el juego se concentra **solo en las preguntas**: se retiraron los cinco sellos, los dos tutoriales (`El recado de Lola` y `El paseo del fotógrafo`) y los recados de espárragos, maceta, alfajores y monedero. Quedan el paseo, los vecinos, las 390 preguntas de Descubre Medina y sus pistas. Desde la versión 0.57.0 el juego arranca en el **nivel 1** con un paquete curado de **10 preguntas** de dificultad 1 dentro de La Alameda y alrededores; las demás quedan bloqueadas hasta que existan los niveles siguientes.
 
 ## De dónde salen las preguntas
 
@@ -17,8 +17,8 @@ El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.x
 1. **Preguntas activas:** el cupo es de tres. Al hablar con un vecino que lleva un `?` dorado se escucha su pregunta y queda activa. Si ya hay tres, el vecino avisa y hay que responder o dejar una en espera desde el cuaderno.
 2. **Pistas:** el `!` verde señala a quien puede dar una pista de una pregunta activa. El cuaderno indica su nombre y zona. Al hablar con esa persona se marca la pista recibida (hay dos niveles: descarte + inicial y una segunda ayuda).
 3. **Responder:** pulsa `J` o abre el cuaderno, elige una pregunta activa y escribe la respuesta con el teclado. `Enter` envía. Se normalizan mayúsculas, tildes, signos, artículos iniciales y números escritos en cifra o palabra; se toleran errores leves según la longitud. En respuestas compuestas da igual el orden.
-4. **Progreso:** cada acierto suma una completada, libera una pregunta nueva y actualiza el contador `completadas/390`. El cuaderno separa activas, disponibles, completadas y pendientes. Las disponibles no muestran el enunciado hasta hablar con su vecino.
-5. **Persistencia:** posición, orientación, cámara, coche, hora del ciclo, sellos, mochila, recorrido acumulado en kilómetros, preguntas activas/completadas y pistas se guardan en `medina.estado.2` y se retoman al volver. El HUD muestra el contador de kilómetros (`Recorrido · X,XX km`), que suma los desplazamientos a pie y en coche. El guardado se hace cada segundo y al ocultar o cerrar la página.
+4. **Progreso:** en el nivel 1 cada acierto suma una completada, libera la siguiente pregunta del paquete y actualiza el contador `completadas/10`. El cuaderno separa activas, disponibles, completadas y pendientes. Las disponibles no muestran el enunciado hasta hablar con su vecino. Las preguntas fuera del paquete del nivel 1 no se muestran ni se pueden responder.
+5. **Persistencia:** posición, orientación, cámara, coche, hora del ciclo, recorrido acumulado en kilómetros, preguntas activas/completadas y pistas se guardan en el formato v3 (`medina.partida.3.*`; el progreso de preguntas también en `medina.descubre.1`) y se retoman al volver. Las poses antiguas en zonas que aún no están abiertas se recolocan dentro del nivel 1. El HUD muestra el contador de kilómetros (`Recorrido · X,XX km`), que suma los desplazamientos a pie y en coche. El guardado se hace cada segundo y al ocultar o cerrar la página.
 
 ## Personajes
 
@@ -26,12 +26,12 @@ El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.x
 
 ## Comprobaciones y límites
 
-`npm test` comprueba las 390 preguntas, el reparto de papeles, el normalizador de respuestas, las tres activas, la liberación de preguntas, las pistas, los tutoriales, los 57 viandantes, el cuaderno y la restauración de todo el estado. Las vistas de la versión están en `referencias/descubre-*.jpg`. Las fotografías originales de Flickr no se distribuyen con el juego; si se quisieran mostrar directamente habría que confirmar su licencia o sustituirlas por capturas propias del modelo 3D.
+`npm test` comprueba las 390 preguntas del banco, el paquete de nivel 1, el reparto de papeles, el normalizador de respuestas, las tres activas, la liberación de preguntas, las pistas, los 57 viandantes, el cuaderno, el bloqueo de la zona 1 y la restauración de todo el estado. Las vistas de la versión están en `referencias/descubre-*.jpg`. Las fotografías originales de Flickr no se distribuyen con el juego; si se quisieran mostrar directamente habría que confirmar su licencia o sustituirlas por capturas propias del modelo 3D.
 
 ## Créditos
 
 Las preguntas proceden del proyecto original TrivialMedina de Antonio. Las imágenes referenciadas en el libro original tenían autores colaboradores (Julia Mesa, Teresa Gutierrez, María del Rocío Santiago Sánchez, Francisco Pérez Vélez, Trompiz Mota, Alejandro Martínez Gautier, Juana María Marchante García, Ahinoa Fernández, Paulina Morón Astorga, Pedro Aparicio Rivero, Rosa Llamas, Vero Alfonso Soler, Miriam Gutiérrez de la Flor, Daniel Acedo Castrillón y Lucía Espejo). No se han incluido en el repositorio.
 
-## Niveles y zonas (plan futuro)
+## Niveles y zonas
 
-El plan vigente para organizar las preguntas en niveles consecutivos, con paquetes de diez preguntas, zonas bloqueadas hasta resolver cada nivel y códigos de nivel para continuar o depurar, está documentado en [NIVELES.md](NIVELES.md). **Todavía no está implementado**: hasta que se programe, sigue funcionando el desbloqueo lineal actual de las 390 preguntas.
+El plan para organizar las preguntas en niveles consecutivos, con paquetes de diez preguntas, zonas bloqueadas hasta resolver cada nivel y códigos de nivel para continuar o depurar, está documentado en [NIVELES.md](NIVELES.md). **El nivel 1 está implantado desde la versión 0.57.0**: solo está abierta la zona de La Alameda y alrededores (polígono `[[-48,-82],[40,-82],[40,95],[-48,95]]`), con las 10 preguntas `[311,320,321,335,338,345,360,371,372,390]` de dificultad 1. El resto de niveles, los códigos de nivel, el patinete, el joystick táctil y las expansiones son plan futuro.

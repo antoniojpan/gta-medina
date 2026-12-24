@@ -1,5 +1,6 @@
 import {PREGUNTAS} from './preguntas.js'
 import {CIUDADANOS,FRASES} from './ciudadanos.js'
+import {NIVEL_1} from './nivelesDatos.js'
 export {PREGUNTAS}
 
 // ---------------------------------------------------------------------------
@@ -163,6 +164,12 @@ function hash(n,k=0){
  return h>>>0
 }
 const ASKER_OVERRIDE={304:'Ana',305:'Miriam',306:'Rosa'}
+// Pregunton y pista del nivel 1: todos son vecinos de la zona abierta.
+const NIVEL1_ROLES={
+ 311:['Celia','Luis'],320:['Paco','José'],321:['Andrés','Inés'],
+ 335:['Tomás','Lucía'],338:['Lucía','Antonia'],345:['María','Tomás'],
+ 360:['Antonia','Paco'],371:['Luis','Celia'],372:['Inés','Andrés'],390:['José','María']
+}
 for(const q of PREGUNTAS){
  const [qx,qz]=q.coords
  const near=personaPool.map(p=>({p,d:Math.hypot(p.x-qx,p.z-qz)})).sort((a,b)=>a.d-b.d)
@@ -172,6 +179,11 @@ for(const q of PREGUNTAS){
  let clue=pool[(h%pool.length+1+((h>>>5)%Math.max(1,pool.length-1)))%pool.length]
  const forced=ASKER_OVERRIDE[q.id]&&personaPool.find(p=>p.name===ASKER_OVERRIDE[q.id])
  if(forced)asker=forced
+ const lvlRole=NIVEL1_ROLES[q.id]
+ if(lvlRole){
+  asker=personaPool.find(p=>p.name===lvlRole[0])||asker
+  clue=personaPool.find(p=>p.name===lvlRole[1])||clue
+ }
  if(clue.name===asker.name)clue=pool.find(p=>p.name!==asker.name)||pool[(pool.indexOf(asker)+1)%pool.length]
  q.asker=asker.name;q.clue=clue.name
  q.askerAt=[asker.x,asker.z];q.clueAt=[clue.x,clue.z]
@@ -192,6 +204,8 @@ export function bindPeople(people){
 export const TOTAL_PREGUNTAS=PREGUNTAS.length
 export const MAX_ACTIVE=3
 export const MAX_OPEN_MISSIONS=MAX_ACTIVE
+// Paquete del nivel 1: solo estas preguntas pueden escucharse y responderse.
+export const PREGUNTAS_NIVEL_1=NIVEL_1.preguntas.map(id=>PREGUNTAS.find(q=>q.id===id)).filter(Boolean)
 
 // ---------------------------------------------------------------------------
 // Sistema de preguntas activas: solo preguntas, sin tutoriales ni recados.
@@ -204,8 +218,9 @@ export function missionStore(){
  let outfit='base',gold=false
  const question=id=>PREGUNTAS.find(q=>q.id===id)
  const questionsDone=()=>PREGUNTAS.reduce((n,q)=>n+(completed.has(q.id)?1:0),0)
- const unlockedCount=()=>Math.min(PREGUNTAS.length,MAX_ACTIVE+questionsDone())
- const isUnlocked=q=>{const i=PREGUNTAS.indexOf(q);return i>=0&&i<unlockedCount()}
+ const levelDone=()=>PREGUNTAS_NIVEL_1.reduce((n,q)=>n+(completed.has(q.id)?1:0),0)
+ const revealedCount=()=>Math.min(PREGUNTAS_NIVEL_1.length,MAX_ACTIVE+levelDone())
+ const isUnlocked=q=>{const i=PREGUNTAS_NIVEL_1.indexOf(q);return i>=0&&i<revealedCount()}
  function load(){
   try{
    const data=JSON.parse(localStorage.getItem(STORE_KEY))
@@ -229,16 +244,26 @@ export function missionStore(){
  }
  load()
  const api={
-  totalQuestions:()=>PREGUNTAS.length,
+  totalQuestions:()=>PREGUNTAS_NIVEL_1.length,
   questionDoneCount:questionsDone,
-  pendingCount:()=>PREGUNTAS.length-questionsDone(),
+  pendingCount:()=>PREGUNTAS_NIVEL_1.length-levelDone(),
+  levelQuestions:()=>PREGUNTAS_NIVEL_1.slice(),
+  levelPosition:id=>{const i=PREGUNTAS_NIVEL_1.findIndex(q=>q.id===id);return i<0?0:i+1},
+  levelInfo:()=>{
+   const total=PREGUNTAS_NIVEL_1.length,done=levelDone()
+   return {id:NIVEL_1.id,nombre:NIVEL_1.nombre,zona:NIVEL_1.zona,total,done,pending:total-done,revealed:revealedCount(),complete:done>=total}
+  },
+  futureQuestion(offset=0){
+   const pool=PREGUNTAS_NIVEL_1.filter(q=>!completed.has(q.id))
+   return pool.length?pool[Math.abs(offset)%pool.length]:null
+  },
   has:id=>completed.has(id),
   count:()=>completed.size,
   active:()=>active.slice(),
   activeQuestions:()=>active.map(question).filter(Boolean),
   availableQuestions:()=>{
-   const n=unlockedCount()
-   return PREGUNTAS.slice(0,n).filter(q=>!completed.has(q.id)&&!active.includes(q.id))
+   const n=revealedCount()
+   return PREGUNTAS_NIVEL_1.slice(0,n).filter(q=>!completed.has(q.id)&&!active.includes(q.id))
   },
   heard:id=>active.includes(id)||completed.has(id),
   slots:()=>MAX_ACTIVE-active.length,
@@ -304,20 +329,20 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
  function charla(person){
   const name=person.name||'Vecino',idx=person.index??0
   const turno=chats.get(name)||0;chats.set(name,turno+1)
-  const done=missions.questionDoneCount(),unlocked=Math.min(PREGUNTAS.length,MAX_ACTIVE+done)
-  const future=PREGUNTAS[Math.min(PREGUNTAS.length-1,unlocked+10+(idx%3))]
+  const level=missions.levelInfo(),done=level.done
+  const future=missions.futureQuestion(done+idx+turno)
   const frase=FRASES[(idx+turno*3+done)%FRASES.length]
-  const zona=person.street||future?.lugar||'Medina'
+  const zona=person.street||future?.lugar||NIVEL_1.nombre
   let curiosidad
-  if(future&&!missions.has(future.id)&&unlocked<PREGUNTAS.length){
+  if(future&&!missions.has(future.id)&&!level.complete){
    const modelos=[
     `Oye, me ha picado la curiosidad: «${future.pregunta}». Dicen que en ${future.lugar} hay quien lo sabe.`,
     `El otro día me quedé dándole vueltas a esto: «${future.pregunta}». Si vas por ${future.lugar}, fíjate a ver si lo averiguas.`,
     `Por ${future.lugar} se cuentan muchas historias. Una que me tiene intrigado: «${future.pregunta}».`
    ]
    curiosidad=modelos[(idx+done+turno)%modelos.length]
-  }else curiosidad=done>=PREGUNTAS.length?
-   '¡Qué buen día hace para pasear por Medina sin prisa!' :
+  }else curiosidad=level.complete?
+   '¡Has completado el nivel 1! Pronto habrá más rincones que descubrir.' :
    'Cada rincón de Medina tiene su historia; yo preguntaría a la gente del barrio.'
   const opciones=[
    ['Otra charla',()=>talk(person)],
@@ -357,12 +382,11 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
  }
  function goAsker(q){close();travel([q.askerZone,...q.askerAt])}
  function stats(){
-  const done=missions.questionDoneCount(),total=missions.totalQuestions(),pending=total-done
-  const ranks=[[0,'Visitante'],[1,'Curioso'],[5,'Callejero'],[10,'Vecino'],[25,'Guía de Medina'],
-   [50,'Cronista'],[100,'Memoria del barrio'],[250,'Maestro de preguntas'],[390,'Leyenda asidonense']]
+  const level=missions.levelInfo(),done=level.done,total=level.total,pending=level.pending
+  const ranks=[[0,'Visitante'],[1,'Curioso'],[5,'Callejero'],[10,'Vecino']]
   const rank=ranks.filter(([n])=>n<=done).at(-1)[1],next=ranks.find(([n])=>n>done)
   return {rank,done,total,pending,active:missions.active().length,
-   next:next?'Siguiente rango · '+next[1]+' ('+done+'/'+next[0]+')':'Has completado Medina'}
+   next:level.complete?'Nivel 1 completado · Próximos niveles en camino':next?'Siguiente rango · '+next[1]+' ('+done+'/'+next[0]+')':'Sigue explorando'}
  }
  function questionSummary(q){
   const hint=missions.hintLevel(q.id)
@@ -379,10 +403,11 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   if(hint>=1)lines.push('Pista de '+q.clue+': '+q.pista)
   if(hint>=2)lines.push('Segunda pista: '+q.pista2)
   lines.push('','Escribe la respuesta y pulsa Enter. No distingue mayúsculas, tildes ni el orden de las partes.')
-  const info='Completadas '+missions.questionDoneCount()+'/'+missions.totalQuestions()+' · Activas '+missions.active().length+'/3'
+  const level=missions.levelInfo()
+  const info='Nivel '+level.id+' · '+level.done+'/'+level.total+' · Activas '+missions.active().length+'/3'
   const options=[['Dejar en espera',()=>{missions.deactivate(q.id);save();menu()}],['Volver al cuaderno',menu],['Seguir explorando',close]]
-  show('Descubre Medina · '+q.asker,'Pregunta '+q.orden+' de '+missions.totalQuestions(),lines.join('\n'),options)
-  banner(info,'Responde cuando lo sepas',missions.questionDoneCount(),missions.totalQuestions())
+  show('Descubre Medina · '+q.asker,'Pregunta '+missions.levelPosition(q.id)+' de '+level.total,lines.join('\n'),options)
+  banner(info,'Responde cuando lo sepas',level.done,level.total)
   // Formulario de respuesta corta.
   const form=document.createElement('form');form.className='answer-form';form.autocomplete='off'
   const input=document.createElement('input')
@@ -409,14 +434,14 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   }
   missions.completeQuestion(q.id)
   save();ring()
-  const done=missions.questionDoneCount(),total=missions.totalQuestions(),pending=total-done
+  const level=missions.levelInfo(),done=level.done,total=level.total,pending=level.pending
   const next=missions.availableQuestions()[0]
   const extra=next?'Nueva pregunta disponible: habla con '+next.asker+' en '+next.askerZone+'.':
-   done>=total?'¡Has completado todas las preguntas de Medina!':'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
-  show('¡Correcto! · Descubre Medina','Pregunta '+q.orden+' resuelta',
-   'Respuesta: '+q.respuesta_canonica+'\n\nCompletadas '+done+'/'+total+' · Pendientes '+pending+' · Activas '+missions.active().length+'/3\n\n'+extra,
+   level.complete?'¡Nivel 1 completado! Los siguientes niveles se añadirán en próximas versiones.':'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
+  show('¡Correcto! · Descubre Medina','Pregunta '+missions.levelPosition(q.id)+' resuelta',
+   'Respuesta: '+q.respuesta_canonica+'\n\nNivel '+level.id+' · '+done+'/'+total+' completadas · '+pending+' pendientes · Activas '+missions.active().length+'/3\n\n'+extra,
    [['Ver cuaderno',menu],['Seguir explorando',close]])
-  banner(done+'/'+total,'Completadas · '+pending+' pendientes',done,total)
+  banner('Nivel '+level.id+' · '+done+'/'+total,'Completadas · '+pending+' pendientes',done,total)
   return true
  }
  function askAvailable(q){
@@ -431,22 +456,23 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   showQuestion(q,{mode:'ask'})
  }
  function reviewQuestion(q){
-  show('Completada · '+q.asker,'Pregunta '+q.orden,
+  show('Completada · '+q.asker,'Pregunta '+missions.levelPosition(q.id)+' de '+missions.levelInfo().total,
    '«'+q.pregunta+'»\n\nRespuesta: '+q.respuesta_canonica+'\nPista: '+q.pista,
    [['Volver a completadas',()=>archive('completed')],['Volver al cuaderno',menu]])
  }
  function archive(kind){
+  const level=missions.levelInfo()
   if(kind==='completed'){
-   const list=PREGUNTAS.filter(q=>missions.has(q.id)).slice(-30).reverse()
+   const list=missions.levelQuestions().filter(q=>missions.has(q.id)).reverse()
    if(!list.length)return show('Completadas','Todavía no hay respuestas','Cuando aciertes una pregunta aparecerá aquí para repasarla.',[['Volver al cuaderno',menu]])
-   show('Completadas · '+missions.questionDoneCount(),'Preguntas resueltas',
-    'Puedes repasar las últimas respuestas. El contador general es '+missions.questionDoneCount()+'/'+missions.totalQuestions()+'.',
+   show('Completadas · '+level.done,'Preguntas resueltas',
+    'Nivel '+level.id+' · '+level.nombre+'. Llevas '+level.done+' de '+level.total+' preguntas del nivel.',
     [...list.map(q=>['✓ '+truncate(q.pregunta,44)+' · '+q.respuesta_canonica,()=>reviewQuestion(q),{className:'mission-card completed'}]),
      ['Volver al cuaderno',menu]])
   }else{
-   const hidden=missions.pendingCount()-missions.active().length
-   show('Pendientes · '+missions.pendingCount(),'Preguntas pendientes',
-    'Tienes '+missions.active().length+' preguntas activas y '+hidden+' por descubrir. Habla con los vecinos que llevan un signo ? dorado para escuchar una nueva.',
+   const hidden=Math.max(0,level.pending-missions.active().length)
+   show('Pendientes · '+level.pending,'Preguntas pendientes',
+    'Nivel '+level.id+' · '+level.nombre+'. Tienes '+missions.active().length+' preguntas activas y '+hidden+' por descubrir. Habla con los vecinos que llevan un signo ? dorado para escuchar una nueva.',
     [['¿A quién preguntar?',contacts],['Volver al cuaderno',menu]])
   }
  }
@@ -472,12 +498,13 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
     [['Ir a la zona',()=>goAsker(q)],['Volver al cuaderno',menu]]),
    {className:'mission-card saved'}])
   tasks.push(['¿A quién preguntar?',contacts])
-  tasks.push(['Completadas · '+missions.questionDoneCount(),()=>archive('completed'),{className:'mission-quick'}])
-  tasks.push(['Pendientes · '+missions.pendingCount(),()=>archive('pending'),{className:'mission-quick'}])
-  const summary='Llevas '+st.done+' de '+st.total+' preguntas respondidas. Quedan '+st.pending+' pendientes y tienes '+st.active+' activas de 3. '+
-   (st.done>=st.total?'¡Has completado Medina!':'Responde o pide pistas para liberar nuevas preguntas.')
+  const level=missions.levelInfo()
+  tasks.push(['Completadas · '+level.done,()=>archive('completed'),{className:'mission-quick'}])
+  tasks.push(['Pendientes · '+level.pending,()=>archive('pending'),{className:'mission-quick'}])
+  const summary='Nivel '+level.id+' · '+level.nombre+'. Llevas '+st.done+' de '+st.total+' preguntas del nivel. Quedan '+st.pending+' pendientes y tienes '+st.active+' activas de 3. '+
+   (level.complete?'¡Nivel completado! Los siguientes niveles se añadirán en próximas versiones.':'Responde o pide pistas para liberar nuevas preguntas.')
   show('Descubre Medina · Cuaderno','Descubre Medina',summary,tasks)
-  banner(st.done+'/'+st.total,st.pending+' pendientes · '+st.active+'/3 activas',st.done,st.total)
+  banner('Nivel '+level.id+' · '+st.done+'/'+st.total,st.pending+' pendientes · '+st.active+'/3 activas',st.done,st.total)
  }
  function talkQuestionOptions(person){
   const name=person.name
@@ -490,7 +517,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
    if(q.clue===name)options.push(['Pedir pista sobre: '+truncate(q.pregunta,38),()=>{
     const level=missions.markHint(q.id);save()
     const text=(level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSeguro que con esto das con ello.'
-    show('Pista de '+name+' · '+q.clueZone,'Pregunta '+q.orden,text,
+    show('Pista de '+name+' · '+q.clueZone,'Pregunta '+missions.levelPosition(q.id),text,
      [['Responder ahora',()=>showQuestion(q)],['Seguir buscando',close]])
    },{className:'lead'}])
   }
@@ -507,11 +534,11 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
    const q=clueQs[0],level=missions.markHint(q.id);save()
    const extra=clueQs.slice(1).map(other=>['Otra pista · '+truncate(other.pregunta,34),()=>{
     const lv=missions.markHint(other.id);save()
-    show('Pista de '+name+' · '+other.clueZone,'Pregunta '+other.orden,
+    show('Pista de '+name+' · '+other.clueZone,'Pregunta '+missions.levelPosition(other.id),
      (lv>=2?other.pista+'\n\n'+other.pista2:other.pista)+'\n\nSeguro que con esto das con ello.',
      [['Responder ahora',()=>showQuestion(other)],['Seguir buscando',close]])
    }])
-   show('Pista de '+name+' · '+q.clueZone,'Pregunta '+q.orden,
+   show('Pista de '+name+' · '+q.clueZone,'Pregunta '+missions.levelPosition(q.id),
     (level>=2?q.pista+'\n\n'+q.pista2:q.pista)+'\n\nSeguro que con esto das con ello.',
     [['Responder ahora',()=>showQuestion(q)],...extra,['Seguir buscando',close]])
    return
