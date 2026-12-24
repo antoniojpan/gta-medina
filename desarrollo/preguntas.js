@@ -461,15 +461,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 321,
-  "pregunta": "¿Por qué \"La Alameda\" recibe este nombre?",
+  "pregunta": "¿Por qué recibe La Alameda ese nombre: por los álamos que la rodean, por el alcalde Miguel Alameda o por Jesús Alameda?",
   "respuestas": [
-   "Por la presencia de álamos rodeando la plaza",
-   "Por la presencia de álamos",
-   "Los álamos que rodean la plaza",
-   "Por los álamos"
+   [
+    "álamos"
+   ]
   ],
-  "pista": "Descarta «Por el alcalde \"Miguel Alameda\"» y «Por \"Jesús Alameda\"». La respuesta empieza por «P» y tiene 8 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 37 letras.",
+  "pista": "Descarta que el nombre venga de un alcalde o de una persona llamada Alameda. Fíjate en los árboles que rodean la plaza.",
+  "pista2": "La respuesta menciona el nombre de esos árboles.",
   "dificultad": 1,
   "lugar": "La Alameda",
   "coords": [
@@ -478,7 +477,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Por la presencia de álamos rodeando la plaza",
+  "respuesta_canonica": "Por los álamos",
   "orden": 24
  },
  {

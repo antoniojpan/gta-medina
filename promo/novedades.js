@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.57.1",
+    date: "2026-12-24",
+    tag: "Preguntas",
+    title: "La Alameda y sus álamos, sin respuestas imposibles",
+    summary: "La pregunta 321 ya no exige una frase larga y exacta: ahora plantea las opciones y acepta cualquier respuesta que mencione los álamos. Las pistas también se han reescrito para no indicar un número de palabras y letras que no ayudaba.",
+    bullets: [
+      "¿Por qué recibe La Alameda ese nombre? ahora ofrece las tres explicaciones posibles",
+      "Se acepta «álamos», «Por los álamos» o cualquier frase que nombre los álamos que la rodean",
+      "Las pistas descartan el alcalde y la persona llamada Alameda y señalan a los árboles"
+    ]
+  },
+  {
     version: "0.57.0",
     date: "2026-12-24",
     tag: "Niveles",

@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Plan acordado con Antonio el 24 de diciembre de 2026. Estado: nivel 1 implantado en la versión 0.57.0 (24 de diciembre de 2026).** Los niveles 2–9, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen documentados como plan futuro. Hasta la 0.56.1 el plan estaba solo documentado; este cuaderno fija la dirección del juego y recoge lo ya implantado.
+**Plan acordado con Antonio el 24 de diciembre de 2026. Estado: nivel 1 implantado en la versión 0.57.0 (24 de diciembre de 2026), con la pregunta 321 reformulada en la 0.57.1.** Los niveles 2–9, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen documentados como plan futuro. Hasta la 0.56.1 el plan estaba solo documentado; este cuaderno fija la dirección del juego y recoge lo ya implantado.
 
 ## Idea general
 
@@ -57,7 +57,7 @@ Todas son de **dificultad 1** (la más baja del banco), están en el orden origi
 |---:|---:|---|---|---|---|
 | 311 | 14 | Ayuntamiento | ¿Qué significa la inscripción que hay en la fachada del Ayuntamiento? | La Muy Noble y Muy Leal Ciudad de Medina Sidonia | Celia / Luis |
 | 320 | 23 | Ayuntamiento | ¿Dónde se encuentra el ayuntamiento de Medina Sidonia? | En la Plaza de España | Paco / José |
-| 321 | 24 | La Alameda | ¿Por qué "La Alameda" recibe este nombre? | Por la presencia de álamos rodeando la plaza | Andrés / Inés |
+| 321 | 24 | La Alameda | ¿Por qué recibe La Alameda ese nombre: por los álamos que la rodean, por el alcalde Miguel Alameda o por Jesús Alameda? | Por los álamos | Andrés / Inés |
 | 335 | 38 | Plaza de Abastos | El alfajor es un postre... | árabe | Tomás / Lucía |
 | 338 | 41 | Plaza de Abastos | ¿Cuál es el ingrediente principal del alfajor? | Miel | Lucía / Antonia |
 | 345 | 48 | Plaza de Abastos | ¿Cuál es el término municipal más grande de la provincia de Cádiz? | Jerez de la Frontera | María / Tomás |
@@ -66,6 +66,7 @@ Todas son de **dificultad 1** (la más baja del banco), están en el orden origi
 | 372 | 75 | La Alameda | ¿Qué árboles se plantaron alrededor de la alameda de Medina Sidonia de 1837? | álamos | Inés / Andrés |
 | 390 | 93 | Ayuntamiento | ¿Cómo se llama la plaza situada detrás del Ayuntamiento? | Plaza de la Libertad | José / María |
 
+- **Pregunta 321 (reformulada en la 0.57.1):** la respuesta canónica larga («Por la presencia de álamos rodeando la plaza») resultaba imposible de descubrir por las múltiples formas de explicarla y por unas pistas que exigían 8 palabras y 37 letras. Ahora el enunciado plantea las tres opciones (álamos, alcalde Miguel Alameda o Jesús Alameda), la respuesta canónica es **«Por los álamos»** y el validador acepta cualquier respuesta que mencione **álamos** (con o sin tilde, con o sin artículo, rodeando la plaza, alrededor de la plaza, etc.). Las pistas descartan las explicaciones por personas y señalan a los árboles. Se rechazan las respuestas que solo dicen «Alameda».
 - **Revelado:** al empezar hay 3 preguntas disponibles (`311, 320, 321`); cada acierto revela la siguiente del paquete (`3 + resueltasDelNivel`). Las preguntas fuera del paquete no se pueden activar, completar ni responder; tampoco aparecen en las curiosidades de los vecinos.
 - **Preguntones y pistas:** `NIVEL1_ROLES` en [misiones.js](misiones.js) asigna los 10 vecinos de la zona (Celia, Luis, Paco, José, Andrés, Inés, Tomás, Lucía, María y Antonia) como preguntones o pistas; todos quedan dentro de la zona, son alcanzables y su paseo no sale de ella. Se conservan los overrides históricos 304 Ana, 305 Miriam y 306 Rosa para el banco global, aunque sus preguntas están bloqueadas hasta que existan sus niveles.
 - **Al completar las 10:** el cuaderno muestra «¡Nivel 1 completado! Los siguientes niveles se añadirán en próximas versiones». No se abre ninguna zona nueva ni se genera código todavía.

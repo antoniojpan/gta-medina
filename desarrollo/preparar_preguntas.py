@@ -170,7 +170,14 @@ OVERRIDES = {
     230: {"respuestas": ["Una mujer que se hizo monja en Medina", "Una mujer que se hizo monja"]},
     274: {"respuestas": ["Juan María Villavicencio de la Serna", "Juan María Villavicencio"]},
     158: {"respuestas": ["Las beatas que iban a los entierros", "Las beatas de los entierros"]},
-    321: {"respuestas": ["Por la presencia de álamos rodeando la plaza", "Por la presencia de álamos", "Los álamos que rodean la plaza", "Por los álamos"]},
+    321: {
+        "pregunta": "¿Por qué recibe La Alameda ese nombre: por los álamos que la rodean, por el alcalde Miguel Alameda o por Jesús Alameda?",
+        "respuestas": [["álamos"]],
+        "canonica": "Por los álamos",
+        "lugar": "La Alameda",
+        "pista": "Descarta que el nombre venga de un alcalde o de una persona llamada Alameda. Fíjate en los árboles que rodean la plaza.",
+        "pista2": "La respuesta menciona el nombre de esos árboles.",
+    },
 }
 RETIRED = {246}  # duplicado exacto de la fila 36
 
@@ -245,11 +252,12 @@ def main():
             parts = split_parts(answer)
             answers = [parts] if parts else [answer]
         wrong = [options[i] for i in range(3) if i != idx]
+        canonical = override.get("canonica", answer)
         place = override.get("lugar", place_for(row_id, question))
         coords = LUGARES[place]
-        first = re.sub(r"[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]", "", answer)[:1].upper() or "?"
-        words = len(answer.split())
-        numeric = bool(re.fullmatch(r"\d+(?:[.,]\d+)?", answer))
+        first = re.sub(r"[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]", "", canonical)[:1].upper() or "?"
+        words = len(canonical.split())
+        numeric = bool(re.fullmatch(r"\d+(?:[.,]\d+)?", canonical))
         if override.get("pista"):
             hint = override["pista"]
             hint2 = override.get("pista2", hint)
@@ -258,10 +266,10 @@ def main():
             hint2 = f"La respuesta empieza por «{first}» y tiene {words} palabra{'s' if words != 1 else ''}."
         elif numeric:
             hint = f"Descarta {wrong[0]} y {wrong[1]}. Es un número de {len(answer.replace('.', '').replace(',', ''))} cifras."
-            hint2 = f"Empieza por {first} y tiene {len(answer.replace('.', '').replace(',', ''))} cifras."
+            hint2 = f"Empieza por {first} y tiene {len(canonical.replace('.', '').replace(',', ''))} cifras."
         else:
             hint = f"Descarta «{wrong[0]}» y «{wrong[1]}». La respuesta empieza por «{first}» y tiene {words} palabra{'s' if words != 1 else ''}."
-            hint2 = f"La respuesta empieza por «{first[:2]}» y contiene {len(answer.replace(' ', ''))} letras."
+            hint2 = f"La respuesta empieza por «{first[:2]}» y contiene {len(canonical.replace(' ', ''))} letras."
         items.append({
             "id": row_id,
             "pregunta": question,
@@ -273,7 +281,7 @@ def main():
             "coords": coords,
             "imagen": clean(raw[6]) or None,
             "autorfoto": clean(raw[7]) or None,
-            "respuesta_canonica": answer,
+            "respuesta_canonica": canonical,
         })
     items.sort(key=lambda q: (q["dificultad"], q["id"]))
     for order, item in enumerate(items, 1):

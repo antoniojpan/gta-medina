@@ -2,6 +2,14 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.57.0 el juego arranca en el nivel 1 y solo está abierta la zona de La Alameda y alrededores. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Pregunta 321: La Alameda y los álamos (0.57.1)
+
+**Problema.** La pregunta 321 («¿Por qué "La Alameda" recibe este nombre?») tenía una respuesta canónica larga, «Por la presencia de álamos rodeando la plaza», con pocas variantes aceptadas. Aunque el jugador entendiera la respuesta, cualquier paráfrasis («por los álamos que rodean la plaza», «por la presencia de álamos alrededor de la plaza», etc.) se rechazaba; además, las pistas automáticas pedían una respuesta de 8 palabras y 37 letras, lo que hacía la pregunta prácticamente imposible de descubrir.
+
+**Cambios.** En [preparar_preguntas.py](preparar_preguntas.py) se añade el campo opcional `canonica` en `OVERRIDES` para fijar la respuesta canónica sin tocar el libro original, y se reformula la 321: el enunciado plantea las tres explicaciones posibles (los álamos que la rodean, el alcalde Miguel Alameda o Jesús Alameda), la respuesta canónica pasa a ser **«Por los álamos»**, las pistas explican que se descarten los nombres de personas y que se mire a los árboles, y `respuestas` usa `[["álamos"]]` para aceptar cualquier frase que contenga **álamos** (con o sin tilde, con o sin artículo, rodeando la plaza o alrededor de la plaza). Se mantienen el lugar **La Alameda** y sus coordenadas `(-7,-23)`. Se rechazan «Por el alcalde Miguel Alameda», «Por Jesús Alameda», «Alameda» y similares. [preguntas.js](preguntas.js) se regeneró.
+
+**Pruebas y compilación.** `npm test` supera toda la batería: la 321 acepta las variantes cortas y largas con «álamos», rechaza las opciones incorrectas y conserva lugar, coordenadas y dificultad 1; las pruebas del nivel 1 siguen pasando. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.57.1-e89f58275c`; MD5 de `Medina.html` `825ae8c2a44a36423e2004bc02f7c36d`, `index.html` `b032e3f0ab96cfbb5c46b8b75402342b` y `sw.js` `0187da2e876688885c89ec3f94f288cd`.
+
 ## Nivel 1: La Alameda y alrededores (0.57.0)
 
 **Encargo.** Antonio pidió implantar el sistema de niveles empezando por el nivel 1, de modo que el juego arranque en él y el personaje no pueda salir de su zona, y elegir bien las preguntas: las más fáciles y, si tienen localización, dentro de la zona 1.

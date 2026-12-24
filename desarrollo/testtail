@@ -1651,6 +1651,17 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(comprobarRespuesta(byId(303),'Santa María la Coronada'))
  assert(comprobarRespuesta(byId(311),'La Muy Noble y Muy Leal Ciudad de Medina Sidonia'))
  assert(!comprobarRespuesta(byId(311),'Muy Noble'))
+ // Pregunta 321: la explicación larga se sustituye por una respuesta corta
+ // (álamos) que admite cualquier forma de expresar la presencia de álamos.
+ const q321=byId(321)
+ assert.equal(q321.respuesta_canonica,'Por los álamos')
+ assert(q321.lugar==='La Alameda'&&q321.coords[0]===-7&&q321.coords[1]===-23)
+ assert(!/8 palabras|37 letras/.test(q321.pista+' '+q321.pista2))
+ for(const ok of ['álamos','alamos','Por los álamos','por los alamos que rodean la plaza',
+  'Por la presencia de álamos alrededor de la plaza','Los álamos que rodean la plaza','Los alamos'])
+  assert(comprobarRespuesta(q321,ok),'La 321 debe aceptar: '+ok)
+ for(const bad of ['Por el alcalde Miguel Alameda','Por Jesús Alameda','Alameda','Por un alcalde llamado Alameda'])
+  assert(!comprobarRespuesta(q321,bad),'La 321 debe rechazar: '+bad)
  assert(comprobarRespuesta(byId(16),'mariano'))
  assert(comprobarRespuesta(byId(216),'La vida en Medina Sidonia a finales del siglo XIX'))
  assert.equal(normalizar('ÁÉÍÓÚ 1.810'),'aeiou 1810')
