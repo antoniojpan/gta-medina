@@ -40,7 +40,10 @@ export const SJD_PLAZA=[
 export const SJD_PAVING=[SJD_PLAZA]
 export const SJD_COLLISION=[SJD_IGLESIA,SJD_INSTITUTO,SJD_PABELLON,SJD_ANEXO_NORTE,SJD_ANEXO_PATIO]
 export const SJD_CENTER=[-350,-928]
-export const iglesiaSJDDestination=['Iglesia de San Juan de Dios',-285.5,-911]
+// Árboles y farol de la plaza (solo exterior; los troncos y el poste son obstáculos).
+export const SJD_TREES=[[-283.6,-916.6,2.1],[-292.3,-913.6,1.35]]
+export const SJD_LAMP=[-283.2,-909.3]
+export const iglesiaSJDDestination=['Iglesia de San Juan de Dios',-275.5,-902]
 export const institutoSJDDestination=['Instituto San Juan de Dios',-290,-910.5]
 export const SJD_PLACES=[iglesiaSJDDestination,institutoSJDDestination]
 
@@ -69,6 +72,10 @@ export function sjdPick(x,z){
   const dn=Math.hypot(x-institutoSJDDestination[1],z-institutoSJDDestination[2])
   return di<=dn?iglesiaSJDDestination:institutoSJDDestination
  }
+ const di=Math.hypot(x-iglesiaSJDDestination[1],z-iglesiaSJDDestination[2])
+ const dn=Math.hypot(x-institutoSJDDestination[1],z-institutoSJDDestination[2])
+ if(di<4&&di<=dn)return iglesiaSJDDestination
+ if(dn<4)return institutoSJDDestination
  return null
 }
 // Dibujo del plano: mismas huellas que las colisiones, sin interiores.

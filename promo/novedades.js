@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.56.0",
+    date: "2026-12-24",
+    tag: "San Juan de Dios",
+    title: "San Juan de Dios como se ve desde la calle",
+    summary: "La iglesia y el instituto se han ajustado a la vista real desde Calle San Juan de Dios: cubierta a cuatro aguas, torre encalada con sillares y campanario de ladrillo y azulejos, chapitel cerámico, árboles y farol en la plaza. El HUD muestra ahora X e Y en el suelo y Z como altitud.",
+    bullets: [
+      "Iglesia más fiel: cubierta a cuatro aguas, torre encalada, campanario y chapitel cerámico",
+      "Árboles y farol doble en la plaza; instituto con ventanas y contraventanas más discretas",
+      "Coordenadas visibles: X e Y son la proyección en el suelo y Z la altitud relativa"
+    ]
+  },
+  {
     version: "0.55.0",
     date: "2026-12-23",
     tag: "San Juan de Dios",

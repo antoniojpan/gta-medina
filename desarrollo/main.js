@@ -1645,7 +1645,7 @@ const arrivalViews=new Map([
  [arrierosDestination,{aim:stepPoint(10,0),first:-.27,third:-.22}],
  [caballerizasDestination,{aim:[135.2,-55],first:-.04,third:-.03}],
  [molinoDestination,{aim:[267.06,-76.11],first:-.065,third:-.04}],
- [iglesiaSJDDest,{aim:[-289.2,-918.65],first:-.30,third:-.18}],
+ [iglesiaSJDDest,{aim:[-289.2,-918.65],first:-.06,third:-.03}],
  [institutoSJDDest,{aim:[-304.7,-918.8],first:-.16,third:-.09}],
  [plazuelaDescalzas,{aim:[170.7,-249.4],first:-.07,third:-.02,photo:()=>1.02}],
  [conventoDescalzas,{aim:[170.7,-249.4],first:-.09,third:-.03,photo:()=>.96}],
@@ -2015,7 +2015,7 @@ function hud(t){
  $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina · '+missions.questionDoneCount()+'/'+TOTAL_PREGUNTAS
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
- $('coords').innerText='X '+f1(x)+' · Y '+f1(surface(x,z))+' · Z '+f1(z)
+ $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
  $('odometer').textContent='Recorrido · '+(odometer/1000).toFixed(2).replace('.',',')+' km'
  updateSaveStatus()

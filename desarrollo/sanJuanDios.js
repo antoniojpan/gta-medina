@@ -6,7 +6,7 @@
 import * as T from 'three'
 import {tiledSurface} from './sanjuan.js'
 import {batch,local} from './fabricaCastillo.js'
-import {SJD_IGLESIA,SJD_INSTITUTO,SJD_PABELLON,SJD_ANEXO_NORTE,SJD_ANEXO_PATIO,SJD_PLAZA} from './sjdDatos.js'
+import {SJD_IGLESIA,SJD_INSTITUTO,SJD_PABELLON,SJD_ANEXO_NORTE,SJD_ANEXO_PATIO,SJD_PLAZA,SJD_TREES,SJD_LAMP} from './sjdDatos.js'
 
 const {sin,cos,PI,atan2,hypot,min,max,floor,ceil,abs,round}=Math
 const TAU=PI*2
@@ -69,18 +69,31 @@ function makeTextures(paintTex){
  },1)
  const brick=paintTex(256,c=>{
   const r=rng(4951)
-  c.fillStyle='#c59b7c';c.fillRect(0,0,256,256)
+  c.fillStyle='#c7ac8e';c.fillRect(0,0,256,256)
   const rows=8,h=256/rows
   for(let row=0;row<rows;row++){
    const y=row*h,shift=row%2?.5:0
    for(let j=-1;j<8;j++){
     const x=(j+shift)*256/7
-    c.fillStyle='hsl('+(14+8*r())+' '+(36+12*r())+'% '+(48+r()*14)+'%)'
+    c.fillStyle='hsl('+(24+10*r())+' '+(22+10*r())+'% '+(50+r()*14)+'%)'
     c.fillRect(x+1.2,y+1.2,256/7-2.4,h-2.4)
-    if(r()<.25){c.fillStyle='#4d2f2530';c.fillRect(x+4,y+4,256/7*.5,h*.25)}
+    if(r()<.3){c.fillStyle='#644c3a35';c.fillRect(x+4,y+4,256/7*.5,h*.28)}
    }
   }
-  for(let i=0;i<3000;i++){c.fillStyle=r()<.5?'#3d201838':'#ffe6d140';c.fillRect(r()*256,r()*256,1.5,1.5)}
+  for(let i=0;i<3000;i++){c.fillStyle=r()<.5?'#4a342838':'#fff0d940';c.fillRect(r()*256,r()*256,1.5,1.5)}
+ },1)
+ const ceramica=paintTex(256,c=>{
+  const r=rng(3412)
+  c.fillStyle='#d8c49c';c.fillRect(0,0,256,256)
+  const n=8,s=256/n
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+   const x=i*s,y=j*s
+   c.fillStyle=(i+j)%2?'#c9af7d':'#e5d7b5';c.fillRect(x+1,y+1,s-2,s-2)
+   c.fillStyle=(i+j)%2?'#9c7b4f':'#f2e7cb'
+   c.beginPath();c.moveTo(x+s/2,y+s*.18);c.lineTo(x+s*.82,y+s/2);c.lineTo(x+s/2,y+s*.82);c.lineTo(x+s*.18,y+s/2);c.closePath();c.fill()
+   c.strokeStyle='#8d6d4938';c.lineWidth=1;c.strokeRect(x+2,y+2,s-4,s-4)
+  }
+  for(let i=0;i<1400;i++){c.fillStyle=r()<.5?'#7a5a3828':'#fff4d445';c.fillRect(r()*256,r()*256,1.4,1.4)}
  },1)
  const azulejo=paintTex(256,c=>{
   const r=rng(8123)
@@ -111,7 +124,7 @@ function makeTextures(paintTex){
   }
   for(let i=0;i<15000;i++){c.fillStyle=r()<.5?'#5a4a3622':'#fff7e04a';c.fillRect(r()*512,r()*512,1.5,1.4)}
  },1)
- return {plaster,stone,roof,brick,azulejo,paving}
+ return {plaster,stone,roof,brick,azulejo,ceramica,paving}
 }
 
 function layer(name,map){
@@ -263,15 +276,15 @@ function buildBlock({ring,height,layers,floors,floorH=3.3,topExtra=.35,palette,d
  return {base,top,bottom,edges,min:mn,max:mx}
 }
 
-// Iglesia de San Juan de Dios: nave única encalada, portada adintelada con
-// columnas toscanas, hornacina con cruz bicolor y tres estrellas, ventanas del
-// coro y torre cuadrada de ladrillo con azulejos, tambor y chapitel vidriado.
+// Iglesia de San Juan de Dios: nave única encalada con cubierta a cuatro
+// aguas, portada adintelada con columnas toscanas, hornacina con cruz bicolor
+// y tres estrellas, ventanas del coro y torre encalada con sillares, campanario
+// de ladrillo y azulejos y chapitel de cerámica vidriada.
 function buildChurch({height,layers}){
- const {plaster,flat,roof,stone,brick,azulejo}=layers
- const eaveNave=8.2,ridgeNave=11.5,towerTop=22.5
+ const {plaster,flat,roof,stone,brick,azulejo,ceramica}=layers
  const ring=SJD_IGLESIA
  const {min:mn,max:mx}=groundRange(ring,height)
- const base=mx+.05,bottom=mn-.8,eave=base+eaveNave,ridge=base+ridgeNave
+ const base=mx+.05,bottom=mn-.8,eave=base+7.4,ridge=base+9.9
  // Plano local de fachada: P0 extremo izquierdo, P1 derecho, f exterior.
  const P0=ring[4],P1=ring[5]
  const dx=P1[0]-P0[0],dz=P1[1]-P0[1],L=hypot(dx,dz)
@@ -288,6 +301,10 @@ function buildChurch({height,layers}){
   const q0=cp(u0,f),q1=cp(u1,f)
   Lr.b.quad(Lr.P(q0,y0,tint),Lr.P(q1,y0,tint),Lr.P(q1,y1,tint),Lr.P(q0,y1,tint))
  }
+ const sidePanel=(Lr,u,f0,f1,y0,y1,tint)=>{
+  const q0=cp(u,f0),q1=cp(u,f1)
+  Lr.b.quad(Lr.P(q0,y0,tint),Lr.P(q1,y0,tint),Lr.P(q1,y1,tint),Lr.P(q0,y1,tint))
+ }
  const facadeArch=(Lr,uC,f,halfW,yBot,ySpring,tint,seg=10)=>{
   const q0=cp(uC-halfW,f),q1=cp(uC+halfW,f)
   Lr.b.quad(Lr.P(q0,yBot,tint),Lr.P(q1,yBot,tint),Lr.P(q1,ySpring,tint),Lr.P(q0,ySpring,tint))
@@ -302,136 +319,143 @@ function buildChurch({height,layers}){
  const facadeColumn=(Lr,uC,f,y0,y1,r,tint,seg=12)=>{
   for(let i=0;i<seg;i++){
    const a0=i*TAU/seg,a1=(i+1)*TAU/seg
-   const p0=cp(uC+r*cos(a0),f+r*sin(a0)),p1=cp(uC+r*cos(a1),f+r*sin(a1)),p2=cp(uC+r*cos(a1),f+r*sin(a1)),p3=cp(uC+r*cos(a0),f+r*sin(a0))
-   Lr.b.quad(Lr.P(p0,y0,tint),Lr.P(p1,y0,tint),Lr.P(p2,y1,tint),Lr.P(p3,y1,tint))
+   const p0=cp(uC+r*cos(a0),f+r*sin(a0)),p1=cp(uC+r*cos(a1),f+r*sin(a1))
+   Lr.b.quad(Lr.P(p0,y0,tint),Lr.P(p1,y0,tint),Lr.P(p1,y1,tint),Lr.P(p0,y1,tint))
   }
  }
  // Muros de la nave y cuerpo bajo de la torre según la huella OSM.
  const edges=edgeData(ring)
  for(const e of edges){
-  const isFacade=e.i===4
   vquad(plaster,e.A,e.B,bottom,base+.75,0xe1d7c5)
-  vquad(plaster,e.A,e.B,base+.75,isFacade?eave:base+8.0,0xfffaf0)
+  vquad(plaster,e.A,e.B,base+.75,eave,0xfffaf2)
  }
  // Ventanas altas y contrafuertes en los laterales.
  for(const idx of [1,7]){
   const e=edges[idx],n=e.L>12?3:2
   for(let j=0;j<n;j++){
    const s=e.L*((j+.5)/n)
-   drawWindow(flat,e,s,base+5.25,.76,1.62,{trim:0xe9dcc4,glass:0x263545,shutter:null,iron:0x22262a},false,false)
+   drawWindow(flat,e,s,base+4.6,.7,1.35,{trim:0xe6d6b8,glass:0x263545,shutter:null,iron:0x22262a},false,false)
   }
  }
  {
   const e=edges[1]
   for(const t of [.22,.46,.7,.88]){
    const s=e.L*t
-   addBoxOnEdge(stone,e,s-.27,s+.27,-.12,.42,base-.4,base+7.15,0xd9c4a2)
+   addBoxOnEdge(stone,e,s-.25,s+.25,-.10,.38,base-.4,base+6.55,0xd8bf94)
   }
  }
- // Gablete y cubierta de teja a dos aguas.
- const uNave=10.8,uRidge=uNave/2
- const gFront=cp(0,0),gLeft=cp(uNave,0),gTop=cp(uRidge,0)
- plaster.b.tri(plaster.P(gFront,eave,0xfffaf0),plaster.P(gLeft,eave,0xfffaf0),plaster.P(gTop,ridge,0xfffaf0))
+ // Cubierta de teja a cuatro aguas: sin gablete en la fachada, como en la
+ // plaza real; la torre ocupa el ángulo derecho.
+ const uRoofR=10.12,uRoofL=-.22,uRidge=(uRoofL+uRoofR)/2
  const roofP=(p,y)=>roof.Pplanar(p,y,0xffffff,2.2)
- const fl=cp(-.26,.36),fr=cp(uNave+.26,.36),bl=cp(-.26,-24.2),br=cp(uNave+.26,-24.2),rf=cp(uRidge,.36),rb=cp(uRidge,-24.2)
- roof.b.quad(roofP(fl,eave-.12),roofP(rf,ridge+.06),roofP(rb,ridge+.06),roofP(bl,eave-.12))
- roof.b.quad(roofP(rf,ridge+.06),roofP(fr,eave-.12),roofP(br,eave-.12),roofP(rb,ridge+.06))
- // Teja de cumbrera.
- facadeBox(roof,uRidge-.13,uRidge+.13,-24.2,.36,ridge+.02,ridge+.22,0xcf9a7a)
- // Cornisa y cruz de piedra en el vértice.
- facadeBox(stone,-.05,uNave+.05,-.02,.20,eave-.16,eave+.05,0xeadbc3)
- facadeBox(stone,uRidge-.07,uRidge+.07,-.05,.08,ridge-.08,ridge+.95,0xe9dcc4)
- facadeBox(stone,uRidge-.27,uRidge+.27,-.05,.08,ridge+.42,ridge+.56,0xe9dcc4)
- // Portada: centro de la nave.
+ const evY=eave-.10,rvY=ridge
+ const FL=cp(uRoofL,.28),FR=cp(uRoofR,.28),BL=cp(uRoofL,-24.2),BR=cp(uRoofR,-24.2)
+ const R1=cp(uRidge,-3.25),R2=cp(uRidge,-20.95)
+ roof.b.tri(roofP(FL,evY),roofP(FR,evY),roofP(R1,rvY))
+ roof.b.tri(roofP(BL,evY),roofP(R2,rvY),roofP(BR,evY))
+ roof.b.quad(roofP(FL,evY),roofP(R1,rvY),roofP(R2,rvY),roofP(BL,evY))
+ roof.b.quad(roofP(FR,evY),roofP(BR,evY),roofP(R2,rvY),roofP(R1,rvY))
+ facadeBox(roof,uRidge-.13,uRidge+.13,-20.95,-3.25,ridge+.02,ridge+.20,0xcc9a7c)
+ facadeBox(stone,-.06,uRoofR+.04,.02,.22,eave-.16,eave+.05,0xeadbc3)
+ // Portada: centro de la nave, con piedra ocre como en la fotografía.
  const uC=5.4
- // Escalinata de piedra.
- for(const [i,w,fDeep,top] of [[0,4.4,1.0,base+.04],[1,4.9,1.42,base-.11],[2,5.4,1.84,base-.26]])
-  facadeBox(stone,uC-w/2,uC+w/2,.05,fDeep,base-.85,top,0xdcc9a9)
- const doorTop=base+3.12
- // Puerta y jambas con relieves geométricos.
- facadePanel(flat,uC-1.0,uC+1.0,base+.05,doorTop,.045,0x4a2d1e)
+ for(const [w,fDeep,top] of [[4.3,1.0,base+.04],[4.8,1.42,base-.11],[5.3,1.84,base-.26]])
+  facadeBox(stone,uC-w/2,uC+w/2,.05,fDeep,base-.85,top,0xd8b27a)
+ const doorTop=base+3.05
+ facadePanel(flat,uC-.95,uC+.95,base+.05,doorTop,.045,0x8f5c30)
  for(let r=0;r<3;r++)for(let col=0;col<2;col++){
   const y0=base+.18+(doorTop-base-.36)*r/3,y1=base+.18+(doorTop-base-.36)*(r+.72)/3
-  const u0=uC-1.0+(.12+.40*col)*2.0,u1=uC-1.0+(.48+.40*col)*2.0
-  facadePanel(flat,u0,u1,y0,y1,.064,0x5e3a27)
+  const u0=uC-.95+(.12+.40*col)*1.9,u1=uC-.95+(.48+.40*col)*1.9
+  facadePanel(flat,u0,u1,y0,y1,.064,0xa26d3c)
  }
- facadePanel(flat,uC-.028,uC+.028,base+.06,doorTop,.075,0x24140e)
- facadePanel(flat,uC+.13,uC+.21,base+1.35,base+1.5,.08,0xcaa557)
+ facadePanel(flat,uC-.028,uC+.028,base+.06,doorTop,.075,0x4a2c17)
+ facadePanel(flat,uC+.12,uC+.20,base+1.32,base+1.47,.08,0xd8b159)
  for(const s of [-1,1]){
-  facadeBox(stone,uC+s*1.0-0,uC+s*1.44,.02,.23,base-.02,doorTop+.42,0xe2d0b0)
+  facadeBox(stone,uC+s*.95,uC+s*1.38,.02,.23,base-.02,doorTop+.4,0xdba85f)
   for(let j=0;j<4;j++){
-   const y=base+.45+j*.68
-   facadePanel(stone,uC+s*1.06-(s<0?.28:0),uC+s*1.06+(s>0?.28:0),y,y+.30,.245,j%2?0xcdb48e:0xe9d8ba)
+   const y=base+.42+j*.65
+   facadePanel(stone,uC+s*1.0-(s<0?.26:0),uC+s*1.0+(s>0?.26:0),y,y+.28,.245,j%2?0xc08b4a:0xead0a1)
   }
  }
- facadeBox(stone,uC-1.46,uC+1.46,.02,.28,doorTop,doorTop+.46,0xe2d0b0)
+ facadeBox(stone,uC-1.40,uC+1.40,.02,.28,doorTop,doorTop+.44,0xdba85f)
  for(let j=0;j<7;j++){
-  const u0=uC-1.22+j*.35
-  facadePanel(stone,u0,u0+.26,doorTop+.08,doorTop+.37,.295,j%2?0xcdb48e:0xe9d8ba)
+  const u0=uC-1.16+j*.34
+  facadePanel(stone,u0,u0+.24,doorTop+.07,doorTop+.35,.295,j%2?0xc08b4a:0xead0a1)
  }
  // Columnas toscanas adosadas.
  for(const s of [-1,1]){
-  const u=uC+s*1.82
-  facadeBox(stone,u-.31,u+.31,.0,.46,base+.02,base+.60,0xdfcdae)
-  facadeColumn(stone,u,.22,base+.60,base+3.48,.195,0xe6d6b9)
-  facadeBox(stone,u-.245,u+.245,.0,.405,base+.54,base+.68,0xeadcc2)
-  facadeBox(stone,u-.27,u+.27,.0,.43,base+3.44,base+3.60,0xeadcc2)
-  facadeBox(stone,u-.31,u+.31,.0,.46,base+3.60,base+3.76,0xe0cfaf)
+  const u=uC+s*1.75
+  facadeBox(stone,u-.29,u+.29,0,.44,base+.02,base+.58,0xd9b176)
+  facadeColumn(stone,u,.21,base+.58,base+3.40,.185,0xdfb77c)
+  facadeBox(stone,u-.235,u+.235,0,.39,base+.52,base+.66,0xe6c592)
+  facadeBox(stone,u-.26,u+.26,0,.42,base+3.36,base+3.52,0xe6c592)
+  facadeBox(stone,u-.30,u+.30,0,.45,base+3.52,base+3.68,0xdab27a)
  }
  // Entablamento y cornisa.
- facadeBox(stone,uC-2.28,uC+2.28,-.02,.43,base+3.76,base+4.02,0xe2d2b4)
- facadeBox(stone,uC-2.18,uC+2.18,-.02,.38,base+4.02,base+4.26,0xd9c7a7)
- facadeBox(stone,uC-2.45,uC+2.45,-.02,.62,base+4.26,base+4.44,0xebddc4)
+ facadeBox(stone,uC-2.20,uC+2.20,-.02,.43,base+3.68,base+3.92,0xd9ac6c)
+ facadeBox(stone,uC-2.10,uC+2.10,-.02,.38,base+3.92,base+4.14,0xcf9f5c)
+ facadeBox(stone,uC-2.36,uC+2.36,-.02,.60,base+4.14,base+4.32,0xe3ba77)
  // Hornacina con cruz bicolor y tres estrellas.
- const nC=uC
- const yN0=base+5.55
- facadeArch(stone,nC,.055,.60,yN0-.14,base+6.36,0xe0cfaf,10)
- facadeArch(flat,nC,.085,.44,yN0,base+6.33,0x2b547f,10)
- facadeBox(stone,nC-.30,nC+.30,.08,.26,yN0,yN0+.24,0xe6d6b9)
- // Cruz bicolor sobre podio.
- facadePanel(flat,nC-.055,nC+.055,yN0+.24,base+6.18,.20,0xfff3d4)
- facadePanel(flat,nC-.18,nC+.18,yN0+.65,yN0+.75,.21,0xb53a2c)
- facadePanel(flat,nC-.045,nC+.045,base+6.18,base+6.34,.20,0xb53a2c)
- // Tres estrellas doradas en el cielo de la hornacina.
+ const nC=uC,yN0=base+5.42
+ facadeArch(stone,nC,.055,.56,yN0-.13,base+6.24,0xd9af70,10)
+ facadeArch(flat,nC,.085,.41,yN0,base+6.21,0x2b547f,10)
+ facadeBox(stone,nC-.28,nC+.28,.08,.26,yN0,yN0+.22,0xdfb77c)
+ facadePanel(flat,nC-.05,nC+.05,yN0+.22,base+6.02,.20,0xfff3d4)
+ facadePanel(flat,nC-.17,nC+.17,yN0+.60,yN0+.69,.21,0xb53a2c)
+ facadePanel(flat,nC-.042,nC+.042,base+6.02,base+6.17,.20,0xb53a2c)
  const star=(u,y,r)=>{const pts=[];for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,rr=k%2?r*.44:r;pts.push([u+rr*cos(a),y+rr*sin(a)])}
-  for(let k=1;k<9;k++){const p0=cp(pts[0][0],.205),p1=cp(pts[k][0],.205),p2=cp(pts[k+1][0],.205);flat.b.tri(flat.P(p0,pts[0][1],0xf4c65a),flat.P(p1,pts[k][1],0xf4c65a),flat.P(p2,pts[k+1][1],0xf4c65a))}}
- star(nC-.23,base+6.38,.075);star(nC+.23,base+6.38,.075);star(nC,base+6.60,.07)
- // Ventanas del coro flanqueando la hornacina.
+  for(let k=1;k<9;k++){
+   const p0=cp(pts[0][0],.205),p1=cp(pts[k][0],.205),p2=cp(pts[k+1][0],.205)
+   flat.b.tri(flat.P(p0,pts[0][1],0xf4c65a),flat.P(p1,pts[k][1],0xf4c65a),flat.P(p2,pts[k+1][1],0xf4c65a))
+  }}
+ star(nC-.21,base+6.23,.07);star(nC+.21,base+6.23,.07);star(nC,base+6.43,.065)
+ // Ventanas del coro, más pequeñas que antes.
  for(const u of [2.15,8.65]){
-  facadePanel(stone,u-.64,u+.64,base+5.52,base+6.98,.05,0xe6d6b9)
-  facadePanel(flat,u-.48,u+.48,base+5.68,base+6.82,.07,0x33404a)
-  facadePanel(flat,u-.03,u+.03,base+5.68,base+6.82,.083,0xe6d6b9)
-  facadePanel(flat,u-.48,u+.48,base+6.22,base+6.28,.083,0xe6d6b9)
-  facadePanel(stone,u-.72,u+.72,base+5.38,base+5.52,.10,0xeadcc2)
+  facadePanel(stone,u-.48,u+.48,base+5.56,base+6.64,.05,0xd8af72)
+  facadePanel(flat,u-.34,u+.34,base+5.69,base+6.50,.07,0x33404a)
+  facadePanel(flat,u-.026,u+.026,base+5.69,base+6.50,.083,0xd8af72)
+  facadePanel(flat,u-.34,u+.34,base+6.07,base+6.12,.083,0xd8af72)
+  facadePanel(stone,u-.56,u+.56,base+5.44,base+5.56,.10,0xe3c28c)
  }
  // Dos azulejos a los lados de la hornacina.
  for(const u of [3.45,7.35]){
-  facadePanel(stone,u-.36,u+.36,base+5.65,base+6.62,.055,0xe2d1b2)
-  facadePanel(azulejo,u-.27,u+.27,base+5.74,base+6.53,.075,0xffffff)
+  facadePanel(stone,u-.30,u+.30,base+5.62,base+6.52,.055,0xd8af72)
+  facadePanel(azulejo,u-.22,u+.22,base+5.71,base+6.43,.075,0xffffff)
  }
- // Torre a la derecha de la fachada: fuste de ladrillo, campanario de
- // azulejos, tambor y chapitel de cerámica vidriada.
+ // Torre a la derecha: fuste encalado con sillares, campanario de ladrillo
+ // con azulejos, cornisa, tambor y chapitel de cerámica vidriada.
  const tU0=10.12,tU1=13.54,tF0=.06,tF1=-3.55,tUC=(tU0+tU1)/2,tFC=(tF0+tF1)/2
- facadeBox(brick,tU0,tU1,tF1,tF0,bottom,base+13.35,0xf3e3d5)
- // Sillares de esquina.
- for(const u of [tU0+.14,tU1-.14])facadeBox(stone,u-.14,u+.14,tF1,tF0+.04,base+.2,base+13.2,0xe6d7c0)
- // Saeteras y paneles de azulejo en el fuste.
- facadePanel(flat,tUC-.16,tUC+.16,base+5.2,base+6.7,tF0+.065,0x2c3034)
- facadePanel(flat,tUC-.13,tUC+.13,base+9.2,base+10.5,tF0+.065,0x2c3034)
- for(const [f,flip] of [[tF0+.05,1],[tF1-.05,-1]]){
-  const Lw=1.25,uc=tUC
-  const p0=cp(uc-Lw/2,f),p1=cp(uc+Lw/2,f)
-  const q0=cp(flip>0?uc-.42:uc+.42,f+(flip>0?.03:-.03))
-  // marco y panel de azulejo en las caras frontal y trasera
-  facadeBox(stone,uc-.78,uc+.78,f+(flip>0?.03:-.15),f+(flip>0?.15:-.03),base+7.7,base+9.0,0xe4d4b8)
-  facadePanel(azulejo,uc-.64,uc+.64,base+7.84,base+8.86,f+(flip>0?.16:-.16),0xffffff)
+ const belfryBottom=base+11.2,belfryTop=base+14.5,corniceTop=base+14.9
+ const atticTop=base+15.7,atticCorniceTop=base+15.9,spireApex=base+19.15
+ facadeBox(plaster,tU0,tU1,tF1,tF0,bottom,belfryBottom,0xfffaf2)
+ for(let k=0,y=base+.22;y<belfryBottom-.7;y+=.78,k++){
+  const w=k%2?.36:.26,tint=k%2?0xd8ba8e:0xecd6b3,yt=Math.min(y+.52,belfryBottom-.22)
+  facadeBox(stone,tU0-.05,tU0-.05+w,tF0+.07,tF0-.34,y,yt,tint)
+  facadeBox(stone,tU1+.05-w,tU1+.05,tF0+.07,tF0-.34,y,yt,tint)
+  facadeBox(stone,tU0-.05,tU0-.05+w,tF1+.34,tF1-.07,y,yt,tint)
+  facadeBox(stone,tU1+.05-w,tU1+.05,tF1+.34,tF1-.07,y,yt,tint)
  }
- // Campanario (azulejos con arcos y campanas).
- const belfryBottom=base+13.35,belfryTop=base+17.05
- facadeBox(azulejo,tU0-.06,tU1+.06,tF1-.06,tF0+.06,belfryBottom,belfryTop,0xffffff)
- for(const [f,side] of [[tF0+.11,1],[tF1-.11,-1]]){
-  facadeBox(stone,tU0+.02,tU0+.28,f-(side>0?.04:-.10),f+(side>0?.10:-.04),belfryBottom,belfryTop,0xe6d6b9)
-  facadeBox(stone,tU1-.28,tU1-.02,f-(side>0?.04:-.10),f+(side>0?.10:-.04),belfryBottom,belfryTop,0xe6d6b9)
+ facadePanel(flat,tUC-.13,tUC+.13,base+4.9,base+6.45,tF0+.025,0x2c3034)
+ facadePanel(flat,tUC-.11,tUC+.11,base+7.9,base+9.1,tF0+.025,0x2c3034)
+ facadeBox(stone,tU0-.10,tU1+.10,tF1-.10,tF0+.10,belfryBottom-.20,belfryBottom+.06,0xe3cda4)
+ // Campanario.
+ facadeBox(brick,tU0,tU1,tF1,tF0,belfryBottom,belfryTop,0xfff1dd)
+ for(const [u0,u1,f0,f1] of [[tU0-.06,tU0+.31,tF0+.08,tF0-.31],[tU1-.31,tU1+.06,tF0+.08,tF0-.31],
+  [tU0-.06,tU0+.31,tF1+.31,tF1-.08],[tU1-.31,tU1+.06,tF1+.31,tF1-.08]])
+  facadeBox(stone,u0,u1,f0,f1,belfryBottom,belfryTop,0xe4cfa6)
+ for(const side of [1,-1]){
+  const f=side>0?tF0+.07:tF1-.07
+  for(const du of [-1.23,1.23]){
+   facadePanel(stone,tUC+du-.24,tUC+du+.24,belfryBottom+.33,belfryTop-.26,f,0xe0c79b)
+   facadePanel(azulejo,tUC+du-.18,tUC+du+.18,belfryBottom+.41,belfryTop-.34,f+(side>0?.012:-.012),0xffffff)
+  }
+ }
+ for(const side of [-1,1]){
+  const u=side<0?tU0-.07:tU1+.07
+  for(const df of [-1.23,1.23]){
+   sidePanel(stone,u,tFC+df-.24,tFC+df+.24,belfryBottom+.33,belfryTop-.26,0xe0c79b)
+   sidePanel(azulejo,u+(side<0?-.012:.012),tFC+df-.18,tFC+df+.18,belfryBottom+.41,belfryTop-.34,0xffffff)
+  }
  }
  const belfryArch=(map2,center,halfW,yBot,ySpring,color,seg=10)=>{
   const p0=map2(center-halfW,yBot),p1=map2(center+halfW,yBot)
@@ -444,52 +468,42 @@ function buildChurch({height,layers}){
  }
  const bellAt=(map2,center,y,scale=1)=>{
   const P=(u,v,c)=>flat.P(map2(center+u*scale,y+v*scale),y+v*scale,c)
-  flat.b.quad(P(-.24,-.12,0xb98633),P(.24,-.12,0xb98633),P(.15,.28,0xc9973d),P(-.15,.28,0xc9973d))
-  flat.b.tri(P(-.15,.28,0xc9973d),P(.15,.28,0xc9973d),P(0,.42,0xd6a64a))
-  flat.b.quad(P(-.05,-.28,0x7a5b25),P(.05,-.28,0x7a5b25),P(.05,-.12,0x7a5b25),P(-.05,-.12,0x7a5b25))
+  flat.b.quad(P(-.21,-.10,0xb98633),P(.21,-.10,0xb98633),P(.13,.25,0xc9973d),P(-.13,.25,0xc9973d))
+  flat.b.tri(P(-.13,.25,0xc9973d),P(.13,.25,0xc9973d),P(0,.38,0xd6a64a))
+  flat.b.quad(P(-.045,-.25,0x7a5b25),P(.045,-.25,0x7a5b25),P(.045,-.10,0x7a5b25),P(-.045,-.10,0x7a5b25))
  }
  for(const side of [1,-1]){
-  const f=side>0?tF0+.08:tF1-.08
-  belfryArch((u,y)=>cp(u,f),tUC,1.05,base+13.75,base+14.9,0x1f2528)
-  bellAt((u,y)=>cp(u,f),tUC,base+14.35,1)
+  const f=side>0?tF0+.09:tF1-.09
+  belfryArch((u,y)=>cp(u,f),tUC,.86,belfryBottom+.32,belfryTop-1.15,0x1d2427)
+  bellAt((u,y)=>cp(u,f),tUC,belfryBottom+1.42,.9)
  }
  for(const side of [-1,1]){
-  const u=side<0?tU0-.02:tU1+.02
-  belfryArch((v,y)=>cp(u,v),tFC,1.05,base+13.75,base+14.9,0x1f2528)
-  bellAt((v,y)=>cp(u,v),tFC,base+14.35,1)
+  const u=side<0?tU0-.09:tU1+.09
+  belfryArch((v,y)=>cp(u,v),tFC,.86,belfryBottom+.32,belfryTop-1.15,0x1d2427)
+  bellAt((v,y)=>cp(u,v),tFC,belfryBottom+1.42,.9)
  }
- // Cornisa, tambor ortogonal y chapitel.
- facadeBox(stone,tU0-.34,tU1+.34,tF1-.34,tF0+.34,belfryTop,belfryTop+.42,0xeadcc3)
- const drumHalf=1.42
- facadeBox(stone,tUC-drumHalf- .14,tUC+drumHalf+.14,tFC-drumHalf-.14,tFC+drumHalf+.14,belfryTop+.42,belfryTop+.60,0xeadcc3)
- facadeBox(azulejo,tUC-drumHalf,tUC+drumHalf,tFC-drumHalf,tFC+drumHalf,belfryTop+.60,belfryTop+1.65,0xffffff)
+ // Cornisa, tambor ortogonal con azulejos y chapitel cerámico.
+ facadeBox(stone,tU0-.34,tU1+.34,tF1-.34,tF0+.34,belfryTop,corniceTop,0xe8d2aa)
+ const drumHalf=1.32
+ facadeBox(plaster,tUC-drumHalf,tUC+drumHalf,tFC-drumHalf,tFC+drumHalf,corniceTop,atticTop,0xf3e8d3)
  for(const side of [1,-1]){
-  const f=tFC+side*(drumHalf+.03)
-  for(const du of [-.62,.62]){
-   const u=tUC+du
-   flat.b.quad(flat.P(cp(u-.20,f),belfryTop+.82,0x27303a),flat.P(cp(u+.20,f),belfryTop+.82,0x27303a),flat.P(cp(u+.20,f),belfryTop+1.42,0x27303a),flat.P(cp(u-.20,f),belfryTop+1.42,0x27303a))
-  }
+  const f=side>0?tFC+drumHalf+.012:tFC-drumHalf-.012
+  facadePanel(azulejo,tUC-.42,tUC+.42,corniceTop+.16,atticTop-.14,f,0xffffff)
  }
  for(const side of [-1,1]){
-  const u=tUC+side*(drumHalf+.03)
-  for(const df of [-.62,.62]){
-   const f=tFC+df
-   flat.b.quad(flat.P(cp(u,f-.20),belfryTop+.82,0x27303a),flat.P(cp(u,f+.20),belfryTop+.82,0x27303a),flat.P(cp(u,f+.20),belfryTop+1.42,0x27303a),flat.P(cp(u,f-.20),belfryTop+1.42,0x27303a))
-  }
+  const u=side<0?tUC-drumHalf-.012:tUC+drumHalf+.012
+  sidePanel(azulejo,u,tFC-.42,tFC+.42,corniceTop+.16,atticTop-.14,0xffffff)
  }
- facadeBox(stone,tUC-drumHalf-.22,tUC+drumHalf+.22,tFC-drumHalf-.22,tFC+drumHalf+.22,belfryTop+1.65,belfryTop+1.86,0xeadcc3)
- const spireBase=belfryTop+1.86,spireApex=base+22.65,halfS=1.55
- const sq=[[tUC-halfS,tFC-halfS],[tUC+halfS,tFC-halfS],[tUC+halfS,tFC+halfS],[tUC-halfS,tFC+halfS]]
+ facadeBox(stone,tUC-drumHalf-.18,tUC+drumHalf+.18,tFC-drumHalf-.18,tFC+drumHalf+.18,atticTop,atticCorniceTop,0xe6cfa5)
+ const halfS=1.40,sq=[[tUC-halfS,tFC-halfS],[tUC+halfS,tFC-halfS],[tUC+halfS,tFC+halfS],[tUC-halfS,tFC+halfS]]
  for(let i=0;i<4;i++){
   const a=sq[i],b=sq[(i+1)%4],pa=cp(a[0],a[1]),pb=cp(b[0],b[1]),ap=cp(tUC,tFC)
-  azulejo.b.tri(azulejo.Pplanar(pa,spireBase,0xffffff,1.3),azulejo.Pplanar(pb,spireBase,0xffffff,1.3),azulejo.Pplanar(ap,spireApex,0xffffff,1.3))
+  ceramica.b.tri(ceramica.Pplanar(pa,atticCorniceTop,0xffffff,1.25),ceramica.Pplanar(pb,atticCorniceTop,0xffffff,1.25),ceramica.Pplanar(ap,spireApex,0xffffff,1.25))
  }
- // Veleta con cruz de hierro.
- const topY=spireApex
- facadeBox(flat,tUC-.045,tUC+.045,tFC-.045,tFC+.045,topY,topY+.92,0x3a342d)
- facadeBox(flat,tUC-.30,tUC+.30,tFC-.04,tFC+.04,topY+.55,topY+.65,0x3a342d)
- // Remate de la portada y del colegio se añaden desde buildInstituto.
- return {base,eave,ridge,towerTop:base+towerTop,edges}
+ // Cruz de hierro en lo alto.
+ facadeBox(flat,tUC-.04,tUC+.04,tFC-.04,tFC+.04,spireApex,spireApex+.72,0x3a342d)
+ facadeBox(flat,tUC-.25,tUC+.25,tFC-.035,tFC+.035,spireApex+.42,spireApex+.50,0x3a342d)
+ return {base,eave,ridge,towerTop:spireApex+.72,edges}
 }
 
 function signTexture(){
@@ -505,26 +519,89 @@ function signTexture(){
 }
 
 function buildInstitute({height,layers,scene,meshes}){
- const {plaster,flat,roof,stone}=layers
  const palette={
-  wall:0xfffbf2,plinth:0xd9cfc0,trim:0xf2ebdf,glass:0x2d3c49,
-  shutter:0x71806a,iron:0x222528,door:0x4b2e1e,doorPanel:0x5c3a27
+  wall:0xfffdf8,plinth:0xd9cfc0,trim:0xf4efe5,glass:0x2f3d48,
+  shutter:0x7c817a,iron:0x222528,door:0x5a3b24,doorPanel:0x6d4a2d
  }
  const info=buildBlock({
   ring:SJD_INSTITUTO,height,layers,floors:2,floorH:3.35,topExtra:.45,
   palette,doors:{12:{t:.5,w:2.15,h:2.65,stoneFrame:true}},
-  winW:1.0,winH:1.34,grille:true
+  winW:.88,winH:1.18,grille:true
  })
- // Rótulo del instituto sobre la puerta principal (arista 12).
- const e=info.edges[12],s=e.L*.5
- const pos=atEdge(e,.5,.33)
+ // Rótulo discreto del instituto sobre la puerta principal (arista 12).
+ const e=info.edges[12]
+ const pos=atEdge(e,.5,.31)
  const tex=signTexture()
- const sign=new T.Mesh(new T.PlaneGeometry(3.8,.72),new T.MeshBasicMaterial({map:tex}))
+ const sign=new T.Mesh(new T.PlaneGeometry(2.8,.52),new T.MeshBasicMaterial({map:tex}))
  sign.name='San Juan de Dios · rótulo del instituto'
- sign.position.set(pos[0],info.base+3.82,pos[1])
+ sign.position.set(pos[0],info.base+3.76,pos[1])
  sign.rotation.y=atan2(e.nx,e.nz)
  scene.add(sign);meshes.push(sign)
  return info
+}
+
+// Árboles redondos y farol de la plaza, como en la vista de la calle.
+function addCylW(L,x,z,y0,y1,rb,rt,tint,seg=8){
+ for(let i=0;i<seg;i++){
+  const a0=TAU*i/seg,a1=TAU*(i+1)/seg
+  const p0=[x+rb*cos(a0),z+rb*sin(a0)],p1=[x+rb*cos(a1),z+rb*sin(a1)]
+  const p2=[x+rt*cos(a1),z+rt*sin(a1)],p3=[x+rt*cos(a0),z+rt*sin(a0)]
+  L.b.quad(L.P(p0,y0,tint),L.P(p1,y0,tint),L.P(p2,y1,tint),L.P(p3,y1,tint))
+ }
+}
+function addBlob(L,cx,cy,cz,rx,ry,rz,tint,seg=8,rings=4){
+ const pts=[]
+ for(let i=0;i<=rings;i++){
+  const phi=PI*i/rings,sy=cos(phi),sr=sin(phi),ring=[]
+  for(let j=0;j<seg;j++){const a=TAU*j/seg;ring.push([cx+rx*sr*cos(a),cy+ry*sy,cz+rz*sr*sin(a)])}
+  pts.push(ring)
+ }
+ const P=v=>L.P([v[0],v[2]],v[1],tint)
+ for(let j=0;j<seg;j++){
+  const j1=(j+1)%seg
+  L.b.tri(P(pts[0][0]),P(pts[1][j1]),P(pts[1][j]))
+  L.b.tri(P(pts[rings][0]),P(pts[rings-1][j]),P(pts[rings-1][j1]))
+ }
+ for(let i=1;i<rings-1;i++)for(let j=0;j<seg;j++){
+  const j1=(j+1)%seg
+  L.b.quad(P(pts[i][j]),P(pts[i][j1]),P(pts[i+1][j1]),P(pts[i+1][j]))
+ }
+}
+function addWorldBox(L,cx,cy,cz,w,h,d,tint){
+ const x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2,y0=cy-h/2,y1=cy+h/2
+ const q=(ax,az,bx,bz,y0_,y1_)=>L.b.quad(L.P([ax,az],y0_,tint),L.P([bx,bz],y0_,tint),L.P([bx,bz],y1_,tint),L.P([ax,az],y1_,tint))
+ q(x0,z0,x1,z0,y0,y1);q(x1,z0,x1,z1,y0,y1);q(x1,z1,x0,z1,y0,y1);q(x0,z1,x0,z0,y0,y1)
+ L.b.quad(L.P([x0,z0],y1,tint),L.P([x1,z0],y1,tint),L.P([x1,z1],y1,tint),L.P([x0,z1],y1,tint))
+ L.b.quad(L.P([x0,z0],y0,tint),L.P([x0,z1],y0,tint),L.P([x1,z1],y0,tint),L.P([x1,z0],y0,tint))
+}
+function addTree(L,height,x,z,size,seed){
+ const rnd=rng(seed),y0=height(x,z)
+ const trunkH=size*1.9
+ addCylW(L,x,z,y0-.08,y0+trunkH,.11+size*.045,.09+size*.028,0x5f4630,8)
+ const cy=y0+size*2.12,greens=[0x4d7a3f,0x588748,0x466f39,0x638f50]
+ addBlob(L,x,cy,z,size,size*.66,size*.88,greens[seed%greens.length],10,5)
+ for(let k=0;k<3;k++){
+  const a=rnd()*TAU,d=size*(.32+.12*rnd()),r=size*(.48+.12*rnd())
+  addBlob(L,x+cos(a)*d,cy+size*(.10+.22*rnd()-.12),z+sin(a)*d,r,r*(.72+.12*rnd()),r*(.82+.12*rnd()),greens[(seed+k+1)%greens.length],8,4)
+ }
+}
+function addLamp(L,height,x,z){
+ const y0=height(x,z)
+ addCylW(L,x,z,y0-.05,y0+.20,.24,.18,0x1f2523,10)
+ addCylW(L,x,z,y0+.20,y0+.38,.17,.10,0x242b28,10)
+ addCylW(L,x,z,y0+.38,y0+2.95,.062,.05,0x1b2220,8)
+ addCylW(L,x,z,y0+1.95,y0+2.03,.10,.10,0x242b28,8)
+ addCylW(L,x,z,y0+2.83,y0+2.92,.09,.07,0x242b28,8)
+ addWorldBox(L,x,y0+2.92,z,1.02,.065,.065,0x1b2220)
+ for(const s of [-1,1]){
+  const lx=x+s*.48
+  addWorldBox(L,lx,y0+2.97,z,.22,.06,.22,0x1b2220)
+  addWorldBox(L,lx,y0+2.81,z,.155,.25,.155,0xf1d78d)
+  addWorldBox(L,lx,y0+2.675,z,.19,.045,.19,0x1b2220)
+  for(const [dx,dz] of [[-.08,-.08],[.08,-.08],[-.08,.08],[.08,.08]])
+   addWorldBox(L,lx+dx,y0+2.81,z+dz,.026,.27,.026,0x1b2220)
+ }
+ addWorldBox(L,x,y0+3.0,z,.05,.22,.05,0x1b2220)
 }
 
 export function buildSanJuanDios({scene,paintTex,height,spacing}){
@@ -535,8 +612,10 @@ export function buildSanJuanDios({scene,paintTex,height,spacing}){
   flat:layer('San Juan de Dios · huecos y carpintería',white),
   stone:layer('San Juan de Dios · portada y sillares',tex.stone),
   roof:layer('San Juan de Dios · cubiertas de teja',tex.roof),
-  brick:layer('San Juan de Dios · torre de ladrillo',tex.brick),
-  azulejo:layer('San Juan de Dios · azulejos',tex.azulejo)
+  brick:layer('San Juan de Dios · torre y campanario',tex.brick),
+  azulejo:layer('San Juan de Dios · azulejos',tex.azulejo),
+  ceramica:layer('San Juan de Dios · chapitel cerámico',tex.ceramica),
+  verde:layer('San Juan de Dios · árboles y farol',white)
  }
  const meshes=[]
  // Pabellón moderno del oeste (tres plantas).
@@ -568,6 +647,8 @@ export function buildSanJuanDios({scene,paintTex,height,spacing}){
  })
  buildInstitute({height,layers,scene,meshes})
  buildChurch({height,layers})
+ for(const [i,[x,z,size]] of SJD_TREES.entries())addTree(layers.verde,height,x,z,size,17+i*31)
+ addLamp(layers.verde,height,...SJD_LAMP)
  // Pavimento de la plaza, del atrio y del apeadero del instituto.
  const plaza=tiledSurface({scene,height,spacing},[SJD_PLAZA],tex.paving,.055,[-286,-911],[1,0])
  plaza.name='San Juan de Dios · plaza';plaza.receiveShadow=true;meshes.push(plaza)
