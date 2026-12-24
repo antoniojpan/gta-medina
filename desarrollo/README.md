@@ -2,6 +2,18 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.57.0 el juego arranca en el nivel 1 y solo está abierta la zona de La Alameda y alrededores. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Revisión de preguntas: primera tanda (0.58.0)
+
+**Alcance.** Primera tanda de la revisión completa de [REVISION_PREGUNTAS.md](REVISION_PREGUNTAS.md): los 16 bloqueantes, todas las preguntas del nivel 1, las de dificultad 1 con problemas de respuesta larga u opciones, y la regla global de conectores iniciales.
+
+**Validador.** [misiones.js](misiones.js) añade `stripStart()` y `igualTexto()` compara también sin la preposición o el artículo inicial: `Plaza de España` equivale a `En la Plaza de España`, `1898` a `En 1898`, `Virgen de la Paz` a `A la Virgen de la Paz`, etc. Se mantiene la tolerancia a errores y los números escritos.
+
+**Preguntas corregidas.** [preparar_preguntas.py](preparar_preguntas.py) añade `canonica` y las correcciones de los bloqueantes: fechas legibles (48, 56, 101, 136, 146, 148), «Ambas son correctas» con opciones (214, 326), erratas y respuestas canónicas rechazadas (73, 92, 93, 106, 183, 225, 272, 381), y 56/272 sin erratas de enunciado. Las preguntas del nivel 1 y las de dificultad 1 revisadas incrustan las opciones originales y aceptan respuestas cortas o palabras clave: 303, 307, 310, 311, 318, 320, 321, 325, 327, 333, 335, 337, 340, 341, 344, 345, 346, 350, 351, 352, 359, 360, 366, 368, 370, 371, 372, 373, 382, 384, 386, 390, 391 y 392. Se conservan los lugares del nivel 1 y se corrigen los lugares de 341 (Arco de la Pastora) y 359 (Portada de la Iglesia Mayor). La generación de pistas usa la respuesta canónica sin conector inicial y cuenta solo letras/dígitos, evitando recuentos imposibles. [preguntas.js](preguntas.js) se regeneró.
+
+**Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Revisión de preguntas` comprueba las variantes aceptadas y rechazadas de los bloqueantes, el nivel 1, las preguntas de dificultad 1 tratadas y los conectores iniciales. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.58.0-7221ba990a`; MD5 de `Medina.html` `1f01ffa1cf3ef79f3a5102f595a65e1c`, `index.html` `5283d19801d7336d401f158edabd0f21` y `sw.js` `ecf1d7f713bcc85be6995fc83150e112`.
+
+**Pendiente.** Segunda tanda: 87 respuestas largas de dificultad 2–4, formatos y abreviaturas restantes, enunciados incompletos de 2–4, preguntas con imagen sin contexto (308, 383, 385), lugares `asido`/fallbacks y repaso final de pistas.
+
 ## Minimapa: lo no accesible en negro (0.57.2)
 
 **Cambio.** En [main.js](main.js) se ha movido el pintado de la zona cerrada al final de `drawMap()`, después de coches, marcadores y waypoint, y antes de la brújula y el jugador. En el minimapa (`full=false`, mapa circular superior derecho) todo lo que cae fuera del polígono `NIVEL_1.polygon` se pinta con `#000` opaco; así la parte no accesible del mundo se ve en negro y no deja ver vehículos ni rótulos de zonas cerradas. El borde de la zona abierta se mantiene en dorado discontinuo. El plano grande (`full=true`) conserva el sombreado tenue `#0b222a66` para seguir leyendo el callejero.

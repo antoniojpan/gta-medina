@@ -1,6 +1,8 @@
 # Revisión completa de las preguntas (390)
 
-**Fecha:** 24 de diciembre de 2026 · **Base revisada:** `desarrollo/preguntas.js` (390 preguntas jugables generadas por `preparar_preguntas.py`). El libro original `antiguo tridonia/TrivialMedina.xlsx` no se ha tocado. Esta revisión es un informe de trabajo: no modifica todavía el juego ni la base.
+**Fecha:** 24 de diciembre de 2026 · **Base revisada:** `desarrollo/preguntas.js` (390 preguntas jugables generadas por `preparar_preguntas.py`). El libro original `antiguo tridonia/TrivialMedina.xlsx` no se ha tocado.
+
+**Estado de implantación (versión 0.58.0).** Se ha implantado la primera tanda: los **16 bloqueantes** (`48, 56, 73, 92, 93, 101, 106, 136, 146, 148, 183, 214, 225, 272, 326, 381`), todas las preguntas del **nivel 1** y la mayoría de **dificultad 1** revisadas (`299, 303, 307, 310, 318, 320, 325, 327, 333, 335, 337, 340, 341, 344, 345, 346, 350, 351, 352, 359, 360, 366, 368, 370, 371, 373, 382, 384, 386, 390, 391, 392`), la regla global de **conectores iniciales** (`igualTexto`) y la regeneración de pistas sin recuentos engañosos. Queda pendiente la siguiente tanda: respuestas largas de dificultad 2–4, abreviaturas y formatos restantes (apartado 4), enunciados incompletos de 2–4, las preguntas con imagen que siguen sin contexto (308, 383, 385 y revisar 238/303), revisar los lugares `asido`/fallbacks del apartado 7.4 y las pistas con recuento de los apartados restantes.
 
 ## Metodología
 

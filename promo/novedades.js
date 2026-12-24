@@ -2,6 +2,19 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.58.0",
+    date: "2026-12-24",
+    tag: "Preguntas",
+    title: "Primera tanda de preguntas revisadas",
+    summary: "Se han corregido los 16 bloqueantes detectados en la revisión completa, se han mejorado todas las preguntas del nivel 1 y las de dificultad 1, y el validador acepta respuestas naturales sin la preposición o el artículo inicial. Las pistas generadas ya no dependen de recuentos imposibles.",
+    bullets: [
+      "Fechas legibles, fuera «Ambas son correctas» sin opciones y corregidas las erratas y respuestas canónicas rechazadas",
+      "Preguntas del nivel 1 y de dificultad 1 con opciones y respuestas cortas: 320 acepta «Plaza de España», 335 acepta «árabe»…",
+      "El validador acepta «Plaza de España» por «En la Plaza de España», «1898» por «En 1898» y variantes equivalentes",
+      "Pistas y segundas pistas recalculadas sin contar preposiciones ni abreviaturas de forma engañosa"
+    ]
+  },
+  {
     version: "0.57.2",
     date: "2026-12-24",
     tag: "Mapa",

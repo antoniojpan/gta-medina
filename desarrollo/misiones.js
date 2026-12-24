@@ -32,6 +32,10 @@ export function normalizar(value){
   .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')
 }
 function stripArticle(s){return s.replace(/^(el|la|los|las|un|una|unos|unas|de|del)\s+/,'')}
+// Los nombres de lugar y las respuestas breves suelen llevar delante una
+// preposición o un artículo («En la Plaza de España» / «Plaza de España»,
+// «En 1898» / «1898»). Se comparan ambas formas sin ese arranque.
+function stripStart(s){return s.replace(/^(?:(?:en|por|a|de)\s+(?:la|el|los|las)\s+|(?:en|por|a|de|del|al)\s+|(?:la|el|los|las|un|una|unos|unas)\s+)+/,'')}
 function palabrasNumero(text){
  const tokens=normalizar(text).split(' ').filter(Boolean)
  if(!tokens.length)return null
@@ -70,9 +74,11 @@ function igualTexto(a,b){
  const x=normalizar(a),y=normalizar(b)
  if(!x||!y)return false
  if(x===y||stripArticle(x)===stripArticle(y))return true
- const nx=aNumero(x),ny=aNumero(y)
+ const sx=stripStart(x),sy=stripStart(y)
+ if(sx===sy)return true
+ const nx=aNumero(sx),ny=aNumero(sy)
  if(nx!==null&&ny!==null)return nx===ny
- const xx=stripArticle(x),yy=stripArticle(y)
+ const xx=stripArticle(sx),yy=stripArticle(sy)
  if(xx===yy)return true
  if(xx.length<4||yy.length<4)return false
  const max=Math.max(xx.length,yy.length),min=Math.min(xx.length,yy.length)

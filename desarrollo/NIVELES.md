@@ -56,17 +56,18 @@ Todas son de **dificultad 1** (la más baja del banco), están en el orden origi
 | ID | Orden | Lugar | Pregunta | Respuesta | Pregunta / pista |
 |---:|---:|---|---|---|---|
 | 311 | 14 | Ayuntamiento | ¿Qué significa la inscripción que hay en la fachada del Ayuntamiento? | La Muy Noble y Muy Leal Ciudad de Medina Sidonia | Celia / Luis |
-| 320 | 23 | Ayuntamiento | ¿Dónde se encuentra el ayuntamiento de Medina Sidonia? | En la Plaza de España | Paco / José |
+| 320 | 23 | Ayuntamiento | ¿Dónde se encuentra el ayuntamiento de Medina Sidonia: en la calle San Juan, en la Plaza de España o en ninguna de las dos? | Plaza de España | Paco / José |
 | 321 | 24 | La Alameda | ¿Por qué recibe La Alameda ese nombre: por los álamos que la rodean, por el alcalde Miguel Alameda o por Jesús Alameda? | Por los álamos | Andrés / Inés |
-| 335 | 38 | Plaza de Abastos | El alfajor es un postre... | árabe | Tomás / Lucía |
+| 335 | 38 | Plaza de Abastos | ¿De qué cultura es típico el alfajor: romana, árabe o cristiana? | árabe | Tomás / Lucía |
 | 338 | 41 | Plaza de Abastos | ¿Cuál es el ingrediente principal del alfajor? | Miel | Lucía / Antonia |
-| 345 | 48 | Plaza de Abastos | ¿Cuál es el término municipal más grande de la provincia de Cádiz? | Jerez de la Frontera | María / Tomás |
-| 360 | 63 | La Alameda | ¿Hacia qué imagen había gran devoción en Medina Sidonia? | Virgen de la Salud | Antonia / Paco |
-| 371 | 74 | Ayuntamiento | ¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII? | plenos y actos solemnes | Luis / Celia |
+| 345 | 48 | Plaza de Abastos | ¿Cuál es el término municipal más grande de la provincia de Cádiz: Jerez de la Frontera, Arcos de la Frontera o Medina Sidonia? | Jerez de la Frontera | María / Tomás |
+| 360 | 63 | La Alameda | ¿Hacia qué imagen había gran devoción en Medina Sidonia: la Virgen de la Salud, la Virgen de la Paz o el Nazareno? | Virgen de la Salud | Antonia / Paco |
+| 371 | 74 | Ayuntamiento | ¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII: salón de juegos, plenos y actos solemnes o taberna? | Plenos y actos solemnes | Luis / Celia |
 | 372 | 75 | La Alameda | ¿Qué árboles se plantaron alrededor de la alameda de Medina Sidonia de 1837? | álamos | Inés / Andrés |
-| 390 | 93 | Ayuntamiento | ¿Cómo se llama la plaza situada detrás del Ayuntamiento? | Plaza de la Libertad | José / María |
+| 390 | 93 | Ayuntamiento | ¿Cómo se llama la plaza situada detrás del Ayuntamiento: Plaza de la Libertad, Plaza de España o Plaza del Cristo? | Plaza de la Libertad | José / María |
 
 - **Pregunta 321 (reformulada en la 0.57.1):** la respuesta canónica larga («Por la presencia de álamos rodeando la plaza») resultaba imposible de descubrir por las múltiples formas de explicarla y por unas pistas que exigían 8 palabras y 37 letras. Ahora el enunciado plantea las tres opciones (álamos, alcalde Miguel Alameda o Jesús Alameda), la respuesta canónica es **«Por los álamos»** y el validador acepta cualquier respuesta que mencione **álamos** (con o sin tilde, con o sin artículo, rodeando la plaza, alrededor de la plaza, etc.). Las pistas descartan las explicaciones por personas y señalan a los árboles. Se rechazan las respuestas que solo dicen «Alameda».
+- **Revisión de la 0.58.0:** además de la 321, en el nivel 1 se han incrustado opciones y aceptado variantes naturales en 320, 335, 345, 360, 371 y 390; 311 y 371 usan palabras clave y pistas sin recuentos imposibles. La 320 acepta «Plaza de España», «La Plaza de España», «En la Plaza de España» y «Plaza España», rechaza la calle San Juan y «ninguna», y conserva Ayuntamiento y coordenadas `(18,46)`. La 335 acepta cualquier respuesta que contenga «árabe». El detalle de la primera tanda está en [REVISION_PREGUNTAS.md](REVISION_PREGUNTAS.md).
 - **Revelado:** al empezar hay 3 preguntas disponibles (`311, 320, 321`); cada acierto revela la siguiente del paquete (`3 + resueltasDelNivel`). Las preguntas fuera del paquete no se pueden activar, completar ni responder; tampoco aparecen en las curiosidades de los vecinos.
 - **Preguntones y pistas:** `NIVEL1_ROLES` en [misiones.js](misiones.js) asigna los 10 vecinos de la zona (Celia, Luis, Paco, José, Andrés, Inés, Tomás, Lucía, María y Antonia) como preguntones o pistas; todos quedan dentro de la zona, son alcanzables y su paseo no sale de ella. Se conservan los overrides históricos 304 Ana, 305 Miriam y 306 Rosa para el banco global, aunque sus preguntas están bloqueadas hasta que existan sus niveles.
 - **Al completar las 10:** el cuaderno muestra «¡Nivel 1 completado! Los siguientes niveles se añadirán en próximas versiones». No se abre ninguna zona nueva ni se genera código todavía.

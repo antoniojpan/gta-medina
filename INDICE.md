@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 24 de diciembre de 2026 · Versión 0.57.2**
+**Estado a 24 de diciembre de 2026 · Versión 0.58.0**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -736,6 +736,14 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Encargo.** Antonio pidió que la parte no accesible del mundo se viera en negro en el mapa circular superior derecho.
 - **Cambio.** [main.js](desarrollo/main.js) mueve el pintado de la zona cerrada al final de `drawMap()`, después de coches, marcadores y waypoint. En el minimapa (`full=false`) todo lo que queda fuera de `NIVEL_1.polygon` se pinta con `#000` opaco, de modo que no se transparentan vehículos ni rótulos de zonas cerradas; el borde dorado discontinuo marca el límite accesible. El plano grande conserva el sombreado tenue para poder leer el callejero.
 - **Pruebas y compilación.** `npm test` supera toda la batería. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.57.2-eca5c1a6c0`; MD5 de `Medina.html` `ade3cc4449824a24b627c3041ab043bd`, `index.html` `5fb2a2fe0d767eb5b89654f9637cb0bc` y `sw.js` `f9d6edf86adcc90b48ae73a3dd8fac09`. Vista en Chrome sin interfaz con SwiftShader: [minimapa con la zona cerrada en negro](desarrollo/referencias/nivel-1-minimap-0.57.2.jpg).
+
+### Revisión de preguntas: primera tanda · 24 de diciembre de 2026 · versión 0.58.0
+
+- **Alcance.** Primera tanda de la revisión completa de [REVISION_PREGUNTAS.md](desarrollo/REVISION_PREGUNTAS.md): 16 bloqueantes, todas las preguntas del nivel 1, las de dificultad 1 revisadas y la regla global de conectores iniciales.
+- **Validador.** [misiones.js](desarrollo/misiones.js) añade `stripStart()`: `igualTexto()` acepta la respuesta sin preposición o artículo inicial (`Plaza de España` / `En la Plaza de España`, `1898` / `En 1898`).
+- **Preguntas.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) añade `canonica` y corrige fechas, «Ambas son correctas», erratas y canónicas rechazadas (48, 56, 73, 92, 93, 101, 106, 136, 146, 148, 183, 214, 225, 272, 326, 381); incrusta opciones y respuestas cortas en las del nivel 1 y dificultad 1 tratadas (299, 303, 307, 310, 311, 318, 320, 321, 325, 327, 333, 335, 337, 340, 341, 344, 345, 346, 350, 351, 352, 359, 360, 366, 368, 370, 371, 372, 373, 382, 384, 386, 390, 391, 392); conserva los lugares del nivel 1 y corrige 341 (Arco de la Pastora) y 359 (Portada de la Iglesia Mayor); regenera pistas con recuentos sin conectores y solo letras/dígitos. [preguntas.js](desarrollo/preguntas.js) se regeneró.
+- **Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Revisión de preguntas` cubre los bloqueantes, el nivel 1, la dificultad 1 y los conectores. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.58.0-7221ba990a`; MD5 de `Medina.html` `1f01ffa1cf3ef79f3a5102f595a65e1c`, `index.html` `5283d19801d7336d401f158edabd0f21` y `sw.js` `ecf1d7f713bcc85be6995fc83150e112`.
+- **Pendiente.** Segunda tanda (dificultad 2–4, formatos, enunciados incompletos, imágenes sin contexto, lugares `asido`/fallbacks).
 
 ## 5. Trabajo pendiente y continuidad
 

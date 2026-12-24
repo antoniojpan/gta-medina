@@ -179,6 +179,364 @@ OVERRIDES = {
         "pista2": "La respuesta menciona el nombre de esos árboles.",
     },
 }
+# Segunda tanda de correcciones (revisión completa de preguntas, 0.58.0):
+# bloqueantes, preguntas de dificultad 1 y variedad de respuestas y pistas.
+OVERRIDES.update({
+    48: {
+        "pregunta": "¿En qué año fue elegida la Virgen de la Paz patrona de la ciudad?",
+        "respuestas": ["800", "año 800", "el año 800"],
+        "canonica": "800",
+        "pista": "Descarta los años 648 y 874. La respuesta es un año de tres cifras que empieza por 8.",
+        "pista2": "La respuesta es 800.",
+    },
+    56: {
+        "pregunta": "Pérez Vedelin fue arcipreste de las iglesias de Medina Sidonia en...",
+        "respuestas": ["siglo XX", "XX", "En el siglo XX"],
+        "canonica": "siglo XX",
+        "pista": "Descarta los siglos XVIII y XIX. La respuesta es el siglo XX.",
+        "pista2": "La respuesta es «siglo XX» (también vale «XX» o «En el siglo XX»).",
+    },
+    73: {
+        "pregunta": "¿Qué ponía en la inscripción de la ermita de Medina Sidonia: «Lepero re vonit sed sacru», «Veni, vidi, vici» o «Si vis pacem bellum»?",
+        "respuestas": [["lepero"]],
+        "canonica": "Lepero re vonit sed sacru",
+        "pista": "No es ninguna de las dos frases latinas famosas. La opción correcta empieza por «Lepero».",
+        "pista2": "La respuesta contiene la palabra «Lepero».",
+    },
+    92: {
+        "respuestas": [["santiago", "santa maria"], ["santiago", "sta m"]],
+        "canonica": "Orden de Santiago y Santa María",
+        "pista": "Descarta «Orden de San Juan y Sta Mª» y «Orden Ducal y de Santiago». La respuesta nombra Santiago y Santa María.",
+        "pista2": "La respuesta es «Orden de Santiago y Santa María»; también se acepta «Sta Mª».",
+    },
+    93: {
+        "respuestas": [["san pedro", "san pablo", "santa maria"], ["san pedro", "san pablo", "sta m"]],
+        "canonica": "San Pedro, San Pablo y Santa María",
+        "pista": "Descarta «San Pedro y San Juan» y «San Pedro, San Juan y Sta Mª». Son San Pedro, San Pablo y Santa María.",
+        "pista2": "La respuesta incluye San Pedro, San Pablo y Santa María (o Sta Mª).",
+    },
+    101: {
+        "respuestas": ["1810", "año 1810"],
+        "canonica": "1810",
+        "pista": "Descarta 1800 y 1821. La respuesta es el año 1810.",
+        "pista2": "La respuesta es 1810.",
+    },
+    106: {
+        "pregunta": "¿Qué es el torreón de Doña Blanca: una torre albarrana, un convento o una escuela?",
+        "respuestas": ["Una torre albarrana", "Torre albarrana", "Albarrana", "Es una torre albarrana"],
+        "canonica": "Una torre albarrana",
+        "pista": "Descarta «Es un convento» y «Es una escuela». Es una torre defensiva de la muralla.",
+        "pista2": "La palabra correcta es «albarrana».",
+    },
+    136: {
+        "respuestas": ["5 de agosto de 2013", "5 de agosto", "agosto de 2013", "2013"],
+        "canonica": "5 de agosto de 2013",
+        "pista": "Descarta diciembre de 2013 y marzo de 2013. Fue en agosto de 2013.",
+        "pista2": "La respuesta es 5 de agosto de 2013.",
+    },
+    146: {
+        "respuestas": ["1864", "año 1864"],
+        "canonica": "1864",
+        "pista": "Descarta 1843 y 1856. Fue en 1864.",
+        "pista2": "La respuesta es 1864.",
+    },
+    148: {
+        "respuestas": ["23 de julio de 1909", "julio de 1909", "23 de julio", "1909"],
+        "canonica": "23 de julio de 1909",
+        "pista": "Descarta 1917 y 1912. Murió en julio de 1909.",
+        "pista2": "La respuesta es 23 de julio de 1909.",
+    },
+    183: {
+        "pregunta": "¿Qué había en el solar del actual hotel Medina Sidonia (Cabeza del Toro): escuelas y viviendas, una iglesia y hospital o un mercado de abastos?",
+        "respuestas": ["Escuelas y viviendas", "Había escuelas y viviendas", "Unas escuelas y viviendas"],
+        "canonica": "Escuelas y viviendas",
+        "pista": "Descarta la iglesia y hospital y el mercado de abastos. Eran escuelas y viviendas.",
+        "pista2": "La respuesta es «Escuelas y viviendas».",
+    },
+    214: {
+        "pregunta": "¿Qué ocupaba el lugar donde actualmente se encuentra el colegio «Nuestra Señora de la Paz» en el siglo XIV: una ermita, un hospital o ambas cosas?",
+        "respuestas": ["Ambas son correctas", "Ambas", "Las dos", "Ambas cosas"],
+        "canonica": "Ambas son correctas",
+        "pista": "No es solo una ermita ni solo un hospital: las dos opciones son correctas.",
+        "pista2": "La respuesta es «Ambas son correctas».",
+    },
+    225: {
+        "pregunta": "¿Qué había en el solar del actual hotel Medina Sidonia (Cabeza del Toro): una iglesia y hospital, la antigua plaza de abastos o la carnicería vieja?",
+        "respuestas": ["La carnicería vieja", "Carnicería vieja", "Estaba la carnicería vieja"],
+        "canonica": "La carnicería vieja",
+        "pista": "Descarta la iglesia y hospital y la antigua plaza de abastos. Era la carnicería vieja.",
+        "pista2": "La respuesta es la carnicería vieja.",
+    },
+    272: {
+        "pregunta": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿en la Plaza de la Iglesia Mayor, junto a la Puerta del Sol o en la calle Paseo del Mercado?",
+        "respuestas": ["Plaza de la Iglesia Mayor", "La Plaza de la Iglesia Mayor", "En la Plaza de la Iglesia Mayor"],
+        "canonica": "Plaza de la Iglesia Mayor",
+        "pista": "Descarta la Puerta del Sol y la calle Paseo del Mercado. Se celebraba en la Plaza de la Iglesia Mayor.",
+        "pista2": "La respuesta menciona la Plaza de la Iglesia Mayor.",
+    },
+    326: {
+        "lugar": "Calle San Juan",
+        "pregunta": "¿Dónde se quema la Bruja Piti: en la alameda, en la Plaza de España o en ambas?",
+        "respuestas": ["Ambas son correctas", "En ambas", "Ambas", "Las dos"],
+        "canonica": "Ambas son correctas",
+        "pista": "No es solo en la alameda ni solo en la Plaza de España: las dos opciones son correctas.",
+        "pista2": "La respuesta es «Ambas son correctas».",
+    },
+    381: {
+        "pregunta": "¿Qué día se celebra la patrona de Medina Sidonia?",
+        "respuestas": ["24 de enero", "24 enero", "24 de enero de 2019", "El 24 de enero"],
+        "canonica": "24 de enero",
+        "pista": "Descarta el 24 de febrero y el 15 de agosto. Es el 24 de enero.",
+        "pista2": "La respuesta es 24 de enero.",
+    },
+    # Preguntas de dificultad 1: opciones incrustadas y respuestas cortas.
+    299: {
+        "lugar": "Calle Musulmanes",
+        "pregunta": "¿Cómo se llama la ermita situada a las afueras de Medina Sidonia: Ermita de los Santos Mártires, Ermita de San Cristóbal o Ermita Santa Ana?",
+        "respuestas": [["santos martires"]],
+        "canonica": "Ermita de los Santos Mártires",
+        "pista": "Descarta la de San Cristóbal y la de Santa Ana. La respuesta es la Ermita de los Santos Mártires.",
+        "pista2": "La respuesta incluye «Santos Mártires».",
+    },
+    303: {
+        "pregunta": "¿Qué iglesia es la de la Plaza de la Iglesia Mayor: la Iglesia Mayor, la Iglesia San Juan de Dios o la Iglesia Victoria?",
+        "respuestas": [["iglesia mayor"], ["santa maria la coronada"]],
+        "canonica": "La Iglesia Mayor",
+        "pista": "Descarta la Iglesia San Juan de Dios y la Iglesia Victoria. Es la Iglesia Mayor.",
+        "pista2": "La respuesta es «La Iglesia Mayor» (también vale «Santa María la Coronada»).",
+    },
+    307: {
+        "pregunta": "¿En qué iglesia encontramos la estatua de la portada principal: en la iglesia Victoria, en la Iglesia Mayor o en la iglesia Drake?",
+        "respuestas": [["iglesia mayor"]],
+        "canonica": "En la Iglesia Mayor",
+        "pista": "Descarta la iglesia Victoria y la iglesia Drake. La estatua está en la Iglesia Mayor.",
+        "pista2": "La respuesta es «Iglesia Mayor» (también vale «En la Iglesia Mayor»).",
+    },
+    310: {
+        "pregunta": "¿En qué iglesia se encuentra la imagen del Nazareno: en la Iglesia de Santiago, en la Iglesia Mayor o en la Iglesia de la Victoria?",
+        "respuestas": [["iglesia de santiago"], ["iglesia santiago"], ["santiago"]],
+        "canonica": "Iglesia de Santiago",
+        "pista": "Descarta la Iglesia Mayor y la Iglesia de la Victoria. Está en la Iglesia de Santiago.",
+        "pista2": "La respuesta es «Iglesia de Santiago».",
+    },
+    311: {
+        "respuestas": [["muy noble", "muy leal"], ["muy noble", "muy leal", "medina sidonia"]],
+        "pista": "Lee la inscripción de la fachada del Ayuntamiento. Descarta las variantes «Muy Nuestra y Muy Libre» y «Más Nueva y Más Limpia».",
+        "pista2": "La inscripción empieza por «La Muy Noble y Muy Leal…» y termina en «…Ciudad de Medina Sidonia».",
+    },
+    318: {
+        "lugar": "San Juan de Dios",
+        "pregunta": "¿Junto a qué iglesia se encuentra el instituto I.E.S San Juan de Dios: San Juan de Dios, Santiago o la Iglesia Mayor?",
+        "respuestas": [["san juan de dios"]],
+        "canonica": "San Juan de Dios",
+        "pista": "Descarta Santiago y la Iglesia Mayor. La respuesta es San Juan de Dios.",
+        "pista2": "La respuesta es «San Juan de Dios».",
+    },
+    320: {
+        "lugar": "Ayuntamiento",
+        "pregunta": "¿Dónde se encuentra el ayuntamiento de Medina Sidonia: en la calle San Juan, en la Plaza de España o en ninguna de las dos?",
+        "respuestas": [["plaza", "españa"]],
+        "canonica": "Plaza de España",
+        "pista": "Está en la plaza principal, junto al Ayuntamiento. Descarta la calle San Juan y las respuestas que dicen que ninguna es correcta.",
+        "pista2": "La respuesta es «Plaza de España» (también vale «En la Plaza de España»).",
+    },
+    325: {
+        "lugar": "Ayuntamiento",
+        "pregunta": "¿Qué dulce típico es el más conocido de Medina Sidonia: Tortas Pardas, Alfajores o Amarguillos?",
+        "respuestas": [["alfajores"]],
+        "canonica": "Alfajores",
+        "pista": "Descarta las Tortas Pardas y los Amarguillos. La respuesta son los Alfajores.",
+        "pista2": "La respuesta es «Alfajores».",
+    },
+    327: {
+        "lugar": "Plaza de Abastos",
+        "pregunta": "¿Dónde se encuentra la Biblioteca Pública Municipal: en el Parque El Caminillo, en La Alameda o en la calle San Juan?",
+        "respuestas": [["caminillo"]],
+        "canonica": "En el Parque El Caminillo",
+        "pista": "Descarta La Alameda y la calle San Juan. Está en el Parque El Caminillo.",
+        "pista2": "La respuesta incluye «El Caminillo».",
+    },
+    333: {
+        "pregunta": "¿Qué colegio tiene el sobrenombre de «Las Monjas»: Colegio Nuestra Señora del Rosario, Colegio Nuestra Señora del Pilar o Colegio Nuestra Señora de la Paz?",
+        "respuestas": [["nuestra senora de la paz"]],
+        "canonica": "Colegio Nuestra Señora de la Paz",
+        "pista": "Descarta el del Rosario y el del Pilar. Es el Colegio Nuestra Señora de la Paz.",
+        "pista2": "La respuesta incluye «Nuestra Señora de la Paz».",
+    },
+    335: {
+        "lugar": "Plaza de Abastos",
+        "pregunta": "¿De qué cultura es típico el alfajor: romana, árabe o cristiana?",
+        "respuestas": [["arabe"]],
+        "canonica": "árabe",
+        "pista": "Ni romano ni cristiano: el alfajor llegó con la cultura árabe.",
+        "pista2": "La respuesta es «árabe».",
+    },
+    337: {
+        "pregunta": "El número de muertes por la peste fue escaso en Medina Sidonia. ¿A quién dieron las gracias los asidonenses: al Duque de Medina Sidonia, a los centros de salud o a la Virgen de la Paz?",
+        "respuestas": [["virgen de la paz"]],
+        "canonica": "A la Virgen de la Paz",
+        "pista": "Descarta al Duque y a los centros de salud. Dieron las gracias a la Virgen de la Paz.",
+        "pista2": "La respuesta incluye «Virgen de la Paz».",
+    },
+    340: {
+        "pregunta": "¿Qué reina consorte de Castilla estuvo encerrada en una torre de Medina por orden de su esposo el rey Pedro I: Doña Urraca, Doña Blanca de Borbón o Juana la Loca?",
+        "respuestas": [["blanca de borbon"]],
+        "canonica": "Doña Blanca de Borbón",
+        "pista": "Descarta Doña Urraca y Juana la Loca. Es Doña Blanca de Borbón.",
+        "pista2": "La respuesta incluye «Blanca de Borbón».",
+    },
+    341: {
+        "pregunta": "¿Cuál de los arcos de la muralla es el más antiguo: la Puerta del Sol, el Arco de Belén o el Arco de la Pastora?",
+        "respuestas": [["arco de la pastora"]],
+        "canonica": "Arco de la Pastora",
+        "lugar": "Arco de la Pastora",
+        "pista": "Descarta la Puerta del Sol y el Arco de Belén. El más antiguo es el Arco de la Pastora.",
+        "pista2": "La respuesta es «Arco de la Pastora».",
+    },
+    344: {
+        "lugar": "Calle San Juan",
+        "pregunta": "¿Qué barrio de Medina fue desalojado por movimientos de tierra: Barrio de Santiago, Barrio de San Juan de Dios o Barrio de Santa Catalina?",
+        "respuestas": [["santa catalina"]],
+        "canonica": "Barrio de Santa Catalina",
+        "pista": "Descarta Santiago y San Juan de Dios. Fue el Barrio de Santa Catalina.",
+        "pista2": "La respuesta incluye «Santa Catalina».",
+    },
+    345: {
+        "pregunta": "¿Cuál es el término municipal más grande de la provincia de Cádiz: Jerez de la Frontera, Arcos de la Frontera o Medina Sidonia?",
+        "respuestas": [["jerez"]],
+        "canonica": "Jerez de la Frontera",
+        "pista": "Descarta Arcos de la Frontera y Medina Sidonia. Es Jerez de la Frontera.",
+        "pista2": "La respuesta empieza por «Jerez».",
+    },
+    346: {
+        "lugar": "Portada de la Iglesia Mayor",
+        "pregunta": "¿Con qué sobrenombre es conocida la ciudad de Medina Sidonia: Cuna del Retinto, Balcón de la Bahía o Casa del Retinto?",
+        "respuestas": [["balcon de la bahia"]],
+        "canonica": "Balcón de la Bahía",
+        "pista": "Descarta la Cuna del Retinto y la Casa del Retinto. Es el Balcón de la Bahía.",
+        "pista2": "La respuesta es «Balcón de la Bahía».",
+    },
+    350: {
+        "pregunta": "¿Cómo se llama el cerro situado detrás del Ambulatorio: Cerro el Castillo, Cerro de las Madres o Cerro del Toro?",
+        "respuestas": [["cerro de las madres"]],
+        "canonica": "Cerro de las Madres",
+        "pista": "Descarta el Cerro el Castillo y el Cerro del Toro. Es el Cerro de las Madres.",
+        "pista2": "La respuesta es «Cerro de las Madres».",
+    },
+    351: {
+        "pregunta": "¿Por qué es conocida Medina Sidonia: por su gastronomía, por sus ciudadanos o por la limpieza de sus calles?",
+        "respuestas": [["gastronomia"]],
+        "canonica": "Su gastronomía",
+        "pista": "Descarta sus ciudadanos y la limpieza de las calles. La respuesta es «su gastronomía».",
+        "pista2": "La respuesta es «Su gastronomía».",
+    },
+    352: {
+        "respuestas": ["Virgen de la Paz", "La Virgen de la Paz"],
+        "canonica": "Virgen de la Paz",
+    },
+    359: {
+        "pregunta": "¿Dónde se refleja el máximo exponente de la arquitectura religiosa de Medina Sidonia: en el Ayuntamiento, en las Caballerizas del Duque o en la Iglesia de Santa María la Coronada?",
+        "respuestas": [["santa maria la coronada"], ["iglesia mayor"]],
+        "canonica": "Iglesia de Santa María la Coronada",
+        "lugar": "Portada de la Iglesia Mayor",
+        "pista": "Descarta el Ayuntamiento y las Caballerizas. Es la Iglesia de Santa María la Coronada, la Iglesia Mayor.",
+        "pista2": "La respuesta incluye «Santa María la Coronada» (también vale «Iglesia Mayor»).",
+    },
+    360: {
+        "lugar": "La Alameda",
+        "pregunta": "¿Hacia qué imagen había gran devoción en Medina Sidonia: la Virgen de la Salud, la Virgen de la Paz o el Nazareno?",
+        "respuestas": [["virgen de la salud"], ["nuestra senora de la salud"]],
+        "canonica": "Virgen de la Salud",
+        "pista": "Descarta la Virgen de la Paz y el Nazareno. La respuesta es la Virgen de la Salud.",
+        "pista2": "La respuesta incluye «Virgen de la Salud».",
+    },
+    366: {
+        "pregunta": "¿Por qué la Puerta del Sol recibe ese nombre: porque da el sol de lleno, porque está orientada hacia el este o porque hay un sol dibujado en la cornisa?",
+        "respuestas": [["orientada hacia el este"], ["hacia el este"]],
+        "canonica": "Está orientada hacia el este",
+        "pista": "Descarta que dé el sol de lleno y que haya un sol dibujado. Está orientada hacia el este.",
+        "pista2": "La respuesta incluye «hacia el este».",
+    },
+    368: {
+        "pregunta": "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990: un acueducto del siglo XVII, piedras preciosas del siglo XVII o el alcantarillado del siglo XVII?",
+        "respuestas": [["alcantarillado"]],
+        "canonica": "Alcantarillado del siglo XVII",
+        "pista": "Descarta el acueducto y las piedras preciosas. Salió a la luz el alcantarillado del siglo XVII.",
+        "pista2": "La respuesta incluye «alcantarillado».",
+    },
+    370: {
+        "pregunta": "¿Dónde se situaba el antiguo Arco de Belén: en la casa contigua al arco actual, cerca de la iglesia o en San Juan de Dios?",
+        "respuestas": [["casa contigua"]],
+        "canonica": "En la casa contigua al actual arco",
+        "pista": "Descarta cerca de la iglesia y San Juan de Dios. Estaba en la casa contigua al actual arco.",
+        "pista2": "La respuesta incluye «casa contigua».",
+    },
+    371: {
+        "pregunta": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII: salón de juegos, plenos y actos solemnes o taberna?",
+        "respuestas": [["plenos", "actos solemnes"]],
+        "canonica": "Plenos y actos solemnes",
+        "pista": "Descarta el salón de juegos y la taberna. La respuesta es «plenos y actos solemnes».",
+        "pista2": "La respuesta incluye «plenos» y «actos solemnes».",
+    },
+    382: {
+        "pregunta": "¿En qué lugar de Medina estamos: en La Alameda, en el patio de San Juan o en las cloacas de Medina?",
+        "respuestas": [["cloacas"]],
+        "canonica": "En las cloacas de Medina",
+        "pista": "Descarta La Alameda y el patio de San Juan. Estamos en las cloacas de Medina.",
+        "pista2": "La respuesta incluye «cloacas».",
+    },
+    390: {
+        "pregunta": "¿Cómo se llama la plaza situada detrás del Ayuntamiento: Plaza de la Libertad, Plaza de España o Plaza del Cristo?",
+        "respuestas": [["plaza de la libertad"], ["plaza libertad"]],
+        "canonica": "Plaza de la Libertad",
+        "pista": "Descarta la Plaza de España y la Plaza del Cristo. Es la Plaza de la Libertad.",
+        "pista2": "La respuesta es «Plaza de la Libertad».",
+    },
+})
+
+OVERRIDES.update({
+    373: {
+        "lugar": "Arco de Belén",
+        "pregunta": "¿Cuál es el clima característico de Medina Sidonia: mediterráneo, atlántico o meridional?",
+        "respuestas": [["mediterraneo"]],
+        "canonica": "mediterráneo",
+        "pista": "Descarta el atlántico y el meridional. La respuesta es «mediterráneo».",
+        "pista2": "La respuesta es «mediterráneo».",
+    },
+    384: {
+        "lugar": "El castillo",
+        "pregunta": "¿Desde qué lugar se pueden ver las vistas del castillo y del cerro: desde la fortaleza perdida, desde las cloacas o desde el castillo?",
+        "respuestas": [["castillo"]],
+        "canonica": "Desde el castillo",
+        "pista": "Descarta la fortaleza perdida y las cloacas. Las vistas son desde el castillo.",
+        "pista2": "La respuesta incluye «castillo».",
+    },
+    386: {
+        "lugar": "Arco de la Pastora",
+        "pregunta": "¿De qué época es el Arco de la Pastora: romana, árabe o maya?",
+        "respuestas": [["arabe"]],
+        "canonica": "Árabe",
+        "pista": "Descarta la época romana y la maya. El arco es de época árabe.",
+        "pista2": "La respuesta es «Árabe».",
+    },
+    391: {
+        "lugar": "Arco de Belén",
+        "pregunta": "¿En qué calle termina la Calle Espíritu Santo, que empieza en la Calle Álamo: La Calle Caldereros, La Calzada o la Calle Torreón?",
+        "respuestas": [["torreon"]],
+        "canonica": "La Calle Torreón",
+        "pista": "Descarta La Calle Caldereros y La Calzada. Termina en la Calle Torreón.",
+        "pista2": "La respuesta incluye «Torreón».",
+    },
+    392: {
+        "lugar": "Caballerizas del Duque",
+        "pregunta": "¿Con qué calle une la Calle Cigarra a la Calle Rubiales: con la Calle Vejer, con la Calle Alcalá o con la Calle Benalup?",
+        "respuestas": [["vejer"]],
+        "canonica": "La Calle Vejer",
+        "pista": "Descarta la Calle Alcalá y la Calle Benalup. Une con la Calle Vejer.",
+        "pista2": "La respuesta incluye «Vejer».",
+    },
+})
+
 RETIRED = {246}  # duplicado exacto de la fila 36
 
 
@@ -229,6 +587,14 @@ def place_for(row_id, question):
     return FALLBACK[row_id % len(FALLBACK)]
 
 
+LEADING = re.compile(r"^(?:(?:en|por|a|de)\s+(?:la|el|los|las)\s+|(?:en|por|a|de|del|al)\s+|(?:la|el|los|las|un|una|unos|unas)\s+)+", re.I)
+
+
+def strip_leading(text):
+    out = LEADING.sub("", text).strip()
+    return out or text.strip()
+
+
 def main():
     wb = openpyxl.load_workbook(SOURCE, data_only=True, read_only=True)
     ws = wb.active
@@ -253,11 +619,12 @@ def main():
             answers = [parts] if parts else [answer]
         wrong = [options[i] for i in range(3) if i != idx]
         canonical = override.get("canonica", answer)
+        hint_core = strip_leading(canonical) or canonical
         place = override.get("lugar", place_for(row_id, question))
         coords = LUGARES[place]
-        first = re.sub(r"[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]", "", canonical)[:1].upper() or "?"
-        words = len(canonical.split())
-        numeric = bool(re.fullmatch(r"\d+(?:[.,]\d+)?", canonical))
+        first = re.sub(r"[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]", "", hint_core)[:1].upper() or "?"
+        words = len(hint_core.split())
+        numeric = bool(re.fullmatch(r"\d+(?:[.,]\d+)?", hint_core))
         if override.get("pista"):
             hint = override["pista"]
             hint2 = override.get("pista2", hint)
@@ -265,11 +632,12 @@ def main():
             hint = f"Ve a {place} y fíjate en lo que allí se conserva o se ve. Descarta «{wrong[0]}» y «{wrong[1]}»."
             hint2 = f"La respuesta empieza por «{first}» y tiene {words} palabra{'s' if words != 1 else ''}."
         elif numeric:
-            hint = f"Descarta {wrong[0]} y {wrong[1]}. Es un número de {len(answer.replace('.', '').replace(',', ''))} cifras."
-            hint2 = f"Empieza por {first} y tiene {len(canonical.replace('.', '').replace(',', ''))} cifras."
+            digits = re.sub(r"\D", "", hint_core)
+            hint = f"Descarta {wrong[0]} y {wrong[1]}. Es un número de {len(digits)} cifras."
+            hint2 = f"Empieza por {first} y tiene {len(digits)} cifras."
         else:
             hint = f"Descarta «{wrong[0]}» y «{wrong[1]}». La respuesta empieza por «{first}» y tiene {words} palabra{'s' if words != 1 else ''}."
-            hint2 = f"La respuesta empieza por «{first[:2]}» y contiene {len(canonical.replace(' ', ''))} letras."
+            hint2 = f"La respuesta empieza por «{first[:2]}» y contiene {len(re.sub(r'[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]', '', hint_core))} letras."
         items.append({
             "id": row_id,
             "pregunta": question,

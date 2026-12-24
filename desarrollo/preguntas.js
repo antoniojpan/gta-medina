@@ -22,12 +22,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 299,
-  "pregunta": "¿Cómo se llama la ermita que está situada a las afueras de Medina Sidonia?",
+  "pregunta": "¿Cómo se llama la ermita situada a las afueras de Medina Sidonia: Ermita de los Santos Mártires, Ermita de San Cristóbal o Ermita Santa Ana?",
   "respuestas": [
-   "Ermita de los Santos Mártires"
+   [
+    "santos martires"
+   ]
   ],
-  "pista": "Descarta «Ermita de San Cristóbal» y «Ermita Santa Ana». La respuesta empieza por «E» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 25 letras.",
+  "pista": "Descarta la de San Cristóbal y la de Santa Ana. La respuesta es la Ermita de los Santos Mártires.",
+  "pista2": "La respuesta incluye «Santos Mártires».",
   "dificultad": 1,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -98,16 +100,17 @@ export const PREGUNTAS = [
  },
  {
   "id": 303,
-  "pregunta": "¿Qué iglesia es esta?",
+  "pregunta": "¿Qué iglesia es la de la Plaza de la Iglesia Mayor: la Iglesia Mayor, la Iglesia San Juan de Dios o la Iglesia Victoria?",
   "respuestas": [
-   "La Iglesia Mayor",
-   "Iglesia Mayor",
-   "Santa María la Coronada",
-   "La Iglesia de Santa María la Coronada",
-   "Iglesia de Santa María la Coronada"
+   [
+    "iglesia mayor"
+   ],
+   [
+    "santa maria la coronada"
+   ]
   ],
-  "pista": "Ve a Portada de la Iglesia Mayor y fíjate en lo que allí se conserva o se ve. Descarta «La Iglesia San Juan de Dios» y «La Iglesia Victoria».",
-  "pista2": "La respuesta empieza por «L» y tiene 3 palabras.",
+  "pista": "Descarta la Iglesia San Juan de Dios y la Iglesia Victoria. Es la Iglesia Mayor.",
+  "pista2": "La respuesta es «La Iglesia Mayor» (también vale «Santa María la Coronada»).",
   "dificultad": 1,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -129,7 +132,7 @@ export const PREGUNTAS = [
    "Molino de viento"
   ],
   "pista": "Ve a Molino del cerro del Castillo y fíjate en lo que allí se conserva o se ve. Descarta «Una iglesia» y «Una torre vigía».",
-  "pista2": "La respuesta empieza por «U» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «M» y tiene 1 palabra.",
   "dificultad": 1,
   "lugar": "Molino del cerro del Castillo",
   "coords": [
@@ -187,12 +190,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 307,
-  "pregunta": "¿En qué iglesia encontramos esta estatua?",
+  "pregunta": "¿En qué iglesia encontramos la estatua de la portada principal: en la iglesia Victoria, en la Iglesia Mayor o en la iglesia Drake?",
   "respuestas": [
-   "En la Iglesia Mayor"
+   [
+    "iglesia mayor"
+   ]
   ],
-  "pista": "Ve a Portada de la Iglesia Mayor y fíjate en lo que allí se conserva o se ve. Descarta «En la iglesia Victoria» y «En la Iglesia Drake».",
-  "pista2": "La respuesta empieza por «E» y tiene 4 palabras.",
+  "pista": "Descarta la iglesia Victoria y la iglesia Drake. La estatua está en la Iglesia Mayor.",
+  "pista2": "La respuesta es «Iglesia Mayor» (también vale «En la Iglesia Mayor»).",
   "dificultad": 1,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -212,7 +217,7 @@ export const PREGUNTAS = [
    "Iglesia de Santiago"
   ],
   "pista": "Ve a Iglesia de Santiago y fíjate en lo que allí se conserva o se ve. Descarta «El Arco de la Pastora» y «La Iglesia Victoria».",
-  "pista2": "La respuesta empieza por «L» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
   "dificultad": 1,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -245,12 +250,20 @@ export const PREGUNTAS = [
  },
  {
   "id": 310,
-  "pregunta": "¿Dónde podemos encontrar esta imagen del Nazareno?",
+  "pregunta": "¿En qué iglesia se encuentra la imagen del Nazareno: en la Iglesia de Santiago, en la Iglesia Mayor o en la Iglesia de la Victoria?",
   "respuestas": [
-   "Iglesia Santiago Mayor"
+   [
+    "iglesia de santiago"
+   ],
+   [
+    "iglesia santiago"
+   ],
+   [
+    "santiago"
+   ]
   ],
-  "pista": "Ve a Iglesia de Santiago y fíjate en lo que allí se conserva o se ve. Descarta «En el arco de la pastora» y «Iglesia Mayor».",
-  "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
+  "pista": "Descarta la Iglesia Mayor y la Iglesia de la Victoria. Está en la Iglesia de Santiago.",
+  "pista2": "La respuesta es «Iglesia de Santiago».",
   "dificultad": 1,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -259,7 +272,7 @@ export const PREGUNTAS = [
   ],
   "imagen": "https://c2.staticflickr.com/8/7425/27141107162_beb22fdeb3_o.png",
   "autorfoto": "Rosa Llamas",
-  "respuesta_canonica": "Iglesia Santiago Mayor",
+  "respuesta_canonica": "Iglesia de Santiago",
   "orden": 13
  },
  {
@@ -268,12 +281,16 @@ export const PREGUNTAS = [
   "respuestas": [
    [
     "muy noble",
+    "muy leal"
+   ],
+   [
+    "muy noble",
     "muy leal",
     "medina sidonia"
    ]
   ],
-  "pista": "Ve a Ayuntamiento y fíjate en lo que allí se conserva o se ve. Descarta «La Muy Nuestra y Muy Libre Ciudad de Medina Sidonia» y «La Más Nueva y Más Limpia Ciudad de Medina Sidonia».",
-  "pista2": "La respuesta empieza por «L» y tiene 10 palabras.",
+  "pista": "Lee la inscripción de la fachada del Ayuntamiento. Descarta las variantes «Muy Nuestra y Muy Libre» y «Más Nueva y Más Limpia».",
+  "pista2": "La inscripción empieza por «La Muy Noble y Muy Leal…» y termina en «…Ciudad de Medina Sidonia».",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -370,8 +387,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "El Jarra"
   ],
-  "pista": "Descarta «El Buche» y «El Vaca». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 7 letras.",
+  "pista": "Descarta «El Buche» y «El Vaca». La respuesta empieza por «J» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «J» y contiene 5 letras.",
   "dificultad": 1,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -404,12 +421,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 318,
-  "pregunta": "¿Junto a qué iglesia se encuentra el instituto I.E.S San Juan de Dios?",
+  "pregunta": "¿Junto a qué iglesia se encuentra el instituto I.E.S San Juan de Dios: San Juan de Dios, Santiago o la Iglesia Mayor?",
   "respuestas": [
-   "San Juan de Dios"
+   [
+    "san juan de dios"
+   ]
   ],
-  "pista": "Descarta «Santiago» y «Iglesia Mayor». La respuesta empieza por «S» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 13 letras.",
+  "pista": "Descarta Santiago y la Iglesia Mayor. La respuesta es San Juan de Dios.",
+  "pista2": "La respuesta es «San Juan de Dios».",
   "dificultad": 1,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -442,12 +461,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 320,
-  "pregunta": "¿Dónde se encuentra el ayuntamiento de Medina Sidonia?",
+  "pregunta": "¿Dónde se encuentra el ayuntamiento de Medina Sidonia: en la calle San Juan, en la Plaza de España o en ninguna de las dos?",
   "respuestas": [
-   "En la Plaza de España"
+   [
+    "plaza",
+    "españa"
+   ]
   ],
-  "pista": "Descarta «En la calle San Juan» y «Ambas son incorrectas». La respuesta empieza por «E» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 17 letras.",
+  "pista": "Está en la plaza principal, junto al Ayuntamiento. Descarta la calle San Juan y las respuestas que dicen que ninguna es correcta.",
+  "pista2": "La respuesta es «Plaza de España» (también vale «En la Plaza de España»).",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -456,7 +478,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "En la Plaza de España",
+  "respuesta_canonica": "Plaza de España",
   "orden": 23
  },
  {
@@ -539,12 +561,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 325,
-  "pregunta": "Medina Sidonia es conocida por sus...",
+  "pregunta": "¿Qué dulce típico es el más conocido de Medina Sidonia: Tortas Pardas, Alfajores o Amarguillos?",
   "respuestas": [
-   "Alfajores"
+   [
+    "alfajores"
+   ]
   ],
-  "pista": "Descarta «Tortas Pardas» y «Amarguillos». La respuesta empieza por «A» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «A» y contiene 9 letras.",
+  "pista": "Descarta las Tortas Pardas y los Amarguillos. La respuesta son los Alfajores.",
+  "pista2": "La respuesta es «Alfajores».",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -558,12 +582,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 326,
-  "pregunta": "¿Dónde se quema la Bruja Piti?",
+  "pregunta": "¿Dónde se quema la Bruja Piti: en la alameda, en la Plaza de España o en ambas?",
   "respuestas": [
-   "Ambas son correctas"
+   "Ambas son correctas",
+   "En ambas",
+   "Ambas",
+   "Las dos"
   ],
-  "pista": "Descarta «En la alameda» y «En la Plaza de España». La respuesta empieza por «A» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 17 letras.",
+  "pista": "No es solo en la alameda ni solo en la Plaza de España: las dos opciones son correctas.",
+  "pista2": "La respuesta es «Ambas son correctas».",
   "dificultad": 1,
   "lugar": "Calle San Juan",
   "coords": [
@@ -577,12 +604,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 327,
-  "pregunta": "¿Dónde se encuentra la Biblioteca Pública Municipal?",
+  "pregunta": "¿Dónde se encuentra la Biblioteca Pública Municipal: en el Parque El Caminillo, en La Alameda o en la calle San Juan?",
   "respuestas": [
-   "En el Parque \"El Caminillo\""
+   [
+    "caminillo"
+   ]
   ],
-  "pista": "Descarta «En la Alameda» y «En la calle San Juan». La respuesta empieza por «E» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 23 letras.",
+  "pista": "Descarta La Alameda y la calle San Juan. Está en el Parque El Caminillo.",
+  "pista2": "La respuesta incluye «El Caminillo».",
   "dificultad": 1,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -591,7 +620,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "En el Parque \"El Caminillo\"",
+  "respuesta_canonica": "En el Parque El Caminillo",
   "orden": 30
  },
  {
@@ -600,8 +629,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "La Janda"
   ],
-  "pista": "Descarta «Bahía de Cádiz» y «Sierra Noroeste». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 7 letras.",
+  "pista": "Descarta «Bahía de Cádiz» y «Sierra Noroeste». La respuesta empieza por «J» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «J» y contiene 5 letras.",
   "dificultad": 1,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -641,7 +670,7 @@ export const PREGUNTAS = [
    "Fuente de la Salada"
   ],
   "pista": "Ve a Fuente Salada y fíjate en lo que allí se conserva o se ve. Descarta «La Fuente Chica» y «La Fuente Grande».",
-  "pista2": "La respuesta empieza por «L» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «F» y tiene 2 palabras.",
   "dificultad": 1,
   "lugar": "Fuente Salada",
   "coords": [
@@ -693,12 +722,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 333,
-  "pregunta": "¿Qué colegio tiene el sobrenombre de \"Las Monjas\"?",
+  "pregunta": "¿Qué colegio tiene el sobrenombre de «Las Monjas»: Colegio Nuestra Señora del Rosario, Colegio Nuestra Señora del Pilar o Colegio Nuestra Señora de la Paz?",
   "respuestas": [
-   "Colegio Nuestra Señora de la Paz"
+   [
+    "nuestra senora de la paz"
+   ]
   ],
-  "pista": "Descarta «Colegio Nuestra Señora del Rosario» y «Colegio Nuestra Señora del Pilar». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 27 letras.",
+  "pista": "Descarta el del Rosario y el del Pilar. Es el Colegio Nuestra Señora de la Paz.",
+  "pista2": "La respuesta incluye «Nuestra Señora de la Paz».",
   "dificultad": 1,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -731,12 +762,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 335,
-  "pregunta": "El alfajor es un postre...",
+  "pregunta": "¿De qué cultura es típico el alfajor: romana, árabe o cristiana?",
   "respuestas": [
-   "árabe"
+   [
+    "arabe"
+   ]
   ],
-  "pista": "Descarta «romano» y «cristiano». La respuesta empieza por «Á» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «Á» y contiene 5 letras.",
+  "pista": "Ni romano ni cristiano: el alfajor llegó con la cultura árabe.",
+  "pista2": "La respuesta es «árabe».",
   "dificultad": 1,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -754,8 +787,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Los Alcornocales"
   ],
-  "pista": "Descarta «Sierra de Grazalema» y «La Breña y Marismas de Barbate». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 15 letras.",
+  "pista": "Descarta «Sierra de Grazalema» y «La Breña y Marismas de Barbate». La respuesta empieza por «A» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «A» y contiene 12 letras.",
   "dificultad": 1,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -769,12 +802,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 337,
-  "pregunta": "¿El número de muertes por la epidemia conocida como \"La Peste\" fue escaso en Medina Sidonia. ¿A quién o quiénes dieron las gracias los asidonenses?",
+  "pregunta": "¿El número de muertes por la peste fue escaso en Medina Sidonia. ¿A quién dieron las gracias los asidonenses: al Duque de Medina Sidonia, a los centros de salud o a la Virgen de la Paz?",
   "respuestas": [
-   "A la Virgen de la Paz"
+   [
+    "virgen de la paz"
+   ]
   ],
-  "pista": "Descarta «Al Duque de Medina Sidonia» y «A los centros de salud». La respuesta empieza por «A» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 16 letras.",
+  "pista": "Descarta al Duque y a los centros de salud. Dieron las gracias a la Virgen de la Paz.",
+  "pista2": "La respuesta incluye «Virgen de la Paz».",
   "dificultad": 1,
   "lugar": "El castillo",
   "coords": [
@@ -826,12 +861,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 340,
-  "pregunta": "¿Qué reina consorte de Castilla estuvo encerrada en una torre de Medina por orden de su esposo el rey Pedro I?",
+  "pregunta": "¿Qué reina consorte de Castilla estuvo encerrada en una torre de Medina por orden de su esposo el rey Pedro I: Doña Urraca, Doña Blanca de Borbón o Juana la Loca?",
   "respuestas": [
-   "Doña Blanca de Borbón"
+   [
+    "blanca de borbon"
+   ]
   ],
-  "pista": "Descarta «Doña Urraca» y «Juana la Loca». La respuesta empieza por «D» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 18 letras.",
+  "pista": "Descarta Doña Urraca y Juana la Loca. Es Doña Blanca de Borbón.",
+  "pista2": "La respuesta incluye «Blanca de Borbón».",
   "dificultad": 1,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -845,17 +882,19 @@ export const PREGUNTAS = [
  },
  {
   "id": 341,
-  "pregunta": "¿Cuál de los arcos de la muralla es el más antiguo?",
+  "pregunta": "¿Cuál de los arcos de la muralla es el más antiguo: la Puerta del Sol, el Arco de Belén o el Arco de la Pastora?",
   "respuestas": [
-   "Arco de la Pastora"
+   [
+    "arco de la pastora"
+   ]
   ],
-  "pista": "Descarta «Puerta del Sol» y «Arco de Belén». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 15 letras.",
+  "pista": "Descarta la Puerta del Sol y el Arco de Belén. El más antiguo es el Arco de la Pastora.",
+  "pista2": "La respuesta es «Arco de la Pastora».",
   "dificultad": 1,
-  "lugar": "Pabellón Barucio Caropo",
+  "lugar": "Arco de la Pastora",
   "coords": [
-   -238.5,
-   -1001.5
+   -57.5,
+   -389
   ],
   "imagen": null,
   "autorfoto": null,
@@ -887,8 +926,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Un bar"
   ],
-  "pista": "Descarta «Una zapatería» y «Tienda de ultramarinos». La respuesta empieza por «U» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 5 letras.",
+  "pista": "Descarta «Una zapatería» y «Tienda de ultramarinos». La respuesta empieza por «B» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «B» y contiene 3 letras.",
   "dificultad": 1,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -902,12 +941,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 344,
-  "pregunta": "¿Qué barrio de Medina fue desalojado por movimientos de tierra?",
+  "pregunta": "¿Qué barrio de Medina fue desalojado por movimientos de tierra: Barrio de Santiago, Barrio de San Juan de Dios o Barrio de Santa Catalina?",
   "respuestas": [
-   "Barrio de Santa Catalina"
+   [
+    "santa catalina"
+   ]
   ],
-  "pista": "Descarta «Barrio de Santiago» y «Barrio de San Juan de Dios». La respuesta empieza por «B» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «B» y contiene 21 letras.",
+  "pista": "Descarta Santiago y San Juan de Dios. Fue el Barrio de Santa Catalina.",
+  "pista2": "La respuesta incluye «Santa Catalina».",
   "dificultad": 1,
   "lugar": "Calle San Juan",
   "coords": [
@@ -921,12 +962,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 345,
-  "pregunta": "¿Cuál es el término municipal más grande de la provincia de Cádiz?",
+  "pregunta": "¿Cuál es el término municipal más grande de la provincia de Cádiz: Jerez de la Frontera, Arcos de la Frontera o Medina Sidonia?",
   "respuestas": [
-   "Jerez de la Frontera"
+   [
+    "jerez"
+   ]
   ],
-  "pista": "Descarta «Arcos de la Frontera» y «Medina Sidonia». La respuesta empieza por «J» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «J» y contiene 17 letras.",
+  "pista": "Descarta Arcos de la Frontera y Medina Sidonia. Es Jerez de la Frontera.",
+  "pista2": "La respuesta empieza por «Jerez».",
   "dificultad": 1,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -940,12 +983,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 346,
-  "pregunta": "¿Con qué sobrenombre es conocida la ciudad de Medina Sidonia?",
+  "pregunta": "¿Con qué sobrenombre es conocida la ciudad de Medina Sidonia: Cuna del Retinto, Balcón de la Bahía o Casa del Retinto?",
   "respuestas": [
-   "Balcón de la Bahía"
+   [
+    "balcon de la bahia"
+   ]
   ],
-  "pista": "Descarta «Cuna del Retinto» y «Casa del Retinto». La respuesta empieza por «B» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «B» y contiene 15 letras.",
+  "pista": "Descarta la Cuna del Retinto y la Casa del Retinto. Es el Balcón de la Bahía.",
+  "pista2": "La respuesta es «Balcón de la Bahía».",
   "dificultad": 1,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -982,8 +1027,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "La Loba"
   ],
-  "pista": "Descarta «La Plaza» y «Padre Félix». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 6 letras.",
+  "pista": "Descarta «La Plaza» y «Padre Félix». La respuesta empieza por «L» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «L» y contiene 4 letras.",
   "dificultad": 1,
   "lugar": "Plazuela de Santiago",
   "coords": [
@@ -1002,7 +1047,7 @@ export const PREGUNTAS = [
    "Dr. Thebussem"
   ],
   "pista": "Descarta «Álamos» y «Muro». La respuesta empieza por «D» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 12 letras.",
+  "pista2": "La respuesta empieza por «D» y contiene 11 letras.",
   "dificultad": 1,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -1016,12 +1061,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 350,
-  "pregunta": "¿Cómo se llama el cerro situado detrás del Ambulatorio?",
+  "pregunta": "¿Cómo se llama el cerro situado detrás del Ambulatorio: Cerro el Castillo, Cerro de las Madres o Cerro del Toro?",
   "respuestas": [
-   "Cerro de las Madres"
+   [
+    "cerro de las madres"
+   ]
   ],
-  "pista": "Descarta «Cerro el Castillo» y «Cerro del Toro». La respuesta empieza por «C» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 16 letras.",
+  "pista": "Descarta el Cerro el Castillo y el Cerro del Toro. Es el Cerro de las Madres.",
+  "pista2": "La respuesta es «Cerro de las Madres».",
   "dificultad": 1,
   "lugar": "El castillo",
   "coords": [
@@ -1035,12 +1082,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 351,
-  "pregunta": "Medina Sidonia es conocida por...",
+  "pregunta": "¿Por qué es conocida Medina Sidonia: por su gastronomía, por sus ciudadanos o por la limpieza de sus calles?",
   "respuestas": [
-   "Su gastronomía"
+   [
+    "gastronomia"
+   ]
   ],
-  "pista": "Descarta «Sus ciudadanos» y «Su limpieza en las calles». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 13 letras.",
+  "pista": "Descarta sus ciudadanos y la limpieza de las calles. La respuesta es «su gastronomía».",
+  "pista2": "La respuesta es «Su gastronomía».",
   "dificultad": 1,
   "lugar": "Fuente Salada",
   "coords": [
@@ -1054,7 +1103,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 352,
-  "pregunta": "¿Cuál de estas vírgenes es la Patrona de Medina Sidonia: la Virgen de la Paz, la de los Dolores o el Cristo de los Llanos?",
+  "pregunta": "¿Cuál de estas vírgenes es la Patrona de Medina Sidonia?",
   "respuestas": [
    "Virgen de la Paz",
    "La Virgen de la Paz"
@@ -1069,7 +1118,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Vírgen de la Paz",
+  "respuesta_canonica": "Virgen de la Paz",
   "orden": 55
  },
  {
@@ -1178,7 +1227,7 @@ export const PREGUNTAS = [
    ]
   ],
   "pista": "Descarta «Puerta Jerez, Arco Pastora y Puerta del Sol» y «Arco de Cortegana, Arco Belén y Puerta de Jerez». La respuesta empieza por «A» y tiene 8 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 34 letras.",
+  "pista2": "La respuesta empieza por «A» y contiene 33 letras.",
   "dificultad": 1,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -1192,31 +1241,41 @@ export const PREGUNTAS = [
  },
  {
   "id": 359,
-  "pregunta": "¿Dónde se refleja el máximo exponente de la arquitectura religiosa?",
+  "pregunta": "¿Dónde se refleja el máximo exponente de la arquitectura religiosa de Medina Sidonia: en el Ayuntamiento, en las Caballerizas del Duque o en la Iglesia de Santa María la Coronada?",
   "respuestas": [
-   "Iglesia Sta Mª la Mayor la Coronada"
+   [
+    "santa maria la coronada"
+   ],
+   [
+    "iglesia mayor"
+   ]
   ],
-  "pista": "Descarta «En el ayuntamiento» y «En las caballerizas». La respuesta empieza por «I» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «I» y contiene 29 letras.",
+  "pista": "Descarta el Ayuntamiento y las Caballerizas. Es la Iglesia de Santa María la Coronada, la Iglesia Mayor.",
+  "pista2": "La respuesta incluye «Santa María la Coronada» (también vale «Iglesia Mayor»).",
   "dificultad": 1,
-  "lugar": "Pabellón Barucio Caropo",
+  "lugar": "Portada de la Iglesia Mayor",
   "coords": [
-   -238.5,
-   -1001.5
+   151.9,
+   -161.7
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Iglesia Sta Mª la Mayor la Coronada",
+  "respuesta_canonica": "Iglesia de Santa María la Coronada",
   "orden": 62
  },
  {
   "id": 360,
-  "pregunta": "¿Hacia qué imagen había gran devoción en Medina Sidonia?",
+  "pregunta": "¿Hacia qué imagen había gran devoción en Medina Sidonia: la Virgen de la Salud, la Virgen de la Paz o el Nazareno?",
   "respuestas": [
-   "Virgen de la Salud"
+   [
+    "virgen de la salud"
+   ],
+   [
+    "nuestra senora de la salud"
+   ]
   ],
-  "pista": "Descarta «Virgen de la Paz» y «Nazareno». La respuesta empieza por «V» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «V» y contiene 15 letras.",
+  "pista": "Descarta la Virgen de la Paz y el Nazareno. La respuesta es la Virgen de la Salud.",
+  "pista2": "La respuesta incluye «Virgen de la Salud».",
   "dificultad": 1,
   "lugar": "La Alameda",
   "coords": [
@@ -1234,8 +1293,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "la iglesia"
   ],
-  "pista": "Descarta «el claustro» y «dormitorios». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 9 letras.",
+  "pista": "Descarta «el claustro» y «dormitorios». La respuesta empieza por «I» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «I» y contiene 7 letras.",
   "dificultad": 1,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -1328,12 +1387,17 @@ export const PREGUNTAS = [
  },
  {
   "id": 366,
-  "pregunta": "¿Por qué la Puerta del Sol recibe este nombre?",
+  "pregunta": "¿Por qué la Puerta del Sol recibe ese nombre: porque da el sol de lleno, porque está orientada hacia el este o porque hay un sol dibujado en la cornisa?",
   "respuestas": [
-   "porque está orientado hacia el este"
+   [
+    "orientada hacia el este"
+   ],
+   [
+    "hacia el este"
+   ]
   ],
-  "pista": "Descarta «porque da el sol de lleno» y «porque hay un sol dibujado en la cornisa». La respuesta empieza por «P» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 30 letras.",
+  "pista": "Descarta que dé el sol de lleno y que haya un sol dibujado. Está orientada hacia el este.",
+  "pista2": "La respuesta incluye «hacia el este».",
   "dificultad": 1,
   "lugar": "Plazuela de Santiago",
   "coords": [
@@ -1342,7 +1406,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "porque está orientado hacia el este",
+  "respuesta_canonica": "Está orientada hacia el este",
   "orden": 69
  },
  {
@@ -1366,12 +1430,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 368,
-  "pregunta": "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990?",
+  "pregunta": "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990: un acueducto del siglo XVII, piedras preciosas del siglo XVII o el alcantarillado del siglo XVII?",
   "respuestas": [
-   "alcantarillado del siglo XVII"
+   [
+    "alcantarillado"
+   ]
   ],
-  "pista": "Descarta «acueducto del siglo XVII» y «piedras preciosas del siglo XVII». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 26 letras.",
+  "pista": "Descarta el acueducto y las piedras preciosas. Salió a la luz el alcantarillado del siglo XVII.",
+  "pista2": "La respuesta incluye «alcantarillado».",
   "dificultad": 1,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -1380,7 +1446,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "alcantarillado del siglo XVII",
+  "respuesta_canonica": "Alcantarillado del siglo XVII",
   "orden": 71
  },
  {
@@ -1404,12 +1470,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 370,
-  "pregunta": "¿Dónde se situaba el antiguo Arco de Belén de Medina Sidonia?",
+  "pregunta": "¿Dónde se situaba el antiguo Arco de Belén: en la casa contigua al arco actual, cerca de la iglesia o en San Juan de Dios?",
   "respuestas": [
-   "en la casa contigua a éste"
+   [
+    "casa contigua"
+   ]
   ],
-  "pista": "Descarta «cerca de la iglesia» y «en San Juan de Dios». La respuesta empieza por «E» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 21 letras.",
+  "pista": "Descarta cerca de la iglesia y San Juan de Dios. Estaba en la casa contigua al actual arco.",
+  "pista2": "La respuesta incluye «casa contigua».",
   "dificultad": 1,
   "lugar": "Arco de Belén",
   "coords": [
@@ -1418,20 +1486,20 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "en la casa contigua a éste",
+  "respuesta_canonica": "En la casa contigua al actual arco",
   "orden": 73
  },
  {
   "id": 371,
-  "pregunta": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII?",
+  "pregunta": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII: salón de juegos, plenos y actos solemnes o taberna?",
   "respuestas": [
    [
     "plenos",
     "actos solemnes"
    ]
   ],
-  "pista": "Descarta «salón de juegos» y «taberna». La respuesta empieza por «P» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 20 letras.",
+  "pista": "Descarta el salón de juegos y la taberna. La respuesta es «plenos y actos solemnes».",
+  "pista2": "La respuesta incluye «plenos» y «actos solemnes».",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -1440,7 +1508,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "plenos y actos solemnes",
+  "respuesta_canonica": "Plenos y actos solemnes",
   "orden": 74
  },
  {
@@ -1464,12 +1532,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 373,
-  "pregunta": "El clima característico de Medina Sidonia es el",
+  "pregunta": "¿Cuál es el clima característico de Medina Sidonia: mediterráneo, atlántico o meridional?",
   "respuestas": [
-   "mediterráneo"
+   [
+    "mediterraneo"
+   ]
   ],
-  "pista": "Descarta «atlántico» y «meridional». La respuesta empieza por «M» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «M» y contiene 12 letras.",
+  "pista": "Descarta el atlántico y el meridional. La respuesta es «mediterráneo».",
+  "pista2": "La respuesta es «mediterráneo».",
   "dificultad": 1,
   "lugar": "Arco de Belén",
   "coords": [
@@ -1601,8 +1671,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Un parque urbano"
   ],
-  "pista": "Descarta «Un bar» y «Parte delantera del hospital». La respuesta empieza por «U» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 14 letras.",
+  "pista": "Descarta «Un bar» y «Parte delantera del hospital». La respuesta empieza por «P» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 12 letras.",
   "dificultad": 1,
   "lugar": "Calle San Juan",
   "coords": [
@@ -1616,12 +1686,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 381,
-  "pregunta": "¿Cuál es el dia de la patrona de Medina Sidonia?",
+  "pregunta": "¿Qué día se celebra la patrona de Medina Sidonia?",
   "respuestas": [
-   "2019-01-24 00:00:00"
+   "24 de enero",
+   "24 enero",
+   "24 de enero de 2019",
+   "El 24 de enero"
   ],
-  "pista": "Descarta «2019-02-24 00:00:00» y «2019-08-15 00:00:00». La respuesta empieza por «2» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «2» y contiene 18 letras.",
+  "pista": "Descarta el 24 de febrero y el 15 de agosto. Es el 24 de enero.",
+  "pista2": "La respuesta es 24 de enero.",
   "dificultad": 1,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -1630,17 +1703,19 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "2019-01-24 00:00:00",
+  "respuesta_canonica": "24 de enero",
   "orden": 84
  },
  {
   "id": 382,
-  "pregunta": "¿Dónde estamos?",
+  "pregunta": "¿En qué lugar de Medina estamos: en La Alameda, en el patio de San Juan o en las cloacas de Medina?",
   "respuestas": [
-   "En las cloacas de Medina"
+   [
+    "cloacas"
+   ]
   ],
-  "pista": "Ve a El castillo y fíjate en lo que allí se conserva o se ve. Descarta «En la alameda» y «En el patio del San Juan».",
-  "pista2": "La respuesta empieza por «E» y tiene 5 palabras.",
+  "pista": "Descarta La Alameda y el patio de San Juan. Estamos en las cloacas de Medina.",
+  "pista2": "La respuesta incluye «cloacas».",
   "dificultad": 1,
   "lugar": "El castillo",
   "coords": [
@@ -1659,7 +1734,7 @@ export const PREGUNTAS = [
    "En el Caminillo"
   ],
   "pista": "Ve a La Alameda y fíjate en lo que allí se conserva o se ve. Descarta «En mi casa» y «Ninguna es correcta».",
-  "pista2": "La respuesta empieza por «E» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «C» y tiene 1 palabra.",
   "dificultad": 1,
   "lugar": "La Alameda",
   "coords": [
@@ -1673,12 +1748,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 384,
-  "pregunta": "¿Desde dónde podemos ver estas vistas?",
+  "pregunta": "¿Desde qué lugar se pueden ver las vistas del castillo y del cerro: desde la fortaleza perdida, desde las cloacas o desde el castillo?",
   "respuestas": [
-   "Desde el castillo"
+   [
+    "castillo"
+   ]
   ],
-  "pista": "Ve a El castillo y fíjate en lo que allí se conserva o se ve. Descarta «Desde la fortaleza perdida» y «Desde las cloacas».",
-  "pista2": "La respuesta empieza por «D» y tiene 3 palabras.",
+  "pista": "Descarta la fortaleza perdida y las cloacas. Las vistas son desde el castillo.",
+  "pista2": "La respuesta incluye «castillo».",
   "dificultad": 1,
   "lugar": "El castillo",
   "coords": [
@@ -1697,7 +1774,7 @@ export const PREGUNTAS = [
    "El Caminillo"
   ],
   "pista": "Ve a La Alameda y fíjate en lo que allí se conserva o se ve. Descarta «La alameda» y «El castillo».",
-  "pista2": "La respuesta empieza por «E» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «C» y tiene 1 palabra.",
   "dificultad": 1,
   "lugar": "La Alameda",
   "coords": [
@@ -1711,12 +1788,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 386,
-  "pregunta": "¿De qué época es este monumento?",
+  "pregunta": "¿De qué época es el Arco de la Pastora: romana, árabe o maya?",
   "respuestas": [
-   "Árabe"
+   [
+    "arabe"
+   ]
   ],
-  "pista": "Ve a Arco de la Pastora y fíjate en lo que allí se conserva o se ve. Descarta «Romana» y «Maya».",
-  "pista2": "La respuesta empieza por «Á» y tiene 1 palabra.",
+  "pista": "Descarta la época romana y la maya. El arco es de época árabe.",
+  "pista2": "La respuesta es «Árabe».",
   "dificultad": 1,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -1780,7 +1859,7 @@ export const PREGUNTAS = [
    ]
   ],
   "pista": "Descarta «Calle Pastora y Calle Muro» y «Calle San Agustín, Calle Correos y Calle Cilla». La respuesta empieza por «C» y tiene 9 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 47 letras.",
+  "pista2": "La respuesta empieza por «C» y contiene 46 letras.",
   "dificultad": 1,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -1794,12 +1873,17 @@ export const PREGUNTAS = [
  },
  {
   "id": 390,
-  "pregunta": "¿Cómo se llama la plaza situada detrás del Ayuntamiento?",
+  "pregunta": "¿Cómo se llama la plaza situada detrás del Ayuntamiento: Plaza de la Libertad, Plaza de España o Plaza del Cristo?",
   "respuestas": [
-   "Plaza de la Libertad"
+   [
+    "plaza de la libertad"
+   ],
+   [
+    "plaza libertad"
+   ]
   ],
-  "pista": "Descarta «Plaza de España» y «Plaza del Cristo». La respuesta empieza por «P» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 17 letras.",
+  "pista": "Descarta la Plaza de España y la Plaza del Cristo. Es la Plaza de la Libertad.",
+  "pista2": "La respuesta es «Plaza de la Libertad».",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -1813,12 +1897,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 391,
-  "pregunta": "La Calle Espíritu Santo empieza en la Calle Álamo y termina en...",
+  "pregunta": "¿En qué calle termina la Calle Espíritu Santo, que empieza en la Calle Álamo: La Calle Caldereros, La Calzada o la Calle Torreón?",
   "respuestas": [
-   "La Calle Torreón"
+   [
+    "torreon"
+   ]
   ],
-  "pista": "Descarta «La Calle Caldereros» y «La Calzada». La respuesta empieza por «L» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 14 letras.",
+  "pista": "Descarta La Calle Caldereros y La Calzada. Termina en la Calle Torreón.",
+  "pista2": "La respuesta incluye «Torreón».",
   "dificultad": 1,
   "lugar": "Arco de Belén",
   "coords": [
@@ -1832,12 +1918,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 392,
-  "pregunta": "La Calle Cigarra une la Calle Rubiales con...",
+  "pregunta": "¿Con qué calle une la Calle Cigarra a la Calle Rubiales: con la Calle Vejer, con la Calle Alcalá o con la Calle Benalup?",
   "respuestas": [
-   "la Calle Vejer"
+   [
+    "vejer"
+   ]
   ],
-  "pista": "Descarta «la Calle Alcalá» y «la Calle Benalup». La respuesta empieza por «L» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 12 letras.",
+  "pista": "Descarta la Calle Alcalá y la Calle Benalup. Une con la Calle Vejer.",
+  "pista2": "La respuesta incluye «Vejer».",
   "dificultad": 1,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -1846,7 +1934,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "la Calle Vejer",
+  "respuesta_canonica": "La Calle Vejer",
   "orden": 95
  },
  {
@@ -2064,8 +2152,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "el año 1.997"
   ],
-  "pista": "Descarta «el año 1.971» y «el año 1.984». La respuesta empieza por «E» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 10 letras.",
+  "pista": "Descarta «el año 1.971» y «el año 1.984». La respuesta empieza por «A» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
   "dificultad": 2,
   "lugar": "El castillo",
   "coords": [
@@ -2083,8 +2171,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "El Siglo XX"
   ],
-  "pista": "Descarta «El Siglo XVIII» y «El Siglo XIX». La respuesta empieza por «E» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 9 letras.",
+  "pista": "Descarta «El Siglo XVIII» y «El Siglo XIX». La respuesta empieza por «S» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «S» y contiene 7 letras.",
   "dificultad": 2,
   "lugar": "Calle San Juan",
   "coords": [
@@ -2102,8 +2190,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "la Puerta del Sol"
   ],
-  "pista": "Descarta «la calle Alcázar» y «al Llanete de Herederos». La respuesta empieza por «L» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 14 letras.",
+  "pista": "Descarta «la calle Alcázar» y «al Llanete de Herederos». La respuesta empieza por «P» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 12 letras.",
   "dificultad": 2,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -2140,8 +2228,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "a la muralla medieval paralela"
   ],
-  "pista": "Descarta «a los muros de la antigua iglesia» y «al muro de la cárcel que había allí». La respuesta empieza por «A» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 26 letras.",
+  "pista": "Descarta «a los muros de la antigua iglesia» y «al muro de la cárcel que había allí». La respuesta empieza por «M» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «M» y contiene 23 letras.",
   "dificultad": 2,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -2179,8 +2267,8 @@ export const PREGUNTAS = [
    "el convento de Jesús, María y José",
    "Jesús, María y José"
   ],
-  "pista": "Descarta «el convento de San Cristóbal» y «el hospital del Amor de Dios». La respuesta empieza por «E» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 28 letras.",
+  "pista": "Descarta «el convento de San Cristóbal» y «el hospital del Amor de Dios». La respuesta empieza por «C» y tiene 6 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
   "dificultad": 2,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -2202,7 +2290,7 @@ export const PREGUNTAS = [
    ]
   ],
   "pista": "Descarta «entre 1.802 y 1.804» y «entre 1.806 y 1.808». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 16 letras.",
+  "pista2": "La respuesta empieza por «E» y contiene 14 letras.",
   "dificultad": 2,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -2220,8 +2308,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "del Jaujar"
   ],
-  "pista": "Descarta «de la Jaula» y «de la Jauría». La respuesta empieza por «D» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 9 letras.",
+  "pista": "Descarta «de la Jaula» y «de la Jauría». La respuesta empieza por «J» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «J» y contiene 6 letras.",
   "dificultad": 2,
   "lugar": "Fuente Salada",
   "coords": [
@@ -2296,8 +2384,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "en la ermita de Santa Catalina"
   ],
-  "pista": "Descarta «en las caballerizas del Duque» y «en las antiguas oficinas de telégrafos». La respuesta empieza por «E» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 25 letras.",
+  "pista": "Descarta «en las caballerizas del Duque» y «en las antiguas oficinas de telégrafos». La respuesta empieza por «E» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «E» y contiene 21 letras.",
   "dificultad": 2,
   "lugar": "Arco de Belén",
   "coords": [
@@ -2334,8 +2422,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "a una calle"
   ],
-  "pista": "Descarta «a las monjas del convento de arriba» y «a las monjas del convento de abajo». La respuesta empieza por «A» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 9 letras.",
+  "pista": "Descarta «a las monjas del convento de arriba» y «a las monjas del convento de abajo». La respuesta empieza por «C» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «C» y contiene 5 letras.",
   "dificultad": 2,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -2353,8 +2441,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Una imagen religiosa"
   ],
-  "pista": "Descarta «Una pastora de la época musulmana» y «El Arco o Puerta de La Salada». La respuesta empieza por «U» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 18 letras.",
+  "pista": "Descarta «Una pastora de la época musulmana» y «El Arco o Puerta de La Salada». La respuesta empieza por «I» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «I» y contiene 15 letras.",
   "dificultad": 2,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -2410,8 +2498,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "en el año 1.967"
   ],
-  "pista": "Descarta «en el año 1.943» y «en el año 1.955». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 12 letras.",
+  "pista": "Descarta «en el año 1.943» y «en el año 1.955». La respuesta empieza por «A» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
   "dificultad": 2,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -2427,10 +2515,12 @@ export const PREGUNTAS = [
   "id": 272,
   "pregunta": "¿El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿en la Plaza de la Iglesia Mayor, junto a la Puerta del Sol o en la calle Paseo del Mercado?",
   "respuestas": [
+   "Plaza de la Iglesia Mayor",
+   "La Plaza de la Iglesia Mayor",
    "En la Plaza de la Iglesia Mayor"
   ],
-  "pista": "Descarta «Junto a la Puerta del Sol» y «En la calle Paseo del Mercado». La respuesta empieza por «E» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 25 letras.",
+  "pista": "Descarta la Puerta del Sol y la calle Paseo del Mercado. Se celebraba en la Plaza de la Iglesia Mayor.",
+  "pista2": "La respuesta menciona la Plaza de la Iglesia Mayor.",
   "dificultad": 2,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -2439,7 +2529,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "En la Plaza de la Iglesia Mayor",
+  "respuesta_canonica": "Plaza de la Iglesia Mayor",
   "orden": 126
  },
  {
@@ -2448,8 +2538,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "De Santa María"
   ],
-  "pista": "Descarta «De Santiago» y «En ninguno, no existe». La respuesta empieza por «D» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 12 letras.",
+  "pista": "Descarta «De Santiago» y «En ninguno, no existe». La respuesta empieza por «S» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «S» y contiene 10 letras.",
   "dificultad": 2,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -2621,7 +2711,7 @@ export const PREGUNTAS = [
    "Alfonso X \"El Sabio\""
   ],
   "pista": "Descarta «Fernando III \"El Santo\"» y «Felipe VI \"El Revolucionario\"». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 17 letras.",
+  "pista2": "La respuesta empieza por «A» y contiene 15 letras.",
   "dificultad": 2,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -2753,8 +2843,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Un par de tableros de juegos"
   ],
-  "pista": "Descarta «Dientes de hoz» y «Oro». La respuesta empieza por «U» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 23 letras.",
+  "pista": "Descarta «Dientes de hoz» y «Oro». La respuesta empieza por «P» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 21 letras.",
   "dificultad": 2,
   "lugar": "El castillo",
   "coords": [
@@ -2791,8 +2881,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "En época alto-imperial"
   ],
-  "pista": "Descarta «En época bajo-imperial» y «En época musulmana». La respuesta empieza por «E» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 20 letras.",
+  "pista": "Descarta «En época bajo-imperial» y «En época musulmana». La respuesta empieza por «É» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «É» y contiene 17 letras.",
   "dificultad": 2,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -2906,7 +2996,7 @@ export const PREGUNTAS = [
    "1810-1812"
   ],
   "pista": "Descarta «1812-1814» y «1811-1812». La respuesta empieza por «1» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «1» y contiene 9 letras.",
+  "pista2": "La respuesta empieza por «1» y contiene 8 letras.",
   "dificultad": 2,
   "lugar": "Fuente Salada",
   "coords": [
@@ -2964,8 +3054,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "En 1898"
   ],
-  "pista": "Descarta «En 1903» y «En 1906». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 6 letras.",
+  "pista": "Descarta En 1903 y En 1906. Es un número de 4 cifras.",
+  "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 3,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -3188,12 +3278,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 214,
-  "pregunta": "¿Qué ocupaba el lugar donde actualmente se encuentra el colegio \"Nuestra Señora de la Paz\" en el siglo XIV?",
+  "pregunta": "¿Qué ocupaba el lugar donde actualmente se encuentra el colegio «Nuestra Señora de la Paz» en el siglo XIV: una ermita, un hospital o ambas cosas?",
   "respuestas": [
-   "Ambas son correctas"
+   "Ambas son correctas",
+   "Ambas",
+   "Las dos",
+   "Ambas cosas"
   ],
-  "pista": "Descarta «Una ermita» y «Un hospital». La respuesta empieza por «A» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 17 letras.",
+  "pista": "No es solo una ermita ni solo un hospital: las dos opciones son correctas.",
+  "pista2": "La respuesta es «Ambas son correctas».",
   "dificultad": 3,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -3231,8 +3324,8 @@ export const PREGUNTAS = [
    "La vida en Medina Sidonia a finales del siglo XIX",
    "La vida en Medina a finales del siglo XIX"
   ],
-  "pista": "Descarta «La historia de Medina Sidonia» y «La vida de la Gacetilla, un personaje muy importante en Medina Sidonia a finales del siglo XIX». La respuesta empieza por «L» y tiene 10 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 40 letras.",
+  "pista": "Descarta «La historia de Medina Sidonia» y «La vida de la Gacetilla, un personaje muy importante en Medina Sidonia a finales del siglo XIX». La respuesta empieza por «V» y tiene 9 palabras.",
+  "pista2": "La respuesta empieza por «V» y contiene 38 letras.",
   "dificultad": 3,
   "lugar": "La Alameda",
   "coords": [
@@ -3269,8 +3362,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "En México"
   ],
-  "pista": "Descarta «En Venezuela» y «En Nueva Zelanda». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 8 letras.",
+  "pista": "Descarta «En Venezuela» y «En Nueva Zelanda». La respuesta empieza por «M» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «M» y contiene 6 letras.",
   "dificultad": 3,
   "lugar": "Calle San Juan",
   "coords": [
@@ -3327,8 +3420,8 @@ export const PREGUNTAS = [
    "El vicario Francisco de Paula Siñigo",
    "Francisco de Paula Siñigo"
   ],
-  "pista": "Descarta «un destacado soldado asidonense» y «un alcaide y corregidor de la ciudad». La respuesta empieza por «E» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 31 letras.",
+  "pista": "Descarta «un destacado soldado asidonense» y «un alcaide y corregidor de la ciudad». La respuesta empieza por «V» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «V» y contiene 29 letras.",
   "dificultad": 3,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -3384,8 +3477,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "la Plaza de la Iglesia Mayor"
   ],
-  "pista": "Descarta «la Calle Desconsuelo» y «la Calle Misericordia». La respuesta empieza por «L» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 23 letras.",
+  "pista": "Descarta «la Calle Desconsuelo» y «la Calle Misericordia». La respuesta empieza por «P» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 21 letras.",
   "dificultad": 3,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -3399,13 +3492,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 225,
-  "pregunta": "¿En el solar del actual hotel Medina Sidonia (Cabeza del Toro), ¿qué había antes: una iglesia y hospital, la antigua plaza de abastos o la carnicería vieja?",
+  "pregunta": "¿Qué había en el solar del actual hotel Medina Sidonia (Cabeza del Toro): una iglesia y hospital, la antigua plaza de abastos o la carnicería vieja?",
   "respuestas": [
    "La carnicería vieja",
-   "Carnicería vieja"
+   "Carnicería vieja",
+   "Estaba la carnicería vieja"
   ],
-  "pista": "Descarta «antes había una Iglesia y Hospital» y «estaba la antigua plaza de abastos». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 23 letras.",
+  "pista": "Descarta la iglesia y hospital y la antigua plaza de abastos. Era la carnicería vieja.",
+  "pista2": "La respuesta es la carnicería vieja.",
   "dificultad": 3,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -3414,7 +3508,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "estaba la carnicería vieja",
+  "respuesta_canonica": "La carnicería vieja",
   "orden": 177
  },
  {
@@ -3423,8 +3517,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "un destacado soldado asidonense"
   ],
-  "pista": "Descarta «el vicario Francisco Cervantes» y «el autor de El Quijote». La respuesta empieza por «U» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 28 letras.",
+  "pista": "Descarta «el vicario Francisco Cervantes» y «el autor de El Quijote». La respuesta empieza por «D» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «D» y contiene 26 letras.",
   "dificultad": 3,
   "lugar": "El castillo",
   "coords": [
@@ -3442,8 +3536,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "una calle"
   ],
-  "pista": "Descarta «una puerta de la Iglesia Mayor» y «un nombre antiguo perdido». La respuesta empieza por «U» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 8 letras.",
+  "pista": "Descarta «una puerta de la Iglesia Mayor» y «un nombre antiguo perdido». La respuesta empieza por «C» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «C» y contiene 5 letras.",
   "dificultad": 3,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -3500,8 +3594,8 @@ export const PREGUNTAS = [
    "Una mujer que se hizo monja en Medina",
    "Una mujer que se hizo monja"
   ],
-  "pista": "Descarta «una mujer que se hizo monja en Gibraltar» y «una mujer que fue maestra en Medina». La respuesta empieza por «U» y tiene 8 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 30 letras.",
+  "pista": "Descarta «una mujer que se hizo monja en Gibraltar» y «una mujer que fue maestra en Medina». La respuesta empieza por «M» y tiene 7 palabras.",
+  "pista2": "La respuesta empieza por «M» y contiene 27 letras.",
   "dificultad": 3,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -3577,7 +3671,7 @@ export const PREGUNTAS = [
    "Principios S.XVI"
   ],
   "pista": "Descarta «Finales S.XVI» y «Finales S.XV». La respuesta empieza por «P» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 15 letras.",
+  "pista2": "La respuesta empieza por «P» y contiene 14 letras.",
   "dificultad": 3,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -3596,7 +3690,7 @@ export const PREGUNTAS = [
    "S.XVI"
   ],
   "pista": "Descarta «S.XX» y «S.IX». La respuesta empieza por «S» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «S» y contiene 5 letras.",
+  "pista2": "La respuesta empieza por «S» y contiene 4 letras.",
   "dificultad": 3,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -3634,7 +3728,7 @@ export const PREGUNTAS = [
    "En la iglesia Mayor"
   ],
   "pista": "Ve a Portada de la Iglesia Mayor y fíjate en lo que allí se conserva o se ve. Descarta «En el Ayuntamiento» y «En la iglesia San Juan».",
-  "pista2": "La respuesta empieza por «E» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «I» y tiene 2 palabras.",
   "dificultad": 3,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -3653,7 +3747,7 @@ export const PREGUNTAS = [
    "La iglesia de Santiago"
   ],
   "pista": "Ve a Iglesia de Santiago y fíjate en lo que allí se conserva o se ve. Descarta «La iglesia Mayor» y «La Iglesia Victoria».",
-  "pista2": "La respuesta empieza por «L» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
   "dificultad": 3,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -3747,8 +3841,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Las cosas del querer"
   ],
-  "pista": "Descarta «Puebla de Mujeres» y «El día que nací yo». La respuesta empieza por «L» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 17 letras.",
+  "pista": "Descarta «Puebla de Mujeres» y «El día que nací yo». La respuesta empieza por «C» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 14 letras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -3921,8 +4015,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "A un almacén de granos"
   ],
-  "pista": "Descarta «A Sor María de la Cilla» y «A una piedra o roca grande». La respuesta empieza por «A» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 18 letras.",
+  "pista": "Descarta «A Sor María de la Cilla» y «A una piedra o roca grande». La respuesta empieza por «A» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 15 letras.",
   "dificultad": 4,
   "lugar": "Arco de Belén",
   "coords": [
@@ -4076,7 +4170,7 @@ export const PREGUNTAS = [
    "No, fue destruido"
   ],
   "pista": "Descarta «Sí, pero se transformó en ayuntamiento» y «No, sólo unas caballerizas». La respuesta empieza por «N» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «N» y contiene 21 letras.",
+  "pista2": "La respuesta empieza por «N» y contiene 20 letras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -4134,8 +4228,8 @@ export const PREGUNTAS = [
    "Los normandos",
    "Los vikingos"
   ],
-  "pista": "Descarta «Los ingleses» y «Los franceses». La respuesta empieza por «L» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 21 letras.",
+  "pista": "Descarta «Los ingleses» y «Los franceses». La respuesta empieza por «N» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «N» y contiene 18 letras.",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -4191,8 +4285,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Los árabes"
   ],
-  "pista": "Descarta «Los romanos» y «Los bizantinos». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 9 letras.",
+  "pista": "Descarta «Los romanos» y «Los bizantinos». La respuesta empieza por «Á» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «Á» y contiene 6 letras.",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -4305,8 +4399,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "La Coronada"
   ],
-  "pista": "Descarta «La Patrona» y «La Religiosa». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 10 letras.",
+  "pista": "Descarta «La Patrona» y «La Religiosa». La respuesta empieza por «C» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «C» y contiene 8 letras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -4324,8 +4418,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Un hospital"
   ],
-  "pista": "Descarta «Un colegio» y «El cuartel de la Guardia Civil». La respuesta empieza por «U» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 10 letras.",
+  "pista": "Descarta «Un colegio» y «El cuartel de la Guardia Civil». La respuesta empieza por «H» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «H» y contiene 8 letras.",
   "dificultad": 4,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -4363,7 +4457,7 @@ export const PREGUNTAS = [
    "Iglesia Sta. Mª la Mayor"
   ],
   "pista": "Descarta «Ermita Stos. Mártires» y «Ayuntamiento». La respuesta empieza por «I» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «I» y contiene 20 letras.",
+  "pista2": "La respuesta empieza por «I» y contiene 18 letras.",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -4382,7 +4476,7 @@ export const PREGUNTAS = [
    "Assido-Caesarina"
   ],
   "pista": "Descarta «Sidón» y «Sidonia-Medina». La respuesta empieza por «A» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «A» y contiene 16 letras.",
+  "pista2": "La respuesta empieza por «A» y contiene 15 letras.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4401,7 +4495,7 @@ export const PREGUNTAS = [
    "I d.C"
   ],
   "pista": "Descarta «I a.C» y «III d.C». La respuesta empieza por «I» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «I» y contiene 4 letras.",
+  "pista2": "La respuesta empieza por «I» y contiene 3 letras.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4457,8 +4551,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "en el Llanete de Herederos"
   ],
-  "pista": "Descarta «detrás de la Iglesia Mayor» y «en la calle San Agustín». La respuesta empieza por «E» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 22 letras.",
+  "pista": "Descarta «detrás de la Iglesia Mayor» y «en la calle San Agustín». La respuesta empieza por «L» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «L» y contiene 18 letras.",
   "dificultad": 4,
   "lugar": "Plazuela de Santiago",
   "coords": [
@@ -4495,8 +4589,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "de poco más de doscientos metros"
   ],
-  "pista": "Descarta «de poco más de cien metros» y «de poco más de trescientos metros». La respuesta empieza por «D» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 27 letras.",
+  "pista": "Descarta «de poco más de cien metros» y «de poco más de trescientos metros». La respuesta empieza por «P» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 25 letras.",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -4533,8 +4627,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "La calle Vicario Martínez"
   ],
-  "pista": "Descarta «La calle San Isidro» y «La calle Porvenir». La respuesta empieza por «L» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 22 letras.",
+  "pista": "Descarta «La calle San Isidro» y «La calle Porvenir». La respuesta empieza por «C» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 20 letras.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4567,12 +4661,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 48,
-  "pregunta": "La Virgen Ntra. Sra. De la Paz fue elegida patrona de la Ciudad en",
+  "pregunta": "¿En qué año fue elegida la Virgen de la Paz patrona de la ciudad?",
   "respuestas": [
-   "1/1/0800"
+   "800",
+   "año 800",
+   "el año 800"
   ],
-  "pista": "Descarta «1/1/0648» y «1/1/0874». La respuesta empieza por «1» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «1» y contiene 8 letras.",
+  "pista": "Descarta los años 648 y 874. La respuesta es un año de tres cifras que empieza por 8.",
+  "pista2": "La respuesta es 800.",
   "dificultad": 4,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -4581,7 +4677,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "1/1/0800",
+  "respuesta_canonica": "800",
   "orden": 238
  },
  {
@@ -4647,8 +4743,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "a una puerta abierta en la muralla"
   ],
-  "pista": "Descarta «a Don Luis Pérez de Postiguillo» y «a la casa de los Postiguillos». La respuesta empieza por «A» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 28 letras.",
+  "pista": "Descarta «a Don Luis Pérez de Postiguillo» y «a la casa de los Postiguillos». La respuesta empieza por «P» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 24 letras.",
   "dificultad": 4,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -4685,8 +4781,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "un personaje famoso"
   ],
-  "pista": "Descarta «unos hoyos que allí existían» y «unas herramientas de labranza». La respuesta empieza por «U» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 17 letras.",
+  "pista": "Descarta «unos hoyos que allí existían» y «unas herramientas de labranza». La respuesta empieza por «P» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «P» y contiene 15 letras.",
   "dificultad": 4,
   "lugar": "La Alameda",
   "coords": [
@@ -4719,12 +4815,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 56,
-  "pregunta": "Pérez Vedelin fue arcipreste de de las iglesias de Medina Sidonia",
+  "pregunta": "Pérez Vedelin fue arcipreste de las iglesias de Medina Sidonia en...",
   "respuestas": [
+   "siglo XX",
+   "XX",
    "En el siglo XX"
   ],
-  "pista": "Descarta «en el siglo XVIII» y «En el siglo XIX». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 11 letras.",
+  "pista": "Descarta los siglos XVIII y XIX. La respuesta es el siglo XX.",
+  "pista2": "La respuesta es «siglo XX» (también vale «XX» o «En el siglo XX»).",
   "dificultad": 4,
   "lugar": "Calle San Juan",
   "coords": [
@@ -4733,7 +4831,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "En el siglo XX",
+  "respuesta_canonica": "siglo XX",
   "orden": 246
  },
  {
@@ -4820,8 +4918,8 @@ export const PREGUNTAS = [
    "En ninguno",
    "No existe"
   ],
-  "pista": "Descarta «De los Cernícalos» y «De Santa María». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 18 letras.",
+  "pista": "Descarta «De los Cernícalos» y «De Santa María». La respuesta empieza por «N» y tiene 3 palabras.",
+  "pista2": "La respuesta empieza por «N» y contiene 15 letras.",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -4859,7 +4957,7 @@ export const PREGUNTAS = [
    "Múdejar-plateresco"
   ],
   "pista": "Descarta «Gótico-mudéjar» y «Gótico-plateresco». La respuesta empieza por «M» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «M» y contiene 18 letras.",
+  "pista2": "La respuesta empieza por «M» y contiene 17 letras.",
   "dificultad": 4,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -5044,12 +5142,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 73,
-  "pregunta": "¿Qué ponía en la inscripción de la ermita de Medina Sidonia?",
+  "pregunta": "¿Qué ponía en la inscripción de la ermita de Medina Sidonia: «Lepero re vonit sed sacru», «Veni, vidi, vici» o «Si vis pacem bellum»?",
   "respuestas": [
-   "Lepero re vonit sed sacru"
+   [
+    "lepero"
+   ]
   ],
-  "pista": "Descarta «Veni,vidi,vici» y «Si vis pacem bellum». La respuesta empieza por «L» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 21 letras.",
+  "pista": "No es ninguna de las dos frases latinas famosas. La opción correcta empieza por «Lepero».",
+  "pista2": "La respuesta contiene la palabra «Lepero».",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -5086,8 +5186,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "el santo"
   ],
-  "pista": "Descarta «el apostólico» y «el sabio». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 7 letras.",
+  "pista": "Descarta «el apostólico» y «el sabio». La respuesta empieza por «S» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «S» y contiene 5 letras.",
   "dificultad": 4,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -5200,8 +5300,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "el canónigo de la Cat. De Cádiz"
   ],
-  "pista": "Descarta «el papa de la época» y «una familia de nobles». La respuesta empieza por «E» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 25 letras.",
+  "pista": "Descarta «el papa de la época» y «una familia de nobles». La respuesta empieza por «C» y tiene 6 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 22 letras.",
   "dificultad": 4,
   "lugar": "Fuente Salada",
   "coords": [
@@ -5276,8 +5376,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "la alameda"
   ],
-  "pista": "Descarta «centro de salud» y «pabellón municipal». La respuesta empieza por «L» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 9 letras.",
+  "pista": "Descarta «centro de salud» y «pabellón municipal». La respuesta empieza por «A» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -5315,7 +5415,7 @@ export const PREGUNTAS = [
    "317 d.C"
   ],
   "pista": "Descarta «siglo I a.C» y «202 d.C». La respuesta empieza por «3» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «3» y contiene 6 letras.",
+  "pista2": "La respuesta empieza por «3» y contiene 5 letras.",
   "dificultad": 4,
   "lugar": "Calle Atahona",
   "coords": [
@@ -5408,16 +5508,16 @@ export const PREGUNTAS = [
   "pregunta": "¿Qué órdenes militares acogió Medina Sidonia durante la época cristiana?",
   "respuestas": [
    [
-    "orden de santiago",
+    "santiago",
     "santa maria"
    ],
    [
     "santiago",
-    "santa maria"
+    "sta m"
    ]
   ],
-  "pista": "Descarta «Orden de San Juan y Sta Mª» y «Orden Ducal y de Santiago». La respuesta empieza por «O» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «O» y contiene 21 letras.",
+  "pista": "Descarta «Orden de San Juan y Sta Mª» y «Orden Ducal y de Santiago». La respuesta nombra Santiago y Santa María.",
+  "pista2": "La respuesta es «Orden de Santiago y Santa María»; también se acepta «Sta Mª».",
   "dificultad": 4,
   "lugar": "Calle San Juan",
   "coords": [
@@ -5426,7 +5526,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Orden de Santiago y Sta Mª",
+  "respuesta_canonica": "Orden de Santiago y Santa María",
   "orden": 282
  },
  {
@@ -5437,10 +5537,15 @@ export const PREGUNTAS = [
     "san pedro",
     "san pablo",
     "santa maria"
+   ],
+   [
+    "san pedro",
+    "san pablo",
+    "sta m"
    ]
   ],
-  "pista": "Descarta «San Pedro y San Juan» y «San Pedro, San Juan y Sta Mª». La respuesta empieza por «S» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 23 letras.",
+  "pista": "Descarta «San Pedro y San Juan» y «San Pedro, San Juan y Sta Mª». Son San Pedro, San Pablo y Santa María.",
+  "pista2": "La respuesta incluye San Pedro, San Pablo y Santa María (o Sta Mª).",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -5449,7 +5554,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "San Pedro,San Pablo y Sta Mª",
+  "respuesta_canonica": "San Pedro, San Pablo y Santa María",
   "orden": 283
  },
  {
@@ -5458,8 +5563,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "De cruz latina"
   ],
-  "pista": "Descarta «De cruz romana» y «De cruz visigoda». La respuesta empieza por «D» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 12 letras.",
+  "pista": "Descarta «De cruz romana» y «De cruz visigoda». La respuesta empieza por «C» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 10 letras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -5516,7 +5621,7 @@ export const PREGUNTAS = [
    "Eran 2.378"
   ],
   "pista": "Descarta «Eran 5.343» y «Eran 10.701». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 9 letras.",
+  "pista2": "La respuesta empieza por «E» y contiene 8 letras.",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -5590,10 +5695,11 @@ export const PREGUNTAS = [
   "id": 101,
   "pregunta": "¿En qué año entraron los franceses en Medina?",
   "respuestas": [
-   "2/5/1810"
+   "1810",
+   "año 1810"
   ],
-  "pista": "Descarta «6/6/1800» y «12/12/1821». La respuesta empieza por «2» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «2» y contiene 8 letras.",
+  "pista": "Descarta 1800 y 1821. La respuesta es el año 1810.",
+  "pista2": "La respuesta es 1810.",
   "dificultad": 4,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -5602,7 +5708,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "2/5/1810",
+  "respuesta_canonica": "1810",
   "orden": 291
  },
  {
@@ -5611,8 +5717,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "en la iglesia Victoria"
   ],
-  "pista": "Descarta «en la iglesia San Juan de Dios» y «en la iglesia Santiago». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 19 letras.",
+  "pista": "Descarta «en la iglesia San Juan de Dios» y «en la iglesia Santiago». La respuesta empieza por «I» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «I» y contiene 15 letras.",
   "dificultad": 4,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -5683,12 +5789,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 106,
-  "pregunta": "¿Qué es el torreón de Doña Blanca?",
+  "pregunta": "¿Qué es el torreón de Doña Blanca: una torre albarrana, un convento o una escuela?",
   "respuestas": [
-   "Es una torre albartana"
+   "Una torre albarrana",
+   "Torre albarrana",
+   "Albarrana",
+   "Es una torre albarrana"
   ],
-  "pista": "Descarta «Es un convento» y «Es una escuela». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 19 letras.",
+  "pista": "Descarta «Es un convento» y «Es una escuela». Es una torre defensiva de la muralla.",
+  "pista2": "La palabra correcta es «albarrana».",
   "dificultad": 4,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -5697,7 +5806,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Es una torre albartana",
+  "respuesta_canonica": "Una torre albarrana",
   "orden": 296
  },
  {
@@ -5953,8 +6062,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "En 1934"
   ],
-  "pista": "Descarta «En 1922» y «En 1943». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 6 letras.",
+  "pista": "Descarta En 1922 y En 1943. Es un número de 4 cifras.",
+  "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -6013,8 +6122,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Un Almirante de la Armada Española"
   ],
-  "pista": "Descarta «Un misionero muy reconocido» y «Un dictador del siglo XIX». La respuesta empieza por «U» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 29 letras.",
+  "pista": "Descarta «Un misionero muy reconocido» y «Un dictador del siglo XIX». La respuesta empieza por «A» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 27 letras.",
   "dificultad": 4,
   "lugar": "Calle Atahona",
   "coords": [
@@ -6185,7 +6294,7 @@ export const PREGUNTAS = [
    "Alrededor del 50 a.C"
   ],
   "pista": "Descarta «Alrededor del 20 a.C» y «Alrededor 100 d.C». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 17 letras.",
+  "pista2": "La respuesta empieza por «A» y contiene 16 letras.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -6241,8 +6350,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "En Argelia"
   ],
-  "pista": "Descarta «En Lituania» y «En Alemania». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 9 letras.",
+  "pista": "Descarta «En Lituania» y «En Alemania». La respuesta empieza por «A» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
   "dificultad": 4,
   "lugar": "Fuente Salada",
   "coords": [
@@ -6258,10 +6367,13 @@ export const PREGUNTAS = [
   "id": 136,
   "pregunta": "¿Cuándo se derrumbó la cúpula de la iglesia de San Agustín?",
   "respuestas": [
-   "2013-08-05 00:00:00"
+   "5 de agosto de 2013",
+   "5 de agosto",
+   "agosto de 2013",
+   "2013"
   ],
-  "pista": "Descarta «2013-12-05 00:00:00» y «2013-03-05 00:00:00». La respuesta empieza por «2» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «2» y contiene 18 letras.",
+  "pista": "Descarta diciembre de 2013 y marzo de 2013. Fue en agosto de 2013.",
+  "pista2": "La respuesta es 5 de agosto de 2013.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -6270,7 +6382,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "2013-08-05 00:00:00",
+  "respuesta_canonica": "5 de agosto de 2013",
   "orden": 326
  },
  {
@@ -6279,8 +6391,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "En 1552"
   ],
-  "pista": "Descarta «En 1613» y «En 1598». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 6 letras.",
+  "pista": "Descarta En 1613 y En 1598. Es un número de 4 cifras.",
+  "pista2": "Empieza por 1 y tiene 4 cifras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -6300,8 +6412,8 @@ export const PREGUNTAS = [
    "La madre del duque Alonso Pérez de Guzmán",
    "La madre del duque"
   ],
-  "pista": "Descarta «El Duque Don Alonso Pérez de Guzmán» y «La hermana del Duque Don Alonso Pérez de Guzmán». La respuesta empieza por «L» y tiene 9 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 37 letras.",
+  "pista": "Descarta «El Duque Don Alonso Pérez de Guzmán» y «La hermana del Duque Don Alonso Pérez de Guzmán». La respuesta empieza por «M» y tiene 8 palabras.",
+  "pista2": "La respuesta empieza por «M» y contiene 35 letras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -6319,8 +6431,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "El 4 de diciembre de 1802"
   ],
-  "pista": "Descarta «El 31 de diciembre de 1803» y «El 2 de Noviembre de 1801». La respuesta empieza por «E» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 20 letras.",
+  "pista": "Descarta «El 31 de diciembre de 1803» y «El 2 de Noviembre de 1801». La respuesta empieza por «4» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «4» y contiene 18 letras.",
   "dificultad": 4,
   "lugar": "Arco de Belén",
   "coords": [
@@ -6396,7 +6508,7 @@ export const PREGUNTAS = [
    "Siglo VI a.C"
   ],
   "pista": "Descarta «Siglo X a.C» y «Siglo IV a.C». La respuesta empieza por «S» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 10 letras.",
+  "pista2": "La respuesta empieza por «S» y contiene 9 letras.",
   "dificultad": 4,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -6450,10 +6562,11 @@ export const PREGUNTAS = [
   "id": 146,
   "pregunta": "¿En qué año nació el abuelo de Octavio Paz?",
   "respuestas": [
-   "9/29/1864"
+   "1864",
+   "año 1864"
   ],
-  "pista": "Descarta «8/12/1843» y «7/9/1856». La respuesta empieza por «9» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «9» y contiene 9 letras.",
+  "pista": "Descarta 1843 y 1856. Fue en 1864.",
+  "pista2": "La respuesta es 1864.",
   "dificultad": 4,
   "lugar": "Calle San Juan",
   "coords": [
@@ -6462,7 +6575,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "9/29/1864",
+  "respuesta_canonica": "1864",
   "orden": 336
  },
  {
@@ -6488,10 +6601,13 @@ export const PREGUNTAS = [
   "id": 148,
   "pregunta": "¿Cuándo murió José Lozano Candón?",
   "respuestas": [
-   "7/23/1909"
+   "23 de julio de 1909",
+   "julio de 1909",
+   "23 de julio",
+   "1909"
   ],
-  "pista": "Descarta «8/14/1917» y «9/18/1912». La respuesta empieza por «7» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «7» y contiene 9 letras.",
+  "pista": "Descarta 1917 y 1912. Murió en julio de 1909.",
+  "pista2": "La respuesta es 23 de julio de 1909.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -6500,7 +6616,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "7/23/1909",
+  "respuesta_canonica": "23 de julio de 1909",
   "orden": 338
  },
  {
@@ -6547,8 +6663,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "el cuarto de más población"
   ],
-  "pista": "Descarta «el segundo de más población» y «el tercero de más población». La respuesta empieza por «E» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 22 letras.",
+  "pista": "Descarta «el segundo de más población» y «el tercero de más población». La respuesta empieza por «C» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 20 letras.",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -6566,8 +6682,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Un antiguo hospital"
   ],
-  "pista": "Descarta «Una monja de las Descalzas» y «La mujer de Iparraguirre». La respuesta empieza por «U» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «U» y contiene 17 letras.",
+  "pista": "Descarta «Una monja de las Descalzas» y «La mujer de Iparraguirre». La respuesta empieza por «A» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 15 letras.",
   "dificultad": 4,
   "lugar": "Calle Misericordia",
   "coords": [
@@ -6586,7 +6702,7 @@ export const PREGUNTAS = [
    "hasta el año 1.779"
   ],
   "pista": "Descarta «hasta el año 1.821» y «hasta el año 1.936». La respuesta empieza por «H» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «H» y contiene 15 letras.",
+  "pista2": "La respuesta empieza por «H» y contiene 14 letras.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -6623,8 +6739,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "al correo postal"
   ],
-  "pista": "Descarta «a la desviación del apellido Correro» y «a un antiguo periódico asidonense». La respuesta empieza por «A» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 14 letras.",
+  "pista": "Descarta «a la desviación del apellido Correro» y «a un antiguo periódico asidonense». La respuesta empieza por «C» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 12 letras.",
   "dificultad": 4,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -6661,8 +6777,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "el más antiguo"
   ],
-  "pista": "Descarta «el segundo más antiguo» y «el tercero más antiguo». La respuesta empieza por «E» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 12 letras.",
+  "pista": "Descarta «el segundo más antiguo» y «el tercero más antiguo». La respuesta empieza por «M» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «M» y contiene 10 letras.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -6681,8 +6797,8 @@ export const PREGUNTAS = [
    "Las beatas que iban a los entierros",
    "Las beatas de los entierros"
   ],
-  "pista": "Descarta «Doña Consuelo López de Aguilar» y «el terremoto de 1.750». La respuesta empieza por «L» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 29 letras.",
+  "pista": "Descarta «Doña Consuelo López de Aguilar» y «el terremoto de 1.750». La respuesta empieza por «B» y tiene 6 palabras.",
+  "pista2": "La respuesta empieza por «B» y contiene 26 letras.",
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -6700,8 +6816,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "en el siglo X"
   ],
-  "pista": "Descarta «en el siglo VIII» y «en el siglo XII». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 10 letras.",
+  "pista": "Descarta «en el siglo VIII» y «en el siglo XII». La respuesta empieza por «S» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «S» y contiene 6 letras.",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -6719,8 +6835,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "del embalse de los Hurones"
   ],
-  "pista": "Descarta «del embalse del Guadarranque» y «de los manantiales del Tempul». La respuesta empieza por «D» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 22 letras.",
+  "pista": "Descarta «del embalse del Guadarranque» y «de los manantiales del Tempul». La respuesta empieza por «E» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «E» y contiene 19 letras.",
   "dificultad": 4,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -6759,7 +6875,7 @@ export const PREGUNTAS = [
    "Jesús, María y José"
   ],
   "pista": "Descarta «hospital del Amor de Dios» y «colegio Nuestra Señora de la Paz». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 26 letras.",
+  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
   "dificultad": 4,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -6796,8 +6912,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "del Rey Don Pedro I"
   ],
-  "pista": "Descarta «del Rey Castellano Alfonso VI» y «del Duque D. Alonso Pérez de Guzmán». La respuesta empieza por «D» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 15 letras.",
+  "pista": "Descarta «del Rey Castellano Alfonso VI» y «del Duque D. Alonso Pérez de Guzmán». La respuesta empieza por «R» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «R» y contiene 12 letras.",
   "dificultad": 4,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -6834,8 +6950,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "en el año 1.799"
   ],
-  "pista": "Descarta «en el año 1.836» y «en el año 1.852». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 12 letras.",
+  "pista": "Descarta «en el año 1.836» y «en el año 1.852». La respuesta empieza por «A» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -6853,8 +6969,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "el año 1.990"
   ],
-  "pista": "Descarta «el año 1.512» y «el año 1.747». La respuesta empieza por «E» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 10 letras.",
+  "pista": "Descarta «el año 1.512» y «el año 1.747». La respuesta empieza por «A» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -6872,8 +6988,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "los Agustinos Calzados"
   ],
-  "pista": "Descarta «los Agustinos Recoletos» y «las Hijas de la Caridad». La respuesta empieza por «L» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 20 letras.",
+  "pista": "Descarta «los Agustinos Recoletos» y «las Hijas de la Caridad». La respuesta empieza por «A» y tiene 2 palabras.",
+  "pista2": "La respuesta empieza por «A» y contiene 17 letras.",
   "dificultad": 4,
   "lugar": "Plazuela de Santiago",
   "coords": [
@@ -6950,8 +7066,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "de más de trescientos años"
   ],
-  "pista": "Descarta «de menos de 50 años» y «que no existe oficialmente». La respuesta empieza por «D» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 22 letras.",
+  "pista": "Descarta «de menos de 50 años» y «que no existe oficialmente». La respuesta empieza por «M» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «M» y contiene 20 letras.",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -6988,8 +7104,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "de la Casa Ducal de Medina Sidonia"
   ],
-  "pista": "Descarta «del Obispado de Cádiz y Ceuta» y «siempre han sido del Ayuntamiento». La respuesta empieza por «D» y tiene 7 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 28 letras.",
+  "pista": "Descarta «del Obispado de Cádiz y Ceuta» y «siempre han sido del Ayuntamiento». La respuesta empieza por «C» y tiene 5 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 24 letras.",
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -7007,8 +7123,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "la Calle Ojo del Carnero"
   ],
-  "pista": "Descarta «la Calle Rabo del Toro» y «la Calle Pata de Cabra». La respuesta empieza por «L» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «L» y contiene 20 letras.",
+  "pista": "Descarta «la Calle Rabo del Toro» y «la Calle Pata de Cabra». La respuesta empieza por «C» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «C» y contiene 18 letras.",
   "dificultad": 4,
   "lugar": "Calle Cuna",
   "coords": [
@@ -7085,7 +7201,7 @@ export const PREGUNTAS = [
    "Jesús, María y José"
   ],
   "pista": "Descarta «centro artesanal/oficina de turismo» y «aparcamiento hotel Medina Sidonia». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 26 letras.",
+  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
   "dificultad": 4,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -7122,8 +7238,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "al Barrio de Santa María"
   ],
-  "pista": "Descarta «al Barrio de Santiago» y «a ningún barrio, no existe». La respuesta empieza por «A» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 20 letras.",
+  "pista": "Descarta «al Barrio de Santiago» y «a ningún barrio, no existe». La respuesta empieza por «B» y tiene 4 palabras.",
+  "pista2": "La respuesta empieza por «B» y contiene 18 letras.",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -7156,12 +7272,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 183,
-  "pregunta": "¿Dónde está hoy el edificio de la Cabeza del Toro (hotel Medina Sidonia), ¿qué había: escuelas y viviendas, una iglesia y hospital o un mercado de abastos?",
+  "pregunta": "¿Qué había en el solar del actual hotel Medina Sidonia (Cabeza del Toro): escuelas y viviendas, una iglesia y hospital o un mercado de abastos?",
   "respuestas": [
-   "Escuelas y viviendas"
+   "Escuelas y viviendas",
+   "Había escuelas y viviendas",
+   "Unas escuelas y viviendas"
   ],
-  "pista": "Descarta «había una Iglesia y Hospital» y «había un Mercado de Abastos». La respuesta empieza por «H» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «H» y contiene 23 letras.",
+  "pista": "Descarta la iglesia y hospital y el mercado de abastos. Eran escuelas y viviendas.",
+  "pista2": "La respuesta es «Escuelas y viviendas».",
   "dificultad": 4,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -7170,7 +7288,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "había escuelas y viviendas",
+  "respuesta_canonica": "Escuelas y viviendas",
   "orden": 373
  },
  {
@@ -7181,7 +7299,7 @@ export const PREGUNTAS = [
    "Jesús, María y José"
   ],
   "pista": "Descarta «iglesia del Amor de Dios» y «aparcamiento junto Puerta del Sol». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 26 letras.",
+  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
   "dificultad": 4,
   "lugar": "Calle Misericordia",
   "coords": [
@@ -7200,7 +7318,7 @@ export const PREGUNTAS = [
    "17 de febrero de 1.445"
   ],
   "pista": "Descarta «20 de enero de 1.421» y «21 de marzo de 1.488». La respuesta empieza por «1» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «1» y contiene 18 letras.",
+  "pista2": "La respuesta empieza por «1» y contiene 17 letras.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -7237,8 +7355,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "a la finca del Cristo de la Sangre"
   ],
-  "pista": "Descarta «a la finca de El Santísimo» y «al Alcázar detrás de la Iglesia Mayor». La respuesta empieza por «A» y tiene 8 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 27 letras.",
+  "pista": "Descarta «a la finca de El Santísimo» y «al Alcázar detrás de la Iglesia Mayor». La respuesta empieza por «F» y tiene 6 palabras.",
+  "pista2": "La respuesta empieza por «F» y contiene 24 letras.",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -7295,7 +7413,7 @@ export const PREGUNTAS = [
    "S.X-S.XIII"
   ],
   "pista": "Descarta «S.IX» y «S.VII-S.X». La respuesta empieza por «S» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «S» y contiene 10 letras.",
+  "pista2": "La respuesta empieza por «S» y contiene 7 letras.",
   "dificultad": 4,
   "lugar": "Arco de Belén",
   "coords": [
@@ -7333,7 +7451,7 @@ export const PREGUNTAS = [
    "4-8 de diciembre"
   ],
   "pista": "Descarta «10-14 de noviembre» y «4-8 de noviembre». La respuesta empieza por «4» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «4» y contiene 14 letras.",
+  "pista2": "La respuesta empieza por «4» y contiene 13 letras.",
   "dificultad": 4,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -7374,7 +7492,7 @@ export const PREGUNTAS = [
    "3°"
   ],
   "pista": "Descarta «2°» y «4°». La respuesta empieza por «3» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «3» y contiene 2 letras.",
+  "pista2": "La respuesta empieza por «3» y contiene 1 letras.",
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -7432,7 +7550,7 @@ export const PREGUNTAS = [
    "Jesús, María y José"
   ],
   "pista": "Descarta «Convento de San Cristobal» y «Iglesia de Santiago». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 26 letras.",
+  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
   "dificultad": 4,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [

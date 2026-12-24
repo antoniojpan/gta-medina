@@ -1647,7 +1647,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!comprobarRespuesta(byId(388),'Avenida de Andalucía'))
  assert(comprobarRespuesta(byId(93),'Santa María, San Pedro y San Pablo'))
  assert(comprobarRespuesta(byId(303),'Iglesia Mayor'))
- assert.equal(byId(303).pregunta,'¿Qué iglesia es esta?')
+ assert(byId(303).pregunta.includes('Plaza de la Iglesia Mayor')&&byId(303).pregunta.includes('Iglesia Victoria'))
  assert(comprobarRespuesta(byId(303),'Santa María la Coronada'))
  assert(comprobarRespuesta(byId(311),'La Muy Noble y Muy Leal Ciudad de Medina Sidonia'))
  assert(!comprobarRespuesta(byId(311),'Muy Noble'))
@@ -1689,7 +1689,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(q306.lugar,'San Juan de Dios')
  assert.deepEqual(q306.coords,[-288,-912])
  assert(!PREGUNTAS.some(q=>q.lugar==='Escalera de las Caballerizas del Duque'))
- assert(PREGUNTAS.filter(q=>/caballerizas/i.test(q.pregunta)).every(q=>q.lugar==='Caballerizas del Duque'&&q.coords[0]===134&&q.coords[1]===-47.6))
+ assert(PREGUNTAS.filter(q=>q.id!==359&&/caballerizas/i.test(q.pregunta)).every(q=>q.lugar==='Caballerizas del Duque'&&q.coords[0]===134&&q.coords[1]===-47.6))
  console.log('390 preguntas originales, 20 con lugar 3D, respuestas cortas y variantes OK')
 }
 
@@ -2006,6 +2006,69 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(perf.marks.some(m=>m.name==='interior de Santa María')&&perf.marks.some(m=>m.name==='interior de Santiago')&&perf.marks.some(m=>m.name==='interior de la Victoria'),'Faltan marcas de interiores diferidos')
  console.log('Rendimiento: arranque',ready.at,'ms; interiores diferidos',perf.marks.find(m=>m.name==='interior de Santa María').ms.toFixed(0),'ms Santa María,',perf.marks.find(m=>m.name==='interior de Santiago').ms.toFixed(0),'ms Santiago,',perf.marks.find(m=>m.name==='interior de la Victoria').ms.toFixed(0),'ms Victoria,',perf.marks.find(m=>m.name==='muralla completa').ms.toFixed(0),'ms muralla,',perf.marks.find(m=>m.name==='molino del cerro').ms.toFixed(0),'ms molino y',perf.marks.find(m=>m.name==='San Juan de Dios').ms.toFixed(0),'ms San Juan de Dios')
 }
+}
+
+// Revisión de preguntas (0.58.0): bloqueantes, conectores y opciones del nivel 1.
+{
+ const q=id=>PREGUNTAS.find(x=>x.id===id)
+ const ok=(id,text)=>comprobarRespuesta(q(id),text)
+ // 320 y demás preguntas del nivel 1: opciones y variantes sin conector.
+ assert(ok(320,'Plaza de España')&&ok(320,'La Plaza de España')&&ok(320,'En la Plaza de España')&&ok(320,'Plaza España'))
+ assert(!ok(320,'En la calle San Juan')&&!ok(320,'Ambas son incorrectas')&&!ok(320,'Ninguna'))
+ assert.deepEqual([q(320).lugar,q(320).coords],[ 'Ayuntamiento',[18,46] ])
+ assert(ok(335,'árabe')&&ok(335,'postre árabe')&&ok(335,'El alfajor es un postre árabe')&&!ok(335,'romano'))
+ assert(ok(311,'La Muy Noble y Muy Leal Ciudad de Medina Sidonia')&&ok(311,'Muy Noble y Muy Leal')&&!ok(311,'Muy Noble'))
+ assert(ok(371,'plenos y actos solemnes')&&ok(371,'Plenos municipales y actos solemnes')&&!ok(371,'taberna'))
+ assert(ok(345,'Jerez de la Frontera')&&ok(345,'Jerez'))
+ assert(ok(360,'Virgen de la Salud')&&ok(360,'Nuestra Señora de la Salud'))
+ assert(ok(390,'Plaza de la Libertad')&&ok(390,'Plaza Libertad')&&ok(390,'La Plaza de la Libertad'))
+ assert(!/palabras?|letras?|cifras?/i.test([311,320,321,335,345,360,371,390].map(id=>q(id).pista+' '+q(id).pista2).join(' ')))
+ // Los lugares del nivel 1 siguen en sus tres zonas originales.
+ for(const id of NIVEL_1.preguntas)assert(['Ayuntamiento','La Alameda','Plaza de Abastos'].includes(q(id).lugar),'Lugar del nivel 1 cambiado: '+id+' '+q(id).lugar)
+ // Bloqueantes corregidos: fechas, ambas, erratas y respuestas canónicas.
+ assert(ok(48,'800')&&ok(48,'año 800')&&!ok(48,'648'))
+ assert(ok(56,'siglo XX')&&ok(56,'XX')&&ok(56,'En el siglo XX')&&!ok(56,'siglo XVIII'))
+ assert(ok(73,'Lepero re vonit sed sacru')&&ok(73,'lepero')&&!ok(73,'Veni, vidi, vici'))
+ assert(ok(92,'Orden de Santiago y Santa María')&&ok(92,'Orden de Santiago y Sta Mª')&&!ok(92,'Orden Ducal y de Santiago'))
+ assert(ok(93,'San Pedro, San Pablo y Santa María')&&ok(93,'San Pedro, San Pablo y Sta Mª')&&!ok(93,'San Pedro y San Juan'))
+ assert(ok(101,'1810')&&ok(101,'año 1810')&&!ok(101,'1800'))
+ assert(ok(106,'Una torre albarrana')&&ok(106,'albarrana')&&ok(106,'torre albarrana')&&!ok(106,'Es un convento'))
+ assert(ok(136,'5 de agosto de 2013')&&ok(136,'5 de agosto')&&ok(136,'2013')&&!ok(136,'2013-12-05 00:00:00'))
+ assert(ok(146,'1864')&&ok(146,'año 1864')&&!ok(146,'1843'))
+ assert(ok(148,'23 de julio de 1909')&&ok(148,'julio de 1909')&&ok(148,'1909')&&!ok(148,'1917'))
+ assert(ok(183,'Escuelas y viviendas')&&ok(183,'Había escuelas y viviendas')&&!ok(183,'mercado de abastos'))
+ assert(ok(214,'Ambas son correctas')&&ok(214,'Ambas')&&ok(214,'Las dos')&&!ok(214,'Una ermita'))
+ assert(ok(225,'La carnicería vieja')&&ok(225,'Carnicería vieja')&&ok(225,'Estaba la carnicería vieja')&&!ok(225,'antigua plaza de abastos'))
+ assert(ok(272,'Plaza de la Iglesia Mayor')&&ok(272,'En la Plaza de la Iglesia Mayor')&&!ok(272,'Puerta del Sol'))
+ assert(ok(326,'Ambas son correctas')&&ok(326,'En ambas')&&!ok(326,'En la alameda'))
+ assert(ok(381,'24 de enero')&&ok(381,'24 enero')&&!ok(381,'15 de agosto'))
+ for(const id of [48,56,73,92,93,101,106,136,146,148,183,214,225,272,326,381]){
+  assert(comprobarRespuesta(q(id),q(id).respuesta_canonica),'Canónica rechazada tras la revisión: '+id)
+  assert(!/00:00:00|\d{4}-\d\d-\d\d|\d\/\d\/\d{4}/.test(q(id).respuesta_canonica),'Fecha sin normalizar: '+id)
+  assert(!/de de|,\s*¿/.test(q(id).pregunta),'Enunciado sin limpiar: '+id)
+ }
+ // Dificultad 1: opciones incrustadas y respuestas cortas.
+ for(const [id,good,bad] of [[299,'Ermita de los Santos Mártires','Ermita de San Cristóbal'],[303,'Iglesia Mayor','Iglesia Victoria'],
+  [307,'Iglesia Mayor','iglesia Drake'],[310,'Iglesia de Santiago','Iglesia Mayor'],[318,'San Juan de Dios','Santiago'],
+  [325,'Alfajores','Tortas Pardas'],[327,'El Caminillo','La Alameda'],[333,'Nuestra Señora de la Paz','Nuestra Señora del Pilar'],
+  [337,'Virgen de la Paz','centros de salud'],[340,'Doña Blanca de Borbón','Doña Urraca'],[341,'Arco de la Pastora','Puerta del Sol'],
+  [344,'Barrio de Santa Catalina','Barrio de Santiago'],[346,'Balcón de la Bahía','Cuna del Retinto'],[350,'Cerro de las Madres','Cerro del Toro'],
+  [351,'Su gastronomía','Sus ciudadanos'],[359,'Iglesia Mayor','Ayuntamiento'],[366,'hacia el este','sol dibujado'],
+  [368,'alcantarillado','acueducto'],[370,'casa contigua','San Juan de Dios'],[382,'cloacas de Medina','patio de San Juan']]){
+  assert(ok(id,good),'No acepta '+good+' en '+id);assert(!ok(id,bad),'Acepta '+bad+' en '+id)
+ }
+ assert.equal(q(341).lugar,'Arco de la Pastora');assert.equal(q(359).lugar,'Portada de la Iglesia Mayor')
+ // Regla global de conectores iniciales: respuestas naturales sin «En la / A la / En año...».
+ for(const [id,text] of [[13,'un almacén de granos'],[42,'Llanete de Herederos'],[52,'una puerta abierta en la muralla'],
+  [102,'iglesia Victoria'],[120,'1934'],[135,'Argelia'],[137,'1552'],[159,'siglo X'],[166,'año 1.799'],[187,'finca del Cristo de la Sangre'],
+  [202,'1898'],[218,'México'],[237,'iglesia Mayor'],[257,'muralla medieval paralela'],[265,'ermita de Santa Catalina'],
+  [267,'una calle'],[271,'año 1.967'],[383,'Caminillo']])assert(ok(id,text),'Conector no aceptado en '+id+': '+text)
+ assert(!ok(320,'calle de la amargura')&&!ok(214,'hospital')&&!ok(326,'Plaza de España'))
+ for(const [id,good,bad] of [[373,'mediterráneo','atlántico'],[384,'Desde el castillo','cloacas'],[386,'Árabe','Romana'],
+  [391,'Calle Torreón','Calle Caldereros'],[392,'Calle Vejer','Calle Alcalá']]){
+  assert(ok(id,good),'No acepta '+good+' en '+id);assert(!ok(id,bad),'Acepta '+bad+' en '+id)
+ }
+ console.log('Revisión de preguntas: bloqueantes, nivel 1, dificultad 1 y conectores iniciales OK')
 }
 
 // Nivel 1: La Alameda y alrededores, paquete de 10 preguntas y zona cerrada.
