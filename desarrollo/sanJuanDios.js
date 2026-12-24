@@ -6,7 +6,7 @@
 import * as T from 'three'
 import {tiledSurface} from './sanjuan.js'
 import {batch,local} from './fabricaCastillo.js'
-import {SJD_IGLESIA,SJD_INSTITUTO,SJD_PABELLON,SJD_ANEXO_NORTE,SJD_ANEXO_PATIO,SJD_PLAZA,SJD_TREES,SJD_LAMP} from './sjdDatos.js'
+import {SJD_IGLESIA,SJD_INSTITUTO,SJD_PABELLON,SJD_ANEXO_NORTE,SJD_PLAZA,SJD_CURB,SJD_TREES,SJD_LAMP,SJD_BENCH} from './sjdDatos.js'
 
 const {sin,cos,PI,atan2,hypot,min,max,floor,ceil,abs,round}=Math
 const TAU=PI*2
@@ -428,13 +428,6 @@ function buildChurch({height,layers}){
  const belfryBottom=base+11.2,belfryTop=base+14.5,corniceTop=base+14.9
  const atticTop=base+15.7,atticCorniceTop=base+15.9,spireApex=base+19.15
  facadeBox(plaster,tU0,tU1,tF1,tF0,bottom,belfryBottom,0xfffaf2)
- for(let k=0,y=base+.22;y<belfryBottom-.7;y+=.78,k++){
-  const w=k%2?.36:.26,tint=k%2?0xd8ba8e:0xecd6b3,yt=Math.min(y+.52,belfryBottom-.22)
-  facadeBox(stone,tU0-.05,tU0-.05+w,tF0+.07,tF0-.34,y,yt,tint)
-  facadeBox(stone,tU1+.05-w,tU1+.05,tF0+.07,tF0-.34,y,yt,tint)
-  facadeBox(stone,tU0-.05,tU0-.05+w,tF1+.34,tF1-.07,y,yt,tint)
-  facadeBox(stone,tU1+.05-w,tU1+.05,tF1+.34,tF1-.07,y,yt,tint)
- }
  facadePanel(flat,tUC-.13,tUC+.13,base+4.9,base+6.45,tF0+.025,0x2c3034)
  facadePanel(flat,tUC-.11,tUC+.11,base+7.9,base+9.1,tF0+.025,0x2c3034)
  facadeBox(stone,tU0-.10,tU1+.10,tF1-.10,tF0+.10,belfryBottom-.20,belfryBottom+.06,0xe3cda4)
@@ -525,11 +518,11 @@ function buildInstitute({height,layers,scene,meshes}){
  }
  const info=buildBlock({
   ring:SJD_INSTITUTO,height,layers,floors:2,floorH:3.35,topExtra:.45,
-  palette,doors:{12:{t:.5,w:2.15,h:2.65,stoneFrame:true}},
+  palette,doors:{7:{t:.5,w:2.15,h:2.65,stoneFrame:true}},
   winW:.88,winH:1.18,grille:true
  })
  // Rótulo discreto del instituto sobre la puerta principal (arista 12).
- const e=info.edges[12]
+ const e=info.edges[7]
  const pos=atEdge(e,.5,.31)
  const tex=signTexture()
  const sign=new T.Mesh(new T.PlaneGeometry(2.8,.52),new T.MeshBasicMaterial({map:tex}))
@@ -574,15 +567,79 @@ function addWorldBox(L,cx,cy,cz,w,h,d,tint){
  L.b.quad(L.P([x0,z0],y1,tint),L.P([x1,z0],y1,tint),L.P([x1,z1],y1,tint),L.P([x0,z1],y1,tint))
  L.b.quad(L.P([x0,z0],y0,tint),L.P([x0,z1],y0,tint),L.P([x1,z1],y0,tint),L.P([x1,z0],y0,tint))
 }
-function addTree(L,height,x,z,size,seed){
+function addTree(L,height,x,z,size,seed,planter=false){
  const rnd=rng(seed),y0=height(x,z)
  const trunkH=size*1.9
- addCylW(L,x,z,y0-.08,y0+trunkH,.11+size*.045,.09+size*.028,0x5f4630,8)
- const cy=y0+size*2.12,greens=[0x4d7a3f,0x588748,0x466f39,0x638f50]
+ if(planter){
+  addWorldBox(L,x,y0+.20,z,1.32,.40,1.32,0xe7e2d6)
+  addWorldBox(L,x,y0+.405,z,1.06,.035,1.06,0x5b4835)
+ }
+ addCylW(L,x,z,y0+.02,y0+trunkH,.11+size*.045,.09+size*.028,0x5f4630,8)
+ const cy=y0+size*2.12,greens=[0x456b38,0x527a40,0x3f6334,0x5a8347]
  addBlob(L,x,cy,z,size,size*.66,size*.88,greens[seed%greens.length],10,5)
  for(let k=0;k<3;k++){
   const a=rnd()*TAU,d=size*(.32+.12*rnd()),r=size*(.48+.12*rnd())
   addBlob(L,x+cos(a)*d,cy+size*(.10+.22*rnd()-.12),z+sin(a)*d,r,r*(.72+.12*rnd()),r*(.82+.12*rnd()),greens[(seed+k+1)%greens.length],8,4)
+ }
+}
+function addCurb(L,height,pts,width=.17){
+ const hw=width/2,tint=0xe2b431,sideTint=0xc79724
+ for(let i=1;i<pts.length;i++){
+  const A=pts[i-1],B=pts[i],dx=B[0]-A[0],dz=B[1]-A[1],len=hypot(dx,dz)||1
+  const nx=-dz/len,nz=dx/len
+  const A0=[A[0]+nx*hw,A[1]+nz*hw],A1=[A[0]-nx*hw,A[1]-nz*hw]
+  const B0=[B[0]+nx*hw,B[1]+nz*hw],B1=[B[0]-nx*hw,B[1]-nz*hw]
+  const yA0=height(A0[0],A0[1])+.09,yA1=height(A1[0],A1[1])+.09,yB0=height(B0[0],B0[1])+.09,yB1=height(B1[0],B1[1])+.09
+  L.b.quad(L.P(A0,yA0,tint),L.P(B0,yB0,tint),L.P(B1,yB1,tint),L.P(A1,yA1,tint))
+  const yA0b=yA0-.07,yA1b=yA1-.07,yB0b=yB0-.07,yB1b=yB1-.07
+  L.b.quad(L.P(A0,yA0b,sideTint),L.P(B0,yB0b,sideTint),L.P(B0,yB0,sideTint),L.P(A0,yA0,sideTint))
+  L.b.quad(L.P(A1,yA1b,sideTint),L.P(B1,yB1b,sideTint),L.P(B1,yB1,sideTint),L.P(A1,yA1,sideTint))
+ }
+}
+function addOBox(L,ox,oz,tx,tz,nx,nz,s0,s1,d0,d1,y0,y1,tint){
+ const P=(s,d,y)=>L.P([ox+tx*s+nx*d,oz+tz*s+nz*d],y,tint)
+ const q=(s0_,s1_,d0_,d1_,ya,yb)=>L.b.quad(P(s0_,d0_,ya),P(s1_,d0_,ya),P(s1_,d1_,ya),P(s0_,d1_,ya))
+ // caras superior e inferior
+ q(s0,s1,d0,d1,y1,y1);q(s0,s1,d0,d1,y0,y0)
+ // cuatro caras verticales
+ L.b.quad(P(s0,d0,y0),P(s1,d0,y0),P(s1,d0,y1),P(s0,d0,y1))
+ L.b.quad(P(s1,d0,y0),P(s1,d1,y0),P(s1,d1,y1),P(s1,d0,y1))
+ L.b.quad(P(s1,d1,y0),P(s0,d1,y0),P(s0,d1,y1),P(s1,d1,y1))
+ L.b.quad(P(s0,d1,y0),P(s0,d0,y0),P(s0,d0,y1),P(s0,d1,y1))
+}
+function addBenchStudents(L,height){
+ const {center:[ox,oz],tangent:[tx,tz],normal:[nx,nz]}=SJD_BENCH
+ const y0=height(ox,oz)
+ const B=(s0,s1,d0,d1,a,b,tint)=>addOBox(L,ox,oz,tx,tz,nx,nz,s0,s1,d0,d1,y0+a,y0+b,tint)
+ const iron=0x222b27,wood=0x315042
+ // Banquito de hierro y madera oscura.
+ for(const [d0,d1] of [[-.10,.01],[.04,.15],[.18,.29]])B(-1.18,1.18,d0,d1,.42,.47,wood)
+ for(const [a,b] of [[.62,.70],[.80,.88]])B(-1.18,1.18,-.27,-.18,a,b,wood)
+ for(const s of [-1.18,1.18]){
+  B(s-.035,s+.035,-.12,.25,0,.45,iron)
+  B(s-.035,s+.035,-.24,-.17,0,.98,iron)
+  B(s-.035,s+.035,-.24,.26,.60,.65,iron)
+  B(s-.035,s+.035,-.24,-.17,.90,.98,iron)
+ }
+ B(-1.06,1.06,-.06,-.01,.35,.40,iron)
+ // Cuatro alumnos sentados mirando a la plaza.
+ const students=[
+  [-.82,0xf2f2ea,0x4b4e68,0xd8a67d,0x2e2622],
+  [-.28,0xe5edf3,0x3d425d,0xcf9b72,0x241e1c],
+  [.28,0xf4efe2,0x595170,0xddb08a,0x4b382b],
+  [.82,0xeef1ec,0x454a63,0xd2a07a,0x2d2521]
+ ]
+ for(const [s,shirt,pants,skin,hair] of students){
+  const pantsTint=pants
+  B(s-.15,s+.15,.08,.47,.43,.57,pantsTint)
+  B(s-.12,s+.12,.38,.47,.05,.45,pantsTint)
+  B(s-.14,s+.14,.34,.61,.0,.09,0x1d2124)
+  B(s-.17,s+.17,-.03,.17,.54,1.04,shirt)
+  B(s-.24,s-.17,-.01,.12,.60,.97,shirt)
+  B(s+.17,s+.24,-.01,.12,.60,.97,shirt)
+  const hx=ox+tx*s+nx*.09,hz=oz+tz*s+nz*.09
+  addBlob(L,hx,y0+1.17,hz,.125,.145,.125,skin,8,4)
+  addBlob(L,hx-tx*.015,y0+1.25,hz-tz*.015,.132,.095,.132,hair,8,4)
  }
 }
 function addLamp(L,height,x,z){
@@ -615,7 +672,7 @@ export function buildSanJuanDios({scene,paintTex,height,spacing}){
   brick:layer('San Juan de Dios · torre y campanario',tex.brick),
   azulejo:layer('San Juan de Dios · azulejos',tex.azulejo),
   ceramica:layer('San Juan de Dios · chapitel cerámico',tex.ceramica),
-  verde:layer('San Juan de Dios · árboles y farol',white)
+  verde:layer('San Juan de Dios · arbolado, acera, banco y farol',white)
  }
  const meshes=[]
  // Pabellón moderno del oeste (tres plantas).
@@ -637,18 +694,12 @@ export function buildSanJuanDios({scene,paintTex,height,spacing}){
   },
   doors:{0:{t:.5,w:1.9,h:2.4,stoneFrame:false}},winW:.92,winH:1.25,grille:true
  })
- buildBlock({
-  ring:SJD_ANEXO_PATIO,height,layers,floors:1,floorH:3.45,topExtra:.35,
-  palette:{
-   wall:0xfffaf0,plinth:0xd6ccbc,trim:0xf1e9dc,glass:0x2e3b46,
-   shutter:0x776856,iron:0x232526,door:0x4a2f21,doorPanel:0x5a3826
-  },
-  doors:{1:{t:.5,w:1.9,h:2.4,stoneFrame:false}},winW:.92,winH:1.3,grille:true
- })
  buildInstitute({height,layers,scene,meshes})
  buildChurch({height,layers})
- for(const [i,[x,z,size]] of SJD_TREES.entries())addTree(layers.verde,height,x,z,size,17+i*31)
+ for(const [i,[x,z,size,planter]] of SJD_TREES.entries())addTree(layers.verde,height,x,z,size,17+i*31,!!planter)
  addLamp(layers.verde,height,...SJD_LAMP)
+ addCurb(layers.verde,height,SJD_CURB)
+ addBenchStudents(layers.verde,height)
  // Pavimento de la plaza, del atrio y del apeadero del instituto.
  const plaza=tiledSurface({scene,height,spacing},[SJD_PLAZA],tex.paving,.055,[-286,-911],[1,0])
  plaza.name='San Juan de Dios · plaza';plaza.receiveShadow=true;meshes.push(plaza)

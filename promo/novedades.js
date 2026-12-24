@@ -2,6 +2,18 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.56.1",
+    date: "2026-12-24",
+    tag: "San Juan de Dios",
+    title: "San Juan de Dios ajustado a la foto",
+    summary: "Corregidos los detalles que no cuadraban con la vista real: la fachada del instituto ya no tiene recortes, la torre pierde los sillares de esquina, el acerado tiene su escalón amarillo y la plaza suma tres árboles junto a la calzada, el arbolito en jardinera y el banco con alumnos sentados.",
+    bullets: [
+      "Instituto con fachada continua, sin el recorte antiguo del catastro",
+      "Acera con recorte y línea amarilla; tres árboles en hilera junto al bordillo",
+      "Banco con alumnos sentados, jardinera y torre encalada sin sillares"
+    ]
+  },
+  {
     version: "0.56.0",
     date: "2026-12-24",
     tag: "San Juan de Dios",

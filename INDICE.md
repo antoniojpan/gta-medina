@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 24 de diciembre de 2026 · Versión 0.56.0**
+**Estado a 24 de diciembre de 2026 · Versión 0.56.1**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -10,7 +10,7 @@
 
 **Convento de las Descalzas** · [Plazuela y fachada](desarrollo/referencias/descalzas-plaza-0.43.0.jpg) · [Vista del conjunto](desarrollo/referencias/descalzas-conjunto-0.43.0.jpg) · [Cañones](desarrollo/referencias/descalzas-fachada-0.43.0.jpg) · [Puerta del Sol](desarrollo/referencias/puerta-sol-0.43.0.jpg)
 
-**San Juan de Dios · calle** · [Vista desde Calle San Juan de Dios](desarrollo/referencias/san-juan-dios-calle-0.56.0.jpg)
+**San Juan de Dios · calle** · [Vista desde Calle San Juan de Dios](desarrollo/referencias/san-juan-dios-calle-0.56.1.jpg)
 
 **San Juan de Dios** · [Plaza y torre](desarrollo/referencias/san-juan-dios-plaza-0.55.0.jpg) · [Iglesia](desarrollo/referencias/san-juan-dios-iglesia-0.55.0.jpg) · [Instituto](desarrollo/referencias/san-juan-dios-instituto-0.55.0.jpg) · [Mapa](desarrollo/referencias/san-juan-dios-mapa-0.55.0.jpg)
 
@@ -705,6 +705,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Coordenadas.** El HUD de [main.js](desarrollo/main.js) muestra `X x · Y z · Z surface(x,z)` —X al este, Y al sur, Z altitud relativa— y conserva debajo «Altitud aprox.»; los ejes internos de datos, guardado y Three.js no cambian. Se ajusta la prueba del HUD.
 - **Pruebas y compilación.** `npm test` supera la batería: 155 destinos, diez mallas, árboles y farol con colisión, HUD con X e Y en el suelo, arranque ~2,81 s Node y paquete diferido ~32 ms. `npm run build` genera `juego/chunks/sanJuanDios-RRPRY2ZY.js`, 14 chunks y `sw.js` con caché `medina-0.56.0-3d7ea301f3`; MD5 de `Medina.html` `6b65787780396edbb3b51063d10bc1ed`, `index.html` `0ab22d99083cd162ad11436e4c736700` y `sw.js` `7e4fb76f2449a3706ff4abc26407084b`. Vistas en Chrome sin interfaz con SwiftShader: [calle](desarrollo/referencias/san-juan-dios-calle-0.56.0.jpg), [iglesia](desarrollo/referencias/san-juan-dios-iglesia-0.56.0.jpg), [instituto](desarrollo/referencias/san-juan-dios-instituto-0.56.0.jpg) y [plaza](desarrollo/referencias/san-juan-dios-plaza-0.56.0.jpg).
 - **Pendiente.** Contrastar en el terreno altura de torre, huecos y arbolado; confirmar si se desean renombrar también los ejes internos de datos o solo las coordenadas visibles.
+
+### San Juan de Dios: ajustes a pie de foto · 24 de diciembre de 2026 · versión 0.56.1
+
+- **Encargo.** Corregir cuatro diferencias con [FOTOS/iglesiasanjuan.png](FOTOS/iglesiasanjuan.png): el recorte irreal en la fachada del IES, el recorte del acerado, el banco con alumnos y los tres árboles en línea junto a la calzada, y los sillares de esquina que no tiene la torre.
+- **Fachada y plaza.** [sjdDatos.js](desarrollo/sjdDatos.js) sustituye la planta quebrada de `SJD_INSTITUTO` por una huella continua de 13 vértices que cierra el hueco del catastro antiguo y absorbe el anexo del patio, retirado de colisiones, plano y modelo; [sanJuanDios.js](desarrollo/sanJuanDios.js) levanta la fachada continua y amplía la plaza hasta los muros, con el recorte rectangular del borde de la calzada y la línea amarilla del bordillo (`SJD_CURB`).
+- **Torre, árboles, banco y alumnos.** La torre pierde los sillares de esquina y conserva el fuste encalado liso y el campanario de ladrillo y azulejos con chapitel cerámico. Se colocan tres árboles redondos en hilera junto a la calzada, un arbolito en jardinera blanca, un banco de hierro y madera con cuatro alumnos sentados y el farol doble; [colisionSanJuanDios.js](desarrollo/colisionSanJuanDios.js) registra troncos, jardinera, banco y farol. El paquete pasa a diez mallas con `torre y campanario` y `arbolado, acera, banco y farol`.
+- **Pruebas y compilación.** `npm test` y `npm run build` superados: nueva planta del instituto, plaza ampliada y conectada, tres árboles, jardinera, banco y alumnos con colisión, HUD con X e Y en el suelo, arranque ~2,84 s Node y paquete diferido ~33 ms. `npm run build` genera `juego/chunks/sanJuanDios-HN7M6MG7.js`, 14 chunks y `sw.js` con caché `medina-0.56.1-9ba58700f7`; MD5 de `Medina.html` `4fe42f2be476fb60a3ef8c5f9a366b80`, `index.html` `d0e1531e944d260ce683a4167c2a2405` y `sw.js` `67ab47da448ae2bad37f781dec5669c7`. Vistas en Chrome sin interfaz con SwiftShader: [calle](desarrollo/referencias/san-juan-dios-calle-0.56.1.jpg), [iglesia](desarrollo/referencias/san-juan-dios-iglesia-0.56.1.jpg), [instituto y banco](desarrollo/referencias/san-juan-dios-instituto-0.56.1.jpg) y [plaza](desarrollo/referencias/san-juan-dios-plaza-0.56.1.jpg).
 
 ## 5. Trabajo pendiente y continuidad
 

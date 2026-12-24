@@ -4,7 +4,7 @@ import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
 import {MURALLA_CASAS,MURALLA_TRAZADO} from './murallaDatos.js'
-import {SJD_IGLESIA as SJDIglesia,SJD_INSTITUTO as SJDInstituto,SJD_PABELLON as SJDPabellon,SJD_ANEXO_NORTE as SJDAnexoNorte,SJD_ANEXO_PATIO as SJDAnexoPatio} from './sjdDatos.js'
+import {SJD_IGLESIA as SJDIglesia,SJD_INSTITUTO as SJDInstituto,SJD_PABELLON as SJDPabellon,SJD_ANEXO_NORTE as SJDAnexoNorte} from './sjdDatos.js'
 const assert=require('node:assert/strict')
 if(typeof finishStartScreen==='function')finishStartScreen()
 // Compare the rendered triangles with the sampler on both sides of their diagonal.
@@ -1922,13 +1922,13 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
 
 // Conjunto de San Juan de Dios: exteriores, plaza, Rosa y pregunta 306.
 {
- assert.deepEqual([SJDIglesia.length,SJDInstituto.length,SJDPabellon.length,SJDAnexoNorte.length,SJDAnexoPatio.length],[8,37,8,5,4])
- for(const p of [[-288,-912],[-285.5,-911],[-290,-910.5],[-286,-911],[-283,-916],[-280,-920],[-274.5,-897.5],[-295.7,-909.8],[-299,-915],[-304,-917]])
+ assert.deepEqual([SJDIglesia.length,SJDInstituto.length,SJDPabellon.length,SJDAnexoNorte.length],[8,13,8,5])
+ for(const p of [[-288,-912],[-285.5,-911],[-290,-910.5],[-286,-911],[-283,-912],[-283,-918],[-274.5,-897.5],[-295.7,-909.8],[-299,-915],[-304,-917]])
   assert(free(...p)&&via[idx(...p)]>=0,'Plaza de San Juan de Dios cortada en '+p)
  assert.equal(streetName(-288,-912),'San Juan de Dios')
- for(const p of [[-298.49,-931.59],[-326.69,-923.99],[-409.97,-937.65],[-369.36,-887.8],[-346.76,-904.49]])
+ for(const p of [[-298.49,-931.59],[-326.69,-923.99],[-330,-910],[-409.97,-937.65],[-369.36,-887.8]])
   assert(!free(...p),'Edificio de San Juan de Dios sin colisión en '+p)
- for(const p of [[-283.6,-916.6],[-292.3,-913.6],[-283.2,-909.3]])assert(!free(...p),'Árbol o farol de San Juan de Dios sin colisión en '+p)
+ for(const p of [[-279.16,-913.18],[-279.87,-916.41],[-280.57,-919.63],[-292.3,-913.6],[-283.2,-909.3],[-292.59,-916.11]])assert(!free(...p),'Árbol, banco o farol de San Juan de Dios sin colisión en '+p)
  assert.equal(lanes.obstacle({x:-288,z:-912,yaw:0}),'San Juan de Dios peatonal')
  assert(places.includes(iglesiaSJDDest)&&places.includes(institutoSJDDest))
  assert(arrivalViews.has(iglesiaSJDDest)&&arrivalViews.has(institutoSJDDest))
@@ -1947,7 +1947,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const builtSJD=sanJuanDios.ensure()
  assert(builtSJD&&sanJuanDios.meshes.length>=10)
  const sjdNames=sanJuanDios.meshes.map(m=>m.name)
- for(const name of ['San Juan de Dios · muros encalados','San Juan de Dios · huecos y carpintería','San Juan de Dios · portada y sillares','San Juan de Dios · cubiertas de teja','San Juan de Dios · torre y campanario','San Juan de Dios · azulejos','San Juan de Dios · chapitel cerámico','San Juan de Dios · árboles y farol','San Juan de Dios · rótulo del instituto','San Juan de Dios · plaza'])
+ for(const name of ['San Juan de Dios · muros encalados','San Juan de Dios · huecos y carpintería','San Juan de Dios · portada y sillares','San Juan de Dios · cubiertas de teja','San Juan de Dios · torre y campanario','San Juan de Dios · azulejos','San Juan de Dios · chapitel cerámico','San Juan de Dios · arbolado, acera, banco y farol','San Juan de Dios · rótulo del instituto','San Juan de Dios · plaza'])
   assert(sjdNames.includes(name),'Falta malla de San Juan de Dios: '+name)
  assert(sanJuanDios.meshes.every(m=>m.geometry.attributes.position.count>0))
  assert(window.__medinaPerf.marks.some(m=>m.name==='San Juan de Dios'),'Sin marca de rendimiento de San Juan de Dios')

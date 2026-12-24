@@ -2,6 +2,16 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, los sellos, la mochila, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## San Juan de Dios: ajustes a pie de foto (0.56.1)
+
+**Encargo.** Antonio señaló cuatro diferencias con la captura de Street View: la fachada del IES tenía un recorte irreal (posible dato antiguo del catastro), faltaba el recorte del acerado, había un banquito con alumnos sentados y tres árboles en línea pegados a la calzada, y la torre no tiene sillares en las esquinas.
+
+**Fachada del IES y plaza.** [sjdDatos.js](sjdDatos.js) sustituye la huella quebrada de `SJD_INSTITUTO` por una planta continua de 13 vértices que cierra el hueco del antiguo catastro y absorbe el anexo del patio, que se retira de colisiones, plano y modelo. La fachada visible desde la plaza queda continua, sin el entrante ni el hueco de tierra. La plaza se amplía hasta la fachada del instituto y el apeadero, con el recorte rectangular en el borde de la calzada; [sanJuanDios.js](sanJuanDios.js) dibuja la línea amarilla del bordillo (`SJD_CURB`) y el pavimento llega hasta los muros.
+
+**Torre, árboles, banco y alumnos.** La torre pierde los sillares de esquina y mantiene el fuste encalado liso, el campanario de ladrillo y azulejos y el chapitel cerámico. Los dos árboles anteriores se sustituyen por tres árboles redondos en hilera junto a la calzada (posiciones en `SJD_TREES`) y un arbolito en jardinera blanca; se añade un banco de hierro y madera con cuatro alumnos sentados delante del muro, junto al acceso. [colisionSanJuanDios.js](colisionSanJuanDios.js) registra al arrancar los troncos, la jardinera, el banco y el farol. Las mallas del paquete pasan a llamarse `arbolado, acera, banco y farol` y `torre y campanario`.
+
+**Pruebas y compilación.** `npm test` supera la batería con la nueva planta del instituto, la plaza ampliada, los tres árboles, la jardinera, el banco con alumnos y las colisiones. `npm run build` genera `juego/chunks/sanJuanDios-HN7M6MG7.js`, 14 chunks y `sw.js` con caché `medina-0.56.1-9ba58700f7`; MD5 de `Medina.html` `4fe42f2be476fb60a3ef8c5f9a366b80`, `index.html` `d0e1531e944d260ce683a4167c2a2405` y `sw.js` `67ab47da448ae2bad37f781dec5669c7`. Vistas en Chrome sin interfaz con SwiftShader: [calle](referencias/san-juan-dios-calle-0.56.1.jpg), [iglesia](referencias/san-juan-dios-iglesia-0.56.1.jpg), [instituto y banco](referencias/san-juan-dios-instituto-0.56.1.jpg) y [plaza](referencias/san-juan-dios-plaza-0.56.1.jpg).
+
 ## San Juan de Dios fiel a la calle y coordenadas X, Y en el suelo (0.56.0)
 
 **Encargo.** Antonio dejó en [FOTOS/iglesiasanjuan.png](../FOTOS/iglesiasanjuan.png) una captura de Street View de cómo deben verse la iglesia y el instituto desde X = −275,1, Y = −901,9 y altitud −22,5 (antes X = −275,1, Y = −22,5, Z = −901,9), y pidió mejorar el modelo y cambiar las coordenadas para que X e Y sean la proyección en el suelo y Z la altitud.
