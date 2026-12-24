@@ -21,6 +21,7 @@
 - **44 pistas** tienen un recuento de palabras/letras que no coincide con la respuesta canónica (la mayoría por abreviaturas, puntos o tildes; dos son contradictorias: 225 y 183).
 - **24 preguntas** están asignadas al lugar `El castillo` por la palabra «asidonense» (el patrón `asido` de `preparar_preguntas.py`); son lugares sospechosos de estar mal asignados.
 - **Ambigüedad detectada:** 325 y 351 tienen enunciados casi idénticos («Medina Sidonia es conocida por…») y respuestas incompatibles (`Alfajores` frente a `Su gastronomía`).
+- **Caso analizado en detalle:** la **320** (nivel 1) rechaza «Plaza de España» y exige «En la Plaza de España» con pistas de 5 palabras/17 letras; ver el análisis completo en el apartado 2.1.
 
 ## 1. Bloqueantes y errores graves
 
@@ -54,7 +55,7 @@ Son preguntas cuya respuesta canónica tiene 4 o más palabras, no usan lista de
 | 299 | ¿Cómo se llama la ermita que está situada a las afueras de Medina Sidonia? | Ermita de los Santos Mártires | **Ermita de los Santos Mártires** · Ermita de San Cristóbal · Ermita Santa Ana | Incrustar las opciones originales y aceptar la opción correcta. |
 | 307 | ¿En qué iglesia encontramos esta estatua? | En la Iglesia Mayor | En la iglesia Victoria · **En la Iglesia Mayor** · En la Iglesia Drake | Incrustar las opciones originales y aceptar la opción correcta y la variante natural «Iglesia Mayor». |
 | 318 | ¿Junto a qué iglesia se encuentra el instituto I.E.S San Juan de Dios? | San Juan de Dios | **San Juan de Dios** · Santiago · Iglesia Mayor | Incrustar las opciones originales y aceptar la opción correcta. |
-| 320 | ¿Dónde se encuentra el ayuntamiento de Medina Sidonia? | En la Plaza de España | En la calle San Juan · **En la Plaza de España** · Ambas son incorrectas | Incrustar opciones y aceptar «Plaza de España», «La Plaza de España», «En la Plaza de España» y «Plaza España». |
+| 320 | ¿Dónde se encuentra el ayuntamiento de Medina Sidonia? | En la Plaza de España | En la calle San Juan · **En la Plaza de España** · Ambas son incorrectas | Ver análisis detallado abajo: aceptar «Plaza de España» y variantes con `[['plaza','españa']]`; evitar pistas con recuento de palabras/letras. |
 | 327 | ¿Dónde se encuentra la Biblioteca Pública Municipal? | En el Parque "El Caminillo" | **En el Parque "El Caminillo"** · En la Alameda · En la calle San Juan | Incrustar las opciones originales y aceptar la opción correcta y la variante natural «Parque "El Caminillo"». |
 | 333 | ¿Qué colegio tiene el sobrenombre de "Las Monjas"? | Colegio Nuestra Señora de la Paz | Colegio Nuestra Señora del Rosario · Colegio Nuestra Señora del Pilar · **Colegio Nuestra Señora de la Paz** | Incrustar las opciones originales y aceptar la opción correcta. |
 | 337 | ¿El número de muertes por la epidemia conocida como "La Peste" fue escaso en Medina Sidonia. ¿A quién o quiénes dieron las gracias los asidonenses? | A la Virgen de la Paz | Al Duque de Medina Sidonia · A los centros de salud · **A la Virgen de la Paz** | Incrustar las opciones originales y aceptar la opción correcta y la variante natural «Virgen de la Paz». |
@@ -71,6 +72,26 @@ Son preguntas cuya respuesta canónica tiene 4 o más palabras, no usan lista de
 | 370 | ¿Dónde se situaba el antiguo Arco de Belén de Medina Sidonia? | en la casa contigua a éste | **en la casa contigua a éste** · cerca de la iglesia · en San Juan de Dios | Incrustar las opciones originales y aceptar la opción correcta y la variante natural «casa contigua a éste». |
 | 382 | ¿Dónde estamos? | En las cloacas de Medina | En la alameda · En el patio del San Juan · **En las cloacas de Medina** | Incrustar las opciones originales y aceptar la opción correcta y la variante natural «cloacas de Medina». |
 | 390 | ¿Cómo se llama la plaza situada detrás del Ayuntamiento? | Plaza de la Libertad | **Plaza de la Libertad** · Plaza de España · Plaza del Cristo | Incrustar las opciones originales y aceptar la opción correcta. |
+
+#### Caso concreto analizado en partida: pregunta 320 (nivel 1)
+
+**Experiencia de juego observada.** En el nivel 1, Paco (La Alameda) pregunta «¿Dónde se encuentra el ayuntamiento de Medina Sidonia?». José da la pista: «Descarta “En la calle San Juan” y “Ambas son incorrectas”. La respuesta empieza por “E” y tiene 5 palabras.». La segunda pista añade que empieza por E y tiene 17 letras.
+
+**Diagnóstico.**
+
+- La única respuesta aceptada es `En la Plaza de España` (`respuestas: ["En la Plaza de España"]`). El dato que el jugador quiere escribir, `Plaza de España`, se rechaza; también se rechazan `La Plaza de España`, `Plaza España` y `En la Plaza de España de Medina Sidonia`.
+- Probado con el validador real: aceptan `En la Plaza de España`, `En la plaza de España` y `En plaza de España` (por la tolerancia a errores); rechazan `Plaza de España`, `La Plaza de España`, `Plaza España` y `Plaza de España, Medina Sidonia`.
+- La pista menciona «Ambas son incorrectas», una opción original que no se muestra en el enunciado y que no tiene sentido para quien juega.
+- Las pistas exigen **5 palabras y 17 letras**, lo que obliga a escribir la preposición y el artículo (`En la…`) aunque la respuesta informativa sea el nombre de la plaza. Es el mismo patrón que la 321: respuesta canónica larga, pistas basadas en el recuento y variantes naturales fuera.
+
+**Propuesta de cambio.**
+
+- Enunciado con opciones: «¿Dónde se encuentra el ayuntamiento de Medina Sidonia: en la calle San Juan, en la Plaza de España o en ninguna de las dos?».
+- Respuesta canónica corta: `Plaza de España` (o mantener `En la Plaza de España` si se prefiere, pero aceptando las variantes).
+- Validación con palabras clave: `respuestas: [["plaza", "españa"]]` —acepta `Plaza de España`, `La Plaza de España`, `En la Plaza de España`, `Plaza España`, `En la plaza de España`, etc., y rechaza `En la calle San Juan` y `Ambas son incorrectas`—. Como alternativa explícita: `["Plaza de España", "La Plaza de España", "En la Plaza de España", "Plaza España", "En plaza de España"]`.
+- Pistas sin recuentos: pista 1: «Está en la plaza principal, junto al Ayuntamiento. Descarta la calle San Juan y las respuestas que dicen que ninguna es correcta.»; pista 2: «El nombre de la plaza empieza por “P” y termina por “España”.».
+- Se mantienen el lugar `Ayuntamiento`, coordenadas `(18,46)`, dificultad 1, Paco como pregunton y José como pista.
+- Añadir a `testtail` las variantes aceptadas y las rechazadas cuando se implante.
 
 ### 2.2. Dificultad 2–4
 
