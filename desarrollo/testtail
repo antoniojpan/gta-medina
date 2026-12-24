@@ -1689,7 +1689,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(q306.lugar,'San Juan de Dios')
  assert.deepEqual(q306.coords,[-288,-912])
  assert(!PREGUNTAS.some(q=>q.lugar==='Escalera de las Caballerizas del Duque'))
- assert(PREGUNTAS.filter(q=>q.id!==359&&/caballerizas/i.test(q.pregunta)).every(q=>q.lugar==='Caballerizas del Duque'&&q.coords[0]===134&&q.coords[1]===-47.6))
+ assert(PREGUNTAS.filter(q=>![359,265,22].includes(q.id)&&/caballerizas/i.test(q.pregunta)).every(q=>q.lugar==='Caballerizas del Duque'&&q.coords[0]===134&&q.coords[1]===-47.6))
  console.log('390 preguntas originales, 20 con lugar 3D, respuestas cortas y variantes OK')
 }
 
@@ -2069,6 +2069,44 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert(ok(id,good),'No acepta '+good+' en '+id);assert(!ok(id,bad),'Acepta '+bad+' en '+id)
  }
  console.log('Revisión de preguntas: bloqueantes, nivel 1, dificultad 1 y conectores iniciales OK')
+}
+
+// Revisión de preguntas (0.59.0): segunda tanda y cierre de la base.
+{
+ const q=id=>PREGUNTAS.find(x=>x.id===id), ok=(id,text)=>comprobarRespuesta(q(id),text)
+ assert.equal(PREGUNTAS.length,390)
+ for(const x of PREGUNTAS){
+  assert(x.descartes&&x.descartes.length,x.id)
+  assert(comprobarRespuesta(x,x.respuesta_canonica),'Canónica rechazada: '+x.id)
+  for(const d of x.descartes)assert(!comprobarRespuesta(x,d),'Opción incorrecta aceptada en '+x.id+': '+d)
+  assert(!/\d{4}-\d\d-\d\d|\d\/\d\/\d{4}/.test(x.respuesta_canonica),'Fecha sin normalizar: '+x.id)
+  assert(!/\.\.\./.test(x.pregunta)&&!/^[a-záéíóúñ]/.test(x.pregunta),'Enunciado incompleto: '+x.id)
+  assert(x.pregunta&&x.pista&&x.pista2&&x.lugar&&x.coords.length===2,x.id)
+ }
+ // Segunda tanda: formatos, años, siglos, abreviaturas y opciones.
+ for(const [id,good,bad] of [[20,'Asido Caesarina','Medinat Saduna'],[37,'Iglesia Mayor','Ayuntamiento'],
+  [38,'Asido Caesarina','Sidón'],[39,'Siglo I d.C.','Siglo I a.C.'],[59,'Siglo XVIII','Siglo XIX'],
+  [63,'Mudéjar plateresco','Gótico-mudéjar'],[81,'canónigo de la catedral de Cádiz','el papa de la época'],
+  [87,'317 d.C.','202 d.C.'],[97,'2378','5343'],[132,'50 a.C.','20 a.C.'],[143,'Siglo VI a.C.','Siglo X a.C.'],
+  [153,'1779','1821'],[166,'1799','1836'],[167,'1990','1747'],[185,'17 de febrero de 1445','21 de marzo de 1488'],
+  [190,'Siglos X-XIII','siglo IX'],[192,'4-8 de diciembre','10-14 de noviembre'],[194,'3º','4º'],
+  [234,'Principios del siglo XVI','finales del siglo XV'],[235,'Siglo XVI','Siglo XX'],
+  [253,'1997','1971'],[254,'Siglo XX','Siglo XIX'],[260,'1810 y 1812','1802 y 1804'],[261,'Jaujar','de la Jaula'],
+  [271,'1967','1955'],[297,'1810-1812','1812-1814'],[349,'Doctor Thebussem','Álamos']]){
+  assert(ok(id,good),'No acepta '+good+' en '+id);assert(!ok(id,bad),'Acepta '+bad+' en '+id)
+ }
+ // Segunda tanda: enunciados completos y preguntas de imagen contextualizadas.
+ for(const [id,good,bad] of [[15,'Ángel Ruiz Enciso','Antonio Puelles'],[47,'Plazuela del Duque','Plaza de las Monjas de Arriba'],
+  [56,'siglo XX','siglo XVIII'],[163,'siete municipios','cuatro municipios'],[227,'una calle','un nombre antiguo perdido'],
+  [238,'Iglesia de Santiago','Iglesia Mayor'],[308,'Iglesia de Santiago','Arco de la Pastora'],
+  [383,'Caminillo','mi casa'],[385,'Caminillo','El castillo']]){
+  assert(ok(id,good),'No acepta '+good+' en '+id);assert(!ok(id,bad),'Acepta '+bad+' en '+id)
+ }
+ // Preguntas de opciones de años/siglos: no se cuelan las incorrectas por tolerancia.
+ for(const [id,bad] of [[253,'el año 1.971'],[254,'El Siglo XIX'],[271,'en el año 1.943'],[288,'siglo XV'],[29,'Siglo XI'],
+  [43,'50 kilómetros cuadrados'],[314,'Vejer de la Frontera'],[56,'En el siglo XIX'],[139,'El 31 de diciembre de 1803']])
+  assert(!ok(id,bad),'Tolerancia acepta opción incorrecta en '+id+': '+bad)
+ console.log('Revisión de preguntas: segunda tanda, opciones incorrectas y cierre de la base OK')
 }
 
 // Nivel 1: La Alameda y alrededores, paquete de 10 preguntas y zona cerrada.

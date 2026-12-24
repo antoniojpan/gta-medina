@@ -35,7 +35,7 @@ function stripArticle(s){return s.replace(/^(el|la|los|las|un|una|unos|unas|de|d
 // Los nombres de lugar y las respuestas breves suelen llevar delante una
 // preposición o un artículo («En la Plaza de España» / «Plaza de España»,
 // «En 1898» / «1898»). Se comparan ambas formas sin ese arranque.
-function stripStart(s){return s.replace(/^(?:(?:en|por|a|de)\s+(?:la|el|los|las)\s+|(?:en|por|a|de|del|al)\s+|(?:la|el|los|las|un|una|unos|unas)\s+)+/,'')}
+function stripStart(s){return s.replace(/^(?:(?:en|por|a|de)\s+(?:la|el|los|las)\s+|(?:en|por|a|de|del|al)\s+|(?:la|el|los|las|un|una|unos|unas|siglo|siglos|ano)\s+)+/,'')}
 function palabrasNumero(text){
  const tokens=normalizar(text).split(' ').filter(Boolean)
  if(!tokens.length)return null
@@ -70,6 +70,17 @@ function distancia(a,b){
  return prev[b.length]
 }
 function tolerancia(len){return len<=4?0:len<=7?1:len<=12?2:3}
+function strictMatch(a,b){
+ const x=normalizar(a),y=normalizar(b)
+ if(!x||!y)return false
+ if(x===y)return true
+ const sx=stripStart(x),sy=stripStart(y)
+ if(sx===sy)return true
+ const ax=stripArticle(sx),ay=stripArticle(sy)
+ if(ax===ay)return true
+ const nx=aNumero(sx),ny=aNumero(sy)
+ return nx!==null&&ny!==null&&nx===ny
+}
 function igualTexto(a,b){
  const x=normalizar(a),y=normalizar(b)
  if(!x||!y)return false
@@ -120,6 +131,19 @@ function parteEnTexto(texto,parte){
 }
 export function comprobarRespuesta(pregunta,texto){
  if(!pregunta||!String(texto??'').trim())return false
+ // Un acierto exacto (incluidas las variantes sin conector/artículo) manda.
+ for(const opcion of pregunta.respuestas||[])
+  if(!Array.isArray(opcion)&&strictMatch(texto,opcion))return true
+ // Las opciones incorrectas originales no pueden colarse por la tolerancia a
+ // errores (por ejemplo «Siglo XIX» frente a «Siglo XX» o un año vecino), ni
+ // siquiera escribiendo solo el trozo que las distingue («20 a.C.» dentro de
+ // «Alrededor del 20 a.C»).
+ const entrada=stripStart(normalizar(texto))
+ if(Array.isArray(pregunta.descartes)&&pregunta.descartes.some(d=>{
+  if(strictMatch(texto,d))return true
+  const mal=stripStart(normalizar(d))
+  return entrada.length>=2&&mal.includes(entrada)
+ }))return false
  for(const opcion of pregunta.respuestas||[]){
   if(Array.isArray(opcion)){
    if(opcion.length&&opcion.every(parte=>parteEnTexto(texto,parte)))return true

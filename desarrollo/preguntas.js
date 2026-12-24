@@ -18,6 +18,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Mariano",
+  "descartes": [
+   "Rafael",
+   "Francisco de Paula"
+  ],
   "orden": 1
  },
  {
@@ -39,6 +43,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ermita de los Santos Mártires",
+  "descartes": [
+   "Ermita de San Cristóbal",
+   "Ermita Santa Ana"
+  ],
   "orden": 2
  },
  {
@@ -58,6 +66,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Alfajores",
+  "descartes": [
+   "Amarguillos",
+   "Torrijas"
+  ],
   "orden": 3
  },
  {
@@ -77,6 +89,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Manuel Fernando Macias",
+  "descartes": [
+   "Paco Carrera",
+   "Manuel Martínez Macías"
+  ],
   "orden": 4
  },
  {
@@ -96,6 +112,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "6",
+  "descartes": [
+   "2",
+   "5"
+  ],
   "orden": 5
  },
  {
@@ -120,6 +140,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1459/26361388050_19dd6e6462_o.png",
   "autorfoto": "Trompiz Mota",
   "respuesta_canonica": "La Iglesia Mayor",
+  "descartes": [
+   "La Iglesia San Juan de Dios",
+   "La Iglesia Victoria"
+  ],
   "orden": 6
  },
  {
@@ -142,6 +166,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm8.staticflickr.com/7597/26205149423_e3fd3b63e7_o.png",
   "autorfoto": "Alejandro Martínez Gautier",
   "respuesta_canonica": "Un molino",
+  "descartes": [
+   "Una iglesia",
+   "Una torre vigía"
+  ],
   "orden": 7
  },
  {
@@ -163,6 +191,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1683/26707552875_b7bf33b627_o.png",
   "autorfoto": "Juana María Marchante García",
   "respuesta_canonica": "Fuente Salada",
+  "descartes": [
+   "Fuente de los limoneros",
+   "Fuente grande"
+  ],
   "orden": 8
  },
  {
@@ -186,6 +218,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1544/26707552945_d58bce086d_o.png",
   "autorfoto": "Ahinoa Fernández",
   "respuesta_canonica": "instituto San Juan",
+  "descartes": [
+   "instituto Sidón",
+   "El llano de la feria"
+  ],
   "orden": 9
  },
  {
@@ -207,17 +243,22 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1628/26479776492_3ec12a3055_o.png",
   "autorfoto": "Paulina Moron Astorga",
   "respuesta_canonica": "En la Iglesia Mayor",
+  "descartes": [
+   "En la iglesia Victoria",
+   "En la Iglesia Drake"
+  ],
   "orden": 10
  },
  {
   "id": 308,
-  "pregunta": "¿Qué monumento NO se ve en esta foto: el Arco de la Pastora, la Iglesia de Santiago o la Iglesia de la Victoria?",
+  "pregunta": "¿Qué monumento se encuentra en la Plaza de Santiago: el Arco de la Pastora, la Iglesia de Santiago o la Iglesia de la Victoria?",
   "respuestas": [
-   "La Iglesia de Santiago",
-   "Iglesia de Santiago"
+   [
+    "iglesia de santiago"
+   ]
   ],
-  "pista": "Ve a Iglesia de Santiago y fíjate en lo que allí se conserva o se ve. Descarta «El Arco de la Pastora» y «La Iglesia Victoria».",
-  "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
+  "pista": "Descarta el Arco de la Pastora y la Iglesia de la Victoria. En la Plaza de Santiago está la Iglesia de Santiago.",
+  "pista2": "La respuesta incluye «Iglesia de Santiago».",
   "dificultad": 1,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -227,6 +268,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1620/26031069043_3964a0c5a0_o.png",
   "autorfoto": "María del Rocio Santiago Sanchez",
   "respuesta_canonica": "La Iglesia de Santiago",
+  "descartes": [
+   "El Arco de la Pastora",
+   "La Iglesia Victoria"
+  ],
   "orden": 11
  },
  {
@@ -246,6 +291,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1472/26067692414_c5e5e3c836_o.png",
   "autorfoto": "Pedro Aparicio Rivero",
   "respuesta_canonica": "1553",
+  "descartes": [
+   "1111",
+   "1468"
+  ],
   "orden": 12
  },
  {
@@ -273,6 +322,10 @@ export const PREGUNTAS = [
   "imagen": "https://c2.staticflickr.com/8/7425/27141107162_beb22fdeb3_o.png",
   "autorfoto": "Rosa Llamas",
   "respuesta_canonica": "Iglesia de Santiago",
+  "descartes": [
+   "En el arco de la pastora",
+   "Iglesia Mayor"
+  ],
   "orden": 13
  },
  {
@@ -300,6 +353,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1571/24836015614_b38e8e29a3_o.jpg",
   "autorfoto": "Desconocido",
   "respuesta_canonica": "La Muy Noble y Muy Leal Ciudad de Medina Sidonia",
+  "descartes": [
+   "La Muy Nuestra y Muy Libre Ciudad de Medina Sidonia",
+   "La Más Nueva y Más Limpia Ciudad de Medina Sidonia"
+  ],
   "orden": 14
  },
  {
@@ -322,6 +379,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Roja y azul",
+  "descartes": [
+   "Blanca y verde",
+   "Roja y morado"
+  ],
   "orden": 15
  },
  {
@@ -341,6 +402,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Castillo de Torrestrella",
+  "descartes": [
+   "Castillo de Medina",
+   "Castillo de la Mota"
+  ],
   "orden": 16
  },
  {
@@ -360,6 +425,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Jerez de la Frontera",
+  "descartes": [
+   "Tarifa",
+   "Vejer de la Frontera"
+  ],
   "orden": 17
  },
  {
@@ -379,6 +448,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Miguel Mihura Álvarez",
+  "descartes": [
+   "Miguel Mihura Santos",
+   "Doctor Thebussem"
+  ],
   "orden": 18
  },
  {
@@ -398,6 +471,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "El Jarra",
+  "descartes": [
+   "El Buche",
+   "El Vaca"
+  ],
   "orden": 19
  },
  {
@@ -417,6 +494,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Manuel Moreno Martínez",
+  "descartes": [
+   "Francisco Martínez Moreno",
+   "Juan Pérez Moreno"
+  ],
   "orden": 20
  },
  {
@@ -438,6 +519,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San Juan de Dios",
+  "descartes": [
+   "Santiago",
+   "Iglesia Mayor"
+  ],
   "orden": 21
  },
  {
@@ -457,6 +542,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "6",
+  "descartes": [
+   "5",
+   "7"
+  ],
   "orden": 22
  },
  {
@@ -479,6 +568,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plaza de España",
+  "descartes": [
+   "En la calle San Juan",
+   "Ambas son incorrectas"
+  ],
   "orden": 23
  },
  {
@@ -500,6 +593,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Por los álamos",
+  "descartes": [
+   "Por el alcalde \"Miguel Alameda\"",
+   "Por \"Jesús Alameda\""
+  ],
   "orden": 24
  },
  {
@@ -519,6 +616,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Iglesia Mayor",
+  "descartes": [
+   "San Juan de Dios",
+   "Santiago"
+  ],
   "orden": 25
  },
  {
@@ -538,6 +639,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Santiago",
+  "descartes": [
+   "Marcos",
+   "Agustín"
+  ],
   "orden": 26
  },
  {
@@ -557,6 +662,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Algeciras",
+  "descartes": [
+   "Alcalá de los Gazules",
+   "Cádiz"
+  ],
   "orden": 27
  },
  {
@@ -578,6 +687,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Alfajores",
+  "descartes": [
+   "Tortas Pardas",
+   "Amarguillos"
+  ],
   "orden": 28
  },
  {
@@ -600,6 +713,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ambas son correctas",
+  "descartes": [
+   "En la alameda",
+   "En la Plaza de España"
+  ],
   "orden": 29
  },
  {
@@ -621,6 +738,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En el Parque El Caminillo",
+  "descartes": [
+   "En la Alameda",
+   "En la calle San Juan"
+  ],
   "orden": 30
  },
  {
@@ -640,6 +761,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La Janda",
+  "descartes": [
+   "Bahía de Cádiz",
+   "Sierra Noroeste"
+  ],
   "orden": 31
  },
  {
@@ -659,6 +784,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Playas",
+  "descartes": [
+   "Monumentos históricos",
+   "Biblioteca pública"
+  ],
   "orden": 32
  },
  {
@@ -680,6 +809,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1683/26707552875_b7bf33b627_o.png",
   "autorfoto": "Juana María Marchante",
   "respuesta_canonica": "La Fuente Salada",
+  "descartes": [
+   "La Fuente Chica",
+   "La Fuente Grande"
+  ],
   "orden": 33
  },
  {
@@ -699,6 +832,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "4",
+  "descartes": [
+   "3",
+   "5"
+  ],
   "orden": 34
  },
  {
@@ -718,6 +855,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Colegio Doctor Thebussem",
+  "descartes": [
+   "Colegio Santiago El Mayor",
+   "Colegio Miguel Mihura"
+  ],
   "orden": 35
  },
  {
@@ -739,6 +880,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Colegio Nuestra Señora de la Paz",
+  "descartes": [
+   "Colegio Nuestra Señora del Rosario",
+   "Colegio Nuestra Señora del Pilar"
+  ],
   "orden": 36
  },
  {
@@ -758,6 +903,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "12",
+  "descartes": [
+   "18",
+   "9"
+  ],
   "orden": 37
  },
  {
@@ -779,6 +928,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "árabe",
+  "descartes": [
+   "romano",
+   "cristiano"
+  ],
   "orden": 38
  },
  {
@@ -798,11 +951,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Los Alcornocales",
+  "descartes": [
+   "Sierra de Grazalema",
+   "La Breña y Marismas de Barbate"
+  ],
   "orden": 39
  },
  {
   "id": 337,
-  "pregunta": "¿El número de muertes por la peste fue escaso en Medina Sidonia. ¿A quién dieron las gracias los asidonenses: al Duque de Medina Sidonia, a los centros de salud o a la Virgen de la Paz?",
+  "pregunta": "El número de muertes por la peste fue escaso en Medina Sidonia. ¿A quién dieron las gracias los asidonenses: al Duque de Medina Sidonia, a los centros de salud o a la Virgen de la Paz?",
   "respuestas": [
    [
     "virgen de la paz"
@@ -819,6 +976,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "A la Virgen de la Paz",
+  "descartes": [
+   "Al Duque de Medina Sidonia",
+   "A los centros de salud"
+  ],
   "orden": 40
  },
  {
@@ -838,6 +999,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Miel",
+  "descartes": [
+   "Pan rallado",
+   "Almendras"
+  ],
   "orden": 41
  },
  {
@@ -857,6 +1022,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ciudad",
+  "descartes": [
+   "Pueblo",
+   "Villa"
+  ],
   "orden": 42
  },
  {
@@ -878,6 +1047,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Doña Blanca de Borbón",
+  "descartes": [
+   "Doña Urraca",
+   "Juana la Loca"
+  ],
   "orden": 43
  },
  {
@@ -899,6 +1072,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Arco de la Pastora",
+  "descartes": [
+   "Puerta del Sol",
+   "Arco de Belén"
+  ],
   "orden": 44
  },
  {
@@ -918,6 +1095,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Julio Moreno",
+  "descartes": [
+   "Agustín de la Flor",
+   "Juan Cornejo"
+  ],
   "orden": 45
  },
  {
@@ -937,6 +1118,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Un bar",
+  "descartes": [
+   "Una zapatería",
+   "Tienda de ultramarinos"
+  ],
   "orden": 46
  },
  {
@@ -958,6 +1143,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barrio de Santa Catalina",
+  "descartes": [
+   "Barrio de Santiago",
+   "Barrio de San Juan de Dios"
+  ],
   "orden": 47
  },
  {
@@ -979,6 +1168,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Jerez de la Frontera",
+  "descartes": [
+   "Arcos de la Frontera",
+   "Medina Sidonia"
+  ],
   "orden": 48
  },
  {
@@ -1000,6 +1193,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Balcón de la Bahía",
+  "descartes": [
+   "Cuna del Retinto",
+   "Casa del Retinto"
+  ],
   "orden": 49
  },
  {
@@ -1019,6 +1216,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Pablo Iglesias",
+  "descartes": [
+   "Albert Rivera",
+   "Almirante Cervera"
+  ],
   "orden": 50
  },
  {
@@ -1038,16 +1239,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La Loba",
+  "descartes": [
+   "La Plaza",
+   "Padre Félix"
+  ],
   "orden": 51
  },
  {
   "id": 349,
   "pregunta": "¿Cuál es el nombre actual de la calle \"Tapia\"?",
   "respuestas": [
-   "Dr. Thebussem"
+   "Dr. Thebussem",
+   "Doctor Thebussem",
+   "El Dr. Thebussem"
   ],
-  "pista": "Descarta «Álamos» y «Muro». La respuesta empieza por «D» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «D» y contiene 11 letras.",
+  "pista": "Descarta los otros dos nombres de la calle. La respuesta es el nombre del Doctor Thebussem.",
+  "pista2": "La respuesta es «Dr. Thebussem» (también vale «Doctor Thebussem»).",
   "dificultad": 1,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -1057,6 +1264,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Dr. Thebussem",
+  "descartes": [
+   "Álamos",
+   "Muro"
+  ],
   "orden": 52
  },
  {
@@ -1078,6 +1289,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cerro de las Madres",
+  "descartes": [
+   "Cerro el Castillo",
+   "Cerro del Toro"
+  ],
   "orden": 53
  },
  {
@@ -1099,6 +1314,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Su gastronomía",
+  "descartes": [
+   "Sus ciudadanos",
+   "Su limpieza en las calles"
+  ],
   "orden": 54
  },
  {
@@ -1119,6 +1338,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Virgen de la Paz",
+  "descartes": [
+   "Vírgen de los Dolores",
+   "Cristo de los Llanos"
+  ],
   "orden": 55
  },
  {
@@ -1138,6 +1361,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Armada Invencible",
+  "descartes": [
+   "Batalla de Lepanto",
+   "Batalla de Trafalgar"
+  ],
   "orden": 56
  },
  {
@@ -1157,6 +1384,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "defensa",
+  "descartes": [
+   "juegos",
+   "estancia"
+  ],
   "orden": 57
  },
  {
@@ -1176,6 +1407,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "construcciones hidráulicas",
+  "descartes": [
+   "Construcciones fenicias",
+   "construcciones funerarias"
+  ],
   "orden": 58
  },
  {
@@ -1195,6 +1430,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "ayuntamiento",
+  "descartes": [
+   "museo de Cádiz",
+   "mezquita de Córdoba"
+  ],
   "orden": 59
  },
  {
@@ -1214,6 +1453,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "esclavos",
+  "descartes": [
+   "nobles",
+   "mujeres"
+  ],
   "orden": 60
  },
  {
@@ -1237,6 +1480,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Arco Pastora, Arco Belén y Puerta del Sol",
+  "descartes": [
+   "Puerta Jerez, Arco Pastora y Puerta del Sol",
+   "Arco de Cortegana, Arco Belén y Puerta de Jerez"
+  ],
   "orden": 61
  },
  {
@@ -1261,6 +1508,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Iglesia de Santa María la Coronada",
+  "descartes": [
+   "En el ayuntamiento",
+   "En las caballerizas"
+  ],
   "orden": 62
  },
  {
@@ -1285,6 +1536,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Virgen de la Salud",
+  "descartes": [
+   "Virgen de la Paz",
+   "Nazareno"
+  ],
   "orden": 63
  },
  {
@@ -1304,6 +1559,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "la iglesia",
+  "descartes": [
+   "el claustro",
+   "dormitorios"
+  ],
   "orden": 64
  },
  {
@@ -1323,6 +1582,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1991",
+  "descartes": [
+   "1990",
+   "2000"
+  ],
   "orden": 65
  },
  {
@@ -1342,6 +1605,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1971",
+  "descartes": [
+   "1870",
+   "2000"
+  ],
   "orden": 66
  },
  {
@@ -1364,6 +1631,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "salón de actos y exposiciones",
+  "descartes": [
+   "reñidero de gallos",
+   "lugar de reuniones"
+  ],
   "orden": 67
  },
  {
@@ -1383,6 +1654,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Virgen de Belén",
+  "descartes": [
+   "Virgen María",
+   "Virgen de la Soledad"
+  ],
   "orden": 68
  },
  {
@@ -1407,6 +1682,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Está orientada hacia el este",
+  "descartes": [
+   "porque da el sol de lleno",
+   "porque hay un sol dibujado en la cornisa"
+  ],
   "orden": 69
  },
  {
@@ -1426,6 +1705,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Divina Pastora",
+  "descartes": [
+   "Pastora Divina",
+   "Santa Marta"
+  ],
   "orden": 70
  },
  {
@@ -1447,6 +1730,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Alcantarillado del siglo XVII",
+  "descartes": [
+   "acueducto del siglo XVII",
+   "piedras preciosas del siglo XVII"
+  ],
   "orden": 71
  },
  {
@@ -1466,6 +1753,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "convento",
+  "descartes": [
+   "hospital",
+   "casa de vecinos"
+  ],
   "orden": 72
  },
  {
@@ -1487,6 +1778,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En la casa contigua al actual arco",
+  "descartes": [
+   "cerca de la iglesia",
+   "en San Juan de Dios"
+  ],
   "orden": 73
  },
  {
@@ -1509,6 +1804,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plenos y actos solemnes",
+  "descartes": [
+   "salón de juegos",
+   "taberna"
+  ],
   "orden": 74
  },
  {
@@ -1528,6 +1827,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "álamos",
+  "descartes": [
+   "alcornocales",
+   "pinos"
+  ],
   "orden": 75
  },
  {
@@ -1549,6 +1852,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "mediterráneo",
+  "descartes": [
+   "atlántico",
+   "meridional"
+  ],
   "orden": 76
  },
  {
@@ -1568,6 +1875,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Brea",
+  "descartes": [
+   "Arazú",
+   "Gomita"
+  ],
   "orden": 77
  },
  {
@@ -1587,6 +1898,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Chícharo",
+  "descartes": [
+   "Guisante",
+   "Bolita verde"
+  ],
   "orden": 78
  },
  {
@@ -1606,6 +1921,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Trampuchero",
+  "descartes": [
+   "Trampuchito",
+   "Trampucheta"
+  ],
   "orden": 79
  },
  {
@@ -1625,6 +1944,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Pejiguera",
+  "descartes": [
+   "Plasta",
+   "Pejigoso"
+  ],
   "orden": 80
  },
  {
@@ -1644,6 +1967,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Puerta del Sol",
+  "descartes": [
+   "Castillo",
+   "Iglesia Mayor"
+  ],
   "orden": 81
  },
  {
@@ -1663,6 +1990,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "2",
+  "descartes": [
+   "6",
+   "4"
+  ],
   "orden": 82
  },
  {
@@ -1682,6 +2013,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Un parque urbano",
+  "descartes": [
+   "Un bar",
+   "Parte delantera del hospital"
+  ],
   "orden": 83
  },
  {
@@ -1704,6 +2039,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "24 de enero",
+  "descartes": [
+   "2019-02-24 00:00:00",
+   "2019-08-15 00:00:00"
+  ],
   "orden": 84
  },
  {
@@ -1725,16 +2064,22 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1486/26067560664_e16d15818e_o.png",
   "autorfoto": "Vero Alfonso Soler",
   "respuesta_canonica": "En las cloacas de Medina",
+  "descartes": [
+   "En la alameda",
+   "En el patio del San Juan"
+  ],
   "orden": 85
  },
  {
   "id": 383,
-  "pregunta": "¿Dónde está este banco?",
+  "pregunta": "¿Dónde está el banco de la imagen original: en mi casa, en El Caminillo o en ningún sitio?",
   "respuestas": [
-   "En el Caminillo"
+   [
+    "caminillo"
+   ]
   ],
-  "pista": "Ve a La Alameda y fíjate en lo que allí se conserva o se ve. Descarta «En mi casa» y «Ninguna es correcta».",
-  "pista2": "La respuesta empieza por «C» y tiene 1 palabra.",
+  "pista": "Descarta «en mi casa» y «en ningún sitio». Está en El Caminillo.",
+  "pista2": "La respuesta incluye «El Caminillo».",
   "dificultad": 1,
   "lugar": "La Alameda",
   "coords": [
@@ -1744,6 +2089,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1449/26103608703_64c7cd3699_o.png",
   "autorfoto": "Miriam Gutierrez de la Flor",
   "respuesta_canonica": "En el Caminillo",
+  "descartes": [
+   "En mi casa",
+   "Ninguna es correcta"
+  ],
   "orden": 86
  },
  {
@@ -1765,16 +2114,22 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1551/25969260213_98e59a86fe_o.png",
   "autorfoto": "Paulina Moron Astorga",
   "respuesta_canonica": "Desde el castillo",
+  "descartes": [
+   "Desde la fortaleza perdida",
+   "Desde las cloacas"
+  ],
   "orden": 87
  },
  {
   "id": 385,
-  "pregunta": "¿Qué lugar se encuentra más cerca?",
+  "pregunta": "¿Qué lugar de Medina está más cerca de la Biblioteca Pública Municipal: La Alameda, El Caminillo o El castillo?",
   "respuestas": [
-   "El Caminillo"
+   [
+    "caminillo"
+   ]
   ],
-  "pista": "Ve a La Alameda y fíjate en lo que allí se conserva o se ve. Descarta «La alameda» y «El castillo».",
-  "pista2": "La respuesta empieza por «C» y tiene 1 palabra.",
+  "pista": "Descarta La Alameda y El castillo. La biblioteca está en El Caminillo.",
+  "pista2": "La respuesta es «El Caminillo».",
   "dificultad": 1,
   "lugar": "La Alameda",
   "coords": [
@@ -1784,6 +2139,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1558/26681056756_da4da04684_o.png",
   "autorfoto": "Daniel Acedo Castrillón",
   "respuesta_canonica": "El Caminillo",
+  "descartes": [
+   "La alameda",
+   "El castillo"
+  ],
   "orden": 88
  },
  {
@@ -1805,6 +2164,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm8.staticflickr.com/7657/26484367904_46cfd426ce_o.png",
   "autorfoto": "Lucía Espejo",
   "respuesta_canonica": "Árabe",
+  "descartes": [
+   "Romana",
+   "Maya"
+  ],
   "orden": 89
  },
  {
@@ -1824,6 +2187,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barrio de Santiago",
+  "descartes": [
+   "Barrio de Santa Catalina",
+   "Barrio de San Juan"
+  ],
   "orden": 90
  },
  {
@@ -1846,6 +2213,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Avenida de Andalucía y Calle Tahivilla",
+  "descartes": [
+   "Avenida de Andalucía y Calle Dr. Fleming",
+   "Calle de la Puerta de Jerez y Calle Tahivilla"
+  ],
   "orden": 91
  },
  {
@@ -1869,6 +2240,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Calle Aniceto Alcalá Zamora, Calle Correos y Calle Muro",
+  "descartes": [
+   "Calle Pastora y Calle Muro",
+   "Calle San Agustín, Calle Correos y Calle Cilla"
+  ],
   "orden": 92
  },
  {
@@ -1893,6 +2268,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plaza de la Libertad",
+  "descartes": [
+   "Plaza de España",
+   "Plaza del Cristo"
+  ],
   "orden": 93
  },
  {
@@ -1914,6 +2293,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La Calle Torreón",
+  "descartes": [
+   "La Calle Caldereros",
+   "La Calzada"
+  ],
   "orden": 94
  },
  {
@@ -1935,16 +2318,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La Calle Vejer",
+  "descartes": [
+   "la Calle Alcalá",
+   "la Calle Benalup"
+  ],
   "orden": 95
  },
  {
   "id": 241,
-  "pregunta": "¿Con la llegada de los romanos a Medina Sidonia, ¿qué construcción se inicia?",
+  "pregunta": "¿Qué construcción se inicia con la llegada de los romanos a Medina Sidonia?",
   "respuestas": [
-   "Castellum militar"
+   [
+    "castellum"
+   ]
   ],
-  "pista": "Descarta «Puerta de Jerez» y «Arco de la Pastora». La respuesta empieza por «C» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 16 letras.",
+  "pista": "Es un recinto militar romano cuyo nombre empieza por «Castellum».",
+  "pista2": "La respuesta es «Castellum militar».",
   "dificultad": 2,
   "lugar": "El castillo",
   "coords": [
@@ -1954,6 +2343,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Castellum militar",
+  "descartes": [
+   "Puerta de Jerez",
+   "Arco de la Pastora"
+  ],
   "orden": 96
  },
  {
@@ -1973,11 +2366,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "casi 8 m",
+  "descartes": [
+   "casi 4 m",
+   "casi 12 m"
+  ],
   "orden": 97
  },
  {
   "id": 243,
-  "pregunta": "¿Junto a qué famoso puente se encuentra el puente de los 'tres ojos'?",
+  "pregunta": "¿Junto a qué famoso puente se encuentra el puente de los 'tres ojos'? Opciones: «Puente de la verdad», «Puente de tirano» o «Puente de la Hoya».",
   "respuestas": [
    "Puente de la Hoya"
   ],
@@ -1992,6 +2389,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Puente de la Hoya",
+  "descartes": [
+   "Puente de la verdad",
+   "Puente de tirano"
+  ],
   "orden": 98
  },
  {
@@ -2011,6 +2412,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "3",
+  "descartes": [
+   "4",
+   "2"
+  ],
   "orden": 99
  },
  {
@@ -2030,6 +2435,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Monjas de abajo",
+  "descartes": [
+   "Monjas de arriba",
+   "Monjas de medio"
+  ],
   "orden": 100
  },
  {
@@ -2049,6 +2458,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barucio Caropo",
+  "descartes": [
+   "Doctor Thebussem",
+   "El Pabellón"
+  ],
   "orden": 101
  },
  {
@@ -2068,6 +2481,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Limones",
+  "descartes": [
+   "Comendador",
+   "Canaleja"
+  ],
   "orden": 102
  },
  {
@@ -2087,11 +2504,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Jesuítas",
+  "descartes": [
+   "Mínimos",
+   "Carmelitas descalzos"
+  ],
   "orden": 103
  },
  {
   "id": 250,
-  "pregunta": "Tras la dictadura de Franco el primer Alcalde de la democracia fue",
+  "pregunta": "Tras la dictadura de Franco el primer Alcalde de la democracia fue: ¿Juan Sánchez Sánchez, Julio Moreno Diez o Agustín de la Flor Ramos?",
   "respuestas": [
    "Julio Moreno Diez"
   ],
@@ -2106,16 +2527,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Julio Moreno Diez",
+  "descartes": [
+   "Juan Sánchez Sánchez",
+   "Agustín de la Flor Ramos"
+  ],
   "orden": 104
  },
  {
   "id": 251,
-  "pregunta": "¿Entre Vejer de la Frontera, Barbate y Tarifa, ¿con cuál NO limita Medina Sidonia?",
+  "pregunta": "¿Con cuál de estos municipios NO limita Medina Sidonia: Vejer de la Frontera, Barbate o Tarifa?",
   "respuestas": [
    "Barbate"
   ],
-  "pista": "Descarta «Vejer de la Frontera» y «Tarifa». La respuesta empieza por «B» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «B» y contiene 7 letras.",
+  "pista": "Descarta Vejer de la Frontera y Tarifa. NO limita con Barbate.",
+  "pista2": "La respuesta es «Barbate».",
   "dificultad": 2,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -2125,11 +2550,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barbate",
+  "descartes": [
+   "Vejer de la Frontera",
+   "Tarifa"
+  ],
   "orden": 105
  },
  {
   "id": 252,
-  "pregunta": "La Calle Hoces pertenece al",
+  "pregunta": "La Calle Hoces pertenece al: ¿Barrio de Santiago, Barrio de Santa María o En ningún barrio, no existe?",
   "respuestas": [
    "Barrio de Santa María"
   ],
@@ -2144,16 +2573,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barrio de Santa María",
+  "descartes": [
+   "Barrio de Santiago",
+   "En ningún barrio, no existe"
+  ],
   "orden": 106
  },
  {
   "id": 253,
-  "pregunta": "La Calzada Romana subterránea de la calle Álamo se descubrió en",
+  "pregunta": "¿En qué año se descubrió la Calzada Romana subterránea de la calle Álamo: en 1971, en 1984 o en 1997?",
   "respuestas": [
-   "el año 1.997"
+   "1997",
+   "año 1997",
+   "el año 1997",
+   "en 1997"
   ],
-  "pista": "Descarta «el año 1.971» y «el año 1.984». La respuesta empieza por «A» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
+  "pista": "Descarta 1971 y 1984. Fue en 1997.",
+  "pista2": "La respuesta es 1997.",
   "dificultad": 2,
   "lugar": "El castillo",
   "coords": [
@@ -2162,17 +2598,24 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "el año 1.997",
+  "respuesta_canonica": "1997",
+  "descartes": [
+   "el año 1.971",
+   "el año 1.984"
+  ],
   "orden": 107
  },
  {
   "id": 254,
-  "pregunta": "A la Calle Alcázar se la conoce con este nombre desde",
+  "pregunta": "¿Desde qué siglo se conoce a la Calle Alcázar con ese nombre: desde el siglo XVIII, desde el siglo XIX o desde el siglo XX?",
   "respuestas": [
-   "El Siglo XX"
+   "Siglo XX",
+   "XX",
+   "El Siglo XX",
+   "Desde el siglo XX"
   ],
-  "pista": "Descarta «El Siglo XVIII» y «El Siglo XIX». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 7 letras.",
+  "pista": "Descarta los siglos XVIII y XIX. Se conoce así desde el siglo XX.",
+  "pista2": "La respuesta es «Siglo XX» (también vale «XX»).",
   "dificultad": 2,
   "lugar": "Calle San Juan",
   "coords": [
@@ -2181,12 +2624,16 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "El Siglo XX",
+  "respuesta_canonica": "Siglo XX",
+  "descartes": [
+   "El Siglo XVIII",
+   "El Siglo XIX"
+  ],
   "orden": 108
  },
  {
   "id": 255,
-  "pregunta": "El Palacio del Duque de Medina Sidonia estaba junto a",
+  "pregunta": "El Palacio del Duque de Medina Sidonia estaba junto a: ¿la calle Alcázar, la Puerta del Sol o al Llanete de Herederos?",
   "respuestas": [
    "la Puerta del Sol"
   ],
@@ -2201,11 +2648,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "la Puerta del Sol",
+  "descartes": [
+   "la calle Alcázar",
+   "al Llanete de Herederos"
+  ],
   "orden": 109
  },
  {
   "id": 256,
-  "pregunta": "El Colegio Nuestra Señora de la Paz lo promueve",
+  "pregunta": "El Colegio Nuestra Señora de la Paz lo promueve: ¿los religiosos de San Agustín, el Duque de Medina Sidonia o Josefa Pardo de Figueroa?",
   "respuestas": [
    "Josefa Pardo de Figueroa"
   ],
@@ -2220,11 +2671,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Josefa Pardo de Figueroa",
+  "descartes": [
+   "los religiosos de San Agustín",
+   "el Duque de Medina Sidonia"
+  ],
   "orden": 110
  },
  {
   "id": 257,
-  "pregunta": "La calle Muro debe su nombre",
+  "pregunta": "La calle Muro debe su nombre: ¿a la muralla medieval paralela, a los muros de la antigua iglesia o al muro de la cárcel que había allí?",
   "respuestas": [
    "a la muralla medieval paralela"
   ],
@@ -2239,11 +2694,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "a la muralla medieval paralela",
+  "descartes": [
+   "a los muros de la antigua iglesia",
+   "al muro de la cárcel que había allí"
+  ],
   "orden": 111
  },
  {
   "id": 258,
-  "pregunta": "El Duque de Medina Sidonia es también",
+  "pregunta": "El Duque de Medina Sidonia es también: ¿Señor de Moguer, Marqués de Villafranca del Bierzo o Conde de Villalba?",
   "respuestas": [
    "Marqués de Villafranca del Bierzo"
   ],
@@ -2258,11 +2717,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Marqués de Villafranca del Bierzo",
+  "descartes": [
+   "Señor de Moguer",
+   "Conde de Villalba"
+  ],
   "orden": 112
  },
  {
   "id": 259,
-  "pregunta": "¿Don Diego de Iparraguirre costeó con su dinero?",
+  "pregunta": "¿Don Diego de Iparraguirre costeó con su dinero? Opciones: «el convento de San Cristóbal», «el convento de Jesús, María y José» o «el hospital del Amor de Dios».",
   "respuestas": [
    "el convento de Jesús, María y José",
    "Jesús, María y José"
@@ -2278,19 +2741,26 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "el convento de Jesús, María y José",
+  "descartes": [
+   "el convento de San Cristóbal",
+   "el hospital del Amor de Dios"
+  ],
   "orden": 113
  },
  {
   "id": 260,
-  "pregunta": "¿Las tropas francesas que ocuparon la ciudad lo hicieron?",
+  "pregunta": "¿Entre qué años ocuparon las tropas francesas Medina Sidonia: entre 1802 y 1804, entre 1806 y 1808 o entre 1810 y 1812?",
   "respuestas": [
    [
     "1810",
     "1812"
-   ]
+   ],
+   "entre 1810 y 1812",
+   "1810-1812",
+   "de 1810 a 1812"
   ],
-  "pista": "Descarta «entre 1.802 y 1.804» y «entre 1.806 y 1.808». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 14 letras.",
+  "pista": "Descarta las dos primeras opciones. Fue entre 1810 y 1812.",
+  "pista2": "La respuesta incluye 1810 y 1812.",
   "dificultad": 2,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -2299,17 +2769,23 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "entre 1.810 y 1.812",
+  "respuesta_canonica": "Entre 1810 y 1812",
+  "descartes": [
+   "entre 1.802 y 1.804",
+   "entre 1.806 y 1.808"
+  ],
   "orden": 114
  },
  {
   "id": 261,
-  "pregunta": "Según el Dr. Thebussem la Calle Tintoreros antes se llamaba",
+  "pregunta": "Según el Dr. Thebussem, ¿cómo se llamaba antes la Calle Tintoreros: del Jaujar, de la Jaula o de la Jauría?",
   "respuestas": [
-   "del Jaujar"
+   [
+    "jaujar"
+   ]
   ],
-  "pista": "Descarta «de la Jaula» y «de la Jauría». La respuesta empieza por «J» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «J» y contiene 6 letras.",
+  "pista": "Descarta de la Jaula y de la Jauría. Antes se llamaba del Jaujar.",
+  "pista2": "La respuesta incluye «Jaujar».",
   "dificultad": 2,
   "lugar": "Fuente Salada",
   "coords": [
@@ -2318,7 +2794,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "del Jaujar",
+  "respuesta_canonica": "Del Jaujar",
+  "descartes": [
+   "de la Jaula",
+   "de la Jauría"
+  ],
   "orden": 115
  },
  {
@@ -2338,6 +2818,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Archivo Municipal",
+  "descartes": [
+   "Casa de Comedias",
+   "Cuartel de la Guarnición Real"
+  ],
   "orden": 116
  },
  {
@@ -2357,11 +2841,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Calle San José",
+  "descartes": [
+   "Calle San Agustín",
+   "Calle Ntra. Señora de la Paz"
+  ],
   "orden": 117
  },
  {
   "id": 264,
-  "pregunta": "En la portada principal de la Iglesia Mayor hay estatuas de San Pedro y de San Pablo",
+  "pregunta": "En la portada principal de la Iglesia Mayor hay estatuas de San Pedro y de San Pablo: ¿talladas en granito, talladas en mármol de carrara o talladas en alabastro?",
   "respuestas": [
    "talladas en mármol de carrara"
   ],
@@ -2376,11 +2864,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "talladas en mármol de carrara",
+  "descartes": [
+   "talladas en granito",
+   "talladas en alabastro"
+  ],
   "orden": 118
  },
  {
   "id": 265,
-  "pregunta": "¿La Casa del Pueblo o sede de la Agrupación Local Socialista estaba?",
+  "pregunta": "¿La Casa del Pueblo o sede de la Agrupación Local Socialista estaba? Opciones: «en la ermita de Santa Catalina», «en las caballerizas del Duque» o «en las antiguas oficinas de telégrafos».",
   "respuestas": [
    "en la ermita de Santa Catalina"
   ],
@@ -2395,6 +2887,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "en la ermita de Santa Catalina",
+  "descartes": [
+   "en las caballerizas del Duque",
+   "en las antiguas oficinas de telégrafos"
+  ],
   "orden": 119
  },
  {
@@ -2414,6 +2910,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "mudéjar",
+  "descartes": [
+   "gótico renacentista",
+   "barroco"
+  ],
   "orden": 120
  },
  {
@@ -2433,11 +2933,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "a una calle",
+  "descartes": [
+   "a las monjas del convento de arriba",
+   "a las monjas del convento de abajo"
+  ],
   "orden": 121
  },
  {
   "id": 268,
-  "pregunta": "La Plaza de La Pastora se llama así por",
+  "pregunta": "La Plaza de La Pastora se llama así por: ¿Una imagen religiosa, Una pastora de la época musulmana o El Arco o Puerta de La Salada?",
   "respuestas": [
    "Una imagen religiosa"
   ],
@@ -2452,11 +2956,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Una imagen religiosa",
+  "descartes": [
+   "Una pastora de la época musulmana",
+   "El Arco o Puerta de La Salada"
+  ],
   "orden": 122
  },
  {
   "id": 269,
-  "pregunta": "El Primer Duque de Medina Sidonia se llamaba",
+  "pregunta": "El Primer Duque de Medina Sidonia se llamaba: ¿Gaspar Pérez de Guzmán, Alonso Pérez de Guzmán o Juan Alonso Pérez de Guzmán?",
   "respuestas": [
    "Juan Alonso Pérez de Guzmán"
   ],
@@ -2471,6 +2979,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Juan Alonso Pérez de Guzmán",
+  "descartes": [
+   "Gaspar Pérez de Guzmán",
+   "Alonso Pérez de Guzmán"
+  ],
   "orden": 123
  },
  {
@@ -2490,16 +3002,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Don Alonso Picazo",
+  "descartes": [
+   "Don Francisco Bohórquez",
+   "El Vicario Martínez"
+  ],
   "orden": 124
  },
  {
   "id": 271,
-  "pregunta": "La traída del agua corriente a la ciudad se produjo",
+  "pregunta": "¿En qué año llegó el agua corriente a Medina Sidonia: en 1943, en 1955 o en 1967?",
   "respuestas": [
-   "en el año 1.967"
+   "1967",
+   "año 1967",
+   "en 1967",
+   "el año 1967"
   ],
-  "pista": "Descarta «en el año 1.943» y «en el año 1.955». La respuesta empieza por «A» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
+  "pista": "Descarta 1943 y 1955. Fue en 1967.",
+  "pista2": "La respuesta es 1967.",
   "dificultad": 2,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -2508,12 +3027,16 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "en el año 1.967",
+  "respuesta_canonica": "1967",
+  "descartes": [
+   "en el año 1.943",
+   "en el año 1.955"
+  ],
   "orden": 125
  },
  {
   "id": 272,
-  "pregunta": "¿El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿en la Plaza de la Iglesia Mayor, junto a la Puerta del Sol o en la calle Paseo del Mercado?",
+  "pregunta": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿en la Plaza de la Iglesia Mayor, junto a la Puerta del Sol o en la calle Paseo del Mercado?",
   "respuestas": [
    "Plaza de la Iglesia Mayor",
    "La Plaza de la Iglesia Mayor",
@@ -2530,6 +3053,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plaza de la Iglesia Mayor",
+  "descartes": [
+   "Junto a la Puerta del Sol",
+   "En la calle Paseo del Mercado"
+  ],
   "orden": 126
  },
  {
@@ -2549,11 +3076,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "De Santa María",
+  "descartes": [
+   "De Santiago",
+   "En ninguno, no existe"
+  ],
   "orden": 127
  },
  {
   "id": 274,
-  "pregunta": "¿Qué ilustre asidonense llegó en 1817 a Capitán general de la Armada?",
+  "pregunta": "¿Qué ilustre asidonense llegó en 1817 a Capitán general de la Armada? Opciones: «Juan María Villavicencio de la Serna», «Manuel Montes de Oca» o «Diego Butrón y Cortés».",
   "respuestas": [
    "Juan María Villavicencio de la Serna",
    "Juan María Villavicencio"
@@ -2569,6 +3100,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Juan María Villavicencio de la Serna",
+  "descartes": [
+   "Manuel Montes de Oca",
+   "Diego Butrón y Cortés"
+  ],
   "orden": 128
  },
  {
@@ -2588,6 +3123,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "XVII",
+  "descartes": [
+   "IX",
+   "XIV"
+  ],
   "orden": 129
  },
  {
@@ -2607,6 +3146,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1936",
+  "descartes": [
+   "1898",
+   "1931"
+  ],
   "orden": 130
  },
  {
@@ -2626,16 +3169,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1933",
+  "descartes": [
+   "1976",
+   "1991"
+  ],
   "orden": 131
  },
  {
   "id": 278,
-  "pregunta": "¿En la Plaza de Abastos hay un rótulo con el año de su fundación, ¿cuál fue?",
+  "pregunta": "¿Qué año figura en el rótulo de fundación de la Plaza de Abastos?",
   "respuestas": [
    "1871"
   ],
-  "pista": "Descarta 1781 y 1971. Es un número de 4 cifras.",
-  "pista2": "Empieza por 1 y tiene 4 cifras.",
+  "pista": "El rótulo de la Plaza de Abastos muestra el año de su fundación: 1871.",
+  "pista2": "La respuesta es 1871.",
   "dificultad": 2,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -2645,6 +3192,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1871",
+  "descartes": [
+   "1781",
+   "1971"
+  ],
   "orden": 132
  },
  {
@@ -2664,6 +3215,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1988",
+  "descartes": [
+   "1990",
+   "1992"
+  ],
   "orden": 133
  },
  {
@@ -2683,6 +3238,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1932",
+  "descartes": [
+   "1940",
+   "1930"
+  ],
   "orden": 134
  },
  {
@@ -2702,11 +3261,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Carrara",
+  "descartes": [
+   "Ferrara",
+   "El Berrueco"
+  ],
   "orden": 135
  },
  {
   "id": 282,
-  "pregunta": "¿Qué célebre rey medieval trajo la importante virgen de alabastro sita en la Iglesia Mayor?",
+  "pregunta": "¿Qué célebre rey medieval trajo la importante virgen de alabastro sita en la Iglesia Mayor? Opciones: «Alfonso X \"El Sabio\"», «Fernando III \"El Santo\"» o «Felipe VI \"El Revolucionario\"».",
   "respuestas": [
    "Alfonso X \"El Sabio\""
   ],
@@ -2721,11 +3284,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Alfonso X \"El Sabio\"",
+  "descartes": [
+   "Fernando III \"El Santo\"",
+   "Felipe VI \"El Revolucionario\""
+  ],
   "orden": 136
  },
  {
   "id": 283,
-  "pregunta": "¿De qué época datan los primeros asentamientos en el municipio?",
+  "pregunta": "¿De qué época datan los primeros asentamientos en el municipio? Opciones: «Paleolitico», «Época Romana» o «Edad del Bronce Final».",
   "respuestas": [
    "Edad del Bronce Final"
   ],
@@ -2740,6 +3307,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Edad del Bronce Final",
+  "descartes": [
+   "Paleolitico",
+   "Época Romana"
+  ],
   "orden": 137
  },
  {
@@ -2759,6 +3330,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Turdetana",
+  "descartes": [
+   "Visigodos",
+   "Tartessos"
+  ],
   "orden": 138
  },
  {
@@ -2778,11 +3353,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ulterior Bética",
+  "descartes": [
+   "Híspalis",
+   "Gades"
+  ],
   "orden": 139
  },
  {
   "id": 286,
-  "pregunta": "En el año 712 la ciudad fue conquistada por...",
+  "pregunta": "En el año 712 la ciudad fue conquistada por: ¿Musa Ibn Nusair, Mohamed VI o Cesar Augusto?",
   "respuestas": [
    "Musa Ibn Nusair"
   ],
@@ -2797,6 +3376,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Musa Ibn Nusair",
+  "descartes": [
+   "Mohamed VI",
+   "Cesar Augusto"
+  ],
   "orden": 140
  },
  {
@@ -2816,6 +3399,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "2001",
+  "descartes": [
+   "1993",
+   "2006"
+  ],
   "orden": 141
  },
  {
@@ -2824,8 +3411,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "siglo XVI"
   ],
-  "pista": "Descarta «siglo XV» y «siglo XVIII». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 8 letras.",
+  "pista": "Descarta «siglo XV» y «siglo XVIII». La respuesta empieza por «X» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «X» y contiene 3 letras.",
   "dificultad": 2,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -2835,11 +3422,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "siglo XVI",
+  "descartes": [
+   "siglo XV",
+   "siglo XVIII"
+  ],
   "orden": 142
  },
  {
   "id": 289,
-  "pregunta": "¿Qué se ha encontrado en la calzada romana de Medina Sidonia?",
+  "pregunta": "¿Qué se ha encontrado en la calzada romana de Medina Sidonia? Opciones: «Un par de tableros de juegos», «Dientes de hoz» o «Oro».",
   "respuestas": [
    "Un par de tableros de juegos"
   ],
@@ -2854,6 +3445,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Un par de tableros de juegos",
+  "descartes": [
+   "Dientes de hoz",
+   "Oro"
+  ],
   "orden": 143
  },
  {
@@ -2873,6 +3468,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cardus maximus",
+  "descartes": [
+   "Maximus cardus",
+   "Decumanum"
+  ],
   "orden": 144
  },
  {
@@ -2892,6 +3491,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En época alto-imperial",
+  "descartes": [
+   "En época bajo-imperial",
+   "En época musulmana"
+  ],
   "orden": 145
  },
  {
@@ -2911,11 +3514,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1969",
+  "descartes": [
+   "1816",
+   "1991"
+  ],
   "orden": 146
  },
  {
   "id": 293,
-  "pregunta": "¿Dónde se situaba el foro de la ciudad de Medina Sidonia en época romana?",
+  "pregunta": "¿Dónde se situaba el foro de la ciudad de Medina Sidonia en época romana? Opciones: «Plaza de la Muela», «Caminillo» o «Ermita Stos. Pórticos».",
   "respuestas": [
    "Plaza de la Muela"
   ],
@@ -2930,6 +3537,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plaza de la Muela",
+  "descartes": [
+   "Caminillo",
+   "Ermita Stos. Pórticos"
+  ],
   "orden": 147
  },
  {
@@ -2949,6 +3560,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "4",
+  "descartes": [
+   "3",
+   "5"
+  ],
   "orden": 148
  },
  {
@@ -2968,6 +3583,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Fiesta de toros",
+  "descartes": [
+   "Recinto ferial",
+   "Mercado artesanal"
+  ],
   "orden": 149
  },
  {
@@ -2987,16 +3606,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "2001",
+  "descartes": [
+   "1998",
+   "2005"
+  ],
   "orden": 150
  },
  {
   "id": 297,
-  "pregunta": "¿Qué período ocuparon las tropas napoleónicas Medina Sidonia?",
+  "pregunta": "¿Qué período ocuparon las tropas napoleónicas Medina Sidonia: 1812-1814, 1811-1812 o 1810-1812?",
   "respuestas": [
-   "1810-1812"
+   "1810-1812",
+   "1810 a 1812",
+   "entre 1810 y 1812",
+   "de 1810 a 1812"
   ],
-  "pista": "Descarta «1812-1814» y «1811-1812». La respuesta empieza por «1» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «1» y contiene 8 letras.",
+  "pista": "Descarta los dos primeros períodos. Ocuparon la ciudad entre 1810 y 1812.",
+  "pista2": "La respuesta es 1810-1812 (o «entre 1810 y 1812»).",
   "dificultad": 2,
   "lugar": "Fuente Salada",
   "coords": [
@@ -3006,11 +3632,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1810-1812",
+  "descartes": [
+   "1812-1814",
+   "1811-1812"
+  ],
   "orden": 151
  },
  {
   "id": 298,
-  "pregunta": "¿Por qué la calle cuesta de Maripérez se denomina así?",
+  "pregunta": "¿Por qué la calle cuesta de Maripérez se denomina así? Opciones: «Maripérez fue la fundadora del convento Jesús, María y José», «Maripérez fue un bienhechor seglar del siglo XVII» o «Maripérez fue un alcalde durante la II República».",
   "respuestas": [
    "Maripérez fue un bienhechor seglar del siglo XVII",
    "Un bienhechor seglar del siglo XVII",
@@ -3027,6 +3657,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Maripérez fue un bienhechor seglar del siglo XVII",
+  "descartes": [
+   "Maripérez fue la fundadora del convento Jesús, María y José",
+   "Maripérez fue un alcalde durante la II República"
+  ],
   "orden": 152
  },
  {
@@ -3046,6 +3680,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "325 espectadores",
+  "descartes": [
+   "500 espectadores",
+   "428 espectadores"
+  ],
   "orden": 153
  },
  {
@@ -3065,11 +3703,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En 1898",
+  "descartes": [
+   "En 1903",
+   "En 1906"
+  ],
   "orden": 154
  },
  {
   "id": 203,
-  "pregunta": "Doctor Thebussem era el seudónimo de...",
+  "pregunta": "Doctor Thebussem era el seudónimo de: ¿Jesús Rivas de Figueroa, Pedro Pardo Bazán o Mariano Pardo de Figueroa?",
   "respuestas": [
    "Mariano Pardo de Figueroa"
   ],
@@ -3084,11 +3726,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Mariano Pardo de Figueroa",
+  "descartes": [
+   "Jesús Rivas de Figueroa",
+   "Pedro Pardo Bazán"
+  ],
   "orden": 155
  },
  {
   "id": 204,
-  "pregunta": "¿Qué otro nombre recibió el \"Arco de la Pastora\"?",
+  "pregunta": "¿Qué otro nombre recibió el \"Arco de la Pastora\"? Opciones: «Arco de las Pasiones», «Puerta de la Salada» o «Puerta de la Cultura».",
   "respuestas": [
    "Puerta de la Salada"
   ],
@@ -3103,6 +3749,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Puerta de la Salada",
+  "descartes": [
+   "Arco de las Pasiones",
+   "Puerta de la Cultura"
+  ],
   "orden": 156
  },
  {
@@ -3122,11 +3772,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "337 metros",
+  "descartes": [
+   "343 metros",
+   "328 metros"
+  ],
   "orden": 157
  },
  {
   "id": 206,
-  "pregunta": "¿Qué asidonense fue miembro de la Real Academia de la Historia y la Lengua?",
+  "pregunta": "¿Qué asidonense fue miembro de la Real Academia de la Historia y la Lengua? Opciones: «Pascual Cervera», «Guzmán el Bueno» o «Mariano Pardo de Figueroa».",
   "respuestas": [
    "Mariano Pardo de Figueroa"
   ],
@@ -3141,6 +3795,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Mariano Pardo de Figueroa",
+  "descartes": [
+   "Pascual Cervera",
+   "Guzmán el Bueno"
+  ],
   "orden": 158
  },
  {
@@ -3160,11 +3818,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1348",
+  "descartes": [
+   "1384",
+   "1478"
+  ],
   "orden": 159
  },
  {
   "id": 208,
-  "pregunta": "¿Qué nombres ha recibido la Plaza de España?",
+  "pregunta": "¿Qué nombres ha recibido la Plaza de España? Opciones: «Plaza de la República», «Plaza de Pentecostés» o «Plaza del Duque».",
   "respuestas": [
    "Plaza de la República"
   ],
@@ -3179,6 +3841,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plaza de la República",
+  "descartes": [
+   "Plaza de Pentecostés",
+   "Plaza del Duque"
+  ],
   "orden": 160
  },
  {
@@ -3198,6 +3864,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Papa Nicolás V",
+  "descartes": [
+   "El pequeño Nicolás",
+   "Papa Benedicto II"
+  ],
   "orden": 161
  },
  {
@@ -3217,6 +3887,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cantera de Chiclana",
+  "descartes": [
+   "Cantera de Puerto Real",
+   "Cantera de Benalup"
+  ],
   "orden": 162
  },
  {
@@ -3236,6 +3910,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barroco",
+  "descartes": [
+   "Renacentista",
+   "Neoclásico"
+  ],
   "orden": 163
  },
  {
@@ -3255,11 +3933,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Alfonso X",
+  "descartes": [
+   "Alfonso XII",
+   "Alfonso IX"
+  ],
   "orden": 164
  },
  {
   "id": 213,
-  "pregunta": "¿Quién fue el primer duque de Medina Sidonia?",
+  "pregunta": "¿Quién fue el primer duque de Medina Sidonia? Opciones: «Fernando III», «Don Juan de Guzmán III» o «Alfonso X».",
   "respuestas": [
    "Don Juan de Guzmán III"
   ],
@@ -3274,6 +3956,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Don Juan de Guzmán III",
+  "descartes": [
+   "Fernando III",
+   "Alfonso X"
+  ],
   "orden": 165
  },
  {
@@ -3296,6 +3982,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ambas son correctas",
+  "descartes": [
+   "Una ermita",
+   "Un hospital"
+  ],
   "orden": 166
  },
  {
@@ -3315,11 +4005,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1887",
+  "descartes": [
+   "1880",
+   "1883"
+  ],
   "orden": 167
  },
  {
   "id": 216,
-  "pregunta": "¿Qué nos muestra la Gacetilla Notarial?",
+  "pregunta": "¿Qué nos muestra la Gacetilla Notarial? Opciones: «La historia de Medina Sidonia», «La vida en Medina Sidonia a finales del siglo XIX» o «La vida de la Gacetilla, un personaje muy importante en Medina Sidonia a finales del siglo XIX».",
   "respuestas": [
    "La vida en Medina Sidonia a finales del siglo XIX",
    "La vida en Medina a finales del siglo XIX"
@@ -3335,6 +4029,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La vida en Medina Sidonia a finales del siglo XIX",
+  "descartes": [
+   "La historia de Medina Sidonia",
+   "La vida de la Gacetilla, un personaje muy importante en Medina Sidonia a finales del siglo XIX"
+  ],
   "orden": 168
  },
  {
@@ -3354,6 +4052,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1914",
+  "descartes": [
+   "1873",
+   "1901"
+  ],
   "orden": 169
  },
  {
@@ -3373,11 +4075,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En México",
+  "descartes": [
+   "En Venezuela",
+   "En Nueva Zelanda"
+  ],
   "orden": 170
  },
  {
   "id": 219,
-  "pregunta": "¿Dónde nació Josefina, madre de Octavio Paz?",
+  "pregunta": "¿Dónde nació Josefina, madre de Octavio Paz? Opciones: «En Medina Sidonia», «En Tijuana» o «No se sabe dónde nació».",
   "respuestas": [
    "No se sabe dónde nació"
   ],
@@ -3392,11 +4098,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "No se sabe dónde nació",
+  "descartes": [
+   "En Medina Sidonia",
+   "En Tijuana"
+  ],
   "orden": 171
  },
  {
   "id": 220,
-  "pregunta": "El actual Duque de Medina Sidonia trabaja como",
+  "pregunta": "El actual Duque de Medina Sidonia trabaja como: ¿abogado laboralista, profesor de Historia o no tiene una profesión reconocida?",
   "respuestas": [
    "profesor de Historia"
   ],
@@ -3411,11 +4121,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "profesor de Historia",
+  "descartes": [
+   "abogado laboralista",
+   "no tiene una profesión reconocida"
+  ],
   "orden": 172
  },
  {
   "id": 221,
-  "pregunta": "La calle Siñigo se llama así por",
+  "pregunta": "La calle Siñigo se llama así por: ¿un destacado soldado asidonense, el vicario Francisco de Paula Siñigo o un alcaide y corregidor de la ciudad?",
   "respuestas": [
    "El vicario Francisco de Paula Siñigo",
    "Francisco de Paula Siñigo"
@@ -3431,11 +4145,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "el vicario Francisco de Paula Siñigo",
+  "descartes": [
+   "un destacado soldado asidonense",
+   "un alcaide y corregidor de la ciudad"
+  ],
   "orden": 173
  },
  {
   "id": 222,
-  "pregunta": "La calle San Antonio pertenece al",
+  "pregunta": "La calle San Antonio pertenece al: ¿Barrio de Santiago, Barrio de Santa María o Barrio de San Juan de Dios?",
   "respuestas": [
    "Barrio de Santa María"
   ],
@@ -3450,11 +4168,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Barrio de Santa María",
+  "descartes": [
+   "Barrio de Santiago",
+   "Barrio de San Juan de Dios"
+  ],
   "orden": 174
  },
  {
   "id": 223,
-  "pregunta": "El Llanete de Herederos se llama así en recuerdo de",
+  "pregunta": "El Llanete de Herederos se llama así en recuerdo de: ¿los herederos del Vicario Martinez, los herederos de la Cabeza del Toro o dos caballeros muertos en batalla?",
   "respuestas": [
    "dos caballeros muertos en batalla"
   ],
@@ -3469,11 +4191,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "dos caballeros muertos en batalla",
+  "descartes": [
+   "los herederos del Vicario Martinez",
+   "los herederos de la Cabeza del Toro"
+  ],
   "orden": 175
  },
  {
   "id": 224,
-  "pregunta": "¿La Casa de los Niños Expósitos estaba en?",
+  "pregunta": "¿La Casa de los Niños Expósitos estaba en? Opciones: «la Calle Desconsuelo», «la Calle Misericordia» o «la Plaza de la Iglesia Mayor».",
   "respuestas": [
    "la Plaza de la Iglesia Mayor"
   ],
@@ -3488,6 +4214,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "la Plaza de la Iglesia Mayor",
+  "descartes": [
+   "la Calle Desconsuelo",
+   "la Calle Misericordia"
+  ],
   "orden": 176
  },
  {
@@ -3509,11 +4239,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La carnicería vieja",
+  "descartes": [
+   "antes había una Iglesia y Hospital",
+   "estaba la antigua plaza de abastos"
+  ],
   "orden": 177
  },
  {
   "id": 226,
-  "pregunta": "La Calle Cervantes se llama así por",
+  "pregunta": "La Calle Cervantes se llama así por: ¿un destacado soldado asidonense, el vicario Francisco Cervantes o el autor de El Quijote?",
   "respuestas": [
    "un destacado soldado asidonense"
   ],
@@ -3528,16 +4262,25 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "un destacado soldado asidonense",
+  "descartes": [
+   "el vicario Francisco Cervantes",
+   "el autor de El Quijote"
+  ],
   "orden": 178
  },
  {
   "id": 227,
-  "pregunta": "La Puerta de Jerez es hoy",
+  "pregunta": "¿Qué es hoy la Puerta de Jerez: una puerta de la Iglesia Mayor, una calle o un nombre antiguo perdido?",
   "respuestas": [
-   "una calle"
+   [
+    "una calle"
+   ],
+   [
+    "calle"
+   ]
   ],
-  "pista": "Descarta «una puerta de la Iglesia Mayor» y «un nombre antiguo perdido». La respuesta empieza por «C» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «C» y contiene 5 letras.",
+  "pista": "Descarta una puerta de la Iglesia Mayor y un nombre antiguo perdido. Hoy es una calle.",
+  "pista2": "La respuesta es «Una calle».",
   "dificultad": 3,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -3546,7 +4289,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "una calle",
+  "respuesta_canonica": "Una calle",
+  "descartes": [
+   "una puerta de la Iglesia Mayor",
+   "un nombre antiguo perdido"
+  ],
   "orden": 179
  },
  {
@@ -3566,6 +4313,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "arzobispo",
+  "descartes": [
+   "capitán de navío",
+   "secretario de Estado"
+  ],
   "orden": 180
  },
  {
@@ -3585,11 +4336,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1579",
+  "descartes": [
+   "1512",
+   "1608"
+  ],
   "orden": 181
  },
  {
   "id": 230,
-  "pregunta": "¿Quién era Simi Cohen?",
+  "pregunta": "¿Quién era Simi Cohen? Opciones: «una mujer que se hizo monja en Medina», «una mujer que se hizo monja en Gibraltar» o «una mujer que fue maestra en Medina».",
   "respuestas": [
    "Una mujer que se hizo monja en Medina",
    "Una mujer que se hizo monja"
@@ -3605,6 +4360,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "una mujer que se hizo monja en Medina",
+  "descartes": [
+   "una mujer que se hizo monja en Gibraltar",
+   "una mujer que fue maestra en Medina"
+  ],
   "orden": 182
  },
  {
@@ -3624,6 +4383,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1934",
+  "descartes": [
+   "1927",
+   "1969"
+  ],
   "orden": 183
  },
  {
@@ -3643,6 +4406,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1997",
+  "descartes": [
+   "1995",
+   "1983"
+  ],
   "orden": 184
  },
  {
@@ -3662,16 +4429,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Puerta Árabe",
+  "descartes": [
+   "Arco de Herradura",
+   "Arco de Hércules"
+  ],
   "orden": 185
  },
  {
   "id": 234,
-  "pregunta": "¿A qué siglo pertenece la Iglesia Santiago el Mayor?",
+  "pregunta": "¿A qué siglo pertenece la Iglesia de Santiago el Mayor: finales del siglo XVI, principios del siglo XVI o finales del siglo XV?",
   "respuestas": [
+   "Principios del siglo XVI",
+   "Principios del XVI",
+   "S.XVI",
    "Principios S.XVI"
   ],
-  "pista": "Descarta «Finales S.XVI» y «Finales S.XV». La respuesta empieza por «P» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 14 letras.",
+  "pista": "Descarta finales del XVI y finales del XV. Es de principios del siglo XVI.",
+  "pista2": "La respuesta incluye «siglo XVI».",
   "dificultad": 3,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -3680,17 +4454,24 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Principios S.XVI",
+  "respuesta_canonica": "Principios del siglo XVI",
+  "descartes": [
+   "Finales S.XVI",
+   "Finales S.XV"
+  ],
   "orden": 186
  },
  {
   "id": 235,
-  "pregunta": "¿En qué siglo se construyó las Caballerizas del Duque?",
+  "pregunta": "¿En qué siglo se construyeron las Caballerizas del Duque: en el siglo XVI, en el siglo XX o en el siglo IX?",
   "respuestas": [
-   "S.XVI"
+   "Siglo XVI",
+   "XVI",
+   "S.XVI",
+   "En el siglo XVI"
   ],
-  "pista": "Descarta «S.XX» y «S.IX». La respuesta empieza por «S» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «S» y contiene 4 letras.",
+  "pista": "Descarta el siglo XX y el siglo IX. Se construyeron en el siglo XVI.",
+  "pista2": "La respuesta es «Siglo XVI» (también vale «XVI»).",
   "dificultad": 3,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -3699,7 +4480,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "S.XVI",
+  "respuesta_canonica": "Siglo XVI",
+  "descartes": [
+   "S.XX",
+   "S.IX"
+  ],
   "orden": 187
  },
  {
@@ -3719,11 +4504,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Don Pedro I",
+  "descartes": [
+   "Don Juan Carlos III",
+   "Don Felipe IV"
+  ],
   "orden": 188
  },
  {
   "id": 237,
-  "pregunta": "¿Dónde se encuentra este águila?",
+  "pregunta": "¿Dónde se encuentra este águila? Opciones: «En la iglesia Mayor», «En el Ayuntamiento» o «En la iglesia San Juan».",
   "respuestas": [
    "En la iglesia Mayor"
   ],
@@ -3738,16 +4527,25 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1600/25967113874_3f148a30ea_o.png",
   "autorfoto": "Julia Mesa",
   "respuesta_canonica": "En la iglesia Mayor",
+  "descartes": [
+   "En el Ayuntamiento",
+   "En la iglesia San Juan"
+  ],
   "orden": 189
  },
  {
   "id": 238,
-  "pregunta": "¿Qué iglesia es esta?",
+  "pregunta": "¿Qué iglesia es la que da nombre a la Plaza de Santiago: la iglesia Mayor, la iglesia de Santiago o la Iglesia Victoria?",
   "respuestas": [
-   "La iglesia de Santiago"
+   [
+    "iglesia de santiago"
+   ],
+   [
+    "santiago"
+   ]
   ],
-  "pista": "Ve a Iglesia de Santiago y fíjate en lo que allí se conserva o se ve. Descarta «La iglesia Mayor» y «La Iglesia Victoria».",
-  "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
+  "pista": "Descarta la iglesia Mayor y la Iglesia Victoria. Es la iglesia de Santiago.",
+  "pista2": "La respuesta incluye «iglesia de Santiago».",
   "dificultad": 3,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -3757,16 +4555,20 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1588/26707552545_5823ca4209_o.png",
   "autorfoto": "Teresa Gutierrez",
   "respuesta_canonica": "La iglesia de Santiago",
+  "descartes": [
+   "La iglesia Mayor",
+   "La Iglesia Victoria"
+  ],
   "orden": 190
  },
  {
   "id": 239,
-  "pregunta": "¿En que año fue descubierta las cloacas romanas de Medina Sidonia?",
+  "pregunta": "¿En qué año se descubrieron las cloacas romanas de Medina Sidonia?",
   "respuestas": [
    "1969"
   ],
-  "pista": "Ve a El castillo y fíjate en lo que allí se conserva o se ve. Descarta «1968» y «984».",
-  "pista2": "La respuesta empieza por «1» y tiene 1 palabra.",
+  "pista": "Descarta 1959 y 1979. Se descubrieron en 1969.",
+  "pista2": "La respuesta es 1969.",
   "dificultad": 3,
   "lugar": "El castillo",
   "coords": [
@@ -3776,6 +4578,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1612/26361563770_372cacb1c3_o.png",
   "autorfoto": "María del Rocio Santiago Sanchez",
   "respuesta_canonica": "1969",
+  "descartes": [
+   "1968",
+   "984"
+  ],
   "orden": 191
  },
  {
@@ -3795,6 +4601,10 @@ export const PREGUNTAS = [
   "imagen": "https://farm8.staticflickr.com/7277/27021276551_85c3ebf09d_o.png",
   "autorfoto": "Francisco Pérez Vélez",
   "respuesta_canonica": "1873",
+  "descartes": [
+   "1874",
+   "1872"
+  ],
   "orden": 192
  },
  {
@@ -3814,6 +4624,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cerro del Castillo",
+  "descartes": [
+   "Cerro de las Madres",
+   "Cerro de Medina"
+  ],
   "orden": 193
  },
  {
@@ -3833,16 +4647,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "2",
+  "descartes": [
+   "0",
+   "4"
+  ],
   "orden": 194
  },
  {
   "id": 4,
-  "pregunta": "¿Entre «Puebla de Mujeres», «El día que nací yo» y «Las cosas del querer», ¿cuál NO se rodó en Medina Sidonia?",
+  "pregunta": "¿Cuál de estas películas NO se rodó en Medina Sidonia: «Puebla de Mujeres», «El día que nací yo» o «Las cosas del querer»?",
   "respuestas": [
    "Las cosas del querer"
   ],
-  "pista": "Descarta «Puebla de Mujeres» y «El día que nací yo». La respuesta empieza por «C» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 14 letras.",
+  "pista": "Descarta «Puebla de Mujeres» y «El día que nací yo». NO se rodó aquí «Las cosas del querer».",
+  "pista2": "La respuesta es «Las cosas del querer».",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -3852,6 +4670,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Las cosas del querer",
+  "descartes": [
+   "Puebla de Mujeres",
+   "El día que nací yo"
+  ],
   "orden": 195
  },
  {
@@ -3871,6 +4693,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1931",
+  "descartes": [
+   "1831",
+   "1974"
+  ],
   "orden": 196
  },
  {
@@ -3890,6 +4716,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Casa ducal",
+  "descartes": [
+   "Cuartel de guarnición",
+   "Corral de comedias"
+  ],
   "orden": 197
  },
  {
@@ -3909,6 +4739,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Morbo gaélico",
+  "descartes": [
+   "Sida",
+   "Ébola"
+  ],
   "orden": 198
  },
  {
@@ -3928,11 +4762,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "3",
+  "descartes": [
+   "7",
+   "2"
+  ],
   "orden": 199
  },
  {
   "id": 9,
-  "pregunta": "¿Dónde establecieron posteriormente la casa-hospital (antiguo San Juan de Dios)?",
+  "pregunta": "¿Dónde establecieron posteriormente la casa-hospital (antiguo San Juan de Dios)? Opciones: «actual mercadona», «actual Iglesia de la Victoria» o «actual cementerio».",
   "respuestas": [
    "actual Iglesia de la Victoria"
   ],
@@ -3947,6 +4785,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "actual Iglesia de la Victoria",
+  "descartes": [
+   "actual mercadona",
+   "actual cementerio"
+  ],
   "orden": 200
  },
  {
@@ -3966,6 +4808,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "visigoda",
+  "descartes": [
+   "musulmana",
+   "romana"
+  ],
   "orden": 201
  },
  {
@@ -3988,6 +4834,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Capiteles romanos y corintos",
+  "descartes": [
+   "la estatua de la Petenera",
+   "la estatua de Venus"
+  ],
   "orden": 202
  },
  {
@@ -4007,11 +4857,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "corral de comedias",
+  "descartes": [
+   "hospital",
+   "casa de tragedias"
+  ],
   "orden": 203
  },
  {
   "id": 13,
-  "pregunta": "La calle Cilla, antes de la Cilla, debe su nombre",
+  "pregunta": "La calle Cilla, antes de la Cilla, debe su nombre: ¿A Sor María de la Cilla, A un almacén de granos o A una piedra o roca grande?",
   "respuestas": [
    "A un almacén de granos"
   ],
@@ -4026,6 +4880,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "A un almacén de granos",
+  "descartes": [
+   "A Sor María de la Cilla",
+   "A una piedra o roca grande"
+  ],
   "orden": 204
  },
  {
@@ -4045,16 +4903,25 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Murillo",
+  "descartes": [
+   "Velázquez",
+   "Zurbarán"
+  ],
   "orden": 205
  },
  {
   "id": 15,
-  "pregunta": "Nombre del último alcalde republicano que tuvo Medina Sidonia",
+  "pregunta": "¿Cuál fue el último alcalde republicano de Medina Sidonia: Ángel Ruiz Enciso, Antonio Puelles o Ángel Butrón?",
   "respuestas": [
-   "Ángel Ruiz Enciso"
+   [
+    "angel ruiz enciso"
+   ],
+   [
+    "ruiz enciso"
+   ]
   ],
-  "pista": "Descarta «Antonio Puelles» y «Ángel Butrón». La respuesta empieza por «Á» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «Á» y contiene 15 letras.",
+  "pista": "Descarta Antonio Puelles y Ángel Butrón. Fue Ángel Ruiz Enciso.",
+  "pista2": "La respuesta incluye «Ruiz Enciso».",
   "dificultad": 4,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -4064,6 +4931,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ángel Ruiz Enciso",
+  "descartes": [
+   "Antonio Puelles",
+   "Ángel Butrón"
+  ],
   "orden": 206
  },
  {
@@ -4083,6 +4954,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Francisco de Villegas",
+  "descartes": [
+   "José de Arce",
+   "Juan Martínez Montañés"
+  ],
   "orden": 207
  },
  {
@@ -4102,16 +4977,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Orden de Santiago",
+  "descartes": [
+   "Orden de Carlos III",
+   "Orden de la Santa cruz de Galizia"
+  ],
   "orden": 208
  },
  {
   "id": 19,
-  "pregunta": "¿La Feria de Medina es una de las más antiguas de España, ¿desde qué siglo se celebra?",
+  "pregunta": "¿Desde qué siglo se celebra la Feria de Medina, una de las más antiguas de España?",
   "respuestas": [
-   "XIII"
+   "XIII",
+   "Siglo XIII",
+   "En el siglo XIII"
   ],
-  "pista": "Descarta «XIX» y «IV». La respuesta empieza por «X» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «X» y contiene 4 letras.",
+  "pista": "La Feria se celebra desde el siglo XIII.",
+  "pista2": "La respuesta es «Siglo XIII» (también vale «XIII»).",
   "dificultad": 4,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -4120,17 +5001,23 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "XIII",
+  "respuesta_canonica": "Siglo XIII",
+  "descartes": [
+   "XIX",
+   "IV"
+  ],
   "orden": 209
  },
  {
   "id": 20,
   "pregunta": "¿Cuál era el nombre completo de la antigua Medina romana?",
   "respuestas": [
-   "Asido Caesarina Augusta"
+   "Asido Caesarina Augusta",
+   "Asido Caesarina",
+   "Asido Caesarina Augusta (Cádiz)"
   ],
-  "pista": "Descarta «Medinat Saduna» y «Madina Asidona Augusta». La respuesta empieza por «A» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 21 letras.",
+  "pista": "Era el nombre completo romano de Medina Sidonia: Asido Caesarina Augusta.",
+  "pista2": "La respuesta incluye «Asido Caesarina».",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4140,16 +5027,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Asido Caesarina Augusta",
+  "descartes": [
+   "Medinat Saduna",
+   "Madina Asidona Augusta"
+  ],
   "orden": 210
  },
  {
   "id": 21,
-  "pregunta": "¿De Badalejos, Yeguada y San José de Malcocinado, ¿cuál NO es una pedanía de Medina Sidonia?",
+  "pregunta": "¿Cuál de estos lugares NO es una pedanía de Medina Sidonia: Badalejos, Yeguada o San José de Malcocinado?",
   "respuestas": [
    "Yeguada"
   ],
-  "pista": "Descarta «Badalejos» y «San José de Malcocinado». La respuesta empieza por «Y» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «Y» y contiene 7 letras.",
+  "pista": "Descarta Badalejos y San José de Malcocinado. NO es pedanía Yeguada.",
+  "pista2": "La respuesta es «Yeguada».",
   "dificultad": 4,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -4159,11 +5050,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Yeguada",
+  "descartes": [
+   "Badalejos",
+   "San José de Malcocinado"
+  ],
   "orden": 211
  },
  {
   "id": 22,
-  "pregunta": "¿Hay en Medina algún palacio ducal?",
+  "pregunta": "¿Hay en Medina algún palacio ducal? Opciones: «Sí, pero se transformó en ayuntamiento», «No, porque fue destruido» o «No, sólo unas caballerizas».",
   "respuestas": [
    "No, porque fue destruido",
    "No porque fue destruido",
@@ -4180,11 +5075,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "No, porque fue destruido",
+  "descartes": [
+   "Sí, pero se transformó en ayuntamiento",
+   "No, sólo unas caballerizas"
+  ],
   "orden": 212
  },
  {
   "id": 23,
-  "pregunta": "¿Qué otro nombre tuvo en el pasado la Alameda?",
+  "pregunta": "¿Qué otro nombre tuvo en el pasado la Alameda? Opciones: «Plaza de Andalucía», «Plaza del Duque» o «Plaza de la Muela».",
   "respuestas": [
    "Plaza de la Muela"
   ],
@@ -4199,6 +5098,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plaza de la Muela",
+  "descartes": [
+   "Plaza de Andalucía",
+   "Plaza del Duque"
+  ],
   "orden": 213
  },
  {
@@ -4218,6 +5121,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "4",
+  "descartes": [
+   "1",
+   "3"
+  ],
   "orden": 214
  },
  {
@@ -4239,6 +5146,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Los normandos o vikingos",
+  "descartes": [
+   "Los ingleses",
+   "Los franceses"
+  ],
   "orden": 215
  },
  {
@@ -4258,6 +5169,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "5",
+  "descartes": [
+   "4",
+   "6"
+  ],
   "orden": 216
  },
  {
@@ -4277,6 +5192,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1673",
+  "descartes": [
+   "1812",
+   "1749"
+  ],
   "orden": 217
  },
  {
@@ -4296,6 +5215,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Los árabes",
+  "descartes": [
+   "Los romanos",
+   "Los bizantinos"
+  ],
   "orden": 218
  },
  {
@@ -4304,8 +5227,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Siglo X"
   ],
-  "pista": "Descarta «Siglo XI» y «Siglo XII». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 6 letras.",
+  "pista": "Descarta «Siglo XI» y «Siglo XII». La respuesta empieza por «X» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «X» y contiene 1 letras.",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -4315,16 +5238,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Siglo X",
+  "descartes": [
+   "Siglo XI",
+   "Siglo XII"
+  ],
   "orden": 219
  },
  {
   "id": 30,
-  "pregunta": "¿Del recinto amurallado de Medina se conservan tres puertas, ¿Cuantas llegó a tener?",
+  "pregunta": "¿Cuántas puertas llegó a tener el recinto amurallado de Medina?",
   "respuestas": [
    "5"
   ],
-  "pista": "Descarta 6 y 3. Es un número de 1 cifras.",
-  "pista2": "Empieza por 5 y tiene 1 cifras.",
+  "pista": "Hoy se conservan tres puertas, pero llegó a tener cinco.",
+  "pista2": "La respuesta es 5 (o «cinco»).",
   "dificultad": 4,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -4334,11 +5261,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "5",
+  "descartes": [
+   "6",
+   "3"
+  ],
   "orden": 220
  },
  {
   "id": 31,
-  "pregunta": "¿Dónde se situaba la antigua plaza de toros de la localidad?",
+  "pregunta": "¿Dónde se situaba la antigua plaza de toros de la localidad? Opciones: «En la alameda», «Junto al centro de salud» o «En el prado de la feria».",
   "respuestas": [
    "Junto al centro de salud"
   ],
@@ -4353,16 +5284,25 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Junto al centro de salud",
+  "descartes": [
+   "En la alameda",
+   "En el prado de la feria"
+  ],
   "orden": 221
  },
  {
   "id": 32,
-  "pregunta": "¿Qué ruta es destacada por las iglesias.los conventos,el Conjunto Arqueológico Romano y la Calzada Romana?",
+  "pregunta": "¿Qué ruta destaca las iglesias, los conventos, el Conjunto Arqueológico Romano y la Calzada Romana: Ruta de los Patios, Ruta de las Exposiciones o Ruta de los Monumentos?",
   "respuestas": [
-   "Ruta de los Monumentos"
+   [
+    "ruta de los monumentos"
+   ],
+   [
+    "monumentos"
+   ]
   ],
-  "pista": "Descarta «Ruta de los Patios» y «Ruta de las Exposiciones». La respuesta empieza por «R» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «R» y contiene 19 letras.",
+  "pista": "Descarta la Ruta de los Patios y la Ruta de las Exposiciones. Es la Ruta de los Monumentos.",
+  "pista2": "La respuesta incluye «Monumentos».",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4372,6 +5312,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ruta de los Monumentos",
+  "descartes": [
+   "Ruta de los Patios",
+   "Ruta de las Exposiciones"
+  ],
   "orden": 222
  },
  {
@@ -4391,6 +5335,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Caballerizas del Duque",
+  "descartes": [
+   "Caballerizas de San Pedro",
+   "Caballerizas del Castillo"
+  ],
   "orden": 223
  },
  {
@@ -4410,16 +5358,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La Coronada",
+  "descartes": [
+   "La Patrona",
+   "La Religiosa"
+  ],
   "orden": 224
  },
  {
   "id": 35,
-  "pregunta": "¿Antes de ser un instituto, ¿qué era el IES San Juan de Dios?",
+  "pregunta": "¿Qué era el IES San Juan de Dios antes de ser instituto?",
   "respuestas": [
    "Un hospital"
   ],
-  "pista": "Descarta «Un colegio» y «El cuartel de la Guardia Civil». La respuesta empieza por «H» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «H» y contiene 8 letras.",
+  "pista": "Antes de ser instituto era un hospital.",
+  "pista2": "La respuesta es «Un hospital» (también vale «hospital»).",
   "dificultad": 4,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -4429,11 +5381,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Un hospital",
+  "descartes": [
+   "Un colegio",
+   "El cuartel de la Guardia Civil"
+  ],
   "orden": 225
  },
  {
   "id": 36,
-  "pregunta": "¿Cuál es el ducado hereditario vigente más antiguo del Reino de España?",
+  "pregunta": "¿Cuál es el ducado hereditario vigente más antiguo del Reino de España? Opciones: «Ducado de Medina Sidonia», «Ducado de Arjona» o «Ducado de Alba».",
   "respuestas": [
    "Ducado de Medina Sidonia"
   ],
@@ -4448,16 +5404,28 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ducado de Medina Sidonia",
+  "descartes": [
+   "Ducado de Arjona",
+   "Ducado de Alba"
+  ],
   "orden": 226
  },
  {
   "id": 37,
   "pregunta": "¿Qué monumento es el que alberga más estilos artísticos?",
   "respuestas": [
-   "Iglesia Sta. Mª la Mayor"
+   [
+    "iglesia mayor"
+   ],
+   [
+    "santa maria la mayor"
+   ],
+   [
+    "iglesia de santa maria la mayor"
+   ]
   ],
-  "pista": "Descarta «Ermita Stos. Mártires» y «Ayuntamiento». La respuesta empieza por «I» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «I» y contiene 18 letras.",
+  "pista": "Descarta la Ermita de los Santos Mártires y el Ayuntamiento. Es la Iglesia de Santa María la Mayor.",
+  "pista2": "La respuesta incluye «Santa María la Mayor» (también vale «Iglesia Mayor»).",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -4466,17 +5434,24 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Iglesia Sta. Mª la Mayor",
+  "respuesta_canonica": "Iglesia de Santa María la Mayor",
+  "descartes": [
+   "Ermita Stos. Mártires",
+   "Ayuntamiento"
+  ],
   "orden": 227
  },
  {
   "id": 38,
   "pregunta": "¿Cómo fue llamada la ciudad de Medina Sidonia en la época romana?",
   "respuestas": [
-   "Assido-Caesarina"
+   "Assido-Caesarina",
+   "Assido Caesarina",
+   "Asido Caesarina",
+   "Asido-Caesarina"
   ],
-  "pista": "Descarta «Sidón» y «Sidonia-Medina». La respuesta empieza por «A» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «A» y contiene 15 letras.",
+  "pista": "La ciudad romana aparece con dos nombres unidos por un guion: Assido-Caesarina.",
+  "pista2": "Acepta también «Assido Caesarina» y «Asido Caesarina».",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4486,16 +5461,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Assido-Caesarina",
+  "descartes": [
+   "Sidón",
+   "Sidonia-Medina"
+  ],
   "orden": 228
  },
  {
   "id": 39,
-  "pregunta": "¿De qué siglo datan las cloacas romanas?",
+  "pregunta": "¿De qué siglo datan las cloacas romanas: del siglo I a.C., del siglo I d.C. o del siglo III d.C.?",
   "respuestas": [
-   "I d.C"
+   "Siglo I d.C.",
+   "I d.C.",
+   "I d.C",
+   "Siglo I después de Cristo"
   ],
-  "pista": "Descarta «I a.C» y «III d.C». La respuesta empieza por «I» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «I» y contiene 3 letras.",
+  "pista": "Descarta el siglo I a.C. y el siglo III d.C. Son del siglo I d.C.",
+  "pista2": "La respuesta es «Siglo I d.C.» (también vale «I d.C.»).",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -4504,12 +5486,16 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "I d.C",
+  "respuesta_canonica": "Siglo I d.C.",
+  "descartes": [
+   "I a.C",
+   "III d.C"
+  ],
   "orden": 229
  },
  {
   "id": 40,
-  "pregunta": "El actual Duque de Medina Sidonia es el",
+  "pregunta": "El actual Duque de Medina Sidonia es el: ¿Vigésimo segundo, Trigésimo cuarto o Cuadragésimo primero?",
   "respuestas": [
    "Vigésimo segundo"
   ],
@@ -4524,6 +5510,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Vigésimo segundo",
+  "descartes": [
+   "Trigésimo cuarto",
+   "Cuadragésimo primero"
+  ],
   "orden": 230
  },
  {
@@ -4543,11 +5533,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "vasco",
+  "descartes": [
+   "argentino",
+   "asidonense"
+  ],
   "orden": 231
  },
  {
   "id": 42,
-  "pregunta": "¿Dónde estaba la antigua puerta de la Carnicería Vieja?",
+  "pregunta": "¿Dónde estaba la antigua puerta de la Carnicería Vieja? Opciones: «detrás de la Iglesia Mayor», «en la calle San Agustín» o «en el Llanete de Herederos».",
   "respuestas": [
    "en el Llanete de Herederos"
   ],
@@ -4562,11 +5556,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "en el Llanete de Herederos",
+  "descartes": [
+   "detrás de la Iglesia Mayor",
+   "en la calle San Agustín"
+  ],
   "orden": 232
  },
  {
   "id": 43,
-  "pregunta": "La superficie del término municipal de Medina Sidonia es cercana a los",
+  "pregunta": "La superficie del término municipal de Medina Sidonia es cercana a los: ¿50 kilómetros cuadrados, 250 kilómetros cuadrados o 500 kilómetros cuadrados?",
   "respuestas": [
    "500 kilómetros cuadrados"
   ],
@@ -4581,11 +5579,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "500 kilómetros cuadrados",
+  "descartes": [
+   "50 kilómetros cuadrados",
+   "250 kilómetros cuadrados"
+  ],
   "orden": 233
  },
  {
   "id": 44,
-  "pregunta": "La ciudad de Medina Sidonia tiene un desnivel sobre las llanuras cercanas",
+  "pregunta": "La ciudad de Medina Sidonia tiene un desnivel sobre las llanuras cercanas: ¿de poco más de cien metros, de poco más de doscientos metros o de poco más de trescientos metros?",
   "respuestas": [
    "de poco más de doscientos metros"
   ],
@@ -4600,6 +5602,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "de poco más de doscientos metros",
+  "descartes": [
+   "de poco más de cien metros",
+   "de poco más de trescientos metros"
+  ],
   "orden": 234
  },
  {
@@ -4619,11 +5625,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "escribanos del Concejo",
+  "descartes": [
+   "Corregidores",
+   "marinos ilustres"
+  ],
   "orden": 235
  },
  {
   "id": 46,
-  "pregunta": "La antigua calle de la Cárcel es hoy",
+  "pregunta": "La antigua calle de la Cárcel es hoy: ¿La calle Vicario Martínez, La calle San Isidro o La calle Porvenir?",
   "respuestas": [
    "La calle Vicario Martínez"
   ],
@@ -4638,16 +5648,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La calle Vicario Martínez",
+  "descartes": [
+   "La calle San Isidro",
+   "La calle Porvenir"
+  ],
   "orden": 236
  },
  {
   "id": 47,
-  "pregunta": "La Plaza de las Descalzas antes se llamaba",
+  "pregunta": "¿Cómo se llamaba antes la Plaza de las Descalzas: Plaza de las Monjas de Arriba, Plazuela del Duque o Plazuela de la Puerta del Sol?",
   "respuestas": [
-   "Plazuela del Duque"
+   [
+    "plazuela del duque"
+   ]
   ],
-  "pista": "Descarta «Plaza de las Monjas de Arriba» y «Plazuela de la Puerta del Sol». La respuesta empieza por «P» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 16 letras.",
+  "pista": "Descarta la Plaza de las Monjas de Arriba y la Plazuela de la Puerta del Sol. Era la Plazuela del Duque.",
+  "pista2": "La respuesta incluye «Plazuela del Duque».",
   "dificultad": 4,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -4657,6 +5673,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Plazuela del Duque",
+  "descartes": [
+   "Plaza de las Monjas de Arriba",
+   "Plazuela de la Puerta del Sol"
+  ],
   "orden": 237
  },
  {
@@ -4678,11 +5698,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "800",
+  "descartes": [
+   "1/1/0648",
+   "1/1/0874"
+  ],
   "orden": 238
  },
  {
   "id": 49,
-  "pregunta": "La mayor elevación de Medina Sidonia sobre el nivel del mar",
+  "pregunta": "La mayor elevación de Medina Sidonia sobre el nivel del mar: ¿es de 266 metros, es de 339 metros o es de 633 metros?",
   "respuestas": [
    "es de 633 metros"
   ],
@@ -4697,11 +5721,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "es de 633 metros",
+  "descartes": [
+   "es de 266 metros",
+   "es de 339 metros"
+  ],
   "orden": 239
  },
  {
   "id": 50,
-  "pregunta": "La Calle Bohórquez se llama así por D. Francisco Bohórquez",
+  "pregunta": "La Calle Bohórquez se llama así por D. Francisco Bohórquez: ¿Ganadero de Medina Sidonia, Sacerdote de la Iglesia Mayor o Alcalde de Medina Sidonia?",
   "respuestas": [
    "Alcalde de Medina Sidonia"
   ],
@@ -4716,6 +5744,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Alcalde de Medina Sidonia",
+  "descartes": [
+   "Ganadero de Medina Sidonia",
+   "Sacerdote de la Iglesia Mayor"
+  ],
   "orden": 240
  },
  {
@@ -4735,11 +5767,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Celemín",
+  "descartes": [
+   "Álamo o del Álamo",
+   "Iro"
+  ],
   "orden": 241
  },
  {
   "id": 52,
-  "pregunta": "La calle Postiguillo debe su nombre",
+  "pregunta": "La calle Postiguillo debe su nombre: ¿a Don Luis Pérez de Postiguillo, a la casa de los Postiguillos o a una puerta abierta en la muralla?",
   "respuestas": [
    "a una puerta abierta en la muralla"
   ],
@@ -4754,16 +5790,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "a una puerta abierta en la muralla",
+  "descartes": [
+   "a Don Luis Pérez de Postiguillo",
+   "a la casa de los Postiguillos"
+  ],
   "orden": 242
  },
  {
   "id": 53,
-  "pregunta": "¿Entre Puerto Real, Conil de la Frontera y Vejer de la Frontera, ¿con cuál NO limita Medina Sidonia?",
+  "pregunta": "¿Con cuál de estos municipios NO limita Medina Sidonia: Puerto Real, Conil de la Frontera o Vejer de la Frontera?",
   "respuestas": [
    "Conil de la Frontera"
   ],
-  "pista": "Descarta «Puerto Real» y «Vejer de la Frontera». La respuesta empieza por «C» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 17 letras.",
+  "pista": "Descarta Puerto Real y Vejer de la Frontera. NO limita con Conil de la Frontera.",
+  "pista2": "La respuesta es «Conil de la Frontera».",
   "dificultad": 4,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -4773,11 +5813,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Conil de la Frontera",
+  "descartes": [
+   "Puerto Real",
+   "Vejer de la Frontera"
+  ],
   "orden": 243
  },
  {
   "id": 54,
-  "pregunta": "La calle Hoces se llama así por",
+  "pregunta": "La calle Hoces se llama así por: ¿unos hoyos que allí existían, unas herramientas de labranza o un personaje famoso?",
   "respuestas": [
    "un personaje famoso"
   ],
@@ -4792,16 +5836,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "un personaje famoso",
+  "descartes": [
+   "unos hoyos que allí existían",
+   "unas herramientas de labranza"
+  ],
   "orden": 244
  },
  {
   "id": 55,
-  "pregunta": "¿Entre la Cañada Real de Algeciras, la Cañada de La Mesa y el Padrón de Maluza, ¿cuál es la vía pecuaria más importante de Medina Sidonia?",
+  "pregunta": "¿Cuál es la vía pecuaria más importante de Medina Sidonia: la Cañada Real de Algeciras, la Cañada de La Mesa o el Padrón de Maluza?",
   "respuestas": [
    "Cañada Real de Algeciras"
   ],
-  "pista": "Descarta «Cañada de La Mesa» y «Padrón de Maluza». La respuesta empieza por «C» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 21 letras.",
+  "pista": "Descarta la Cañada de La Mesa y el Padrón de Maluza. Es la Cañada Real de Algeciras.",
+  "pista2": "La respuesta es «Cañada Real de Algeciras».",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -4811,18 +5859,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cañada Real de Algeciras",
+  "descartes": [
+   "Cañada de La Mesa",
+   "Padrón de Maluza"
+  ],
   "orden": 245
  },
  {
   "id": 56,
-  "pregunta": "Pérez Vedelin fue arcipreste de las iglesias de Medina Sidonia en...",
+  "pregunta": "¿En qué siglo fue Pérez Vedelin arcipreste de las iglesias de Medina Sidonia?",
   "respuestas": [
    "siglo XX",
    "XX",
    "En el siglo XX"
   ],
-  "pista": "Descarta los siglos XVIII y XIX. La respuesta es el siglo XX.",
-  "pista2": "La respuesta es «siglo XX» (también vale «XX» o «En el siglo XX»).",
+  "pista": "Descarta los siglos XVIII y XIX. Fue en el siglo XX.",
+  "pista2": "La respuesta es «siglo XX» (también vale «XX»).",
   "dificultad": 4,
   "lugar": "Calle San Juan",
   "coords": [
@@ -4832,11 +5884,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "siglo XX",
+  "descartes": [
+   "en el siglo XVIII",
+   "En el siglo XIX"
+  ],
   "orden": 246
  },
  {
   "id": 57,
-  "pregunta": "Alonso Pérez de Guzmán, el Bueno, defensor de Tarifa fue",
+  "pregunta": "Alonso Pérez de Guzmán, el Bueno, defensor de Tarifa fue: ¿Primer Señor de Sanlúcar, Primer Conde de Tarifa o Primer Duque de Medina Sidonia?",
   "respuestas": [
    "Primer Señor de Sanlúcar"
   ],
@@ -4851,6 +5907,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Primer Señor de Sanlúcar",
+  "descartes": [
+   "Primer Conde de Tarifa",
+   "Primer Duque de Medina Sidonia"
+  ],
   "orden": 247
  },
  {
@@ -4870,16 +5930,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Montero",
+  "descartes": [
+   "Berrueco",
+   "Atalaya"
+  ],
   "orden": 248
  },
  {
   "id": 59,
-  "pregunta": "El Vicario Martínez nació en el",
+  "pregunta": "¿En qué siglo nació el Vicario Martínez: en el siglo XVIII, en el siglo XIX o en el siglo XX?",
   "respuestas": [
-   "Siglo XVIII"
+   "Siglo XVIII",
+   "XVIII",
+   "En el siglo XVIII"
   ],
-  "pista": "Descarta «Siglo XIX» y «Siglo XX». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 10 letras.",
+  "pista": "Descarta los siglos XIX y XX. Nació en el siglo XVIII.",
+  "pista2": "La respuesta es «Siglo XVIII» (también vale «XVIII»).",
   "dificultad": 4,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -4889,11 +5955,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Siglo XVIII",
+  "descartes": [
+   "Siglo XIX",
+   "Siglo XX"
+  ],
   "orden": 249
  },
  {
   "id": 60,
-  "pregunta": "Joaquín María Enrile y Méndez de Sotomayor era",
+  "pregunta": "Joaquín María Enrile y Méndez de Sotomayor era: ¿Padrino del Vicario Martínez, Confesor del Vicario Martínez o Sobrino del Vicario Martínez?",
   "respuestas": [
    "Sobrino del Vicario Martínez"
   ],
@@ -4908,11 +5978,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Sobrino del Vicario Martínez",
+  "descartes": [
+   "Padrino del Vicario Martínez",
+   "Confesor del Vicario Martínez"
+  ],
   "orden": 250
  },
  {
   "id": 61,
-  "pregunta": "¿Oficialmente la calle Ancha está en el barrio?",
+  "pregunta": "¿Oficialmente la calle Ancha está en el barrio? Opciones: «De los Cernícalos», «De Santa María» o «En ninguno, no existe».",
   "respuestas": [
    "En ninguno, no existe",
    "En ninguno",
@@ -4929,6 +6003,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En ninguno, no existe",
+  "descartes": [
+   "De los Cernícalos",
+   "De Santa María"
+  ],
   "orden": 251
  },
  {
@@ -4948,16 +6026,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1871",
+  "descartes": [
+   "1974",
+   "1781"
+  ],
   "orden": 252
  },
  {
   "id": 63,
   "pregunta": "¿A qué estilo constructivo pertenece el mercado de abastos?",
   "respuestas": [
-   "Múdejar-plateresco"
+   "Mudéjar-plateresco",
+   "Múdejar-plateresco",
+   "Mudéjar plateresco",
+   "Múdejar plateresco"
   ],
-  "pista": "Descarta «Gótico-mudéjar» y «Gótico-plateresco». La respuesta empieza por «M» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «M» y contiene 17 letras.",
+  "pista": "El estilo une dos palabras: mudéjar y plateresco.",
+  "pista2": "La respuesta es «Mudéjar-plateresco» (con o sin guion).",
   "dificultad": 4,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -4966,7 +6051,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Múdejar-plateresco",
+  "respuesta_canonica": "Mudéjar-plateresco",
+  "descartes": [
+   "Gótico-mudéjar",
+   "Gótico-plateresco"
+  ],
   "orden": 253
  },
  {
@@ -4986,6 +6075,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San Cristóbal",
+  "descartes": [
+   "San Pecho",
+   "San Juan"
+  ],
   "orden": 254
  },
  {
@@ -4994,8 +6087,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "siglo XVII"
   ],
-  "pista": "Descarta «siglo XV» y «siglo XVI». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 9 letras.",
+  "pista": "Descarta «siglo XV» y «siglo XVI». La respuesta empieza por «X» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «X» y contiene 4 letras.",
   "dificultad": 4,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -5005,6 +6098,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "siglo XVII",
+  "descartes": [
+   "siglo XV",
+   "siglo XVI"
+  ],
   "orden": 255
  },
  {
@@ -5024,6 +6121,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Puerta del Castillo",
+  "descartes": [
+   "Puerta del Sol",
+   "Puerta de la Victoria"
+  ],
   "orden": 256
  },
  {
@@ -5032,8 +6133,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "Siglo XIII"
   ],
-  "pista": "Descarta «siglo XVI» y «Siglo XIX». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 9 letras.",
+  "pista": "Descarta «siglo XVI» y «Siglo XIX». La respuesta empieza por «X» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «X» y contiene 4 letras.",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -5043,6 +6144,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Siglo XIII",
+  "descartes": [
+   "siglo XVI",
+   "Siglo XIX"
+  ],
   "orden": 257
  },
  {
@@ -5062,6 +6167,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1440",
+  "descartes": [
+   "1220",
+   "1443"
+  ],
   "orden": 258
  },
  {
@@ -5081,6 +6190,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Leovigildo",
+  "descartes": [
+   "Horacio",
+   "Leonardo"
+  ],
   "orden": 259
  },
  {
@@ -5100,6 +6213,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "relaciones sexuales",
+  "descartes": [
+   "cárceles para esclavos",
+   "choza"
+  ],
   "orden": 260
  },
  {
@@ -5119,6 +6236,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "muros de sillarejos",
+  "descartes": [
+   "arcilla",
+   "opus-caementicium"
+  ],
   "orden": 261
  },
  {
@@ -5138,6 +6259,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "630",
+  "descartes": [
+   "2002",
+   "704"
+  ],
   "orden": 262
  },
  {
@@ -5159,6 +6284,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Lepero re vonit sed sacru",
+  "descartes": [
+   "Veni,vidi,vici",
+   "Si vis pacem bellum"
+  ],
   "orden": 263
  },
  {
@@ -5167,8 +6296,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "siglo XVII"
   ],
-  "pista": "Descarta «siglo XVI» y «siglo XVIII». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 9 letras.",
+  "pista": "Descarta «siglo XVI» y «siglo XVIII». La respuesta empieza por «X» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «X» y contiene 4 letras.",
   "dificultad": 4,
   "lugar": "Calle San Juan",
   "coords": [
@@ -5178,6 +6307,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "siglo XVII",
+  "descartes": [
+   "siglo XVI",
+   "siglo XVIII"
+  ],
   "orden": 264
  },
  {
@@ -5197,6 +6330,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "el santo",
+  "descartes": [
+   "el apostólico",
+   "el sabio"
+  ],
   "orden": 265
  },
  {
@@ -5216,6 +6353,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "403",
+  "descartes": [
+   "404",
+   "402"
+  ],
   "orden": 266
  },
  {
@@ -5235,6 +6376,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1472",
+  "descartes": [
+   "1274",
+   "1724"
+  ],
   "orden": 267
  },
  {
@@ -5254,11 +6399,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1579",
+  "descartes": [
+   "1975",
+   "1471"
+  ],
   "orden": 268
  },
  {
   "id": 79,
-  "pregunta": "¿Quién fue el fundador del hospital de Jesús (antiguo San Juan de Dios)?",
+  "pregunta": "¿Quién fue el fundador del hospital de Jesús (antiguo San Juan de Dios)? Opciones: «el Padre Agustino de la Vega», «padre Fray Juan Pecador» o «Padre Fray Paco Bueno».",
   "respuestas": [
    "padre Fray Juan Pecador"
   ],
@@ -5273,6 +6422,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "padre Fray Juan Pecador",
+  "descartes": [
+   "el Padre Agustino de la Vega",
+   "Padre Fray Paco Bueno"
+  ],
   "orden": 269
  },
  {
@@ -5292,16 +6445,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1650",
+  "descartes": [
+   "1750",
+   "1550"
+  ],
   "orden": 270
  },
  {
   "id": 81,
   "pregunta": "¿Quién costea la remodelación del convento?",
   "respuestas": [
-   "el canónigo de la Cat. De Cádiz"
+   [
+    "canonigo"
+   ]
   ],
-  "pista": "Descarta «el papa de la época» y «una familia de nobles». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 22 letras.",
+  "pista": "Descarta el papa de la época y una familia de nobles. Fue el canónigo de la catedral de Cádiz.",
+  "pista2": "La respuesta incluye «canónigo».",
   "dificultad": 4,
   "lugar": "Fuente Salada",
   "coords": [
@@ -5310,7 +6469,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "el canónigo de la Cat. De Cádiz",
+  "respuesta_canonica": "El canónigo de la catedral de Cádiz",
+  "descartes": [
+   "el papa de la época",
+   "una familia de nobles"
+  ],
   "orden": 271
  },
  {
@@ -5330,6 +6493,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1875",
+  "descartes": [
+   "1778",
+   "1640"
+  ],
   "orden": 272
  },
  {
@@ -5349,6 +6516,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "manierista",
+  "descartes": [
+   "romano",
+   "visigodo"
+  ],
   "orden": 273
  },
  {
@@ -5368,6 +6539,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "cloacas romanas",
+  "descartes": [
+   "acueducto",
+   "cipos romanos"
+  ],
   "orden": 274
  },
  {
@@ -5387,6 +6562,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "la alameda",
+  "descartes": [
+   "centro de salud",
+   "pabellón municipal"
+  ],
   "orden": 275
  },
  {
@@ -5406,16 +6585,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1966",
+  "descartes": [
+   "1696",
+   "1669"
+  ],
   "orden": 276
  },
  {
   "id": 87,
-  "pregunta": "¿Sobre qué época será llamado el territorio de Medina Sidonia como Assidone?",
+  "pregunta": "¿Con qué época se llamó Assidone al territorio de Medina Sidonia: 317 d.C., siglo I a.C. o 202 d.C.?",
   "respuestas": [
-   "317 d.C"
+   "317 d.C.",
+   "317 d.C",
+   "año 317",
+   "317"
   ],
-  "pista": "Descarta «siglo I a.C» y «202 d.C». La respuesta empieza por «3» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «3» y contiene 5 letras.",
+  "pista": "Descarta el siglo I a.C. y el año 202 d.C. La respuesta es 317 d.C.",
+  "pista2": "La respuesta es 317 d.C.",
   "dificultad": 4,
   "lugar": "Calle Atahona",
   "coords": [
@@ -5424,7 +6610,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "317 d.C",
+  "respuesta_canonica": "317 d.C.",
+  "descartes": [
+   "siglo I a.C",
+   "202 d.C"
+  ],
   "orden": 277
  },
  {
@@ -5444,6 +6634,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1673",
+  "descartes": [
+   "1376",
+   "1343"
+  ],
   "orden": 278
  },
  {
@@ -5463,6 +6657,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "XIX",
+  "descartes": [
+   "XVIII",
+   "XVII"
+  ],
   "orden": 279
  },
  {
@@ -5482,6 +6680,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1963",
+  "descartes": [
+   "1936",
+   "1979"
+  ],
   "orden": 280
  },
  {
@@ -5501,6 +6703,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "XIX",
+  "descartes": [
+   "XX",
+   "XVIII"
+  ],
   "orden": 281
  },
  {
@@ -5527,6 +6733,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Orden de Santiago y Santa María",
+  "descartes": [
+   "Orden de San Juan y Sta Mª",
+   "Orden Ducal y de Santiago"
+  ],
   "orden": 282
  },
  {
@@ -5555,6 +6765,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San Pedro, San Pablo y Santa María",
+  "descartes": [
+   "San Pedro y San Juan",
+   "San Pedro, San Juan y Sta Mª"
+  ],
   "orden": 283
  },
  {
@@ -5574,11 +6788,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "De cruz latina",
+  "descartes": [
+   "De cruz romana",
+   "De cruz visigoda"
+  ],
   "orden": 284
  },
  {
   "id": 95,
-  "pregunta": "¿La Puerta o Arco de Belén anteriormente fue conocida/o como?",
+  "pregunta": "¿La Puerta o Arco de Belén anteriormente fue conocida/o como? Opciones: «Puerta de los Cristianos», «Arco de los Moros» o «Arco de los Gitanos».",
   "respuestas": [
    "Arco de los Gitanos"
   ],
@@ -5593,11 +6811,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Arco de los Gitanos",
+  "descartes": [
+   "Puerta de los Cristianos",
+   "Arco de los Moros"
+  ],
   "orden": 285
  },
  {
   "id": 96,
-  "pregunta": "El padrón vecinal de 1.747 se hace a petición del...",
+  "pregunta": "El padrón vecinal de 1.747 se hace a petición del: ¿Consejo de Castilla, Consejo de Ministros o Gobernador Civil?",
   "respuestas": [
    "Consejo de Castilla"
   ],
@@ -5612,16 +6834,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Consejo de Castilla",
+  "descartes": [
+   "Consejo de Ministros",
+   "Gobernador Civil"
+  ],
   "orden": 286
  },
  {
   "id": 97,
-  "pregunta": "¿Cuantos vecinos cabezas de familia había en el año 1.747?",
+  "pregunta": "¿Cuántos vecinos cabezas de familia había en Medina Sidonia en el año 1747: 2378, 5343 o 10701?",
   "respuestas": [
+   "2378",
+   "2.378",
+   "Eran 2378",
    "Eran 2.378"
   ],
-  "pista": "Descarta «Eran 5.343» y «Eran 10.701». La respuesta empieza por «E» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 8 letras.",
+  "pista": "Descarta 5343 y 10701. Eran 2378 vecinos.",
+  "pista2": "La respuesta es 2378 (o 2.378).",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -5630,7 +6859,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Eran 2.378",
+  "respuesta_canonica": "2378",
+  "descartes": [
+   "Eran 5.343",
+   "Eran 10.701"
+  ],
   "orden": 287
  },
  {
@@ -5650,11 +6883,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Pimenio",
+  "descartes": [
+   "Itiza",
+   "Felix"
+  ],
   "orden": 288
  },
  {
   "id": 99,
-  "pregunta": "¿El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿todos los lunes, todos los jueves o todos los sábados?",
+  "pregunta": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿todos los lunes, todos los jueves o todos los sábados?",
   "respuestas": [
    "Todos los jueves"
   ],
@@ -5669,11 +6906,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Todos los jueves",
+  "descartes": [
+   "Todos los lunes",
+   "Todos los sábados"
+  ],
   "orden": 289
  },
  {
   "id": 100,
-  "pregunta": "¿Qué médico titular del real hospital de San Juan de Dios encontramos en 1808 y 1809?",
+  "pregunta": "¿Qué médico titular del real hospital de San Juan de Dios encontramos en 1808 y 1809? Opciones: «don Manuel García», «don Juan Candón y ordoñez» o «don José de Mena y Cela».",
   "respuestas": [
    "don José de Mena y Cela",
    "José de Mena y Cela"
@@ -5689,6 +6930,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "don José de Mena y Cela",
+  "descartes": [
+   "don Manuel García",
+   "don Juan Candón y ordoñez"
+  ],
   "orden": 290
  },
  {
@@ -5709,11 +6954,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1810",
+  "descartes": [
+   "6/6/1800",
+   "12/12/1821"
+  ],
   "orden": 291
  },
  {
   "id": 102,
-  "pregunta": "¿Dónde se encontraba el hospital del Dulce nombre de Jesús?",
+  "pregunta": "¿Dónde se encontraba el hospital del Dulce nombre de Jesús? Opciones: «en la iglesia San Juan de Dios», «en la iglesia Santiago» o «en la iglesia Victoria».",
   "respuestas": [
    "en la iglesia Victoria"
   ],
@@ -5728,6 +6977,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "en la iglesia Victoria",
+  "descartes": [
+   "en la iglesia San Juan de Dios",
+   "en la iglesia Santiago"
+  ],
   "orden": 292
  },
  {
@@ -5747,6 +7000,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1623",
+  "descartes": [
+   "1713",
+   "1701"
+  ],
   "orden": 293
  },
  {
@@ -5766,6 +7023,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Rompope",
+  "descartes": [
+   "Rompepo",
+   "Rompepe"
+  ],
   "orden": 294
  },
  {
@@ -5785,6 +7046,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Ayuntamiento",
+  "descartes": [
+   "Museo Arqueológico",
+   "Museo Etnográfico"
+  ],
   "orden": 295
  },
  {
@@ -5807,6 +7072,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Una torre albarrana",
+  "descartes": [
+   "Es un convento",
+   "Es una escuela"
+  ],
   "orden": 296
  },
  {
@@ -5826,6 +7095,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "6",
+  "descartes": [
+   "3",
+   "4"
+  ],
   "orden": 297
  },
  {
@@ -5845,6 +7118,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Enrique IV",
+  "descartes": [
+   "Fernando III",
+   "Alfonso X"
+  ],
   "orden": 298
  },
  {
@@ -5864,6 +7141,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Pimenio",
+  "descartes": [
+   "Caraffa",
+   "Isidoro de Sevilla"
+  ],
   "orden": 299
  },
  {
@@ -5883,6 +7164,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San Juan Grande",
+  "descartes": [
+   "San Juan de Dios",
+   "San Sebastián"
+  ],
   "orden": 300
  },
  {
@@ -5902,6 +7187,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Livia",
+  "descartes": [
+   "Clodia",
+   "Atia"
+  ],
   "orden": 301
  },
  {
@@ -5921,6 +7210,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Almirante Cervera",
+  "descartes": [
+   "Almirante Nelson",
+   "Coronel Tapioca"
+  ],
   "orden": 302
  },
  {
@@ -5940,6 +7233,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1991",
+  "descartes": [
+   "1898",
+   "1978"
+  ],
   "orden": 303
  },
  {
@@ -5959,6 +7256,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cardus Maximus",
+  "descartes": [
+   "Cardus Rumanus",
+   "Cardus Romanous"
+  ],
   "orden": 304
  },
  {
@@ -5978,6 +7279,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Pedro Roldán",
+  "descartes": [
+   "Alonso Cano",
+   "Luís Vélez de Guevara"
+  ],
   "orden": 305
  },
  {
@@ -5997,6 +7302,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1541",
+  "descartes": [
+   "1528",
+   "1618"
+  ],
   "orden": 306
  },
  {
@@ -6016,6 +7325,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Bizantinos",
+  "descartes": [
+   "Árabes",
+   "Tártaros"
+  ],
   "orden": 307
  },
  {
@@ -6035,6 +7348,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1445",
+  "descartes": [
+   "1410",
+   "1472"
+  ],
   "orden": 308
  },
  {
@@ -6054,6 +7371,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San Diego",
+  "descartes": [
+   "Santa Catalina",
+   "Huerto de Carlos III"
+  ],
   "orden": 309
  },
  {
@@ -6073,11 +7394,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En 1934",
+  "descartes": [
+   "En 1922",
+   "En 1943"
+  ],
   "orden": 310
  },
  {
   "id": 121,
-  "pregunta": "Medina Sidonia fue ocupada por las tropas napoleónicas entre los años...",
+  "pregunta": "Medina Sidonia fue ocupada por las tropas napoleónicas entre los años: ¿1810 y 1812, 1812 y 1815 o 1803 y 1806?",
   "respuestas": [
    [
     "1810",
@@ -6095,11 +7420,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1810 y 1812",
+  "descartes": [
+   "1812 y 1815",
+   "1803 y 1806"
+  ],
   "orden": 311
  },
  {
   "id": 122,
-  "pregunta": "La declaración del Cantón Independiente de Medina Sidonia ocurrió en...",
+  "pregunta": "La declaración del Cantón Independiente de Medina Sidonia ocurrió en: ¿1812.0, 1873.0 o 1847.0?",
   "respuestas": [
    "1873"
   ],
@@ -6114,11 +7443,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1873",
+  "descartes": [
+   "1812",
+   "1847"
+  ],
   "orden": 312
  },
  {
   "id": 123,
-  "pregunta": "¿Quién fue Pascual Cervera Topete?",
+  "pregunta": "¿Quién fue Pascual Cervera Topete? Opciones: «Un Almirante de la Armada Española», «Un misionero muy reconocido» o «Un dictador del siglo XIX».",
   "respuestas": [
    "Un Almirante de la Armada Española"
   ],
@@ -6133,6 +7466,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Un Almirante de la Armada Española",
+  "descartes": [
+   "Un misionero muy reconocido",
+   "Un dictador del siglo XIX"
+  ],
   "orden": 313
  },
  {
@@ -6152,6 +7489,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1579",
+  "descartes": [
+   "1597",
+   "1612"
+  ],
   "orden": 314
  },
  {
@@ -6171,11 +7512,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San Juan Grande",
+  "descartes": [
+   "San Juan de Dios",
+   "San Juan Coronado"
+  ],
   "orden": 315
  },
  {
   "id": 126,
-  "pregunta": "¿Qué insecto es el más conocido en Medina Sidonia por sus plagas en sus huertos? (Prado de la Feria)",
+  "pregunta": "¿Qué insecto es el más conocido en Medina Sidonia por sus plagas en sus huertos? (Prado de la Feria): ¿Procesionaria del Pinus Pinea, Saltamontes o Gorgojo de las palmeras?",
   "respuestas": [
    "Procesionaria del Pinus Pinea"
   ],
@@ -6190,11 +7535,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Procesionaria del Pinus Pinea",
+  "descartes": [
+   "Saltamontes",
+   "Gorgojo de las palmeras"
+  ],
   "orden": 316
  },
  {
   "id": 127,
-  "pregunta": "¿Cómo se llamaba antiguamente el Arco de la Pastora?",
+  "pregunta": "¿Cómo se llamaba antiguamente el Arco de la Pastora? Opciones: «Arco de los Gitanos», «Puerta de la Salada» o «Puerta del Mar».",
   "respuestas": [
    "Puerta de la Salada"
   ],
@@ -6209,6 +7558,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Puerta de la Salada",
+  "descartes": [
+   "Arco de los Gitanos",
+   "Puerta del Mar"
+  ],
   "orden": 317
  },
  {
@@ -6228,6 +7581,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1997",
+  "descartes": [
+   "1999",
+   "1993"
+  ],
   "orden": 318
  },
  {
@@ -6247,6 +7604,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Sidón",
+  "descartes": [
+   "Medina Cidueña",
+   "Medina Assidona"
+  ],
   "orden": 319
  },
  {
@@ -6266,6 +7627,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Delfín",
+  "descartes": [
+   "Potro",
+   "Tiburón"
+  ],
   "orden": 320
  },
  {
@@ -6285,16 +7650,24 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Semis",
+  "descartes": [
+   "Misis",
+   "Simes"
+  ],
   "orden": 321
  },
  {
   "id": 132,
   "pregunta": "¿En qué época se acuñó la moneda del semis?",
   "respuestas": [
-   "Alrededor del 50 a.C"
+   "Alrededor del 50 a.C.",
+   "Alrededor del 50 a.C",
+   "50 a.C.",
+   "50 a.C",
+   "Hacia el 50 a.C."
   ],
-  "pista": "Descarta «Alrededor del 20 a.C» y «Alrededor 100 d.C». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 16 letras.",
+  "pista": "Descarta el 20 a.C. y el 100 d.C. Fue alrededor del 50 a.C.",
+  "pista2": "La respuesta es «Alrededor del 50 a.C.» (también vale «50 a.C.»).",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -6303,7 +7676,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Alrededor del 50 a.C",
+  "respuesta_canonica": "Alrededor del 50 a.C.",
+  "descartes": [
+   "Alrededor del 20 a.C",
+   "Alrededor 100 d.C"
+  ],
   "orden": 322
  },
  {
@@ -6323,6 +7700,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1249",
+  "descartes": [
+   "1330",
+   "1294"
+  ],
   "orden": 323
  },
  {
@@ -6342,6 +7723,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1440",
+  "descartes": [
+   "1441",
+   "1350"
+  ],
   "orden": 324
  },
  {
@@ -6361,6 +7746,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En Argelia",
+  "descartes": [
+   "En Lituania",
+   "En Alemania"
+  ],
   "orden": 325
  },
  {
@@ -6383,6 +7772,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "5 de agosto de 2013",
+  "descartes": [
+   "2013-12-05 00:00:00",
+   "2013-03-05 00:00:00"
+  ],
   "orden": 326
  },
  {
@@ -6402,11 +7795,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "En 1552",
+  "descartes": [
+   "En 1613",
+   "En 1598"
+  ],
   "orden": 327
  },
  {
   "id": 138,
-  "pregunta": "¿Quién fundó el hospital de Santa María?",
+  "pregunta": "¿Quién fundó el hospital de Santa María? Opciones: «El Duque Don Alonso Pérez de Guzmán», «La hermana del Duque Don Alonso Pérez de Guzmán» o «La madre del Duque Don Alonso Pérez de Guzmán».",
   "respuestas": [
    "La madre del Duque Don Alonso Pérez de Guzmán",
    "La madre del duque Alonso Pérez de Guzmán",
@@ -6423,11 +7820,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "La madre del Duque Don Alonso Pérez de Guzmán",
+  "descartes": [
+   "El Duque Don Alonso Pérez de Guzmán",
+   "La hermana del Duque Don Alonso Pérez de Guzmán"
+  ],
   "orden": 328
  },
  {
   "id": 139,
-  "pregunta": "¿Cuándo se proclamó la Virgen de la Paz como patrona de Medina Sidonia?",
+  "pregunta": "¿Cuándo se proclamó la Virgen de la Paz como patrona de Medina Sidonia? Opciones: «El 31 de diciembre de 1803», «El 2 de Noviembre de 1801» o «El 4 de diciembre de 1802».",
   "respuestas": [
    "El 4 de diciembre de 1802"
   ],
@@ -6442,6 +7843,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "El 4 de diciembre de 1802",
+  "descartes": [
+   "El 31 de diciembre de 1803",
+   "El 2 de Noviembre de 1801"
+  ],
   "orden": 329
  },
  {
@@ -6461,6 +7866,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Iluminaron sus casas",
+  "descartes": [
+   "Una misa",
+   "Adornaron la ciudad"
+  ],
   "orden": 330
  },
  {
@@ -6480,6 +7889,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1847",
+  "descartes": [
+   "1843",
+   "1851"
+  ],
   "orden": 331
  },
  {
@@ -6499,16 +7912,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Eduardo del Castillo",
+  "descartes": [
+   "Cristina Cervera García",
+   "Mariano Pardo de Figueroa"
+  ],
   "orden": 332
  },
  {
   "id": 143,
-  "pregunta": "¿En qué siglo los fenicios perdieron la posesión de Medina Sidonia?",
+  "pregunta": "¿En qué siglo perdieron los fenicios la posesión de Medina Sidonia: en el siglo X a.C., en el siglo IV a.C. o en el siglo VI a.C.?",
   "respuestas": [
-   "Siglo VI a.C"
+   "Siglo VI a.C.",
+   "VI a.C.",
+   "VI a.C",
+   "Siglo VI antes de Cristo"
   ],
-  "pista": "Descarta «Siglo X a.C» y «Siglo IV a.C». La respuesta empieza por «S» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 9 letras.",
+  "pista": "Descarta el siglo X a.C. y el siglo IV a.C. Fue en el siglo VI a.C.",
+  "pista2": "La respuesta es «Siglo VI a.C.».",
   "dificultad": 4,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -6517,7 +7937,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Siglo VI a.C",
+  "respuesta_canonica": "Siglo VI a.C.",
+  "descartes": [
+   "Siglo X a.C",
+   "Siglo IV a.C"
+  ],
   "orden": 333
  },
  {
@@ -6537,6 +7961,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "México",
+  "descartes": [
+   "España",
+   "Puerto Rico"
+  ],
   "orden": 334
  },
  {
@@ -6556,6 +7984,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Emilio Lozano Candón",
+  "descartes": [
+   "Octavio Paz Candón",
+   "Ramsés Paz Lozano"
+  ],
   "orden": 335
  },
  {
@@ -6576,6 +8008,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1864",
+  "descartes": [
+   "8/12/1843",
+   "7/9/1856"
+  ],
   "orden": 336
  },
  {
@@ -6595,6 +8031,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Rita Guibert",
+  "descartes": [
+   "Barucio Caropo",
+   "Raimundo Garcés"
+  ],
   "orden": 337
  },
  {
@@ -6617,6 +8057,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "23 de julio de 1909",
+  "descartes": [
+   "8/14/1917",
+   "9/18/1912"
+  ],
   "orden": 338
  },
  {
@@ -6636,6 +8080,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Josefina Lozano Delgado",
+  "descartes": [
+   "Josefina Lozano Candón",
+   "Josefina Lozano Pina"
+  ],
   "orden": 339
  },
  {
@@ -6655,11 +8103,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1893",
+  "descartes": [
+   "1886",
+   "1875"
+  ],
   "orden": 340
  },
  {
   "id": 151,
-  "pregunta": "De entre los Municipios de la Comarca de La Janda Medina Sidonia es",
+  "pregunta": "De entre los Municipios de la Comarca de La Janda Medina Sidonia es: ¿el segundo de más población, el tercero de más población o el cuarto de más población?",
   "respuestas": [
    "el cuarto de más población"
   ],
@@ -6674,11 +8126,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "el cuarto de más población",
+  "descartes": [
+   "el segundo de más población",
+   "el tercero de más población"
+  ],
   "orden": 341
  },
  {
   "id": 152,
-  "pregunta": "La calle Misericordia lleva este nombre por",
+  "pregunta": "La calle Misericordia lleva este nombre por: ¿Un antiguo hospital, Una monja de las Descalzas o La mujer de Iparraguirre?",
   "respuestas": [
    "Un antiguo hospital"
   ],
@@ -6693,16 +8149,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Un antiguo hospital",
+  "descartes": [
+   "Una monja de las Descalzas",
+   "La mujer de Iparraguirre"
+  ],
   "orden": 342
  },
  {
   "id": 153,
-  "pregunta": "El Ducado de Medina Sidonia estuvo en manos de los Pérez de Guzmán",
+  "pregunta": "¿Hasta qué año estuvo el Ducado de Medina Sidonia en manos de los Pérez de Guzmán: hasta 1779, hasta 1821 o hasta 1936?",
   "respuestas": [
-   "hasta el año 1.779"
+   "1779",
+   "hasta 1779",
+   "hasta el año 1779",
+   "año 1779"
   ],
-  "pista": "Descarta «hasta el año 1.821» y «hasta el año 1.936». La respuesta empieza por «H» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «H» y contiene 14 letras.",
+  "pista": "Descarta 1821 y 1936. Estuvo en sus manos hasta 1779.",
+  "pista2": "La respuesta es 1779.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -6711,12 +8174,16 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "hasta el año 1.779",
+  "respuesta_canonica": "Hasta 1779",
+  "descartes": [
+   "hasta el año 1.821",
+   "hasta el año 1.936"
+  ],
   "orden": 343
  },
  {
   "id": 154,
-  "pregunta": "El Convento de San Cristóbal y Santa Rita",
+  "pregunta": "El Convento de San Cristóbal y Santa Rita: ¿es una obra mudéjar, es una obra gótico renacentista o es una obra barroca?",
   "respuestas": [
    "es una obra barroca"
   ],
@@ -6731,6 +8198,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "es una obra barroca",
+  "descartes": [
+   "es una obra mudéjar",
+   "es una obra gótico renacentista"
+  ],
   "orden": 344
  },
  {
@@ -6750,11 +8221,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "al correo postal",
+  "descartes": [
+   "a la desviación del apellido Correro",
+   "a un antiguo periódico asidonense"
+  ],
   "orden": 345
  },
  {
   "id": 156,
-  "pregunta": "El asidonense Don Juan de Villavicencio fue",
+  "pregunta": "El asidonense Don Juan de Villavicencio fue: ¿Prior del Convento de San Agustín, Obispo de la Diócesis de Cádiz o Regente del Reino de España?",
   "respuestas": [
    "Regente del Reino de España"
   ],
@@ -6769,11 +8244,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Regente del Reino de España",
+  "descartes": [
+   "Prior del Convento de San Agustín",
+   "Obispo de la Diócesis de Cádiz"
+  ],
   "orden": 346
  },
  {
   "id": 157,
-  "pregunta": "De los ducados vigente más antiguos de España el de Medina Sidonia es",
+  "pregunta": "De los ducados vigente más antiguos de España el de Medina Sidonia es: ¿el más antiguo, el segundo más antiguo o el tercero más antiguo?",
   "respuestas": [
    "el más antiguo"
   ],
@@ -6788,11 +8267,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "el más antiguo",
+  "descartes": [
+   "el segundo más antiguo",
+   "el tercero más antiguo"
+  ],
   "orden": 347
  },
  {
   "id": 158,
-  "pregunta": "La calle Desconsuelo se llama así por",
+  "pregunta": "La calle Desconsuelo se llama así por: ¿Doña Consuelo López de Aguilar, el terremoto de 1.750 o las beatas que iban a los entierros?",
   "respuestas": [
    "Las beatas que iban a los entierros",
    "Las beatas de los entierros"
@@ -6808,16 +8291,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "las beatas que iban a los entierros",
+  "descartes": [
+   "Doña Consuelo López de Aguilar",
+   "el terremoto de 1.750"
+  ],
   "orden": 348
  },
  {
   "id": 159,
-  "pregunta": "La construcción del Arco de La Pastora o Puerta de la Salada se data",
+  "pregunta": "La construcción del Arco de La Pastora o Puerta de la Salada se data: ¿en el siglo VIII, en el siglo X o en el siglo XII?",
   "respuestas": [
    "en el siglo X"
   ],
-  "pista": "Descarta «en el siglo VIII» y «en el siglo XII». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 6 letras.",
+  "pista": "Descarta «en el siglo VIII» y «en el siglo XII». La respuesta empieza por «X» y tiene 1 palabra.",
+  "pista2": "La respuesta empieza por «X» y contiene 1 letras.",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -6827,11 +8314,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "en el siglo X",
+  "descartes": [
+   "en el siglo VIII",
+   "en el siglo XII"
+  ],
   "orden": 349
  },
  {
   "id": 160,
-  "pregunta": "El agua potable en Medina Sidonia procede de...",
+  "pregunta": "El agua potable en Medina Sidonia procede de: ¿del embalse de los Hurones, del embalse del Guadarranque o de los manantiales del Tempul?",
   "respuestas": [
    "del embalse de los Hurones"
   ],
@@ -6846,11 +8337,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "del embalse de los Hurones",
+  "descartes": [
+   "del embalse del Guadarranque",
+   "de los manantiales del Tempul"
+  ],
   "orden": 350
  },
  {
   "id": 161,
-  "pregunta": "La talla del Cristo del Perdón de 1679 de la Iglesia Mayor es obra de",
+  "pregunta": "La talla del Cristo del Perdón de 1679 de la Iglesia Mayor es obra de: ¿Antonio Muñoz Molina, Pedro Roldán o Antonio Castillo Lastrucci?",
   "respuestas": [
    "Pedro Roldán"
   ],
@@ -6865,11 +8360,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Pedro Roldán",
+  "descartes": [
+   "Antonio Muñoz Molina",
+   "Antonio Castillo Lastrucci"
+  ],
   "orden": 351
  },
  {
   "id": 162,
-  "pregunta": "La monjas agustinas recoletas son las del",
+  "pregunta": "La monjas agustinas recoletas son las del: ¿convento de Jesús, María y José, hospital del Amor de Dios o colegio Nuestra Señora de la Paz?",
   "respuestas": [
    "convento de Jesús, María y José",
    "Jesús, María y José"
@@ -6885,16 +8384,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "convento de Jesús, María y José",
+  "descartes": [
+   "hospital del Amor de Dios",
+   "colegio Nuestra Señora de la Paz"
+  ],
   "orden": 352
  },
  {
   "id": 163,
-  "pregunta": "La Comarca de La Janda la componen",
+  "pregunta": "¿Cuántos municipios componen la Comarca de La Janda: cuatro, siete o nueve?",
   "respuestas": [
-   "siete municipios"
+   "Siete municipios",
+   "Siete",
+   "7",
+   "Siete municipios"
   ],
-  "pista": "Descarta «cuatro municipios» y «nueve municipios». La respuesta empieza por «S» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 15 letras.",
+  "pista": "Descarta cuatro y nueve. La componen siete municipios.",
+  "pista2": "La respuesta es «siete municipios» (también vale «7»).",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -6903,12 +8409,16 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "siete municipios",
+  "respuesta_canonica": "Siete municipios",
+  "descartes": [
+   "cuatro municipios",
+   "nueve municipios"
+  ],
   "orden": 353
  },
  {
   "id": 164,
-  "pregunta": "El Torreón o Torre de Doña Blanca lleva este nombre en recuerdo de la esposa",
+  "pregunta": "El Torreón o Torre de Doña Blanca lleva este nombre en recuerdo de la esposa: ¿del Rey Don Pedro I, del Rey Castellano Alfonso VI o del Duque D. Alonso Pérez de Guzmán?",
   "respuestas": [
    "del Rey Don Pedro I"
   ],
@@ -6923,11 +8433,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "del Rey Don Pedro I",
+  "descartes": [
+   "del Rey Castellano Alfonso VI",
+   "del Duque D. Alonso Pérez de Guzmán"
+  ],
   "orden": 354
  },
  {
   "id": 165,
-  "pregunta": "La calle Mateo de Guevara debe su nombre a Mateo de Guevara que",
+  "pregunta": "La calle Mateo de Guevara debe su nombre a Mateo de Guevara que: ¿era un rico hacendado asidonense, era un ilustre marino del siglo XVII o era comisario de la Inquisición?",
   "respuestas": [
    "era comisario de la Inquisición"
   ],
@@ -6942,16 +8456,23 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "era comisario de la Inquisición",
+  "descartes": [
+   "era un rico hacendado asidonense",
+   "era un ilustre marino del siglo XVII"
+  ],
   "orden": 355
  },
  {
   "id": 166,
-  "pregunta": "Con 42 faroles empezó a funcionar el alumbrado público",
+  "pregunta": "¿En qué año empezó a funcionar el alumbrado público con 42 faroles: en 1799, en 1836 o en 1852?",
   "respuestas": [
-   "en el año 1.799"
+   "1799",
+   "año 1799",
+   "en 1799",
+   "en el año 1799"
   ],
-  "pista": "Descarta «en el año 1.836» y «en el año 1.852». La respuesta empieza por «A» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
+  "pista": "Descarta 1836 y 1852. Empezó en 1799.",
+  "pista2": "La respuesta es 1799.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -6960,17 +8481,24 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "en el año 1.799",
+  "respuesta_canonica": "1799",
+  "descartes": [
+   "en el año 1.836",
+   "en el año 1.852"
+  ],
   "orden": 356
  },
  {
   "id": 167,
-  "pregunta": "El nombre de la Calle Ducado de Medina Sidonia se acuerda en",
+  "pregunta": "¿En qué año se acordó el nombre de la Calle Ducado de Medina Sidonia: en 1512, en 1747 o en 1990?",
   "respuestas": [
-   "el año 1.990"
+   "1990",
+   "año 1990",
+   "el año 1990",
+   "en 1990"
   ],
-  "pista": "Descarta «el año 1.512» y «el año 1.747». La respuesta empieza por «A» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 7 letras.",
+  "pista": "Descarta 1512 y 1747. Se acordó en 1990.",
+  "pista2": "La respuesta es 1990.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -6979,7 +8507,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "el año 1.990",
+  "respuesta_canonica": "1990",
+  "descartes": [
+   "el año 1.512",
+   "el año 1.747"
+  ],
   "orden": 357
  },
  {
@@ -6999,11 +8531,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "los Agustinos Calzados",
+  "descartes": [
+   "los Agustinos Recoletos",
+   "las Hijas de la Caridad"
+  ],
   "orden": 358
  },
  {
   "id": 169,
-  "pregunta": "El título nobiliario más antiguo del Duque de Medina Sidonia es el de",
+  "pregunta": "El título nobiliario más antiguo del Duque de Medina Sidonia es el de: ¿Señor de Sanlúcar de Barrameda, Conde de Niebla o Duque de Medina Sidonia?",
   "respuestas": [
    "Señor de Sanlúcar de Barrameda"
   ],
@@ -7018,11 +8554,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Señor de Sanlúcar de Barrameda",
+  "descartes": [
+   "Conde de Niebla",
+   "Duque de Medina Sidonia"
+  ],
   "orden": 359
  },
  {
   "id": 170,
-  "pregunta": "La calle Alonso Picazo debe su nombre a Alonso Picazo que fue",
+  "pregunta": "La calle Alonso Picazo debe su nombre a Alonso Picazo que fue: ¿Capitan General de la Armada, Presbítero del Amor de Dios o Regidor del Concejo de la ciudad?",
   "respuestas": [
    "Regidor del Concejo de la ciudad"
   ],
@@ -7037,11 +8577,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Regidor del Concejo de la ciudad",
+  "descartes": [
+   "Capitan General de la Armada",
+   "Presbítero del Amor de Dios"
+  ],
   "orden": 360
  },
  {
   "id": 171,
-  "pregunta": "La imagen más antigua de la Iglesia Mayor está en la puerta del claustro,",
+  "pregunta": "La imagen más antigua de la Iglesia Mayor está en la puerta del claustro,: ¿es una virgen realizada en alabastro, es una virgen tallada en granito o es una virgen tallada en mármol?",
   "respuestas": [
    "Es una virgen realizada en alabastro",
    "Una virgen de alabastro",
@@ -7058,11 +8602,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "es una virgen realizada en alabastro",
+  "descartes": [
+   "es una virgen tallada en granito",
+   "es una virgen tallada en mármol"
+  ],
   "orden": 361
  },
  {
   "id": 172,
-  "pregunta": "La calle Resbala es una calle",
+  "pregunta": "La calle Resbala es una calle: ¿de más de trescientos años, de menos de 50 años o que no existe oficialmente?",
   "respuestas": [
    "de más de trescientos años"
   ],
@@ -7077,6 +8625,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "de más de trescientos años",
+  "descartes": [
+   "de menos de 50 años",
+   "que no existe oficialmente"
+  ],
   "orden": 362
  },
  {
@@ -7096,11 +8648,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "gótico renacentista",
+  "descartes": [
+   "de estilo mudéjar",
+   "del barroco andaluz"
+  ],
   "orden": 363
  },
  {
   "id": 174,
-  "pregunta": "Las denominadas Caballerizas del Duque era propiedad",
+  "pregunta": "Las denominadas Caballerizas del Duque era propiedad: ¿del Obispado de Cádiz y Ceuta, de la Casa Ducal de Medina Sidonia o siempre han sido del Ayuntamiento?",
   "respuestas": [
    "de la Casa Ducal de Medina Sidonia"
   ],
@@ -7115,11 +8671,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "de la Casa Ducal de Medina Sidonia",
+  "descartes": [
+   "del Obispado de Cádiz y Ceuta",
+   "siempre han sido del Ayuntamiento"
+  ],
   "orden": 364
  },
  {
   "id": 175,
-  "pregunta": "La Calle Cuna antes formaba parte de",
+  "pregunta": "La Calle Cuna antes formaba parte de: ¿la Calle Rabo del Toro, la Calle Ojo del Carnero o la Calle Pata de Cabra?",
   "respuestas": [
    "la Calle Ojo del Carnero"
   ],
@@ -7134,11 +8694,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "la Calle Ojo del Carnero",
+  "descartes": [
+   "la Calle Rabo del Toro",
+   "la Calle Pata de Cabra"
+  ],
   "orden": 365
  },
  {
   "id": 176,
-  "pregunta": "En extensión dentro de la provincia de Cádiz Medina Sidonia es el",
+  "pregunta": "En extensión dentro de la provincia de Cádiz Medina Sidonia es el: ¿segundo más grande, tercero más grande o el cuarto más grande?",
   "respuestas": [
    "tercero más grande"
   ],
@@ -7153,6 +8717,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "tercero más grande",
+  "descartes": [
+   "segundo más grande",
+   "el cuarto más grande"
+  ],
   "orden": 366
  },
  {
@@ -7172,11 +8740,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Santa María",
+  "descartes": [
+   "Santa Catalina",
+   "Santiago"
+  ],
   "orden": 367
  },
  {
   "id": 178,
-  "pregunta": "La Iglesia Santa María la Mayor la Coronada se construyó",
+  "pregunta": "La Iglesia Santa María la Mayor la Coronada se construyó: ¿sobre las ruinas del Alcázar, sobre la antigua mezquita o sobre un antiguo cementerio?",
   "respuestas": [
    "sobre la antigua mezquita"
   ],
@@ -7191,11 +8763,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "sobre la antigua mezquita",
+  "descartes": [
+   "sobre las ruinas del Alcázar",
+   "sobre un antiguo cementerio"
+  ],
   "orden": 368
  },
  {
   "id": 179,
-  "pregunta": "¿La antigua ermita de la Consolación existió en el solar que es hoy?",
+  "pregunta": "¿La antigua ermita de la Consolación existió en el solar que es hoy? Opciones: «convento de Jesús, María y José», «centro artesanal/oficina de turismo» o «aparcamiento hotel Medina Sidonia».",
   "respuestas": [
    "convento de Jesús, María y José",
    "Jesús, María y José"
@@ -7211,16 +8787,20 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "convento de Jesús, María y José",
+  "descartes": [
+   "centro artesanal/oficina de turismo",
+   "aparcamiento hotel Medina Sidonia"
+  ],
   "orden": 369
  },
  {
   "id": 180,
-  "pregunta": "¿Entre San José del Valle, Alcalá de los Gazules y Los Barrios, ¿con cuál NO limita Medina Sidonia?",
+  "pregunta": "¿Con cuál de estos municipios NO limita Medina Sidonia: San José del Valle, Alcalá de los Gazules o Los Barrios?",
   "respuestas": [
    "San José del Valle"
   ],
-  "pista": "Descarta «Alcalá de los Gazules» y «Los Barrios». La respuesta empieza por «S» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 15 letras.",
+  "pista": "Descarta Alcalá de los Gazules y Los Barrios. NO limita con San José del Valle.",
+  "pista2": "La respuesta es «San José del Valle».",
   "dificultad": 4,
   "lugar": "Calle Musulmanes",
   "coords": [
@@ -7230,11 +8810,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "San José del Valle",
+  "descartes": [
+   "Alcalá de los Gazules",
+   "Los Barrios"
+  ],
   "orden": 370
  },
  {
   "id": 181,
-  "pregunta": "La Calle Consolación pertenece",
+  "pregunta": "La Calle Consolación pertenece: ¿al Barrio de Santiago, al Barrio de Santa María o a ningún barrio, no existe?",
   "respuestas": [
    "al Barrio de Santa María"
   ],
@@ -7249,11 +8833,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "al Barrio de Santa María",
+  "descartes": [
+   "al Barrio de Santiago",
+   "a ningún barrio, no existe"
+  ],
   "orden": 371
  },
  {
   "id": 182,
-  "pregunta": "¿Cómo se llama el actual Duque de Medina Sidonia?",
+  "pregunta": "¿Cómo se llama el actual Duque de Medina Sidonia? Opciones: «Leoncio Alonso González de Gregorio», «Francisco de Borja Álvarez de Toledo» o «Pedro de Alcántara Pérez de Guzmán».",
   "respuestas": [
    "Leoncio Alonso González de Gregorio"
   ],
@@ -7268,6 +8856,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Leoncio Alonso González de Gregorio",
+  "descartes": [
+   "Francisco de Borja Álvarez de Toledo",
+   "Pedro de Alcántara Pérez de Guzmán"
+  ],
   "orden": 372
  },
  {
@@ -7289,11 +8881,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Escuelas y viviendas",
+  "descartes": [
+   "había una Iglesia y Hospital",
+   "había un Mercado de Abastos"
+  ],
   "orden": 373
  },
  {
   "id": 184,
-  "pregunta": "¿El hospital de la Misericordia existió en el solar que es hoy?",
+  "pregunta": "¿El hospital de la Misericordia existió en el solar que es hoy? Opciones: «convento de Jesús, María y José», «iglesia del Amor de Dios» o «aparcamiento junto Puerta del Sol».",
   "respuestas": [
    "convento de Jesús, María y José",
    "Jesús, María y José"
@@ -7309,16 +8905,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "convento de Jesús, María y José",
+  "descartes": [
+   "iglesia del Amor de Dios",
+   "aparcamiento junto Puerta del Sol"
+  ],
   "orden": 374
  },
  {
   "id": 185,
-  "pregunta": "El ducado de Medina Sidonia lo otorgó el rey Juan II de Castilla el",
+  "pregunta": "¿En qué fecha otorgó el rey Juan II de Castilla el ducado de Medina Sidonia: el 20 de enero de 1421, el 17 de febrero de 1445 o el 21 de marzo de 1488?",
   "respuestas": [
-   "17 de febrero de 1.445"
+   "17 de febrero de 1445",
+   "17 de febrero",
+   "1445"
   ],
-  "pista": "Descarta «20 de enero de 1.421» y «21 de marzo de 1.488». La respuesta empieza por «1» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «1» y contiene 17 letras.",
+  "pista": "Descarta 1421 y 1488. Fue el 17 de febrero de 1445.",
+  "pista2": "La respuesta es 17 de febrero de 1445.",
   "dificultad": 4,
   "lugar": "Calle Ducado de Medina-Sidonia",
   "coords": [
@@ -7327,7 +8929,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "17 de febrero de 1.445",
+  "respuesta_canonica": "17 de febrero de 1445",
+  "descartes": [
+   "20 de enero de 1.421",
+   "21 de marzo de 1.488"
+  ],
   "orden": 375
  },
  {
@@ -7347,11 +8953,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "reñidero de gallos",
+  "descartes": [
+   "Cuartel de la vigilancia de contrabando",
+   "matadero y carnicería"
+  ],
   "orden": 376
  },
  {
   "id": 187,
-  "pregunta": "La Puerta de Jerez estaba junto",
+  "pregunta": "La Puerta de Jerez estaba junto: ¿a la finca de El Santísimo, a la finca del Cristo de la Sangre o al Alcázar detrás de la Iglesia Mayor?",
   "respuestas": [
    "a la finca del Cristo de la Sangre"
   ],
@@ -7366,11 +8976,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "a la finca del Cristo de la Sangre",
+  "descartes": [
+   "a la finca de El Santísimo",
+   "al Alcázar detrás de la Iglesia Mayor"
+  ],
   "orden": 377
  },
  {
   "id": 188,
-  "pregunta": "El camino o carretera que pasa por delante de la Puerta del Sol",
+  "pregunta": "El camino o carretera que pasa por delante de la Puerta del Sol: ¿se llama de Santa Ana, se llama calle Cartuja o se llama avenida de la Sierra?",
   "respuestas": [
    "se llama avenida de la Sierra"
   ],
@@ -7385,11 +8999,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "se llama avenida de la Sierra",
+  "descartes": [
+   "se llama de Santa Ana",
+   "se llama calle Cartuja"
+  ],
   "orden": 378
  },
  {
   "id": 189,
-  "pregunta": "¿Cuál fue la única obra impresa de Fray Gerónimo?",
+  "pregunta": "¿Cuál fue la única obra impresa de Fray Gerónimo? Opciones: «emporio de el orbe», «imperio de el orbe» o «la casa del duque».",
   "respuestas": [
    "emporio de el orbe"
   ],
@@ -7404,16 +9022,24 @@ export const PREGUNTAS = [
   "imagen": "https://farm2.staticflickr.com/1442/26069565273_aaace9c20e_o.png",
   "autorfoto": "Desconocido",
   "respuesta_canonica": "emporio de el orbe",
+  "descartes": [
+   "imperio de el orbe",
+   "la casa del duque"
+  ],
   "orden": 379
  },
  {
   "id": 190,
-  "pregunta": "¿En qué siglo se construyó el Arco de Belén?",
+  "pregunta": "¿En qué siglo se construyó el Arco de Belén: en el siglo IX, en los siglos X-XIII o en los siglos VII-X?",
   "respuestas": [
-   "S.X-S.XIII"
+   "Siglos X-XIII",
+   "S.X-S.XIII",
+   "S. X-S. XIII",
+   "siglo X al XIII",
+   "siglos X al XIII"
   ],
-  "pista": "Descarta «S.IX» y «S.VII-S.X». La respuesta empieza por «S» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «S» y contiene 7 letras.",
+  "pista": "Descarta el siglo IX y los siglos VII-X. Se construyó entre los siglos X y XIII.",
+  "pista2": "La respuesta es «Siglos X-XIII» (también vale «S.X-S.XIII»).",
   "dificultad": 4,
   "lugar": "Arco de Belén",
   "coords": [
@@ -7422,7 +9048,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "S.X-S.XIII",
+  "respuesta_canonica": "Siglos X-XIII",
+  "descartes": [
+   "S.IX",
+   "S.VII-S.X"
+  ],
   "orden": 380
  },
  {
@@ -7442,16 +9072,22 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "3000",
+  "descartes": [
+   "1500",
+   "950"
+  ],
   "orden": 381
  },
  {
   "id": 192,
-  "pregunta": "¿Cuando se celebró en Medina Sidonia la jornada de puertas abiertas en 2015?",
+  "pregunta": "¿Cuándo se celebró en Medina Sidonia la jornada de puertas abiertas en 2015?",
   "respuestas": [
-   "4-8 de diciembre"
+   "4-8 de diciembre",
+   "del 4 al 8 de diciembre",
+   "4 a 8 de diciembre"
   ],
-  "pista": "Descarta «10-14 de noviembre» y «4-8 de noviembre». La respuesta empieza por «4» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «4» y contiene 13 letras.",
+  "pista": "Descarta el 10-14 de noviembre y el 4-8 de noviembre. Fue del 4 al 8 de diciembre.",
+  "pista2": "La respuesta es «4-8 de diciembre» (también vale «del 4 al 8 de diciembre»).",
   "dificultad": 4,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -7461,6 +9097,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "4-8 de diciembre",
+  "descartes": [
+   "10-14 de noviembre",
+   "4-8 de noviembre"
+  ],
   "orden": 382
  },
  {
@@ -7483,16 +9123,24 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Comienza en el año 1871 y acaba en el año 1876",
+  "descartes": [
+   "Comienza en el año 1872 y acaba en el año 1878",
+   "Comienza en el año 1870 y acaba en el año 1875"
+  ],
   "orden": 383
  },
  {
   "id": 194,
-  "pregunta": "En función del territorio Medina Sidonia es la... ciudad con mayor término municipal de la provincia de Cádiz",
+  "pregunta": "¿Qué puesto ocupa Medina Sidonia por término municipal entre las ciudades de la provincia de Cádiz: 2.º, 3.º o 4.º?",
   "respuestas": [
-   "3°"
+   "3º",
+   "3°",
+   "3",
+   "tercero",
+   "Tercero"
   ],
-  "pista": "Descarta «2°» y «4°». La respuesta empieza por «3» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «3» y contiene 1 letras.",
+  "pista": "Descarta el 2.º y el 4.º. Ocupa el 3.º puesto.",
+  "pista2": "La respuesta es 3.º (también vale «tercero»).",
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -7501,7 +9149,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "3°",
+  "respuesta_canonica": "3º",
+  "descartes": [
+   "2°",
+   "4°"
+  ],
   "orden": 384
  },
  {
@@ -7521,6 +9173,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1997",
+  "descartes": [
+   "1989",
+   "1995"
+  ],
   "orden": 385
  },
  {
@@ -7540,11 +9196,15 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "2001",
+  "descartes": [
+   "2003",
+   "1998"
+  ],
   "orden": 386
  },
  {
   "id": 197,
-  "pregunta": "¿Qué templo religioso tiene decorada su cúpula con un fresco sobre la vida de San Agustín?",
+  "pregunta": "¿Qué templo religioso tiene decorada su cúpula con un fresco sobre la vida de San Agustín? Opciones: «Convento de San Cristobal», «Convento de Jesús, María y José» o «Iglesia de Santiago».",
   "respuestas": [
    "Convento de Jesús, María y José",
    "Jesús, María y José"
@@ -7560,6 +9220,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Convento de Jesús, María y José",
+  "descartes": [
+   "Convento de San Cristobal",
+   "Iglesia de Santiago"
+  ],
   "orden": 387
  },
  {
@@ -7579,6 +9243,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1969",
+  "descartes": [
+   "1978",
+   "1982"
+  ],
   "orden": 388
  },
  {
@@ -7598,6 +9266,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "1264",
+  "descartes": [
+   "1492",
+   "1446"
+  ],
   "orden": 389
  },
  {
@@ -7618,6 +9290,10 @@ export const PREGUNTAS = [
   "imagen": null,
   "autorfoto": null,
   "respuesta_canonica": "Cal y cerro",
+  "descartes": [
+   "Barrio alto",
+   "El roperito"
+  ],
   "orden": 390
  }
 ]

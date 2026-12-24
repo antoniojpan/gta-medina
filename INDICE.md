@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 24 de diciembre de 2026 · Versión 0.58.0**
+**Estado a 24 de diciembre de 2026 · Versión 0.59.0**
 
 **Marca · Un paseo jugable** · [Inicio del juego](desarrollo/referencias/guardado-inicio-0.47.0.jpg) · [Web de promoción](desarrollo/referencias/web-promo-0.47.0.jpg) · [Novedades](desarrollo/referencias/web-promo-novedades-0.47.0.jpg) · [Móvil](desarrollo/referencias/web-promo-movil-0.47.0.jpg)
 
@@ -744,6 +744,14 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Preguntas.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) añade `canonica` y corrige fechas, «Ambas son correctas», erratas y canónicas rechazadas (48, 56, 73, 92, 93, 101, 106, 136, 146, 148, 183, 214, 225, 272, 326, 381); incrusta opciones y respuestas cortas en las del nivel 1 y dificultad 1 tratadas (299, 303, 307, 310, 311, 318, 320, 321, 325, 327, 333, 335, 337, 340, 341, 344, 345, 346, 350, 351, 352, 359, 360, 366, 368, 370, 371, 372, 373, 382, 384, 386, 390, 391, 392); conserva los lugares del nivel 1 y corrige 341 (Arco de la Pastora) y 359 (Portada de la Iglesia Mayor); regenera pistas con recuentos sin conectores y solo letras/dígitos. [preguntas.js](desarrollo/preguntas.js) se regeneró.
 - **Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Revisión de preguntas` cubre los bloqueantes, el nivel 1, la dificultad 1 y los conectores. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.58.0-7221ba990a`; MD5 de `Medina.html` `1f01ffa1cf3ef79f3a5102f595a65e1c`, `index.html` `5283d19801d7336d401f158edabd0f21` y `sw.js` `ecf1d7f713bcc85be6995fc83150e112`.
 - **Pendiente.** Segunda tanda (dificultad 2–4, formatos, enunciados incompletos, imágenes sin contexto, lugares `asido`/fallbacks).
+
+### Revisión completa de preguntas: segunda tanda y cierre · 24 de diciembre de 2026 · versión 0.59.0
+
+- **Alcance.** Cierre de [REVISION_PREGUNTAS.md](desarrollo/REVISION_PREGUNTAS.md): respuestas largas de dificultad 2–4 con opciones originales, años/siglos/abreviaturas, enunciados incompletos, erratas, preguntas con imagen sin contexto (238, 308, 383, 385) y ambigüedades.
+- **Validador.** Cada pregunta guarda `descartes` con las opciones incorrectas originales. [misiones.js](desarrollo/misiones.js) rechaza esos descartes antes de la tolerancia a errores (también su parte distintiva) y amplía `stripStart()` con `siglo/siglos/año`; ninguna opción incorrecta original se acepta y las 390 canónicas se aceptan.
+- **Preguntas.** [preparar_preguntas.py](desarrollo/preparar_preguntas.py) añade opciones a las respuestas largas y corrige 153, 166, 167, 185, 190, 192, 253, 260, 271, 297, 20, 37, 38, 39, 59, 63, 81, 87, 97, 132, 143, 234, 235, 349, 4, 15, 19, 21, 30, 32, 35, 47, 53, 55, 56, 163, 180, 194, 227, 239, 241, 251, 254, 261, 278, 238, 308, 383 y 385; [preguntas.js](desarrollo/preguntas.js) se regeneró.
+- **Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Revisión de preguntas (0.59.0)` comprueba las 390 canónicas, los descartes, fechas, enunciados, variantes y opciones incorrectas cercanas. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.59.0-cfc699ebda`; MD5 de `Medina.html` `39c143c0a62482d0ca7bfdd690451ca4`, `index.html` `cd3da436a3d825f466b676787f727396` y `sw.js` `adb461ec43700d2aca9c27fb85596731`.
+- **Pendiente fuera de las preguntas.** Revisar la asignación geográfica de lugares `asido`/fallbacks (apartado 7.4 de la revisión) al definir las zonas de los niveles 2–9.
 
 ## 5. Trabajo pendiente y continuidad
 

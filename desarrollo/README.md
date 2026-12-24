@@ -2,6 +2,18 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.57.0 el juego arranca en el nivel 1 y solo está abierta la zona de La Alameda y alrededores. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Revisión completa de preguntas: segunda tanda y cierre (0.59.0)
+
+**Alcance.** Cierre de [REVISION_PREGUNTAS.md](REVISION_PREGUNTAS.md): todas las respuestas largas de dificultad 2–4, formatos y abreviaturas restantes, enunciados incompletos, erratas de redacción, preguntas con imagen sin contexto (238, 308, 383, 385), ambigüedades (325/351, 303/238) y blindaje del validador contra opciones incorrectas.
+
+**Preguntas.** [preparar_preguntas.py](preparar_preguntas.py) incorpora las opciones originales a las respuestas largas (con la opción correcta en el enunciado) y corrige casos concretos: años y siglos (153, 166, 167, 185, 190, 192, 253, 260, 271, 297), abreviaturas y variantes (20, 37, 38, 39, 59, 63, 81, 87, 97, 132, 143, 234, 235, 349), enunciados incompletos y erratas (4, 15, 19, 21, 30, 32, 35, 47, 53, 55, 56, 59, 163, 180, 194, 227, 239, 241, 251, 254, 261, 278), preguntas con imagen (238, 308, 383, 385) y se mantienen los lugares de todas ellas. [preguntas.js](preguntas.js) se regeneró.
+
+**Validador.** Cada pregunta guarda ahora `descartes` con sus opciones incorrectas originales. [misiones.js](misiones.js) enriquece `strictMatch()` y `stripStart()` (quita también `siglo/siglos/año`), rechaza las opciones incorrectas antes de la tolerancia a errores —incluida la parte que las distingue, como «20 a.C.» dentro de «Alrededor del 20 a.C»— y evita que un año o un siglo vecino se cuele por la distancia de edición. Las 390 respuestas canónicas son aceptadas y ninguna de las opciones incorrectas originales lo es.
+
+**Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Revisión de preguntas (0.59.0)` comprueba las 390 canónicas, los descartes, fechas, enunciados, variantes y opciones incorrectas cercanas. `npm run build` genera 14 chunks y `sw.js` con caché `medina-0.59.0-cfc699ebda`; MD5 de `Medina.html` `39c143c0a62482d0ca7bfdd690451ca4`, `index.html` `cd3da436a3d825f466b676787f727396` y `sw.js` `adb461ec43700d2aca9c27fb85596731`.
+
+**Pendiente fuera de las preguntas.** Revisar la asignación geográfica de lugares `asido`/fallbacks (apartado 7.4) al definir las zonas de los niveles 2–9.
+
 ## Revisión de preguntas: primera tanda (0.58.0)
 
 **Alcance.** Primera tanda de la revisión completa de [REVISION_PREGUNTAS.md](REVISION_PREGUNTAS.md): los 16 bloqueantes, todas las preguntas del nivel 1, las de dificultad 1 con problemas de respuesta larga u opciones, y la regla global de conectores iniciales.

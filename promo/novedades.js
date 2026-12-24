@@ -2,6 +2,19 @@
 // al principio de la lista: la web la destacará automáticamente.
 window.MEDINA_NEWS = [
   {
+    version: "0.59.0",
+    date: "2026-12-24",
+    tag: "Preguntas",
+    title: "Revisión completa de las 390 preguntas",
+    summary: "Se termina la revisión de la base del juego: todas las preguntas tienen enunciado completo, opciones o palabras clave, respuestas naturales aceptadas y pistas coherentes. El validador rechaza las opciones incorrectas aunque se parezcan mucho a la correcta.",
+    bullets: [
+      "Todas las respuestas largas de dificultad 2–4 llevan sus opciones originales incrustadas o variantes claras",
+      "Corregidos fechas, siglos, abreviaturas, erratas, preguntas con imagen sin contexto y ambigüedades",
+      "El validador rechaza opciones incorrectas cercanas («Siglo XIX» frente a «Siglo XX», años vecinos) y acepta variantes sin artículo, preposición o «siglo/año»",
+      "Añadida la lista de opciones incorrectas originales a cada pregunta para blindar la respuesta"
+    ]
+  },
+  {
     version: "0.58.0",
     date: "2026-12-24",
     tag: "Preguntas",
