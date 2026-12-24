@@ -16,7 +16,7 @@
 
 **San Juan de Dios** · [Plaza y torre](desarrollo/referencias/san-juan-dios-plaza-0.55.0.jpg) · [Iglesia](desarrollo/referencias/san-juan-dios-iglesia-0.55.0.jpg) · [Instituto](desarrollo/referencias/san-juan-dios-instituto-0.55.0.jpg) · [Mapa](desarrollo/referencias/san-juan-dios-mapa-0.55.0.jpg)
 
-**Descubre Medina** · [Contador de km en el HUD](desarrollo/referencias/descubre-medina-0.41.0.jpg) · [Cuaderno de preguntas](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta por teclado](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Guía de preguntas originales](desarrollo/TRIDONIA.md)
+**Descubre Medina** · [Contador de km en el HUD](desarrollo/referencias/descubre-medina-0.41.0.jpg) · [Cuaderno de preguntas](desarrollo/referencias/descubre-cuaderno-0.40.0.jpg) · [Pregunta y respuesta por teclado](desarrollo/referencias/descubre-pregunta-0.40.0.jpg) · [Guía de preguntas originales](desarrollo/TRIDONIA.md) · [Revisión completa de las preguntas](desarrollo/REVISION_PREGUNTAS.md)
 
 **Iglesia Mayor · interior** · [Nave](desarrollo/referencias/iglesia-mayor-nave-0.48.0.jpg) · [Retablo](desarrollo/referencias/iglesia-mayor-retablo-0.48.0.jpg) · [Coro y órgano](desarrollo/referencias/iglesia-mayor-coro-0.48.0.jpg) · [Claustro](desarrollo/referencias/iglesia-mayor-claustro-0.48.0.jpg) · [Portada](desarrollo/referencias/iglesia-mayor-portada-0.48.0.jpg)
 
