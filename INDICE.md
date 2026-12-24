@@ -717,7 +717,7 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 
 ## 5. Trabajo pendiente y continuidad
 
-**Plan acordado, aún sin implementar:** [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta los niveles consecutivos, el desbloqueo de zonas, los paquetes de diez preguntas, el patinete eléctrico a partir del nivel 5, el joystick táctil y las expansiones futuras (viaje al pasado y cloacas del castillo).
+**Plan acordado, aún sin implementar:** [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta los niveles consecutivos, el desbloqueo de zonas, los paquetes de diez preguntas, los códigos de nivel para continuar o depurar, el patinete eléctrico a partir del nivel 5, el joystick táctil y las expansiones futuras (viaje al pasado y cloacas del castillo).
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 

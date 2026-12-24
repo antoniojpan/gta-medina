@@ -38,6 +38,17 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 - **Preguntas de un nivel:** una pregunta pertenece al nivel de su lugar/zona. No se muestra ni se puede preguntar si su nivel no está abierto. Las respuestas, pistas y preguntones asociados también deben estar en zonas ya abiertas.
 - **Ritmo de revelado y cuota de desbloqueo (a fijar al programar):** el estudio técnico previo propone revelar dentro de cada nivel las `3 + resueltasEnEseNivel` primeras preguntas (empezando con 3 disponibles, como ahora) y abrir el siguiente nivel al resolver la cuota del nivel actual, por ejemplo **10 preguntas** (configurable: 5 o 10, o distinta por nivel). Habrá que decidir si la apertura ocurre al resolver 10 preguntas del nivel o al llegar a la décima pregunta revelada; se documentará la decisión antes de programar.
 
+## Códigos de nivel (continuación tipo juego antiguo)
+
+Además del guardado normal, cada vez que se supera un nivel el juego **entregará un código de nivel**. La idea es la de los juegos antiguos sin guardado: el código permite continuar la partida en el nivel que ya se había alcanzado.
+
+- **Al superar un nivel**, se mostrará el código correspondiente al nivel desbloqueado (por ejemplo, al superar el nivel 1 se entrega el código para continuar en el nivel 2), y quedará también accesible en el cuaderno o en el mapa para poder anotarlo o copiarlo.
+- **Al iniciar partida**, la pantalla de inicio ofrecerá una opción para **introducir un código de nivel** y continuar desde ahí, sin tener que repetir los niveles anteriores.
+- **Qué desbloquea:** el código abre directamente el nivel indicado y las zonas de los niveles anteriores, y coloca al jugador en el punto inicial de la zona de ese nivel con su paquete de preguntas disponible. El código es un atajo de desbloqueo, no una copia completa de la partida; las partidas guardadas y las copias `MEDINA1…` existentes siguen existiendo aparte.
+- **Depuración:** los códigos de nivel sirven también para probar zonas y niveles concretos sin recorrer toda la progresión. Se podrán generar códigos válidos de cualquier nivel para pruebas y depuración.
+- **Formato y validación:** tendrá un formato propio y reconocible, distinto de los códigos de partida completos (`MEDINA1…`), con una comprobación o suma de control para detectar errores al teclear. Un código inválido se rechazará con un aviso, sin romper la partida en curso. Debe funcionar sin conexión y sin servidor.
+- **Pruebas:** habrá que comprobar que cada nivel entrega su código, que al introducirlo se abre la zona y el nivel correctos, que un código corrupto se rechaza y que los códigos de partida completos anteriores siguen funcionando.
+
 ## Bloqueo de zonas y preguntas: arquitectura prevista
 
 El estudio de la versión 0.56.1 dejó comprobado que el orden actual de preguntas no es geográfico y que el reparto actual de preguntones/pistas cruza zonas (por ejemplo, Ana en el Molino para preguntas del Castillo, o Rosa en San Juan de Dios para preguntas del Pabellón). El plan técnico es:
@@ -74,3 +85,4 @@ Además de los niveles de la ciudad actual, el plan contempla **expansiones** qu
 4. Diseño visual de fronteras, mapa de zonas bloqueadas y avisos al jugador.
 5. Detalles del patinete eléctrico del jugador y del joystick táctil.
 6. Contenido y numeración de las expansiones de viaje al pasado y cloacas del castillo.
+7. Códigos de nivel: formato exacto, si al introducirlos las preguntas de niveles anteriores cuentan como resueltas o quedan pendientes, y si se aplican sobre partida nueva o sobre la partida en curso.

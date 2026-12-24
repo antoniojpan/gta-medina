@@ -34,4 +34,4 @@ Las preguntas proceden del proyecto original TrivialMedina de Antonio. Las imág
 
 ## Niveles y zonas (plan futuro)
 
-El plan vigente para organizar las preguntas en niveles consecutivos, con paquetes de diez preguntas y zonas bloqueadas hasta resolver cada nivel, está documentado en [NIVELES.md](NIVELES.md). **Todavía no está implementado**: hasta que se programe, sigue funcionando el desbloqueo lineal actual de las 390 preguntas.
+El plan vigente para organizar las preguntas en niveles consecutivos, con paquetes de diez preguntas, zonas bloqueadas hasta resolver cada nivel y códigos de nivel para continuar o depurar, está documentado en [NIVELES.md](NIVELES.md). **Todavía no está implementado**: hasta que se programe, sigue funcionando el desbloqueo lineal actual de las 390 preguntas.
