@@ -3,6 +3,7 @@ import {point as vpPoint,local as vpLocal,floor as vpFloor,sanctuary as vpSanct,
 import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
+import {NIVELES_LIGHT,DESBLOQUEOS_FUTUROS,estadoLight} from './nivelesLight.js'
 import {MURALLA_CASAS,MURALLA_TRAZADO} from './murallaDatos.js'
 import {SJD_IGLESIA as SJDIglesia,SJD_INSTITUTO as SJDInstituto,SJD_PABELLON as SJDPabellon,SJD_ANEXO_NORTE as SJDAnexoNorte} from './sjdDatos.js'
 const assert=require('node:assert/strict')
@@ -2289,4 +2290,71 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  spawn();assert(x===2&&z===4&&inZone(x,z)&&free(x,z))
  console.log('Nivel 1: migración de poses antiguas a la zona abierta OK')
  missions.reset();journal.close();spawn();waypoint=null;auto=false;plan()
+}
+
+// Versión light de depuración (0.60.0): 9 niveles, desbloqueos y validador real.
+{
+ const nivel1=NIVELES_LIGHT[0]
+ assert.equal(NIVELES_LIGHT.length,9)
+ assert.deepEqual(nivel1.preguntas,NIVEL_1.preguntas)
+ assert.equal(nivel1.estado,'implantado')
+ const usadas=new Set()
+ for(const [i,n] of NIVELES_LIGHT.entries()){
+  assert.equal(n.id,i+1)
+  assert.equal(n.preguntas.length,10,'El nivel '+n.id+' debe tener 10 preguntas')
+  assert(n.nombre&&n.zona,'El nivel '+n.id+' debe tener nombre y zona')
+  assert(Array.isArray(n.desbloqueos)&&n.desbloqueos.length>0,'El nivel '+n.id+' debe indicar qué desbloquea')
+  if(i>0)assert.equal(n.estado,'borrador')
+  for(const id of n.preguntas){
+   assert(!usadas.has(id),'Pregunta repetida en los niveles light: '+id);usadas.add(id)
+   const q=PREGUNTAS.find(x=>x.id===id)
+   assert(q,'Pregunta inexistente en la versión light: '+id)
+   assert(comprobarRespuesta(q,q.respuesta_canonica),'La canónica de '+id+' no pasa el validador en la versión light')
+  }
+ }
+ assert.equal(usadas.size,90)
+ // Estado inicial: solo nivel 1 abierto, coche base, patinete pendiente y teletransporte futuro.
+ let s=estadoLight([])
+ assert.equal(s.actual.id,1)
+ assert.equal(s.niveles[0].desbloqueado,true)
+ assert.equal(s.niveles[1].desbloqueado,false)
+ assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='La Alameda y alrededores'))
+ assert(s.desbloqueados.some(d=>d.tipo==='habilidad'&&d.nombre==='Coche'&&d.base))
+ assert(!s.desbloqueados.some(d=>d.nombre==='Patinete eléctrico'))
+ assert(s.pendientes.some(d=>d.tipo==='habilidad'&&d.nombre==='Patinete eléctrico'&&d.nivelId===5))
+ assert(DESBLOQUEOS_FUTUROS.some(d=>d.nombre==='Máquina de teletransporte'))
+ // Completar el nivel 1 (10/10) abre el nivel 2 y su zona.
+ s=estadoLight(NIVELES_LIGHT[0].preguntas)
+ assert.equal(s.actual.id,2)
+ assert.equal(s.niveles[0].completa,true)
+ assert.equal(s.niveles[1].desbloqueado,true)
+ assert.equal(s.niveles[2].desbloqueado,false)
+ assert.equal(s.totalHechas,10)
+ assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='Calle San Juan e Iglesia de la Victoria'))
+ // Completar los niveles 1-4 abre el nivel 5 y desbloquea el patinete eléctrico.
+ s=estadoLight(NIVELES_LIGHT.slice(0,4).flatMap(n=>n.preguntas))
+ assert.equal(s.actual.id,5)
+ assert.equal(s.niveles[4].desbloqueado,true)
+ assert.equal(s.niveles[5].desbloqueado,false)
+ assert(s.desbloqueados.some(d=>d.tipo==='habilidad'&&d.nombre==='Patinete eléctrico'))
+ assert(!s.pendientes.some(d=>d.nombre==='Patinete eléctrico'))
+ assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='Iglesia de Santiago'))
+ // Un nivel de solo habilidad se marca como tal.
+ s=estadoLight([1],[
+  {id:1,nombre:'Uno',zona:'Zona uno',preguntas:[1],desbloqueos:[{tipo:'zona',nombre:'Zona uno'}]},
+  {id:2,nombre:'Solo patinete',zona:null,preguntas:[2],desbloqueos:[{tipo:'habilidad',nombre:'Patinete eléctrico'}]}
+ ])
+ assert.equal(s.actual.id,2)
+ assert.equal(s.niveles[1].soloHabilidad,true)
+ assert.equal(s.niveles[0].soloHabilidad,false)
+ assert(s.desbloqueados.some(d=>d.nombre==='Patinete eléctrico'))
+ // Todo completado: 90/90, nueve niveles, sin pendientes.
+ s=estadoLight(NIVELES_LIGHT.flatMap(n=>n.preguntas))
+ assert.equal(s.todoCompleto,true)
+ assert.equal(s.nivelesCompletos,9)
+ assert.equal(s.totalPreguntas,90)
+ assert.equal(s.totalHechas,90)
+ assert.equal(s.pendientes.length,0)
+ assert.equal(s.actual.id,9)
+ console.log('Versión light: 9 niveles, 90 preguntas, desbloqueos, patinete y teletransporte OK')
 }

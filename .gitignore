@@ -2,6 +2,7 @@ FOTOS/
 node_modules/
 desarrollo/node_modules/
 desarrollo/game.js
+desarrollo/light.js
 desarrollo/test.js
 desarrollo/verify.cjs
 

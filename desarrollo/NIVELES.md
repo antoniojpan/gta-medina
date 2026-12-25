@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Plan acordado con Antonio el 24 de diciembre de 2026. Estado: nivel 1 implantado en la versión 0.57.0 (24 de diciembre de 2026), con la pregunta 321 reformulada en la 0.57.1.** Los niveles 2–9, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen documentados como plan futuro. Hasta la 0.56.1 el plan estaba solo documentado; este cuaderno fija la dirección del juego y recoge lo ya implantado.
+**Plan acordado con Antonio el 24 de diciembre de 2026. Estado: nivel 1 implantado en la versión 0.57.0 (24 de diciembre de 2026), con la pregunta 321 reformulada en la 0.57.1 y una versión light de depuración en la 0.60.0 (25 de diciembre de 2026).** Los niveles 2–9, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen documentados como plan futuro; la versión light usa paquetes borrador para poder depurar preguntas y desbloqueos sin recorrer la ciudad. Hasta la 0.56.1 el plan estaba solo documentado; este cuaderno fija la dirección del juego y recoge lo ya implantado.
 
 ## Idea general
 
@@ -76,6 +76,30 @@ Todas son de **dificultad 1** (la más baja del banco), están en el orden origi
 
 La batería de `testtail` mantiene las pruebas heredadas de todo el mapa abriendo temporalmente la máscara y, al final, la restaura para comprobar el nivel 1: paquete exacto de 10 preguntas de dificultad 1 dentro de la zona, revelado secuencial y bloqueo de las demás; polígono y pavimento físico cerrado fuera; vecinos y rutas dentro; destinos, buscador y mapa rechazan zonas cerradas con aviso; bloqueo a pie y en coche en el borde; aviso en el HUD; migración de poses antiguas; y HUD/cuaderno con `Nivel 1 · La Alameda` y `X/10`. El resto de la batería sigue cubriendo el mapa físico completo. Vistas de la versión en Chrome sin interfaz con SwiftShader: [Nivel 1 en La Alameda](referencias/nivel-1-alameda-0.57.0.jpg) y [mapa con la zona abierta y el resto sombreado](referencias/nivel-1-mapa-0.57.0.jpg).
 
+## Versión light de depuración (0.60.0)
+
+[light.html](../light.html) es una página HTML autónoma, solo de texto y sin WebGL, para depurar las preguntas y la progresión sin tener que ir andando por el mapa. No está enlazada desde el juego ni desde la web promocional, lleva `noindex` y guarda su progreso en `localStorage` (`medina.light.1`), separado de las partidas del juego.
+
+- **Qué muestra:** al abrirse, solo está abierto el nivel 1 con sus 10 preguntas visibles a la vez (no hay revelado de 3 en 3). Cada pregunta tiene formulario de respuesta, se marca como completada al acertar y usa el mismo validador `comprobarRespuesta()` del juego. Al completar las 10, aparece una celebración («¡Bien! Ya puedes ver el nivel 2») y se abre el paquete del nivel siguiente. Las preguntas completadas quedan señaladas en verde con su respuesta canónica.
+- **Desbloqueos por estado:** el panel de estado separa lo abierto ahora (mapas/zonas y habilidades), lo bloqueado con el nivel en que se abre y lo futuro. El coche figura como habilidad base del nivel 1; el **patinete eléctrico** se desbloquea al llegar al **nivel 5**; la **máquina de teletransporte** se muestra como idea futura sin nivel asignado. Cada nivel indica qué desbloquea al llegar, y si un nivel solo aporta una habilidad se marca como **«Solo habilidad»** (`soloHabilidad` en `estadoLight()`).
+- **Paquetes:** el nivel 1 reutiliza el `NIVEL_1` oficial. Los niveles 2–9 son un **borrador de depuración** (10 preguntas cada uno, sin repetir; comprobado que las 90 canónicas pasan el validador). No modifican `main.js` ni el paquete oficial del nivel 1; el reparto definitivo de los niveles 2–9 sigue siendo la decisión pendiente 2.
+- **Utilidades de depuración:** cada pregunta despliega su solución y datos (canónica, respuestas aceptadas, opciones descartadas, pistas, lugar, coordenadas, dificultad y orden original) y permite rellenar la canónica o desmarcarla. Las opciones de depuración permiten saltar a un nivel (marca los anteriores como completados), marcar todo como completado y reiniciar el progreso.
+
+| Nivel | Zona / mapa | Desbloquea al llegar | Paquete borrador (IDs) |
+|---:|---|---|---|
+| 1 | La Alameda y alrededores | Zona inicial y coche (base) | **Oficial:** 311, 320, 321, 335, 338, 345, 360, 371, 372, 390 |
+| 2 | Calle San Juan e Iglesia de la Victoria | Zona de San Juan y la Victoria | 331, 349, 326, 344, 259, 277, 254, 240, 80, 236 |
+| 3 | La Iglesia Mayor y el Arco de Belén | Zona de la Iglesia Mayor y Belén | 303, 307, 309, 359, 365, 370, 373, 391, 264, 281 |
+| 4 | Convento de las Descalzas y Puerta del Sol | Zona de las Descalzas y Puerta del Sol | 47, 104, 162, 179, 184, 197, 255, 366, 378, 188 (temático: ninguna pregunta tiene lugar propio allí) |
+| 5 | Iglesia de Santiago | Zona de Santiago y **patinete eléctrico** | 308, 310, 329, 347, 348, 257, 266, 234, 238, 106 |
+| 6 | El Castillo | Zona del castillo y el molino | 304, 313, 324, 355, 357, 379, 384, 241, 244, 292 |
+| 7 | Arco de la Pastora | Zona de la Pastora, Fuente Salada y Punto | 314, 341, 367, 368, 386, 389, 305, 268, 300, 336 |
+| 8 | El Caminillo | Zona del Caminillo (sin delimitar) | 327, 363, 380, 383, 385, 323, 377, 247, 251, 287 |
+| 9 | Iglesia de San Juan de Dios y el Instituto | Zona de San Juan de Dios | 306, 318, 361, 362, 369, 35, 78, 90, 124, 125 |
+| — | Máquina de teletransporte | Idea futura, sin nivel asignado | — |
+
+Los datos viven en [nivelesLight.js](nivelesLight.js) (`NIVELES_LIGHT`, `DESBLOQUEOS_FUTUROS`, `estadoLight()`); el nivel se abre cuando el anterior está completo (todas sus preguntas acertadas). Para añadir un nivel de solo habilidad basta declarar `desbloqueos` con entradas `{tipo:'habilidad', ...}` y sin `zona`; para añadir un desbloqueo futuro, a `DESBLOQUEOS_FUTUROS`. El detalle de compilación y pruebas está en [README.md](README.md#versión-light-de-depuración-0600).
+
 ## Códigos de nivel (continuación tipo juego antiguo)
 
 Además del guardado normal, cada vez que se supera un nivel el juego **entregará un código de nivel**. La idea es la de los juegos antiguos sin guardado: el código permite continuar la partida en el nivel que ya se había alcanzado.
@@ -118,7 +142,7 @@ Además de los niveles de la ciudad actual, el plan contempla **expansiones** qu
 ## Decisiones pendientes antes de implementar
 
 1. Delimitación exacta de las zonas de los niveles 2–9 sobre el mapa (y definición de **El Caminillo**). La zona 1 ya está delimitada e implantada.
-2. Reparto de las 390 preguntas actuales en los paquetes de 10 y huecos reservados para los niveles 2–9; el paquete del nivel 1 ya está cerrado. Longitud final de cada paquete.
+2. Reparto de las 390 preguntas actuales en los paquetes de 10 y huecos reservados para los niveles 2–9; el paquete del nivel 1 ya está cerrado y la versión light usa un borrador para los demás.
 3. Cuota exacta de desbloqueo para los niveles 2–9 y si al completar el nivel 1 debe abrirse ya el nivel 2 o esperar a que exista su contenido.
 4. Diseño visual de las fronteras y avisos de los siguientes niveles (el nivel 1 ya tiene sombreado, borde dorado y avisos de zona bloqueada).
 5. Detalles del patinete eléctrico del jugador y del joystick táctil.

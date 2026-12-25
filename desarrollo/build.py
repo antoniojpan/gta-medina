@@ -88,3 +88,13 @@ self.addEventListener('fetch', event => {{
 '''
 Path('../sw.js').write_text(sw)
 print(f'Medina.html {len(standalone)} bytes · index.html {len(index)} bytes · {len(chunks)} chunk(s) · caché {cache}')
+
+# 4) Versión light de depuración: HTML autónomo solo de preguntas y desbloqueos.
+# No es el juego 3D, no usa Three.js y no se precachea en sw.js.
+subprocess.run(['node_modules/.bin/esbuild', 'lightMain.js', '--bundle', '--minify', '--format=iife', '--outfile=light.js'], check=True)
+light_game = Path('light.js').read_text().replace('</script', '<\\/script')
+light_page = Path('lightPage.html').read_text()
+assert light_page.count('LIGHT_SCRIPT') == 1
+light_standalone = light_page.replace('LIGHT_SCRIPT', light_game)
+Path('../light.html').write_text(light_standalone)
+print(f'light.html {len(light_standalone)} bytes')

@@ -10,7 +10,7 @@ Este archivo es el protocolo común para cualquier agente (OpenCode, Codex/ChatG
 
 ## Reglas de trabajo
 
-- Edita las **fuentes** de `desarrollo/`. No edites a mano `Medina.html`, `index.html`, `juego/`, `sw.js` ni `manifest.webmanifest`: se generan con `npm run build`. `Medina.html` es la versión autónoma offline (un solo archivo) e `index.html` es la entrada modular/PWA que carga `juego/main.js`, los chunks de `juego/chunks/` y el service worker; ya no son archivos idénticos.
+- Edita las **fuentes** de `desarrollo/`. No edites a mano `Medina.html`, `index.html`, `light.html`, `juego/`, `sw.js` ni `manifest.webmanifest`: se generan con `npm run build`. `Medina.html` es la versión autónoma offline (un solo archivo) e `index.html` es la entrada modular/PWA que carga `juego/main.js`, los chunks de `juego/chunks/` y el service worker; ya no son archivos idénticos. `light.html` es la versión light de depuración (solo preguntas y desbloqueos, sin 3D) y se genera desde `lightPage.html`, `lightMain.js` y `nivelesLight.js`; no la enlaces desde el juego ni desde la web promocional y conserva `noindex`.
 - No uses `git reset --hard`, `git checkout --`, `git clean` ni descartes archivos modificados o sin seguimiento que no sean tuyos.
 - No toques `FOTOS/`, `node_modules/`, `__pycache__/`, `game.js`, `test.js` ni `verify.cjs`; están ignorados o son temporales.
 - Cambia de versión en `desarrollo/package.json`, `desarrollo/package-lock.json` y el crédito de `desarrollo/page.html`. Actualiza `README.md`, `desarrollo/README.md` e `INDICE.md` en la misma sesión.
@@ -18,7 +18,7 @@ Este archivo es el protocolo común para cualquier agente (OpenCode, Codex/ChatG
 - Antes de dar por cerrado un cambio ejecuta, desde `desarrollo/`:
 
   ```bash
-  npm test && npm run build && ls -lh ../Medina.html ../index.html ../sw.js && find ../juego -type f
+  npm test && npm run build && ls -lh ../Medina.html ../index.html ../light.html ../sw.js && find ../juego -type f
   ```
 
 - Añade a `desarrollo/testtail` una comprobación del comportamiento nuevo cuando sea posible y guarda vistas en `desarrollo/referencias/` con lugar y versión.
