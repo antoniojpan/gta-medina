@@ -1793,15 +1793,17 @@ export const PREGUNTAS = [
  },
  {
   "id": 371,
-  "pregunta": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII?",
+  "pregunta": "¿En qué siglo se empezó a usar el actual edificio del ayuntamiento?",
   "respuestas": [
-   [
-    "plenos",
-    "actos solemnes"
-   ]
+   "Siglo XVIII",
+   "XVIII",
+   "En el siglo XVIII",
+   "El siglo XVIII",
+   "Siglo 18",
+   "18"
   ],
-  "pista": "Descarta el salón de juegos y la taberna. La respuesta es «plenos y actos solemnes».",
-  "pista2": "La respuesta incluye «plenos» y «actos solemnes».",
+  "pista": "El edificio empezó a construirse en 1673 y se empezó a usar en el siglo XVIII.",
+  "pista2": "La respuesta es «siglo XVIII» (también vale «XVIII»).",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
   "coords": [
@@ -1810,10 +1812,11 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Plenos y actos solemnes",
+  "respuesta_canonica": "Siglo XVIII",
   "descartes": [
-   "salón de juegos",
-   "taberna"
+   "Siglo XVII",
+   "Siglo XIX",
+   "Siglo XX"
   ],
   "orden": 74
  },

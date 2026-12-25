@@ -1,6 +1,14 @@
 # Medina Sidonia · Un paseo jugable
 
-Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.61.0 el juego sigue arrancando en el nivel 1, solo está abierta la zona de La Alameda y alrededores y ninguna pregunta da opciones a la vista; la **versión light de depuración** ([light.html](../light.html)) permite revisar las preguntas y los desbloqueos de los 9 niveles sin recorrer la ciudad. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
+Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.61.1 el juego sigue arrancando en el nivel 1, solo está abierta la zona de La Alameda y alrededores y ninguna pregunta da opciones a la vista; la **versión light de depuración** ([light.html](../light.html)) permite revisar las preguntas y los desbloqueos de los 9 niveles sin recorrer la ciudad. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
+
+## Pregunta 371: en qué siglo se empezó a usar el Ayuntamiento (0.61.1)
+
+**Encargo.** Antonio pidió reformular la pregunta 371 del nivel 1 como «¿En qué siglo se empezó a usar el actual edificio del ayuntamiento?».
+
+**Cambios.** En [preparar_preguntas.py](preparar_preguntas.py), dentro de `SIN_OPCIONES` y `AJUSTES_SIN_OPCIONES`, la 371 pasa a esa pregunta con respuesta canónica **Siglo XVIII**; se aceptan «XVIII», «En el siglo XVIII», «El siglo XVIII», «Siglo 18» y «18». Se añaden `descartes` propios (Siglos XVII, XIX y XX, que el validador rechaza) y nuevas pistas: el edificio empezó a construirse en 1673 y se empezó a usar en el siglo XVIII. [preguntas.js](preguntas.js) se regeneró; la pregunta mantiene ID 371, lugar Ayuntamiento, coordenadas (18,46), dificultad 1 y los vecinos Luis/Celia.
+
+**Pruebas y compilación.** `testtail` actualiza las comprobaciones de la 371 (nuevo enunciado, respuestas aceptadas y siglos incorrectos rechazados) y `npm test` supera toda la batería. `npm run build` regenera `Medina.html`, `index.html`, `light.html`, `juego/` y `sw.js` (caché `medina-0.61.1-…`). Comprobado en Chrome sin interfaz que `light.html` muestra la nueva 371 en el nivel 1 y que el flujo de respuesta y celebración sigue funcionando.
 
 ## Preguntas sin opciones a la vista (0.61.0)
 

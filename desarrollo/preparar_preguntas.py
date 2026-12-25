@@ -965,7 +965,7 @@ SIN_OPCIONES = {
     366: "¿Por qué la Puerta del Sol recibe ese nombre?",
     368: "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990?",
     370: "¿Dónde se situaba el antiguo Arco de Belén de Medina Sidonia?",
-    371: "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII?",
+    371: "¿En qué siglo se empezó a usar el actual edificio del ayuntamiento?",
     373: "¿Cuál es el clima característico de Medina Sidonia?",
     382: "Estamos en unas galerías subterráneas de época romana bajo el castillo. ¿En qué lugar de Medina estamos?",
     383: "¿En qué lugar de Medina se encuentra el banco que aparece en la imagen original de esta pregunta?",
@@ -1109,6 +1109,13 @@ AJUSTES_SIN_OPCIONES = {
         "pista": "Están talladas en mármol de Carrara: descarta el granito y el alabastro.",
         "pista2": "La respuesta incluye «mármol de Carrara».",
     },
+    371: {
+        "respuestas": ["Siglo XVIII", "XVIII", "En el siglo XVIII", "El siglo XVIII", "Siglo 18", "18"],
+        "canonica": "Siglo XVIII",
+        "pista": "El edificio empezó a construirse en 1673 y se empezó a usar en el siglo XVIII.",
+        "pista2": "La respuesta es «siglo XVIII» (también vale «XVIII»).",
+        "descartes": ["Siglo XVII", "Siglo XIX", "Siglo XX"],
+    },
     320: {
         "pista": "Está en la plaza principal, presidida por el propio Ayuntamiento. Es la Plaza de España.",
     },
@@ -1249,7 +1256,7 @@ def main():
             "imagen": clean(raw[6]) or None,
             "autorfoto": clean(raw[7]) or None,
             "respuesta_canonica": canonical,
-            "descartes": [w for w in wrong if w],
+            "descartes": override.get("descartes", [w for w in wrong if w]),
         })
     items.sort(key=lambda q: (q["dificultad"], q["id"]))
     for order, item in enumerate(items, 1):
