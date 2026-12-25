@@ -26,7 +26,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 299,
-  "pregunta": "¿Cómo se llama la ermita situada a las afueras de Medina Sidonia: Ermita de los Santos Mártires, Ermita de San Cristóbal o Ermita Santa Ana?",
+  "pregunta": "¿Cómo se llama la ermita situada a las afueras de Medina Sidonia?",
   "respuestas": [
    [
     "santos martires"
@@ -120,7 +120,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 303,
-  "pregunta": "¿Qué iglesia es la de la Plaza de la Iglesia Mayor: la Iglesia Mayor, la Iglesia San Juan de Dios o la Iglesia Victoria?",
+  "pregunta": "¿Qué iglesia es la de la Plaza de la Iglesia Mayor?",
   "respuestas": [
    [
     "iglesia mayor"
@@ -148,7 +148,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 304,
-  "pregunta": "¿Qué era la torre cilíndrica de mampostería que se conserva en lo alto del cerro del Castillo: un molino de viento, una iglesia o una torre vigía?",
+  "pregunta": "¿Qué era la torre cilíndrica de mampostería que se conserva en lo alto del cerro del Castillo?",
   "respuestas": [
    "Un molino",
    "Un molino de viento",
@@ -174,7 +174,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 305,
-  "pregunta": "¿Cómo se llama la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora: Fuente Salada, Fuente Chica o Fuente Grande?",
+  "pregunta": "¿Cómo se llama la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora?",
   "respuestas": [
    "Fuente Salada",
    "La Fuente Salada",
@@ -226,7 +226,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 307,
-  "pregunta": "¿En qué iglesia encontramos la estatua de la portada principal: en la iglesia Victoria, en la Iglesia Mayor o en la iglesia Drake?",
+  "pregunta": "¿En qué iglesia encontramos la estatua de la portada principal?",
   "respuestas": [
    [
     "iglesia mayor"
@@ -251,7 +251,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 308,
-  "pregunta": "¿Qué monumento se encuentra en la Plaza de Santiago: el Arco de la Pastora, la Iglesia de Santiago o la Iglesia de la Victoria?",
+  "pregunta": "¿Qué monumento se encuentra en la Plaza de Santiago?",
   "respuestas": [
    [
     "iglesia de santiago"
@@ -299,7 +299,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 310,
-  "pregunta": "¿En qué iglesia se encuentra la imagen del Nazareno: en la Iglesia de Santiago, en la Iglesia Mayor o en la Iglesia de la Victoria?",
+  "pregunta": "¿En qué iglesia se encuentra la imagen del Nazareno?",
   "respuestas": [
    [
     "iglesia de santiago"
@@ -410,7 +410,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 314,
-  "pregunta": "¿Cuál de estas ciudades está al norte de Medina Sidonia: Jerez de la Frontera, Tarifa o Vejer de la Frontera?",
+  "pregunta": "¿Qué ciudad de la provincia de Cádiz está al norte de Medina Sidonia?",
   "respuestas": [
    "Jerez de la Frontera"
   ],
@@ -502,7 +502,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 318,
-  "pregunta": "¿Junto a qué iglesia se encuentra el instituto I.E.S San Juan de Dios: San Juan de Dios, Santiago o la Iglesia Mayor?",
+  "pregunta": "¿Junto a qué iglesia se encuentra el instituto I.E.S. San Juan de Dios?",
   "respuestas": [
    [
     "san juan de dios"
@@ -550,14 +550,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 320,
-  "pregunta": "¿Dónde se encuentra el ayuntamiento de Medina Sidonia: en la calle San Juan, en la Plaza de España o en ninguna de las dos?",
+  "pregunta": "¿Dónde se encuentra el ayuntamiento de Medina Sidonia?",
   "respuestas": [
    [
     "plaza",
     "españa"
    ]
   ],
-  "pista": "Está en la plaza principal, junto al Ayuntamiento. Descarta la calle San Juan y las respuestas que dicen que ninguna es correcta.",
+  "pista": "Está en la plaza principal, presidida por el propio Ayuntamiento. Es la Plaza de España.",
   "pista2": "La respuesta es «Plaza de España» (también vale «En la Plaza de España»).",
   "dificultad": 1,
   "lugar": "Ayuntamiento",
@@ -576,7 +576,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 321,
-  "pregunta": "¿Por qué recibe La Alameda ese nombre: por los álamos que la rodean, por el alcalde Miguel Alameda o por Jesús Alameda?",
+  "pregunta": "¿Por qué recibe La Alameda ese nombre?",
   "respuestas": [
    [
     "álamos"
@@ -670,7 +670,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 325,
-  "pregunta": "¿Qué dulce típico es el más conocido de Medina Sidonia: Tortas Pardas, Alfajores o Amarguillos?",
+  "pregunta": "¿Qué dulce típico es el más conocido de Medina Sidonia?",
   "respuestas": [
    [
     "alfajores"
@@ -695,15 +695,20 @@ export const PREGUNTAS = [
  },
  {
   "id": 326,
-  "pregunta": "¿Dónde se quema la Bruja Piti: en la alameda, en la Plaza de España o en ambas?",
+  "pregunta": "¿En qué dos lugares de Medina se quema la Bruja Piti?",
   "respuestas": [
-   "Ambas son correctas",
+   [
+    "alameda",
+    "plaza",
+    "españa"
+   ],
    "En ambas",
    "Ambas",
-   "Las dos"
+   "Las dos",
+   "Ambas son correctas"
   ],
-  "pista": "No es solo en la alameda ni solo en la Plaza de España: las dos opciones son correctas.",
-  "pista2": "La respuesta es «Ambas son correctas».",
+  "pista": "Se quema en los dos lugares: en la alameda y en la Plaza de España.",
+  "pista2": "La respuesta menciona la alameda y la Plaza de España.",
   "dificultad": 1,
   "lugar": "Calle San Juan",
   "coords": [
@@ -712,7 +717,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Ambas son correctas",
+  "respuesta_canonica": "En la alameda y en la Plaza de España",
   "descartes": [
    "En la alameda",
    "En la Plaza de España"
@@ -721,7 +726,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 327,
-  "pregunta": "¿Dónde se encuentra la Biblioteca Pública Municipal: en el Parque El Caminillo, en La Alameda o en la calle San Juan?",
+  "pregunta": "¿Dónde se encuentra la Biblioteca Pública Municipal?",
   "respuestas": [
    [
     "caminillo"
@@ -769,12 +774,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 329,
-  "pregunta": "¿Qué NO tiene Medina Sidonia: monumentos históricos, playas o biblioteca pública?",
+  "pregunta": "¿Qué atractivo de la costa le falta a Medina Sidonia?",
   "respuestas": [
-   "Playas"
+   "Playas",
+   "Playa",
+   "No tiene playas"
   ],
-  "pista": "Descarta «Monumentos históricos» y «Biblioteca pública». La respuesta empieza por «P» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «P» y contiene 6 letras.",
+  "pista": "Medina Sidonia no tiene playas, aunque sí monumentos y biblioteca.",
+  "pista2": "La respuesta es «playas».",
   "dificultad": 1,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -792,7 +799,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 330,
-  "pregunta": "¿Qué nombre recibe la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora: Fuente Salada, Fuente Chica o Fuente Grande?",
+  "pregunta": "¿Qué nombre recibe la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora?",
   "respuestas": [
    "La Fuente Salada",
    "Fuente Salada",
@@ -863,7 +870,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 333,
-  "pregunta": "¿Qué colegio tiene el sobrenombre de «Las Monjas»: Colegio Nuestra Señora del Rosario, Colegio Nuestra Señora del Pilar o Colegio Nuestra Señora de la Paz?",
+  "pregunta": "¿Qué colegio tiene el sobrenombre de «Las Monjas»?",
   "respuestas": [
    [
     "nuestra senora de la paz"
@@ -911,7 +918,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 335,
-  "pregunta": "¿De qué cultura es típico el alfajor: romana, árabe o cristiana?",
+  "pregunta": "¿De qué cultura es típico el alfajor?",
   "respuestas": [
    [
     "arabe"
@@ -959,7 +966,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 337,
-  "pregunta": "El número de muertes por la peste fue escaso en Medina Sidonia. ¿A quién dieron las gracias los asidonenses: al Duque de Medina Sidonia, a los centros de salud o a la Virgen de la Paz?",
+  "pregunta": "El número de muertes por la epidemia conocida como «La Peste» fue escaso en Medina Sidonia. ¿A quién o quiénes dieron las gracias los asidonenses?",
   "respuestas": [
    [
     "virgen de la paz"
@@ -1030,7 +1037,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 340,
-  "pregunta": "¿Qué reina consorte de Castilla estuvo encerrada en una torre de Medina por orden de su esposo el rey Pedro I: Doña Urraca, Doña Blanca de Borbón o Juana la Loca?",
+  "pregunta": "¿Qué reina consorte de Castilla estuvo encerrada en una torre de Medina por orden de su esposo el rey Pedro I?",
   "respuestas": [
    [
     "blanca de borbon"
@@ -1055,7 +1062,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 341,
-  "pregunta": "¿Cuál de los arcos de la muralla es el más antiguo: la Puerta del Sol, el Arco de Belén o el Arco de la Pastora?",
+  "pregunta": "¿Qué arco de la muralla es el más antiguo?",
   "respuestas": [
    [
     "arco de la pastora"
@@ -1126,7 +1133,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 344,
-  "pregunta": "¿Qué barrio de Medina fue desalojado por movimientos de tierra: Barrio de Santiago, Barrio de San Juan de Dios o Barrio de Santa Catalina?",
+  "pregunta": "¿Qué barrio de Medina fue desalojado por movimientos de tierra?",
   "respuestas": [
    [
     "santa catalina"
@@ -1151,7 +1158,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 345,
-  "pregunta": "¿Cuál es el término municipal más grande de la provincia de Cádiz: Jerez de la Frontera, Arcos de la Frontera o Medina Sidonia?",
+  "pregunta": "¿Cuál es el término municipal más grande de la provincia de Cádiz?",
   "respuestas": [
    [
     "jerez"
@@ -1176,7 +1183,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 346,
-  "pregunta": "¿Con qué sobrenombre es conocida la ciudad de Medina Sidonia: Cuna del Retinto, Balcón de la Bahía o Casa del Retinto?",
+  "pregunta": "¿Con qué sobrenombre es conocida la ciudad de Medina Sidonia?",
   "respuestas": [
    [
     "balcon de la bahia"
@@ -1272,7 +1279,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 350,
-  "pregunta": "¿Cómo se llama el cerro situado detrás del Ambulatorio: Cerro el Castillo, Cerro de las Madres o Cerro del Toro?",
+  "pregunta": "¿Cómo se llama el cerro situado detrás del Ambulatorio?",
   "respuestas": [
    [
     "cerro de las madres"
@@ -1297,7 +1304,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 351,
-  "pregunta": "¿Por qué es conocida Medina Sidonia: por su gastronomía, por sus ciudadanos o por la limpieza de sus calles?",
+  "pregunta": "¿Por qué es conocida Medina Sidonia?",
   "respuestas": [
    [
     "gastronomia"
@@ -1322,7 +1329,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 352,
-  "pregunta": "¿Cuál de estas vírgenes es la Patrona de Medina Sidonia?",
+  "pregunta": "¿Qué virgen es la Patrona de Medina Sidonia?",
   "respuestas": [
    "Virgen de la Paz",
    "La Virgen de la Paz"
@@ -1488,7 +1495,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 359,
-  "pregunta": "¿Dónde se refleja el máximo exponente de la arquitectura religiosa de Medina Sidonia: en el Ayuntamiento, en las Caballerizas del Duque o en la Iglesia de Santa María la Coronada?",
+  "pregunta": "¿Dónde se refleja el máximo exponente de la arquitectura religiosa de Medina Sidonia?",
   "respuestas": [
    [
     "santa maria la coronada"
@@ -1516,7 +1523,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 360,
-  "pregunta": "¿Hacia qué imagen había gran devoción en Medina Sidonia: la Virgen de la Salud, la Virgen de la Paz o el Nazareno?",
+  "pregunta": "¿Hacia qué imagen había gran devoción en Medina Sidonia?",
   "respuestas": [
    [
     "virgen de la salud"
@@ -1662,7 +1669,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 366,
-  "pregunta": "¿Por qué la Puerta del Sol recibe ese nombre: porque da el sol de lleno, porque está orientada hacia el este o porque hay un sol dibujado en la cornisa?",
+  "pregunta": "¿Por qué la Puerta del Sol recibe ese nombre?",
   "respuestas": [
    [
     "orientada hacia el este"
@@ -1713,7 +1720,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 368,
-  "pregunta": "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990: un acueducto del siglo XVII, piedras preciosas del siglo XVII o el alcantarillado del siglo XVII?",
+  "pregunta": "¿Qué salió a la luz tras las obras en el Arco de la Pastora en 1990?",
   "respuestas": [
    [
     "alcantarillado"
@@ -1761,7 +1768,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 370,
-  "pregunta": "¿Dónde se situaba el antiguo Arco de Belén: en la casa contigua al arco actual, cerca de la iglesia o en San Juan de Dios?",
+  "pregunta": "¿Dónde se situaba el antiguo Arco de Belén de Medina Sidonia?",
   "respuestas": [
    [
     "casa contigua"
@@ -1786,7 +1793,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 371,
-  "pregunta": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII: salón de juegos, plenos y actos solemnes o taberna?",
+  "pregunta": "¿Qué función empezó a tener el ayuntamiento de Medina Sidonia en el siglo XVIII?",
   "respuestas": [
    [
     "plenos",
@@ -1835,7 +1842,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 373,
-  "pregunta": "¿Cuál es el clima característico de Medina Sidonia: mediterráneo, atlántico o meridional?",
+  "pregunta": "¿Cuál es el clima característico de Medina Sidonia?",
   "respuestas": [
    [
     "mediterraneo"
@@ -2047,13 +2054,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 382,
-  "pregunta": "¿En qué lugar de Medina estamos: en La Alameda, en el patio de San Juan o en las cloacas de Medina?",
+  "pregunta": "Estamos en unas galerías subterráneas de época romana bajo el castillo. ¿En qué lugar de Medina estamos?",
   "respuestas": [
    [
     "cloacas"
    ]
   ],
-  "pista": "Descarta La Alameda y el patio de San Juan. Estamos en las cloacas de Medina.",
+  "pista": "Estamos en las cloacas romanas, bajo el castillo.",
   "pista2": "La respuesta incluye «cloacas».",
   "dificultad": 1,
   "lugar": "El castillo",
@@ -2072,13 +2079,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 383,
-  "pregunta": "¿Dónde está el banco de la imagen original: en mi casa, en El Caminillo o en ningún sitio?",
+  "pregunta": "¿En qué lugar de Medina se encuentra el banco que aparece en la imagen original de esta pregunta?",
   "respuestas": [
    [
     "caminillo"
    ]
   ],
-  "pista": "Descarta «en mi casa» y «en ningún sitio». Está en El Caminillo.",
+  "pista": "El banco de la imagen original está en El Caminillo.",
   "pista2": "La respuesta incluye «El Caminillo».",
   "dificultad": 1,
   "lugar": "La Alameda",
@@ -2097,7 +2104,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 384,
-  "pregunta": "¿Desde qué lugar se pueden ver las vistas del castillo y del cerro: desde la fortaleza perdida, desde las cloacas o desde el castillo?",
+  "pregunta": "¿Desde qué lugar se pueden ver las vistas del castillo y del cerro?",
   "respuestas": [
    [
     "castillo"
@@ -2122,7 +2129,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 385,
-  "pregunta": "¿Qué lugar de Medina está más cerca de la Biblioteca Pública Municipal: La Alameda, El Caminillo o El castillo?",
+  "pregunta": "¿Qué lugar de Medina está más cerca de la Biblioteca Pública Municipal?",
   "respuestas": [
    [
     "caminillo"
@@ -2147,7 +2154,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 386,
-  "pregunta": "¿De qué época es el Arco de la Pastora: romana, árabe o maya?",
+  "pregunta": "¿De qué época es el Arco de la Pastora?",
   "respuestas": [
    [
     "arabe"
@@ -2248,7 +2255,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 390,
-  "pregunta": "¿Cómo se llama la plaza situada detrás del Ayuntamiento: Plaza de la Libertad, Plaza de España o Plaza del Cristo?",
+  "pregunta": "¿Cómo se llama la plaza situada detrás del Ayuntamiento?",
   "respuestas": [
    [
     "plaza de la libertad"
@@ -2276,7 +2283,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 391,
-  "pregunta": "¿En qué calle termina la Calle Espíritu Santo, que empieza en la Calle Álamo: La Calle Caldereros, La Calzada o la Calle Torreón?",
+  "pregunta": "¿En qué calle termina la Calle Espíritu Santo, que empieza en la Calle Álamo?",
   "respuestas": [
    [
     "torreon"
@@ -2301,7 +2308,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 392,
-  "pregunta": "¿Con qué calle une la Calle Cigarra a la Calle Rubiales: con la Calle Vejer, con la Calle Alcalá o con la Calle Benalup?",
+  "pregunta": "¿Con qué calle une la Calle Cigarra a la Calle Rubiales?",
   "respuestas": [
    [
     "vejer"
@@ -2374,7 +2381,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 243,
-  "pregunta": "¿Junto a qué famoso puente se encuentra el puente de los 'tres ojos'? Opciones: «Puente de la verdad», «Puente de tirano» o «Puente de la Hoya».",
+  "pregunta": "¿Junto a qué famoso puente se encuentra el puente de los «tres ojos»?",
   "respuestas": [
    "Puente de la Hoya"
   ],
@@ -2466,7 +2473,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 248,
-  "pregunta": "¿Cuál de estas fuentes NO está en Medina Sidonia: Comendador, Limones o Canaleja?",
+  "pregunta": "¿Qué fuente no está en Medina Sidonia?",
   "respuestas": [
    "Limones"
   ],
@@ -2489,7 +2496,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 249,
-  "pregunta": "¿Cuál de estas órdenes NO tuvo convento en Medina Sidonia: Mínimos, Carmelitas descalzos o Jesuitas?",
+  "pregunta": "¿Qué orden religiosa no tuvo convento en Medina Sidonia?",
   "respuestas": [
    "Jesuitas"
   ],
@@ -2512,7 +2519,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 250,
-  "pregunta": "Tras la dictadura de Franco el primer Alcalde de la democracia fue: ¿Juan Sánchez Sánchez, Julio Moreno Diez o Agustín de la Flor Ramos?",
+  "pregunta": "¿Quién fue el primer alcalde de la democracia tras la dictadura de Franco?",
   "respuestas": [
    "Julio Moreno Diez"
   ],
@@ -2535,7 +2542,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 251,
-  "pregunta": "¿Con cuál de estos municipios NO limita Medina Sidonia: Vejer de la Frontera, Barbate o Tarifa?",
+  "pregunta": "¿Qué municipio costero de la provincia de Cádiz, situado entre Vejer de la Frontera y Tarifa, no limita con Medina Sidonia?",
   "respuestas": [
    "Barbate"
   ],
@@ -2558,7 +2565,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 252,
-  "pregunta": "La Calle Hoces pertenece al: ¿Barrio de Santiago, Barrio de Santa María o En ningún barrio, no existe?",
+  "pregunta": "¿A qué barrio pertenece la Calle Hoces?",
   "respuestas": [
    "Barrio de Santa María"
   ],
@@ -2581,7 +2588,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 253,
-  "pregunta": "¿En qué año se descubrió la Calzada Romana subterránea de la calle Álamo: en 1971, en 1984 o en 1997?",
+  "pregunta": "¿En qué año se descubrió la Calzada Romana subterránea de la calle Álamo?",
   "respuestas": [
    "1997",
    "año 1997",
@@ -2607,7 +2614,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 254,
-  "pregunta": "¿Desde qué siglo se conoce a la Calle Alcázar con ese nombre: desde el siglo XVIII, desde el siglo XIX o desde el siglo XX?",
+  "pregunta": "¿Desde qué siglo se conoce a la Calle Alcázar con ese nombre?",
   "respuestas": [
    "Siglo XX",
    "XX",
@@ -2633,7 +2640,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 255,
-  "pregunta": "El Palacio del Duque de Medina Sidonia estaba junto a: ¿la calle Alcázar, la Puerta del Sol o al Llanete de Herederos?",
+  "pregunta": "¿Junto a qué lugar estaba el Palacio del Duque de Medina Sidonia?",
   "respuestas": [
    "la Puerta del Sol"
   ],
@@ -2656,7 +2663,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 256,
-  "pregunta": "El Colegio Nuestra Señora de la Paz lo promueve: ¿los religiosos de San Agustín, el Duque de Medina Sidonia o Josefa Pardo de Figueroa?",
+  "pregunta": "¿Quién promovió el Colegio Nuestra Señora de la Paz?",
   "respuestas": [
    "Josefa Pardo de Figueroa"
   ],
@@ -2679,7 +2686,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 257,
-  "pregunta": "La calle Muro debe su nombre: ¿a la muralla medieval paralela, a los muros de la antigua iglesia o al muro de la cárcel que había allí?",
+  "pregunta": "¿Por qué se llama así la calle Muro?",
   "respuestas": [
    "a la muralla medieval paralela"
   ],
@@ -2702,7 +2709,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 258,
-  "pregunta": "El Duque de Medina Sidonia es también: ¿Señor de Moguer, Marqués de Villafranca del Bierzo o Conde de Villalba?",
+  "pregunta": "¿Qué otro título nobiliario ostenta el Duque de Medina Sidonia?",
   "respuestas": [
    "Marqués de Villafranca del Bierzo"
   ],
@@ -2725,13 +2732,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 259,
-  "pregunta": "¿Don Diego de Iparraguirre costeó con su dinero? Opciones: «el convento de San Cristóbal», «el convento de Jesús, María y José» o «el hospital del Amor de Dios».",
+  "pregunta": "¿Qué costeó Don Diego de Iparraguirre con su dinero?",
   "respuestas": [
    "el convento de Jesús, María y José",
    "Jesús, María y José"
   ],
-  "pista": "Descarta «el convento de San Cristóbal» y «el hospital del Amor de Dios». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
+  "pista": "Descarta el convento de San Cristóbal y el hospital del Amor de Dios: fue el convento de Jesús, María y José.",
+  "pista2": "La respuesta incluye «Jesús, María y José».",
   "dificultad": 2,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -2749,7 +2756,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 260,
-  "pregunta": "¿Entre qué años ocuparon las tropas francesas Medina Sidonia: entre 1802 y 1804, entre 1806 y 1808 o entre 1810 y 1812?",
+  "pregunta": "¿Entre qué años ocuparon las tropas francesas Medina Sidonia?",
   "respuestas": [
    [
     "1810",
@@ -2759,7 +2766,7 @@ export const PREGUNTAS = [
    "1810-1812",
    "de 1810 a 1812"
   ],
-  "pista": "Descarta las dos primeras opciones. Fue entre 1810 y 1812.",
+  "pista": "Fue entre 1810 y 1812: descarta los otros dos períodos.",
   "pista2": "La respuesta incluye 1810 y 1812.",
   "dificultad": 2,
   "lugar": "Arco de la Pastora",
@@ -2778,7 +2785,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 261,
-  "pregunta": "Según el Dr. Thebussem, ¿cómo se llamaba antes la Calle Tintoreros: del Jaujar, de la Jaula o de la Jauría?",
+  "pregunta": "Según el Dr. Thebussem, ¿cómo se llamaba antes la Calle Tintoreros?",
   "respuestas": [
    [
     "jaujar"
@@ -2803,7 +2810,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 262,
-  "pregunta": "¿Qué uso NO han tenido las Caballerizas del Duque: Archivo Municipal, Casa de Comedias o Cuartel de la Guarnición Real?",
+  "pregunta": "¿Qué uso administrativo NO han tenido las Caballerizas del Duque?",
   "respuestas": [
    "Archivo Municipal"
   ],
@@ -2849,12 +2856,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 264,
-  "pregunta": "En la portada principal de la Iglesia Mayor hay estatuas de San Pedro y de San Pablo: ¿talladas en granito, talladas en mármol de carrara o talladas en alabastro?",
+  "pregunta": "En la portada principal de la Iglesia Mayor hay estatuas de San Pedro y de San Pablo. ¿De qué material están talladas?",
   "respuestas": [
-   "talladas en mármol de carrara"
+   "Mármol de Carrara",
+   "Mármol de carrara",
+   "Talladas en mármol de Carrara",
+   "De mármol de Carrara"
   ],
-  "pista": "Descarta «talladas en granito» y «talladas en alabastro». La respuesta empieza por «T» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «T» y contiene 25 letras.",
+  "pista": "Están talladas en mármol de Carrara: descarta el granito y el alabastro.",
+  "pista2": "La respuesta incluye «mármol de Carrara».",
   "dificultad": 2,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -2863,7 +2873,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "talladas en mármol de carrara",
+  "respuesta_canonica": "Mármol de Carrara",
   "descartes": [
    "talladas en granito",
    "talladas en alabastro"
@@ -2872,7 +2882,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 265,
-  "pregunta": "¿La Casa del Pueblo o sede de la Agrupación Local Socialista estaba? Opciones: «en la ermita de Santa Catalina», «en las caballerizas del Duque» o «en las antiguas oficinas de telégrafos».",
+  "pregunta": "¿Dónde estaba la Casa del Pueblo o sede de la Agrupación Local Socialista?",
   "respuestas": [
    "en la ermita de Santa Catalina"
   ],
@@ -2941,7 +2951,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 268,
-  "pregunta": "La Plaza de La Pastora se llama así por: ¿Una imagen religiosa, Una pastora de la época musulmana o El Arco o Puerta de La Salada?",
+  "pregunta": "¿Por qué se llama así la Plaza de la Pastora?",
   "respuestas": [
    "Una imagen religiosa"
   ],
@@ -2964,7 +2974,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 269,
-  "pregunta": "El Primer Duque de Medina Sidonia se llamaba: ¿Gaspar Pérez de Guzmán, Alonso Pérez de Guzmán o Juan Alonso Pérez de Guzmán?",
+  "pregunta": "¿Cómo se llamaba el Primer Duque de Medina Sidonia?",
   "respuestas": [
    "Juan Alonso Pérez de Guzmán"
   ],
@@ -3010,7 +3020,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 271,
-  "pregunta": "¿En qué año llegó el agua corriente a Medina Sidonia: en 1943, en 1955 o en 1967?",
+  "pregunta": "¿En qué año llegó el agua corriente a Medina Sidonia?",
   "respuestas": [
    "1967",
    "año 1967",
@@ -3036,7 +3046,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 272,
-  "pregunta": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿en la Plaza de la Iglesia Mayor, junto a la Puerta del Sol o en la calle Paseo del Mercado?",
+  "pregunta": "¿Dónde se celebraba el mercado semanal otorgado por Alfonso X en 1268?",
   "respuestas": [
    "Plaza de la Iglesia Mayor",
    "La Plaza de la Iglesia Mayor",
@@ -3084,7 +3094,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 274,
-  "pregunta": "¿Qué ilustre asidonense llegó en 1817 a Capitán general de la Armada? Opciones: «Juan María Villavicencio de la Serna», «Manuel Montes de Oca» o «Diego Butrón y Cortés».",
+  "pregunta": "¿Qué ilustre asidonense llegó en 1817 a Capitán general de la Armada?",
   "respuestas": [
    "Juan María Villavicencio de la Serna",
    "Juan María Villavicencio"
@@ -3269,7 +3279,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 282,
-  "pregunta": "¿Qué célebre rey medieval trajo la importante virgen de alabastro sita en la Iglesia Mayor? Opciones: «Alfonso X \"El Sabio\"», «Fernando III \"El Santo\"» o «Felipe VI \"El Revolucionario\"».",
+  "pregunta": "¿Qué célebre rey medieval trajo la importante virgen de alabastro sita en la Iglesia Mayor?",
   "respuestas": [
    "Alfonso X \"El Sabio\""
   ],
@@ -3292,7 +3302,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 283,
-  "pregunta": "¿De qué época datan los primeros asentamientos en el municipio? Opciones: «Paleolitico», «Época Romana» o «Edad del Bronce Final».",
+  "pregunta": "¿De qué época datan los primeros asentamientos en el municipio?",
   "respuestas": [
    "Edad del Bronce Final"
   ],
@@ -3361,7 +3371,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 286,
-  "pregunta": "En el año 712 la ciudad fue conquistada por: ¿Musa Ibn Nusair, Mohamed VI o Cesar Augusto?",
+  "pregunta": "¿Quién conquistó la ciudad en el año 712?",
   "respuestas": [
    "Musa Ibn Nusair"
   ],
@@ -3430,7 +3440,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 289,
-  "pregunta": "¿Qué se ha encontrado en la calzada romana de Medina Sidonia? Opciones: «Un par de tableros de juegos», «Dientes de hoz» o «Oro».",
+  "pregunta": "¿Qué se ha encontrado en la calzada romana de Medina Sidonia?",
   "respuestas": [
    "Un par de tableros de juegos"
   ],
@@ -3522,7 +3532,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 293,
-  "pregunta": "¿Dónde se situaba el foro de la ciudad de Medina Sidonia en época romana? Opciones: «Plaza de la Muela», «Caminillo» o «Ermita Stos. Pórticos».",
+  "pregunta": "¿Dónde se situaba el foro de la ciudad de Medina Sidonia en época romana?",
   "respuestas": [
    "Plaza de la Muela"
   ],
@@ -3614,7 +3624,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 297,
-  "pregunta": "¿Qué período ocuparon las tropas napoleónicas Medina Sidonia: 1812-1814, 1811-1812 o 1810-1812?",
+  "pregunta": "¿Qué período ocuparon las tropas napoleónicas Medina Sidonia?",
   "respuestas": [
    "1810-1812",
    "1810 a 1812",
@@ -3640,7 +3650,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 298,
-  "pregunta": "¿Por qué la calle cuesta de Maripérez se denomina así? Opciones: «Maripérez fue la fundadora del convento Jesús, María y José», «Maripérez fue un bienhechor seglar del siglo XVII» o «Maripérez fue un alcalde durante la II República».",
+  "pregunta": "¿Quién fue Maripérez, que da nombre a la calle Cuesta de Maripérez?",
   "respuestas": [
    "Maripérez fue un bienhechor seglar del siglo XVII",
    "Un bienhechor seglar del siglo XVII",
@@ -3711,7 +3721,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 203,
-  "pregunta": "Doctor Thebussem era el seudónimo de: ¿Jesús Rivas de Figueroa, Pedro Pardo Bazán o Mariano Pardo de Figueroa?",
+  "pregunta": "¿De quién era seudónimo el Doctor Thebussem?",
   "respuestas": [
    "Mariano Pardo de Figueroa"
   ],
@@ -3734,7 +3744,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 204,
-  "pregunta": "¿Qué otro nombre recibió el \"Arco de la Pastora\"? Opciones: «Arco de las Pasiones», «Puerta de la Salada» o «Puerta de la Cultura».",
+  "pregunta": "¿Qué otro nombre recibió el Arco de la Pastora?",
   "respuestas": [
    "Puerta de la Salada"
   ],
@@ -3780,7 +3790,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 206,
-  "pregunta": "¿Qué asidonense fue miembro de la Real Academia de la Historia y la Lengua? Opciones: «Pascual Cervera», «Guzmán el Bueno» o «Mariano Pardo de Figueroa».",
+  "pregunta": "¿Qué asidonense fue miembro de la Real Academia de la Historia y de la Lengua?",
   "respuestas": [
    "Mariano Pardo de Figueroa"
   ],
@@ -3826,7 +3836,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 208,
-  "pregunta": "¿Qué nombres ha recibido la Plaza de España? Opciones: «Plaza de la República», «Plaza de Pentecostés» o «Plaza del Duque».",
+  "pregunta": "¿Qué otro nombre recibió la Plaza de España?",
   "respuestas": [
    "Plaza de la República"
   ],
@@ -3941,7 +3951,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 213,
-  "pregunta": "¿Quién fue el primer duque de Medina Sidonia? Opciones: «Fernando III», «Don Juan de Guzmán III» o «Alfonso X».",
+  "pregunta": "¿Quién fue el primer duque de Medina Sidonia?",
   "respuestas": [
    "Don Juan de Guzmán III"
   ],
@@ -3964,15 +3974,19 @@ export const PREGUNTAS = [
  },
  {
   "id": 214,
-  "pregunta": "¿Qué ocupaba el lugar donde actualmente se encuentra el colegio «Nuestra Señora de la Paz» en el siglo XIV: una ermita, un hospital o ambas cosas?",
+  "pregunta": "¿Qué dos cosas ocupaban el lugar donde actualmente se encuentra el colegio «Nuestra Señora de la Paz» en el siglo XIV?",
   "respuestas": [
+   [
+    "ermita",
+    "hospital"
+   ],
    "Ambas son correctas",
    "Ambas",
    "Las dos",
    "Ambas cosas"
   ],
-  "pista": "No es solo una ermita ni solo un hospital: las dos opciones son correctas.",
-  "pista2": "La respuesta es «Ambas son correctas».",
+  "pista": "En ese solar había una ermita y un hospital: las dos cosas.",
+  "pista2": "La respuesta menciona «ermita» y «hospital».",
   "dificultad": 3,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -3981,7 +3995,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Ambas son correctas",
+  "respuesta_canonica": "Una ermita y un hospital",
   "descartes": [
    "Una ermita",
    "Un hospital"
@@ -4013,7 +4027,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 216,
-  "pregunta": "¿Qué nos muestra la Gacetilla Notarial? Opciones: «La historia de Medina Sidonia», «La vida en Medina Sidonia a finales del siglo XIX» o «La vida de la Gacetilla, un personaje muy importante en Medina Sidonia a finales del siglo XIX».",
+  "pregunta": "¿Qué nos muestra la Gacetilla Notarial?",
   "respuestas": [
    "La vida en Medina Sidonia a finales del siglo XIX",
    "La vida en Medina a finales del siglo XIX"
@@ -4083,12 +4097,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 219,
-  "pregunta": "¿Dónde nació Josefina, madre de Octavio Paz? Opciones: «En Medina Sidonia», «En Tijuana» o «No se sabe dónde nació».",
+  "pregunta": "¿Dónde nació Josefina, madre de Octavio Paz?",
   "respuestas": [
-   "No se sabe dónde nació"
+   "No se sabe dónde nació",
+   "No se sabe",
+   "No se conoce"
   ],
-  "pista": "Descarta «En Medina Sidonia» y «En Tijuana». La respuesta empieza por «N» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «N» y contiene 18 letras.",
+  "pista": "No se sabe dónde nació: descarta Medina Sidonia y Tijuana.",
+  "pista2": "No se sabe dónde nació: descarta Medina Sidonia y Tijuana.",
   "dificultad": 3,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -4106,9 +4122,10 @@ export const PREGUNTAS = [
  },
  {
   "id": 220,
-  "pregunta": "El actual Duque de Medina Sidonia trabaja como: ¿abogado laboralista, profesor de Historia o no tiene una profesión reconocida?",
+  "pregunta": "¿A qué se dedica profesionalmente el actual Duque de Medina Sidonia?",
   "respuestas": [
-   "profesor de Historia"
+   "profesor de Historia",
+   "Es profesor de Historia"
   ],
   "pista": "Descarta «abogado laboralista» y «no tiene una profesión reconocida». La respuesta empieza por «P» y tiene 3 palabras.",
   "pista2": "La respuesta empieza por «P» y contiene 18 letras.",
@@ -4129,7 +4146,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 221,
-  "pregunta": "La calle Siñigo se llama así por: ¿un destacado soldado asidonense, el vicario Francisco de Paula Siñigo o un alcaide y corregidor de la ciudad?",
+  "pregunta": "¿Por qué se llama así la calle Siñigo?",
   "respuestas": [
    "El vicario Francisco de Paula Siñigo",
    "Francisco de Paula Siñigo"
@@ -4153,7 +4170,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 222,
-  "pregunta": "La calle San Antonio pertenece al: ¿Barrio de Santiago, Barrio de Santa María o Barrio de San Juan de Dios?",
+  "pregunta": "¿A qué barrio pertenece la calle San Antonio?",
   "respuestas": [
    "Barrio de Santa María"
   ],
@@ -4176,7 +4193,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 223,
-  "pregunta": "El Llanete de Herederos se llama así en recuerdo de: ¿los herederos del Vicario Martinez, los herederos de la Cabeza del Toro o dos caballeros muertos en batalla?",
+  "pregunta": "¿En recuerdo de qué se llama Llanete de Herederos?",
   "respuestas": [
    "dos caballeros muertos en batalla"
   ],
@@ -4199,7 +4216,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 224,
-  "pregunta": "¿La Casa de los Niños Expósitos estaba en? Opciones: «la Calle Desconsuelo», «la Calle Misericordia» o «la Plaza de la Iglesia Mayor».",
+  "pregunta": "¿Dónde estaba la Casa de los Niños Expósitos?",
   "respuestas": [
    "la Plaza de la Iglesia Mayor"
   ],
@@ -4222,7 +4239,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 225,
-  "pregunta": "¿Qué había en el solar del actual hotel Medina Sidonia (Cabeza del Toro): una iglesia y hospital, la antigua plaza de abastos o la carnicería vieja?",
+  "pregunta": "¿Qué había antes en el solar del actual hotel Medina Sidonia (Cabeza del Toro)?",
   "respuestas": [
    "La carnicería vieja",
    "Carnicería vieja",
@@ -4231,10 +4248,10 @@ export const PREGUNTAS = [
   "pista": "Descarta la iglesia y hospital y la antigua plaza de abastos. Era la carnicería vieja.",
   "pista2": "La respuesta es la carnicería vieja.",
   "dificultad": 3,
-  "lugar": "Plaza de Abastos",
+  "lugar": "Fuente Salada",
   "coords": [
-   -27,
-   -62.5
+   -89,
+   -414
   ],
   "imagen": null,
   "autorfoto": null,
@@ -4247,7 +4264,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 226,
-  "pregunta": "La Calle Cervantes se llama así por: ¿un destacado soldado asidonense, el vicario Francisco Cervantes o el autor de El Quijote?",
+  "pregunta": "¿Por qué se llama así la calle Cervantes?",
   "respuestas": [
    "un destacado soldado asidonense"
   ],
@@ -4270,7 +4287,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 227,
-  "pregunta": "¿Qué es hoy la Puerta de Jerez: una puerta de la Iglesia Mayor, una calle o un nombre antiguo perdido?",
+  "pregunta": "¿Qué es hoy la Puerta de Jerez?",
   "respuestas": [
    [
     "una calle"
@@ -4344,7 +4361,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 230,
-  "pregunta": "¿Quién era Simi Cohen? Opciones: «una mujer que se hizo monja en Medina», «una mujer que se hizo monja en Gibraltar» o «una mujer que fue maestra en Medina».",
+  "pregunta": "¿Quién era Simi Cohen?",
   "respuestas": [
    "Una mujer que se hizo monja en Medina",
    "Una mujer que se hizo monja"
@@ -4437,7 +4454,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 234,
-  "pregunta": "¿A qué siglo pertenece la Iglesia de Santiago el Mayor: finales del siglo XVI, principios del siglo XVI o finales del siglo XV?",
+  "pregunta": "¿A qué siglo pertenece la Iglesia de Santiago el Mayor?",
   "respuestas": [
    "Principios del siglo XVI",
    "Principios del XVI",
@@ -4463,7 +4480,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 235,
-  "pregunta": "¿En qué siglo se construyeron las Caballerizas del Duque: en el siglo XVI, en el siglo XX o en el siglo IX?",
+  "pregunta": "¿En qué siglo se construyeron las Caballerizas del Duque?",
   "respuestas": [
    "Siglo XVI",
    "XVI",
@@ -4512,7 +4529,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 237,
-  "pregunta": "¿Dónde se encuentra este águila? Opciones: «En la iglesia Mayor», «En el Ayuntamiento» o «En la iglesia San Juan».",
+  "pregunta": "¿Dónde se encuentra este águila?",
   "respuestas": [
    "En la iglesia Mayor"
   ],
@@ -4535,7 +4552,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 238,
-  "pregunta": "¿Qué iglesia es la que da nombre a la Plaza de Santiago: la iglesia Mayor, la iglesia de Santiago o la Iglesia Victoria?",
+  "pregunta": "¿Qué iglesia es la que da nombre a la Plaza de Santiago?",
   "respuestas": [
    [
     "iglesia de santiago"
@@ -4655,11 +4672,11 @@ export const PREGUNTAS = [
  },
  {
   "id": 4,
-  "pregunta": "¿Cuál de estas películas NO se rodó en Medina Sidonia: «Puebla de Mujeres», «El día que nací yo» o «Las cosas del querer»?",
+  "pregunta": "¿Qué película musical española de 1989, dirigida por Jaime Chávarri, no se rodó en Medina Sidonia?",
   "respuestas": [
    "Las cosas del querer"
   ],
-  "pista": "Descarta «Puebla de Mujeres» y «El día que nací yo». NO se rodó aquí «Las cosas del querer».",
+  "pista": "Descarta «Puebla de Mujeres» y «El día que nací yo»: la película de 1989 no se rodó en Medina.",
   "pista2": "La respuesta es «Las cosas del querer».",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
@@ -4770,12 +4787,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 9,
-  "pregunta": "¿Dónde establecieron posteriormente la casa-hospital (antiguo San Juan de Dios)? Opciones: «actual mercadona», «actual Iglesia de la Victoria» o «actual cementerio».",
+  "pregunta": "¿Dónde establecieron posteriormente la casa-hospital del antiguo San Juan de Dios?",
   "respuestas": [
+   "La iglesia de la Victoria",
+   "Iglesia de la Victoria",
+   "En la iglesia de la Victoria",
    "actual Iglesia de la Victoria"
   ],
-  "pista": "Descarta «actual mercadona» y «actual cementerio». La respuesta empieza por «A» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 25 letras.",
+  "pista": "Se trasladó a la iglesia de la Victoria.",
+  "pista2": "La respuesta incluye «Victoria».",
   "dificultad": 4,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -4784,7 +4804,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "actual Iglesia de la Victoria",
+  "respuesta_canonica": "La iglesia de la Victoria",
   "descartes": [
    "actual mercadona",
    "actual cementerio"
@@ -4865,7 +4885,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 13,
-  "pregunta": "La calle Cilla, antes de la Cilla, debe su nombre: ¿A Sor María de la Cilla, A un almacén de granos o A una piedra o roca grande?",
+  "pregunta": "¿A qué debe su nombre la calle Cilla, antes llamada de la Cilla?",
   "respuestas": [
    "A un almacén de granos"
   ],
@@ -4911,7 +4931,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 15,
-  "pregunta": "¿Cuál fue el último alcalde republicano de Medina Sidonia: Ángel Ruiz Enciso, Antonio Puelles o Ángel Butrón?",
+  "pregunta": "¿Quién fue el último alcalde republicano de Medina Sidonia?",
   "respuestas": [
    [
     "angel ruiz enciso"
@@ -5035,7 +5055,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 21,
-  "pregunta": "¿Cuál de estos lugares NO es una pedanía de Medina Sidonia: Badalejos, Yeguada o San José de Malcocinado?",
+  "pregunta": "¿Qué pedanía de Medina Sidonia no existe?",
   "respuestas": [
    "Yeguada"
   ],
@@ -5058,14 +5078,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 22,
-  "pregunta": "¿Hay en Medina algún palacio ducal? Opciones: «Sí, pero se transformó en ayuntamiento», «No, porque fue destruido» o «No, sólo unas caballerizas».",
+  "pregunta": "¿Hay en Medina algún palacio ducal?",
   "respuestas": [
    "No, porque fue destruido",
    "No porque fue destruido",
    "No, fue destruido"
   ],
-  "pista": "Descarta «Sí, pero se transformó en ayuntamiento» y «No, sólo unas caballerizas». La respuesta empieza por «N» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «N» y contiene 20 letras.",
+  "pista": "No queda ninguno: el palacio ducal fue destruido.",
+  "pista2": "La respuesta empieza por «No» y menciona que fue destruido.",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -5083,7 +5103,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 23,
-  "pregunta": "¿Qué otro nombre tuvo en el pasado la Alameda? Opciones: «Plaza de Andalucía», «Plaza del Duque» o «Plaza de la Muela».",
+  "pregunta": "¿Qué otro nombre tuvo en el pasado la Alameda?",
   "respuestas": [
    "Plaza de la Muela"
   ],
@@ -5129,7 +5149,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 25,
-  "pregunta": "¿Qué pueblo saqueó Medina en la Edad Media (siglo IX): los ingleses, los franceses o los normandos?",
+  "pregunta": "¿Qué pueblo saqueó Medina en la Edad Media (siglo IX)?",
   "respuestas": [
    "Los normandos o vikingos",
    "Los normandos",
@@ -5269,7 +5289,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 31,
-  "pregunta": "¿Dónde se situaba la antigua plaza de toros de la localidad? Opciones: «En la alameda», «Junto al centro de salud» o «En el prado de la feria».",
+  "pregunta": "¿Dónde se situaba la antigua plaza de toros de la localidad?",
   "respuestas": [
    "Junto al centro de salud"
   ],
@@ -5292,7 +5312,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 32,
-  "pregunta": "¿Qué ruta destaca las iglesias, los conventos, el Conjunto Arqueológico Romano y la Calzada Romana: Ruta de los Patios, Ruta de las Exposiciones o Ruta de los Monumentos?",
+  "pregunta": "¿Qué ruta destaca las iglesias, los conventos, el Conjunto Arqueológico Romano y la Calzada Romana?",
   "respuestas": [
    [
     "ruta de los monumentos"
@@ -5389,7 +5409,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 36,
-  "pregunta": "¿Cuál es el ducado hereditario vigente más antiguo del Reino de España? Opciones: «Ducado de Medina Sidonia», «Ducado de Arjona» o «Ducado de Alba».",
+  "pregunta": "¿Cuál es el ducado hereditario vigente más antiguo del Reino de España?",
   "respuestas": [
    "Ducado de Medina Sidonia"
   ],
@@ -5469,7 +5489,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 39,
-  "pregunta": "¿De qué siglo datan las cloacas romanas: del siglo I a.C., del siglo I d.C. o del siglo III d.C.?",
+  "pregunta": "¿De qué siglo datan las cloacas romanas?",
   "respuestas": [
    "Siglo I d.C.",
    "I d.C.",
@@ -5495,9 +5515,12 @@ export const PREGUNTAS = [
  },
  {
   "id": 40,
-  "pregunta": "El actual Duque de Medina Sidonia es el: ¿Vigésimo segundo, Trigésimo cuarto o Cuadragésimo primero?",
+  "pregunta": "¿Qué número de duque es el actual Duque de Medina Sidonia?",
   "respuestas": [
-   "Vigésimo segundo"
+   "Vigésimo segundo",
+   "22",
+   "22º",
+   "22.º"
   ],
   "pista": "Descarta «Trigésimo cuarto» y «Cuadragésimo primero». La respuesta empieza por «V» y tiene 2 palabras.",
   "pista2": "La respuesta empieza por «V» y contiene 15 letras.",
@@ -5541,7 +5564,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 42,
-  "pregunta": "¿Dónde estaba la antigua puerta de la Carnicería Vieja? Opciones: «detrás de la Iglesia Mayor», «en la calle San Agustín» o «en el Llanete de Herederos».",
+  "pregunta": "¿Dónde estaba la antigua puerta de la Carnicería Vieja?",
   "respuestas": [
    "en el Llanete de Herederos"
   ],
@@ -5564,12 +5587,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 43,
-  "pregunta": "La superficie del término municipal de Medina Sidonia es cercana a los: ¿50 kilómetros cuadrados, 250 kilómetros cuadrados o 500 kilómetros cuadrados?",
+  "pregunta": "¿Cuántos kilómetros cuadrados tiene aproximadamente el término municipal de Medina Sidonia?",
   "respuestas": [
-   "500 kilómetros cuadrados"
+   "500 kilómetros cuadrados",
+   "500 km2",
+   "500 km²",
+   "500"
   ],
-  "pista": "Descarta «50 kilómetros cuadrados» y «250 kilómetros cuadrados». La respuesta empieza por «5» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «5» y contiene 22 letras.",
+  "pista": "Descarta 50 y 250 kilómetros cuadrados: ronda los 500.",
+  "pista2": "La respuesta es 500 kilómetros cuadrados (también vale «500 km²»).",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -5587,12 +5613,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 44,
-  "pregunta": "La ciudad de Medina Sidonia tiene un desnivel sobre las llanuras cercanas: ¿de poco más de cien metros, de poco más de doscientos metros o de poco más de trescientos metros?",
+  "pregunta": "¿Cuál es el desnivel de Medina Sidonia sobre las llanuras cercanas?",
   "respuestas": [
-   "de poco más de doscientos metros"
+   "de poco más de doscientos metros",
+   "poco más de doscientos metros",
+   "más de doscientos metros"
   ],
-  "pista": "Descarta «de poco más de cien metros» y «de poco más de trescientos metros». La respuesta empieza por «P» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 25 letras.",
+  "pista": "Descarta cien y trescientos metros: es de poco más de doscientos.",
+  "pista2": "La respuesta incluye «doscientos metros».",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -5633,7 +5661,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 46,
-  "pregunta": "La antigua calle de la Cárcel es hoy: ¿La calle Vicario Martínez, La calle San Isidro o La calle Porvenir?",
+  "pregunta": "¿Cómo se llama hoy la antigua calle de la Cárcel?",
   "respuestas": [
    "La calle Vicario Martínez"
   ],
@@ -5656,7 +5684,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 47,
-  "pregunta": "¿Cómo se llamaba antes la Plaza de las Descalzas: Plaza de las Monjas de Arriba, Plazuela del Duque o Plazuela de la Puerta del Sol?",
+  "pregunta": "¿Cómo se llamaba antes la Plaza de las Descalzas?",
   "respuestas": [
    [
     "plazuela del duque"
@@ -5706,12 +5734,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 49,
-  "pregunta": "La mayor elevación de Medina Sidonia sobre el nivel del mar: ¿es de 266 metros, es de 339 metros o es de 633 metros?",
+  "pregunta": "¿Cuál es la mayor elevación de Medina Sidonia sobre el nivel del mar?",
   "respuestas": [
-   "es de 633 metros"
+   "es de 633 metros",
+   "633 metros",
+   "de 633 metros"
   ],
-  "pista": "Descarta «es de 266 metros» y «es de 339 metros». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 13 letras.",
+  "pista": "Descarta 266 y 339 metros: es de 633 metros.",
+  "pista2": "La respuesta es 633 metros.",
   "dificultad": 4,
   "lugar": "Arco de Belén",
   "coords": [
@@ -5729,12 +5759,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 50,
-  "pregunta": "La Calle Bohórquez se llama así por D. Francisco Bohórquez: ¿Ganadero de Medina Sidonia, Sacerdote de la Iglesia Mayor o Alcalde de Medina Sidonia?",
+  "pregunta": "¿Qué cargo tenía D. Francisco Bohórquez, que da nombre a la calle Bohórquez?",
   "respuestas": [
-   "Alcalde de Medina Sidonia"
+   "Alcalde de Medina Sidonia",
+   "Alcalde"
   ],
-  "pista": "Descarta «Ganadero de Medina Sidonia» y «Sacerdote de la Iglesia Mayor». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 22 letras.",
+  "pista": "Descarta ganadero y sacerdote: fue alcalde de Medina Sidonia.",
+  "pista2": "La respuesta es «alcalde de Medina Sidonia» (también vale «alcalde»).",
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -5775,7 +5806,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 52,
-  "pregunta": "La calle Postiguillo debe su nombre: ¿a Don Luis Pérez de Postiguillo, a la casa de los Postiguillos o a una puerta abierta en la muralla?",
+  "pregunta": "¿A qué debe su nombre la calle Postiguillo?",
   "respuestas": [
    "a una puerta abierta en la muralla"
   ],
@@ -5798,7 +5829,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 53,
-  "pregunta": "¿Con cuál de estos municipios NO limita Medina Sidonia: Puerto Real, Conil de la Frontera o Vejer de la Frontera?",
+  "pregunta": "¿Qué municipio costero de la provincia de Cádiz, famoso por sus playas y situado entre Chiclana y Vejer, no limita con Medina Sidonia?",
   "respuestas": [
    "Conil de la Frontera"
   ],
@@ -5821,7 +5852,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 54,
-  "pregunta": "La calle Hoces se llama así por: ¿unos hoyos que allí existían, unas herramientas de labranza o un personaje famoso?",
+  "pregunta": "¿A qué debe su nombre la calle Hoces?",
   "respuestas": [
    "un personaje famoso"
   ],
@@ -5844,7 +5875,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 55,
-  "pregunta": "¿Cuál es la vía pecuaria más importante de Medina Sidonia: la Cañada Real de Algeciras, la Cañada de La Mesa o el Padrón de Maluza?",
+  "pregunta": "¿Cuál es la vía pecuaria más importante de Medina Sidonia?",
   "respuestas": [
    "Cañada Real de Algeciras"
   ],
@@ -5892,7 +5923,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 57,
-  "pregunta": "Alonso Pérez de Guzmán, el Bueno, defensor de Tarifa fue: ¿Primer Señor de Sanlúcar, Primer Conde de Tarifa o Primer Duque de Medina Sidonia?",
+  "pregunta": "¿Qué fue Alonso Pérez de Guzmán, el Bueno, defensor de Tarifa?",
   "respuestas": [
    "Primer Señor de Sanlúcar"
   ],
@@ -5915,7 +5946,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 58,
-  "pregunta": "¿Cuál de estos montes NO pertenece a Medina Sidonia: Berrueco, Atalaya o Montero?",
+  "pregunta": "¿Qué monte no pertenece a Medina Sidonia?",
   "respuestas": [
    "Montero"
   ],
@@ -5938,7 +5969,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 59,
-  "pregunta": "¿En qué siglo nació el Vicario Martínez: en el siglo XVIII, en el siglo XIX o en el siglo XX?",
+  "pregunta": "¿En qué siglo nació el Vicario Martínez?",
   "respuestas": [
    "Siglo XVIII",
    "XVIII",
@@ -5963,12 +5994,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 60,
-  "pregunta": "Joaquín María Enrile y Méndez de Sotomayor era: ¿Padrino del Vicario Martínez, Confesor del Vicario Martínez o Sobrino del Vicario Martínez?",
+  "pregunta": "¿Qué parentesco tenía Joaquín María Enrile y Méndez de Sotomayor con el Vicario Martínez?",
   "respuestas": [
-   "Sobrino del Vicario Martínez"
+   "Sobrino del Vicario Martínez",
+   "Sobrino del Vicario",
+   "Sobrino"
   ],
-  "pista": "Descarta «Padrino del Vicario Martínez» y «Confesor del Vicario Martínez». La respuesta empieza por «S» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 25 letras.",
+  "pista": "Era sobrino del Vicario Martínez.",
+  "pista2": "La respuesta es «sobrino del Vicario Martínez» (también vale «sobrino»).",
   "dificultad": 4,
   "lugar": "Plazuela de Santiago",
   "coords": [
@@ -5986,14 +6019,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 61,
-  "pregunta": "¿Oficialmente la calle Ancha está en el barrio? Opciones: «De los Cernícalos», «De Santa María» o «En ninguno, no existe».",
+  "pregunta": "¿A qué barrio pertenece oficialmente la calle Ancha de Medina Sidonia?",
   "respuestas": [
    "En ninguno, no existe",
    "En ninguno",
-   "No existe"
+   "No existe",
+   "En ningún barrio, no existe"
   ],
-  "pista": "Descarta «De los Cernícalos» y «De Santa María». La respuesta empieza por «N» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «N» y contiene 15 letras.",
+  "pista": "Oficialmente no existe la calle Ancha: no está en ningún barrio.",
+  "pista2": "La respuesta es «en ninguno, no existe» (también vale «no existe»).",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -6267,13 +6301,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 73,
-  "pregunta": "¿Qué ponía en la inscripción de la ermita de Medina Sidonia: «Lepero re vonit sed sacru», «Veni, vidi, vici» o «Si vis pacem bellum»?",
+  "pregunta": "¿Qué ponía en la inscripción de la ermita de Medina Sidonia?",
   "respuestas": [
    [
     "lepero"
    ]
   ],
-  "pista": "No es ninguna de las dos frases latinas famosas. La opción correcta empieza por «Lepero».",
+  "pista": "No es ninguna de las dos frases latinas famosas: la inscripción empieza por «Lepero».",
   "pista2": "La respuesta contiene la palabra «Lepero».",
   "dificultad": 4,
   "lugar": "Ayuntamiento",
@@ -6407,7 +6441,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 79,
-  "pregunta": "¿Quién fue el fundador del hospital de Jesús (antiguo San Juan de Dios)? Opciones: «el Padre Agustino de la Vega», «padre Fray Juan Pecador» o «Padre Fray Paco Bueno».",
+  "pregunta": "¿Quién fue el fundador del hospital de Jesús (antiguo San Juan de Dios)?",
   "respuestas": [
    "padre Fray Juan Pecador"
   ],
@@ -6593,7 +6627,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 87,
-  "pregunta": "¿Con qué época se llamó Assidone al territorio de Medina Sidonia: 317 d.C., siglo I a.C. o 202 d.C.?",
+  "pregunta": "¿En qué año se llamó Assidone al territorio de Medina Sidonia?",
   "respuestas": [
    "317 d.C.",
    "317 d.C",
@@ -6796,7 +6830,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 95,
-  "pregunta": "¿La Puerta o Arco de Belén anteriormente fue conocida/o como? Opciones: «Puerta de los Cristianos», «Arco de los Moros» o «Arco de los Gitanos».",
+  "pregunta": "¿Cómo se llamaba antiguamente la Puerta o Arco de Belén?",
   "respuestas": [
    "Arco de los Gitanos"
   ],
@@ -6819,7 +6853,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 96,
-  "pregunta": "El padrón vecinal de 1.747 se hace a petición del: ¿Consejo de Castilla, Consejo de Ministros o Gobernador Civil?",
+  "pregunta": "¿A petición de quién se hizo el padrón vecinal de 1747?",
   "respuestas": [
    "Consejo de Castilla"
   ],
@@ -6842,7 +6876,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 97,
-  "pregunta": "¿Cuántos vecinos cabezas de familia había en Medina Sidonia en el año 1747: 2378, 5343 o 10701?",
+  "pregunta": "¿Cuántos vecinos cabezas de familia había en Medina Sidonia en el año 1747?",
   "respuestas": [
    "2378",
    "2.378",
@@ -6868,7 +6902,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 98,
-  "pregunta": "¿Cuál de estos personajes asidonenses fue obispo católico: Itiza, Felix o Pimenio?",
+  "pregunta": "¿Qué personaje asidonense fue obispo católico?",
   "respuestas": [
    "Pimenio"
   ],
@@ -6891,7 +6925,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 99,
-  "pregunta": "El mercado semanal otorgado por Alfonso X en 1268 se celebraba: ¿todos los lunes, todos los jueves o todos los sábados?",
+  "pregunta": "¿Qué día de la semana se celebraba el mercado semanal otorgado por Alfonso X en 1268?",
   "respuestas": [
    "Todos los jueves"
   ],
@@ -6914,7 +6948,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 100,
-  "pregunta": "¿Qué médico titular del real hospital de San Juan de Dios encontramos en 1808 y 1809? Opciones: «don Manuel García», «don Juan Candón y ordoñez» o «don José de Mena y Cela».",
+  "pregunta": "¿Qué médico titular del real hospital de San Juan de Dios encontramos en 1808 y 1809?",
   "respuestas": [
    "don José de Mena y Cela",
    "José de Mena y Cela"
@@ -6962,7 +6996,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 102,
-  "pregunta": "¿Dónde se encontraba el hospital del Dulce nombre de Jesús? Opciones: «en la iglesia San Juan de Dios», «en la iglesia Santiago» o «en la iglesia Victoria».",
+  "pregunta": "¿Dónde se encontraba el hospital del Dulce Nombre de Jesús?",
   "respuestas": [
    "en la iglesia Victoria"
   ],
@@ -7054,7 +7088,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 106,
-  "pregunta": "¿Qué es el torreón de Doña Blanca: una torre albarrana, un convento o una escuela?",
+  "pregunta": "¿Qué es el torreón de Doña Blanca?",
   "respuestas": [
    "Una torre albarrana",
    "Torre albarrana",
@@ -7356,7 +7390,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 119,
-  "pregunta": "¿Cuál de estos barrios NO pertenece a Medina Sidonia: Santa Catalina, San Diego o Huerto de Carlos III?",
+  "pregunta": "¿Qué barrio no pertenece a Medina Sidonia?",
   "respuestas": [
    "San Diego"
   ],
@@ -7402,7 +7436,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 121,
-  "pregunta": "Medina Sidonia fue ocupada por las tropas napoleónicas entre los años: ¿1810 y 1812, 1812 y 1815 o 1803 y 1806?",
+  "pregunta": "¿Entre qué años ocuparon las tropas napoleónicas Medina Sidonia?",
   "respuestas": [
    [
     "1810",
@@ -7428,7 +7462,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 122,
-  "pregunta": "La declaración del Cantón Independiente de Medina Sidonia ocurrió en: ¿1812.0, 1873.0 o 1847.0?",
+  "pregunta": "¿En qué año se proclamó el Cantón Independiente de Medina Sidonia?",
   "respuestas": [
    "1873"
   ],
@@ -7451,12 +7485,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 123,
-  "pregunta": "¿Quién fue Pascual Cervera Topete? Opciones: «Un Almirante de la Armada Española», «Un misionero muy reconocido» o «Un dictador del siglo XIX».",
+  "pregunta": "¿Quién fue Pascual Cervera Topete?",
   "respuestas": [
-   "Un Almirante de la Armada Española"
+   "Un Almirante de la Armada Española",
+   "Almirante de la Armada Española",
+   "Un almirante",
+   "Almirante"
   ],
-  "pista": "Descarta «Un misionero muy reconocido» y «Un dictador del siglo XIX». La respuesta empieza por «A» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 27 letras.",
+  "pista": "Fue un almirante de la Armada Española.",
+  "pista2": "La respuesta incluye «almirante».",
   "dificultad": 4,
   "lugar": "Calle Atahona",
   "coords": [
@@ -7520,7 +7557,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 126,
-  "pregunta": "¿Qué insecto es el más conocido en Medina Sidonia por sus plagas en sus huertos? (Prado de la Feria): ¿Procesionaria del Pinus Pinea, Saltamontes o Gorgojo de las palmeras?",
+  "pregunta": "¿Qué insecto es el más conocido en Medina Sidonia por sus plagas en sus huertos, en el Prado de la Feria?",
   "respuestas": [
    "Procesionaria del Pinus Pinea"
   ],
@@ -7543,7 +7580,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 127,
-  "pregunta": "¿Cómo se llamaba antiguamente el Arco de la Pastora? Opciones: «Arco de los Gitanos», «Puerta de la Salada» o «Puerta del Mar».",
+  "pregunta": "¿Cómo se llamaba antiguamente el Arco de la Pastora?",
   "respuestas": [
    "Puerta de la Salada"
   ],
@@ -7803,7 +7840,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 138,
-  "pregunta": "¿Quién fundó el hospital de Santa María? Opciones: «El Duque Don Alonso Pérez de Guzmán», «La hermana del Duque Don Alonso Pérez de Guzmán» o «La madre del Duque Don Alonso Pérez de Guzmán».",
+  "pregunta": "¿Quién fundó el hospital de Santa María?",
   "respuestas": [
    "La madre del Duque Don Alonso Pérez de Guzmán",
    "La madre del duque Alonso Pérez de Guzmán",
@@ -7828,7 +7865,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 139,
-  "pregunta": "¿Cuándo se proclamó la Virgen de la Paz como patrona de Medina Sidonia? Opciones: «El 31 de diciembre de 1803», «El 2 de Noviembre de 1801» o «El 4 de diciembre de 1802».",
+  "pregunta": "¿Cuándo se proclamó la Virgen de la Paz como patrona de Medina Sidonia?",
   "respuestas": [
    "El 4 de diciembre de 1802"
   ],
@@ -7920,7 +7957,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 143,
-  "pregunta": "¿En qué siglo perdieron los fenicios la posesión de Medina Sidonia: en el siglo X a.C., en el siglo IV a.C. o en el siglo VI a.C.?",
+  "pregunta": "¿En qué siglo perdieron los fenicios la posesión de Medina Sidonia?",
   "respuestas": [
    "Siglo VI a.C.",
    "VI a.C.",
@@ -8111,12 +8148,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 151,
-  "pregunta": "De entre los Municipios de la Comarca de La Janda Medina Sidonia es: ¿el segundo de más población, el tercero de más población o el cuarto de más población?",
+  "pregunta": "¿Qué puesto ocupa Medina Sidonia por población entre los municipios de la Comarca de La Janda?",
   "respuestas": [
-   "el cuarto de más población"
+   "el cuarto de más población",
+   "cuarto de más población",
+   "el cuarto",
+   "cuarto"
   ],
-  "pista": "Descarta «el segundo de más población» y «el tercero de más población». La respuesta empieza por «C» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 20 letras.",
+  "pista": "Descarta el segundo y el tercero: es el cuarto de más población.",
+  "pista2": "La respuesta es «el cuarto de más población» (también vale «cuarto»).",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -8134,7 +8174,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 152,
-  "pregunta": "La calle Misericordia lleva este nombre por: ¿Un antiguo hospital, Una monja de las Descalzas o La mujer de Iparraguirre?",
+  "pregunta": "¿Por qué se llama así la calle Misericordia?",
   "respuestas": [
    "Un antiguo hospital"
   ],
@@ -8157,7 +8197,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 153,
-  "pregunta": "¿Hasta qué año estuvo el Ducado de Medina Sidonia en manos de los Pérez de Guzmán: hasta 1779, hasta 1821 o hasta 1936?",
+  "pregunta": "¿Hasta qué año estuvo el Ducado de Medina Sidonia en manos de los Pérez de Guzmán?",
   "respuestas": [
    "1779",
    "hasta 1779",
@@ -8183,12 +8223,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 154,
-  "pregunta": "El Convento de San Cristóbal y Santa Rita: ¿es una obra mudéjar, es una obra gótico renacentista o es una obra barroca?",
+  "pregunta": "¿De qué estilo es el Convento de San Cristóbal y Santa Rita?",
   "respuestas": [
-   "es una obra barroca"
+   "Barroco",
+   "Obra barroca",
+   "Es una obra barroca",
+   "Barroca"
   ],
-  "pista": "Descarta «es una obra mudéjar» y «es una obra gótico renacentista». La respuesta empieza por «E» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 16 letras.",
+  "pista": "Es una obra barroca: descarta el mudéjar y el gótico renacentista.",
+  "pista2": "La respuesta es «barroco» (también vale «obra barroca»).",
   "dificultad": 4,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -8197,7 +8240,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "es una obra barroca",
+  "respuesta_canonica": "Barroco",
   "descartes": [
    "es una obra mudéjar",
    "es una obra gótico renacentista"
@@ -8229,7 +8272,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 156,
-  "pregunta": "El asidonense Don Juan de Villavicencio fue: ¿Prior del Convento de San Agustín, Obispo de la Diócesis de Cádiz o Regente del Reino de España?",
+  "pregunta": "¿Qué fue el asidonense Don Juan de Villavicencio?",
   "respuestas": [
    "Regente del Reino de España"
   ],
@@ -8252,7 +8295,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 157,
-  "pregunta": "De los ducados vigente más antiguos de España el de Medina Sidonia es: ¿el más antiguo, el segundo más antiguo o el tercero más antiguo?",
+  "pregunta": "¿Qué lugar ocupa el ducado de Medina Sidonia entre los ducados vigentes más antiguos de España?",
   "respuestas": [
    "el más antiguo"
   ],
@@ -8275,7 +8318,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 158,
-  "pregunta": "La calle Desconsuelo se llama así por: ¿Doña Consuelo López de Aguilar, el terremoto de 1.750 o las beatas que iban a los entierros?",
+  "pregunta": "¿Por qué se llama así la calle Desconsuelo?",
   "respuestas": [
    "Las beatas que iban a los entierros",
    "Las beatas de los entierros"
@@ -8299,7 +8342,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 159,
-  "pregunta": "La construcción del Arco de La Pastora o Puerta de la Salada se data: ¿en el siglo VIII, en el siglo X o en el siglo XII?",
+  "pregunta": "¿En qué siglo se data la construcción del Arco de la Pastora o Puerta de la Salada?",
   "respuestas": [
    "en el siglo X"
   ],
@@ -8322,7 +8365,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 160,
-  "pregunta": "El agua potable en Medina Sidonia procede de: ¿del embalse de los Hurones, del embalse del Guadarranque o de los manantiales del Tempul?",
+  "pregunta": "¿De dónde procede el agua potable de Medina Sidonia?",
   "respuestas": [
    "del embalse de los Hurones"
   ],
@@ -8345,7 +8388,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 161,
-  "pregunta": "La talla del Cristo del Perdón de 1679 de la Iglesia Mayor es obra de: ¿Antonio Muñoz Molina, Pedro Roldán o Antonio Castillo Lastrucci?",
+  "pregunta": "¿De quién es obra la talla del Cristo del Perdón de 1679 de la Iglesia Mayor?",
   "respuestas": [
    "Pedro Roldán"
   ],
@@ -8368,7 +8411,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 162,
-  "pregunta": "La monjas agustinas recoletas son las del: ¿convento de Jesús, María y José, hospital del Amor de Dios o colegio Nuestra Señora de la Paz?",
+  "pregunta": "¿En qué convento están las monjas agustinas recoletas de Medina Sidonia?",
   "respuestas": [
    "convento de Jesús, María y José",
    "Jesús, María y José"
@@ -8392,7 +8435,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 163,
-  "pregunta": "¿Cuántos municipios componen la Comarca de La Janda: cuatro, siete o nueve?",
+  "pregunta": "¿Cuántos municipios componen la Comarca de La Janda?",
   "respuestas": [
    "Siete municipios",
    "Siete",
@@ -8418,7 +8461,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 164,
-  "pregunta": "El Torreón o Torre de Doña Blanca lleva este nombre en recuerdo de la esposa: ¿del Rey Don Pedro I, del Rey Castellano Alfonso VI o del Duque D. Alonso Pérez de Guzmán?",
+  "pregunta": "¿De qué rey era esposa Doña Blanca, en cuyo recuerdo lleva su nombre el Torreón de Doña Blanca?",
   "respuestas": [
    "del Rey Don Pedro I"
   ],
@@ -8441,12 +8484,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 165,
-  "pregunta": "La calle Mateo de Guevara debe su nombre a Mateo de Guevara que: ¿era un rico hacendado asidonense, era un ilustre marino del siglo XVII o era comisario de la Inquisición?",
+  "pregunta": "¿Qué cargo tenía Mateo de Guevara, que da nombre a la calle Mateo de Guevara?",
   "respuestas": [
-   "era comisario de la Inquisición"
+   "Comisario de la Inquisición",
+   "Era comisario de la Inquisición",
+   "Comisario"
   ],
-  "pista": "Descarta «era un rico hacendado asidonense» y «era un ilustre marino del siglo XVII». La respuesta empieza por «E» y tiene 5 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 27 letras.",
+  "pista": "Era comisario de la Inquisición: descarta que fuera hacendado o marino.",
+  "pista2": "La respuesta incluye «comisario de la Inquisición».",
   "dificultad": 4,
   "lugar": "Plaza de Abastos",
   "coords": [
@@ -8455,7 +8500,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "era comisario de la Inquisición",
+  "respuesta_canonica": "Comisario de la Inquisición",
   "descartes": [
    "era un rico hacendado asidonense",
    "era un ilustre marino del siglo XVII"
@@ -8464,7 +8509,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 166,
-  "pregunta": "¿En qué año empezó a funcionar el alumbrado público con 42 faroles: en 1799, en 1836 o en 1852?",
+  "pregunta": "¿En qué año empezó a funcionar el alumbrado público con 42 faroles?",
   "respuestas": [
    "1799",
    "año 1799",
@@ -8490,7 +8535,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 167,
-  "pregunta": "¿En qué año se acordó el nombre de la Calle Ducado de Medina Sidonia: en 1512, en 1747 o en 1990?",
+  "pregunta": "¿En qué año se acordó el nombre de la Calle Ducado de Medina Sidonia?",
   "respuestas": [
    "1990",
    "año 1990",
@@ -8539,7 +8584,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 169,
-  "pregunta": "El título nobiliario más antiguo del Duque de Medina Sidonia es el de: ¿Señor de Sanlúcar de Barrameda, Conde de Niebla o Duque de Medina Sidonia?",
+  "pregunta": "¿Cuál es el título nobiliario más antiguo del Duque de Medina Sidonia?",
   "respuestas": [
    "Señor de Sanlúcar de Barrameda"
   ],
@@ -8562,7 +8607,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 170,
-  "pregunta": "La calle Alonso Picazo debe su nombre a Alonso Picazo que fue: ¿Capitan General de la Armada, Presbítero del Amor de Dios o Regidor del Concejo de la ciudad?",
+  "pregunta": "¿Qué fue Alonso Picazo, que da nombre a la calle Alonso Picazo?",
   "respuestas": [
    "Regidor del Concejo de la ciudad"
   ],
@@ -8585,14 +8630,16 @@ export const PREGUNTAS = [
  },
  {
   "id": 171,
-  "pregunta": "La imagen más antigua de la Iglesia Mayor está en la puerta del claustro,: ¿es una virgen realizada en alabastro, es una virgen tallada en granito o es una virgen tallada en mármol?",
+  "pregunta": "¿Cómo es la imagen más antigua de la Iglesia Mayor, situada en la puerta del claustro?",
   "respuestas": [
-   "Es una virgen realizada en alabastro",
    "Una virgen de alabastro",
-   "Virgen de alabastro"
+   "Virgen de alabastro",
+   "De alabastro",
+   "Alabastro",
+   "Es una virgen realizada en alabastro"
   ],
-  "pista": "Descarta «es una virgen tallada en granito» y «es una virgen tallada en mármol». La respuesta empieza por «E» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «E» y contiene 31 letras.",
+  "pista": "Está realizada en alabastro: descarta el granito y el mármol.",
+  "pista2": "La respuesta incluye «alabastro».",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -8601,7 +8648,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "es una virgen realizada en alabastro",
+  "respuesta_canonica": "Una virgen de alabastro",
   "descartes": [
    "es una virgen tallada en granito",
    "es una virgen tallada en mármol"
@@ -8610,12 +8657,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 172,
-  "pregunta": "La calle Resbala es una calle: ¿de más de trescientos años, de menos de 50 años o que no existe oficialmente?",
+  "pregunta": "¿Qué antigüedad tiene la calle Resbala?",
   "respuestas": [
-   "de más de trescientos años"
+   "Más de trescientos años",
+   "De más de trescientos años",
+   "Trescientos años"
   ],
-  "pista": "Descarta «de menos de 50 años» y «que no existe oficialmente». La respuesta empieza por «M» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «M» y contiene 20 letras.",
+  "pista": "Tiene más de trescientos años: descarta menos de 50 o que no exista.",
+  "pista2": "La respuesta incluye «trescientos años».",
   "dificultad": 4,
   "lugar": "El castillo",
   "coords": [
@@ -8624,7 +8673,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "de más de trescientos años",
+  "respuesta_canonica": "Más de trescientos años",
   "descartes": [
    "de menos de 50 años",
    "que no existe oficialmente"
@@ -8656,7 +8705,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 174,
-  "pregunta": "Las denominadas Caballerizas del Duque era propiedad: ¿del Obispado de Cádiz y Ceuta, de la Casa Ducal de Medina Sidonia o siempre han sido del Ayuntamiento?",
+  "pregunta": "¿De quién eran propiedad las Caballerizas del Duque?",
   "respuestas": [
    "de la Casa Ducal de Medina Sidonia"
   ],
@@ -8679,7 +8728,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 175,
-  "pregunta": "La Calle Cuna antes formaba parte de: ¿la Calle Rabo del Toro, la Calle Ojo del Carnero o la Calle Pata de Cabra?",
+  "pregunta": "¿De qué calle formaba parte antes la Calle Cuna?",
   "respuestas": [
    "la Calle Ojo del Carnero"
   ],
@@ -8702,12 +8751,16 @@ export const PREGUNTAS = [
  },
  {
   "id": 176,
-  "pregunta": "En extensión dentro de la provincia de Cádiz Medina Sidonia es el: ¿segundo más grande, tercero más grande o el cuarto más grande?",
+  "pregunta": "¿Qué lugar ocupa Medina Sidonia por extensión entre los términos municipales de la provincia de Cádiz?",
   "respuestas": [
-   "tercero más grande"
+   "Tercero más grande",
+   "El tercero más grande",
+   "Tercero",
+   "3º",
+   "3"
   ],
-  "pista": "Descarta «segundo más grande» y «el cuarto más grande». La respuesta empieza por «T» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «T» y contiene 16 letras.",
+  "pista": "Descarta el segundo y el cuarto: es el tercero más grande.",
+  "pista2": "La respuesta es «tercero más grande» (también vale «tercero»).",
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
@@ -8716,7 +8769,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "tercero más grande",
+  "respuesta_canonica": "Tercero más grande",
   "descartes": [
    "segundo más grande",
    "el cuarto más grande"
@@ -8748,7 +8801,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 178,
-  "pregunta": "La Iglesia Santa María la Mayor la Coronada se construyó: ¿sobre las ruinas del Alcázar, sobre la antigua mezquita o sobre un antiguo cementerio?",
+  "pregunta": "¿Sobre qué se construyó la Iglesia de Santa María la Mayor la Coronada?",
   "respuestas": [
    "sobre la antigua mezquita"
   ],
@@ -8771,7 +8824,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 179,
-  "pregunta": "¿La antigua ermita de la Consolación existió en el solar que es hoy? Opciones: «convento de Jesús, María y José», «centro artesanal/oficina de turismo» o «aparcamiento hotel Medina Sidonia».",
+  "pregunta": "¿Qué se levanta hoy en el solar de la antigua ermita de la Consolación?",
   "respuestas": [
    "convento de Jesús, María y José",
    "Jesús, María y José"
@@ -8795,7 +8848,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 180,
-  "pregunta": "¿Con cuál de estos municipios NO limita Medina Sidonia: San José del Valle, Alcalá de los Gazules o Los Barrios?",
+  "pregunta": "¿Qué municipio de la Comarca de La Janda, situado entre Jerez de la Frontera y Alcalá de los Gazules, no limita con Medina Sidonia?",
   "respuestas": [
    "San José del Valle"
   ],
@@ -8818,7 +8871,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 181,
-  "pregunta": "La Calle Consolación pertenece: ¿al Barrio de Santiago, al Barrio de Santa María o a ningún barrio, no existe?",
+  "pregunta": "¿A qué barrio pertenece la Calle Consolación?",
   "respuestas": [
    "al Barrio de Santa María"
   ],
@@ -8841,7 +8894,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 182,
-  "pregunta": "¿Cómo se llama el actual Duque de Medina Sidonia? Opciones: «Leoncio Alonso González de Gregorio», «Francisco de Borja Álvarez de Toledo» o «Pedro de Alcántara Pérez de Guzmán».",
+  "pregunta": "¿Cómo se llama el actual Duque de Medina Sidonia?",
   "respuestas": [
    "Leoncio Alonso González de Gregorio"
   ],
@@ -8864,7 +8917,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 183,
-  "pregunta": "¿Qué había en el solar del actual hotel Medina Sidonia (Cabeza del Toro): escuelas y viviendas, una iglesia y hospital o un mercado de abastos?",
+  "pregunta": "¿Qué había, además de viviendas, en el solar del actual hotel Medina Sidonia (Cabeza del Toro)?",
   "respuestas": [
    "Escuelas y viviendas",
    "Había escuelas y viviendas",
@@ -8889,7 +8942,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 184,
-  "pregunta": "¿El hospital de la Misericordia existió en el solar que es hoy? Opciones: «convento de Jesús, María y José», «iglesia del Amor de Dios» o «aparcamiento junto Puerta del Sol».",
+  "pregunta": "¿Qué hay hoy en el solar del antiguo hospital de la Misericordia?",
   "respuestas": [
    "convento de Jesús, María y José",
    "Jesús, María y José"
@@ -8913,7 +8966,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 185,
-  "pregunta": "¿En qué fecha otorgó el rey Juan II de Castilla el ducado de Medina Sidonia: el 20 de enero de 1421, el 17 de febrero de 1445 o el 21 de marzo de 1488?",
+  "pregunta": "¿En qué fecha otorgó el rey Juan II de Castilla el ducado de Medina Sidonia?",
   "respuestas": [
    "17 de febrero de 1445",
    "17 de febrero",
@@ -8938,7 +8991,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 186,
-  "pregunta": "¿Qué uso NO han tenido las Caballerizas del Duque: cuartel de la vigilancia de contrabando, matadero y carnicería o reñidero de gallos?",
+  "pregunta": "¿Qué uso relacionado con las peleas de gallos NO han tenido las Caballerizas del Duque?",
   "respuestas": [
    "Reñidero de gallos"
   ],
@@ -8961,12 +9014,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 187,
-  "pregunta": "La Puerta de Jerez estaba junto: ¿a la finca de El Santísimo, a la finca del Cristo de la Sangre o al Alcázar detrás de la Iglesia Mayor?",
+  "pregunta": "¿Junto a qué finca estaba la Puerta de Jerez?",
   "respuestas": [
-   "a la finca del Cristo de la Sangre"
+   "a la finca del Cristo de la Sangre",
+   "la finca del Cristo de la Sangre",
+   "finca del Cristo de la Sangre"
   ],
-  "pista": "Descarta «a la finca de El Santísimo» y «al Alcázar detrás de la Iglesia Mayor». La respuesta empieza por «F» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «F» y contiene 24 letras.",
+  "pista": "Estaba junto a la finca del Cristo de la Sangre.",
+  "pista2": "La respuesta incluye «Cristo de la Sangre».",
   "dificultad": 4,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -8984,12 +9039,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 188,
-  "pregunta": "El camino o carretera que pasa por delante de la Puerta del Sol: ¿se llama de Santa Ana, se llama calle Cartuja o se llama avenida de la Sierra?",
+  "pregunta": "¿Cómo se llama el camino o carretera que pasa por delante de la Puerta del Sol?",
   "respuestas": [
-   "se llama avenida de la Sierra"
+   "Avenida de la Sierra",
+   "La avenida de la Sierra",
+   "Se llama avenida de la Sierra"
   ],
-  "pista": "Descarta «se llama de Santa Ana» y «se llama calle Cartuja». La respuesta empieza por «S» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 24 letras.",
+  "pista": "Descarta Santa Ana y Cartuja: es la avenida de la Sierra.",
+  "pista2": "La respuesta incluye «Sierra».",
   "dificultad": 4,
   "lugar": "Arco de la Pastora",
   "coords": [
@@ -8998,7 +9055,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "se llama avenida de la Sierra",
+  "respuesta_canonica": "Avenida de la Sierra",
   "descartes": [
    "se llama de Santa Ana",
    "se llama calle Cartuja"
@@ -9007,7 +9064,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 189,
-  "pregunta": "¿Cuál fue la única obra impresa de Fray Gerónimo? Opciones: «emporio de el orbe», «imperio de el orbe» o «la casa del duque».",
+  "pregunta": "¿Cuál fue la única obra impresa de Fray Gerónimo?",
   "respuestas": [
    "emporio de el orbe"
   ],
@@ -9030,13 +9087,15 @@ export const PREGUNTAS = [
  },
  {
   "id": 190,
-  "pregunta": "¿En qué siglo se construyó el Arco de Belén: en el siglo IX, en los siglos X-XIII o en los siglos VII-X?",
+  "pregunta": "¿Entre qué siglos se construyó el Arco de Belén?",
   "respuestas": [
    "Siglos X-XIII",
    "S.X-S.XIII",
    "S. X-S. XIII",
    "siglo X al XIII",
-   "siglos X al XIII"
+   "siglos X al XIII",
+   "Entre los siglos X y XIII",
+   "Siglos X y XIII"
   ],
   "pista": "Descarta el siglo IX y los siglos VII-X. Se construyó entre los siglos X y XIII.",
   "pista2": "La respuesta es «Siglos X-XIII» (también vale «S.X-S.XIII»).",
@@ -9131,7 +9190,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 194,
-  "pregunta": "¿Qué puesto ocupa Medina Sidonia por término municipal entre las ciudades de la provincia de Cádiz: 2.º, 3.º o 4.º?",
+  "pregunta": "¿Qué puesto ocupa Medina Sidonia por término municipal entre las ciudades de la provincia de Cádiz?",
   "respuestas": [
    "3º",
    "3°",
@@ -9204,7 +9263,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 197,
-  "pregunta": "¿Qué templo religioso tiene decorada su cúpula con un fresco sobre la vida de San Agustín? Opciones: «Convento de San Cristobal», «Convento de Jesús, María y José» o «Iglesia de Santiago».",
+  "pregunta": "¿Qué templo religioso tiene decorada su cúpula con un fresco sobre la vida de San Agustín?",
   "respuestas": [
    "Convento de Jesús, María y José",
    "Jesús, María y José"

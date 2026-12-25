@@ -1648,7 +1648,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!comprobarRespuesta(byId(388),'Avenida de Andalucía'))
  assert(comprobarRespuesta(byId(93),'Santa María, San Pedro y San Pablo'))
  assert(comprobarRespuesta(byId(303),'Iglesia Mayor'))
- assert(byId(303).pregunta.includes('Plaza de la Iglesia Mayor')&&byId(303).pregunta.includes('Iglesia Victoria'))
+ assert(byId(303).pregunta.includes('Plaza de la Iglesia Mayor')&&!/Iglesia Victoria|Iglesia San Juan/.test(byId(303).pregunta))
  assert(comprobarRespuesta(byId(303),'Santa María la Coronada'))
  assert(comprobarRespuesta(byId(311),'La Muy Noble y Muy Leal Ciudad de Medina Sidonia'))
  assert(!comprobarRespuesta(byId(311),'Muy Noble'))
@@ -1671,7 +1671,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(new Set(images.map(q=>q.imagen)).size,19)
  for(const q of images)assert(q.lugar&&q.coords.length===2)
  const q304=PREGUNTAS.find(q=>q.id===304)
- assert(!/este edificio/i.test(q304.pregunta)&&/molino/i.test(q304.pregunta)&&/cerro del castillo/i.test(q304.pregunta))
+ assert(!/este edificio/i.test(q304.pregunta)&&/torre cilíndrica/i.test(q304.pregunta)&&/cerro del castillo/i.test(q304.pregunta)&&!/molino/i.test(q304.pregunta))
  assert(comprobarRespuesta(q304,'Un molino')&&comprobarRespuesta(q304,'Un molino de viento')&&comprobarRespuesta(q304,'Molino de viento')&&!comprobarRespuesta(q304,'Una iglesia'))
  const q305=PREGUNTAS.find(q=>q.id===305),q330=PREGUNTAS.find(q=>q.id===330)
  for(const q of [q305,q330]){
@@ -2108,6 +2108,53 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   [43,'50 kilómetros cuadrados'],[314,'Vejer de la Frontera'],[56,'En el siglo XIX'],[139,'El 31 de diciembre de 1803']])
   assert(!ok(id,bad),'Tolerancia acepta opción incorrecta en '+id+': '+bad)
  console.log('Revisión de preguntas: segunda tanda, opciones incorrectas y cierre de la base OK')
+}
+
+// Revisión de preguntas sin opciones (0.61.0): los enunciados ya no dan a elegir.
+{
+ const q=id=>PREGUNTAS.find(x=>x.id===id), ok=(id,text)=>comprobarRespuesta(q(id),text)
+ assert.equal(PREGUNTAS.length,390)
+ // 345 ya no enumera los términos municipales entre los que elegir.
+ assert.equal(q(345).pregunta,'¿Cuál es el término municipal más grande de la provincia de Cádiz?')
+ assert(!/Jerez|Arcos|Medina Sidonia/.test(q(345).pregunta))
+ assert(ok(345,'Jerez de la Frontera')&&ok(345,'Jerez')&&!ok(345,'Arcos de la Frontera'))
+ // Ningún enunciado contiene opciones incrustadas ni pistas que hablen de opciones.
+ for(const x of PREGUNTAS){
+  const t=x.pregunta
+  assert(!/Opciones\s*:/i.test(t),'Enunciado con Opciones: '+x.id)
+  assert(!/¿Cuál de (estos|estas)/i.test(t),'Enunciado que remite a opciones no mostradas: '+x.id)
+  assert(!/:\s.*\b(?: o | u )/.test(t),'Enunciado con alternativas tras dos puntos: '+x.id)
+  assert(!/\bopciones?\b/i.test(x.pista+' '+x.pista2),'Pista que habla de opciones: '+x.id)
+ }
+ // Enunciados de ejemplo que antes daban a elegir y ahora son abiertos.
+ assert(!/Tortas Pardas|Amarguillos/.test(q(325).pregunta))
+ assert(!/Plaza de España|Plaza del Cristo/.test(q(390).pregunta))
+ assert(!/Virgen de la Paz|Nazareno/.test(q(360).pregunta))
+ assert(!/calle San Juan|ninguna de las dos/.test(q(320).pregunta))
+ assert(!/álamos que la rodean|Miguel Alameda|Jesús Alameda/.test(q(321).pregunta))
+ assert(!/salón de juegos|taberna/.test(q(371).pregunta))
+ assert(!/Puebla de Mujeres|El día que nací yo/.test(q(4).pregunta))
+ assert(!/Badalejos|San José de Malcocinado/.test(q(21).pregunta))
+ assert(!/Comendador|Canaleja/.test(q(248).pregunta))
+ assert(!/Mínimos|Carmelitas/.test(q(249).pregunta))
+ // Las dos preguntas que respondían «Ambas son correctas» ahora piden las dos cosas.
+ assert.equal(q(214).respuesta_canonica,'Una ermita y un hospital')
+ assert(ok(214,'Una ermita y un hospital')&&ok(214,'ermita y hospital')&&ok(214,'Ambas')&&!ok(214,'Una ermita')&&!ok(214,'Un hospital'))
+ assert.equal(q(326).respuesta_canonica,'En la alameda y en la Plaza de España')
+ assert(ok(326,'En la alameda y en la Plaza de España')&&ok(326,'Ambas')&&!ok(326,'En la alameda')&&!ok(326,'En la Plaza de España'))
+ // Variantes naturales de las respuestas reformuladas.
+ for(const [id,good] of [[9,'La iglesia de la Victoria'],[40,'22'],[43,'500 km2'],[44,'poco más de doscientos metros'],
+  [49,'633 metros'],[50,'Alcalde'],[60,'Sobrino'],[61,'No existe'],[123,'Almirante'],[151,'Cuarto'],
+  [154,'Barroco'],[165,'Comisario de la Inquisición'],[171,'Alabastro'],[172,'Más de trescientos años'],
+  [176,'Tercero'],[187,'Finca del Cristo de la Sangre'],[188,'Avenida de la Sierra'],
+  [190,'Entre los siglos X y XIII'],[219,'No se sabe'],[220,'Es profesor de Historia'],[264,'Mármol de Carrara'],
+  [329,'Playa']])assert(ok(id,good),'No acepta '+good+' en '+id)
+ // Las opciones incorrectas originales siguen rechazadas.
+ for(const [id,bad] of [[9,'actual mercadona'],[40,'Trigésimo cuarto'],[43,'250 kilómetros cuadrados'],
+  [154,'obra mudéjar'],[165,'rico hacendado asidonense'],[171,'tallada en granito'],[214,'Un hospital'],
+  [326,'En la Plaza de España'],[345,'Arcos de la Frontera'],[4,'Puebla de Mujeres'],[53,'Vejer de la Frontera'],
+  [329,'Biblioteca pública'],[383,'En mi casa']])assert(!ok(id,bad),'Acepta opción incorrecta en '+id+': '+bad)
+ console.log('Revisión de preguntas sin opciones (0.61.0): 180 enunciados limpios y respuestas válidas OK')
 }
 
 // Nivel 1: La Alameda y alrededores, paquete de 10 preguntas y zona cerrada.
