@@ -949,6 +949,7 @@ SIN_OPCIONES = {
     327: "¿Dónde se encuentra la Biblioteca Pública Municipal?",
     329: "¿Qué atractivo de la costa le falta a Medina Sidonia?",
     330: "¿Qué nombre recibe la fuente pública que nace al pie de la muralla de la Salada, junto al Arco de la Pastora?",
+    331: "¿Cuántos colegios hay en Medina Sidonia contando el de la pedanía de San José de Malcocinado?",
     333: "¿Qué colegio tiene el sobrenombre de «Las Monjas»?",
     335: "¿De qué cultura es típico el alfajor?",
     337: "El número de muertes por la epidemia conocida como «La Peste» fue escaso en Medina Sidonia. ¿A quién o quiénes dieron las gracias los asidonenses?",
@@ -1129,6 +1130,13 @@ AJUSTES_SIN_OPCIONES = {
         "respuestas": ["Playas", "Playa", "No tiene playas"],
         "pista": "Medina Sidonia no tiene playas, aunque sí monumentos y biblioteca.",
         "pista2": "La respuesta es «playas».",
+    },
+    331: {
+        "respuestas": ["5", "cinco"],
+        "canonica": "5",
+        "pista": "No son cuatro: hay que contar también el colegio de la pedanía de San José de Malcocinado.",
+        "pista2": "La respuesta es 5 (o «cinco»).",
+        "descartes": ["4", "cuatro", "6", "seis"],
     },
     382: {
         "pista": "Estamos en las cloacas romanas, bajo el castillo.",

@@ -824,12 +824,13 @@ export const PREGUNTAS = [
  },
  {
   "id": 331,
-  "pregunta": "¿Cuántos colegios hay en Medina Sidonia?",
+  "pregunta": "¿Cuántos colegios hay en Medina Sidonia contando el de la pedanía de San José de Malcocinado?",
   "respuestas": [
-   "4"
+   "5",
+   "cinco"
   ],
-  "pista": "Descarta 3 y 5. Es un número de 1 cifras.",
-  "pista2": "Empieza por 4 y tiene 1 cifras.",
+  "pista": "No son cuatro: hay que contar también el colegio de la pedanía de San José de Malcocinado.",
+  "pista2": "La respuesta es 5 (o «cinco»).",
   "dificultad": 1,
   "lugar": "Iglesia de la Victoria",
   "coords": [
@@ -838,10 +839,12 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "4",
+  "respuesta_canonica": "5",
   "descartes": [
-   "3",
-   "5"
+   "4",
+   "cuatro",
+   "6",
+   "seis"
   ],
   "orden": 34
  },
