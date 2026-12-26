@@ -2,9 +2,12 @@
 
 El libro maestro `preguntas.xlsx` (hoja «preguntas») es la única fuente editable:
 contiene las 390 preguntas jugables con sus enunciados, respuestas aceptadas,
-descartes, pistas, dificultad, lugar, coordenadas e imagen. Este script lo lee,
-valida los campos y escribe `preguntas.js`, que es el archivo que consume el
-juego. No se edita `preguntas.js` a mano: se sobrescribe al regenerar.
+descartes, pistas, dificultad, lugar, coordenadas e imagen. La columna `nivel`
+ordena y documenta los bloques de nivel del libro (1-9 o «Sin asignar»), pero
+los paquetes que usa el juego viven en nivelesDatos.js y nivelesLight.js. Este
+script lee el libro, valida los campos y escribe `preguntas.js`, que es el
+archivo que consume el juego. No se edita `preguntas.js` a mano: se sobrescribe
+al regenerar.
 
 El libro original `antiguo tridonia/TrivialMedina.xlsx` se conserva intacto como
 fuente histórica y no lo usa este script.
@@ -20,6 +23,7 @@ OUTPUT = HERE / "preguntas.js"
 HOJA = "preguntas"
 
 CAMPOS = [
+    "nivel",
     "id",
     "pregunta",
     "respuesta_canonica",
@@ -141,11 +145,24 @@ def main():
     idx = {c: cabecera.index(c) for c in CAMPOS}
     items = []
     vistos = set()
+    por_nivel = {}
+    sin_asignar = 0
     for n, raw in enumerate(filas[1:], start=2):
         valores = list(raw) + [None] * max(0, len(cabecera) - len(raw))
         if all(texto(v) == "" for v in valores[:len(cabecera)]):
             continue
         get = lambda campo: valores[idx[campo]] if idx[campo] < len(valores) else None
+        nivel_txt = texto(get("nivel"))
+        if nivel_txt == "" or nivel_txt.lower() == "sin asignar":
+            nivel = None
+        else:
+            nivel = entero(get("nivel"), "nivel", n)
+            if nivel < 1:
+                raise ValueError(f"Fila {n}: «nivel» debe ser un entero positivo o «Sin asignar» (valor: {nivel_txt!r})")
+        if nivel is None:
+            sin_asignar += 1
+        else:
+            por_nivel[nivel] = por_nivel.get(nivel, 0) + 1
         row_id = entero(get("id"), "id", n)
         if row_id in vistos:
             raise ValueError(f"Fila {n}: id duplicado {row_id}")
@@ -190,6 +207,7 @@ def main():
     OUTPUT.write_text(js, encoding="utf-8")
     print(f"{len(items)} preguntas jugables generadas en {OUTPUT.name}")
     print("por dificultad:", {d: sum(1 for q in items if q["dificultad"] == d) for d in (1, 2, 3, 4)})
+    print("por nivel:", dict(sorted(por_nivel.items())), "sin asignar:", sin_asignar)
     print("con imagen localizada:", sum(1 for q in items if q["imagen"]))
 
 

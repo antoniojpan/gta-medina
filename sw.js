@@ -1,5 +1,5 @@
 // Generado por desarrollo/build.py. Cachea el núcleo y los paquetes de contenido.
-const CACHE = "medina-0.62.0-34e357d637";
+const CACHE = "medina-0.62.1-b6b651a0d3";
 const PRECACHE = ["./", "./index.html", "./juego/chunks/chunk-2OR2VCYC.js", "./juego/chunks/chunk-ESWP2TUI.js", "./juego/chunks/chunk-I4ZMXZST.js", "./juego/chunks/chunk-NCDDU4HG.js", "./juego/chunks/chunk-NQJMXBFH.js", "./juego/chunks/chunk-VVWPU5MH.js", "./juego/chunks/chunk-VZO4WTDU.js", "./juego/chunks/chunk-ZXII2I3J.js", "./juego/chunks/interiorMayor-BDQOYJSR.js", "./juego/chunks/interiorSantiago-H4B7DKCV.js", "./juego/chunks/interiorVictoria-UCGL4QVS.js", "./juego/chunks/molino-AJ5EIHUJ.js", "./juego/chunks/muralla-ZVOO5SD5.js", "./juego/chunks/sanJuanDios-HN7M6MG7.js", "./juego/main.js", "./manifest.webmanifest", "./iconos/icono-192.png", "./iconos/icono-512.png"];
 const scope = self.registration.scope;
 const urls = PRECACHE.map(p => new URL(p, scope).href);
