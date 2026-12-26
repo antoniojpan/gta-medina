@@ -1,5 +1,5 @@
-// Generado por preparar_preguntas.py desde TrivialMedina.xlsx.
-// No editar a mano: cambia el libro o preparar_preguntas.py y vuelve a ejecutarlo.
+// Generado por preparar_preguntas.py desde preguntas.xlsx.
+// No editar a mano: cambia el libro maestro o preparar_preguntas.py y vuelve a ejecutarlo.
 export const PREGUNTAS = [
  {
   "id": 16,
@@ -106,7 +106,7 @@ export const PREGUNTAS = [
   "dificultad": 1,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -1633,7 +1633,7 @@ export const PREGUNTAS = [
   "dificultad": 1,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -1880,7 +1880,7 @@ export const PREGUNTAS = [
   "dificultad": 1,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -2323,7 +2323,7 @@ export const PREGUNTAS = [
   "dificultad": 1,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -2486,7 +2486,7 @@ export const PREGUNTAS = [
   "dificultad": 2,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -2823,7 +2823,7 @@ export const PREGUNTAS = [
   "dificultad": 2,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -3430,7 +3430,7 @@ export const PREGUNTAS = [
   "dificultad": 2,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -3941,7 +3941,7 @@ export const PREGUNTAS = [
   "dificultad": 3,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -4375,7 +4375,7 @@ export const PREGUNTAS = [
   "dificultad": 3,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -4496,7 +4496,7 @@ export const PREGUNTAS = [
   "dificultad": 3,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -4731,7 +4731,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -4875,7 +4875,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -5353,7 +5353,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -5773,7 +5773,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -6617,7 +6617,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -7475,7 +7475,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -8332,7 +8332,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -8718,7 +8718,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -8768,7 +8768,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -9004,7 +9004,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,
@@ -9207,7 +9207,7 @@ export const PREGUNTAS = [
   "dificultad": 4,
   "lugar": "Caballerizas del Duque",
   "coords": [
-   134.0,
+   134,
    -47.6
   ],
   "imagen": null,

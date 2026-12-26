@@ -2163,6 +2163,23 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Revisión de preguntas sin opciones (0.61.0): 180 enunciados limpios y respuestas válidas OK')
 }
 
+// Libro maestro de preguntas (0.62.0): la fuente editable es preguntas.xlsx.
+{
+ assert.equal(PREGUNTAS.length,390)
+ assert.equal(new Set(PREGUNTAS.map(q=>q.id)).size,390,'IDs duplicados en el libro maestro')
+ assert.deepEqual(PREGUNTAS.map(q=>q.orden),Array.from({length:390},(_,i)=>i+1),'El campo orden debe ser 1..390')
+ assert.deepEqual(
+  [...PREGUNTAS].sort((a,b)=>a.orden-b.orden).map(q=>q.id),
+  [...PREGUNTAS].sort((a,b)=>(a.dificultad-b.dificultad)||(a.id-b.id)).map(q=>q.id),
+  'El orden debe calcularse por dificultad y luego por id'
+ )
+ for(const q of PREGUNTAS){
+  assert(q.respuestas.length>0&&q.descartes.length>0&&q.coords.length===2,'Campos incompletos en '+q.id)
+  assert(q.pregunta&&q.respuesta_canonica&&q.pista&&q.pista2&&q.lugar,'Texto vacío en '+q.id)
+ }
+ console.log('Libro maestro de preguntas (0.62.0): 390 preguntas, ids únicos y orden por dificultad e id OK')
+}
+
 // Nivel 1: La Alameda y alrededores, paquete de 10 preguntas y zona cerrada.
 {
  const mem=new Map()

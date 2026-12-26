@@ -4,7 +4,9 @@ Guía del sistema de preguntas. Desde la versión 0.52.0 el juego se concentra *
 
 ## De dónde salen las preguntas
 
-El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.xlsx` (391 filas de datos, fila 1 de cabecera). La extracción reproducible está en `importar_tridonia.py`, que genera `tridonia_original.json` con el número de fila de Excel como identificador. `preparar_preguntas.py` convierte ese original en `preguntas.js`:
+**La fuente editable es el libro maestro [`preguntas.xlsx`](preguntas.xlsx), hoja «preguntas»**, con una fila por pregunta y columnas para el enunciado, respuesta canónica, respuestas aceptadas, descartes, pistas, dificultad, lugar, coordenadas e imagen. Se edita con LibreOffice Calc o Excel y después se regenera `preguntas.js` con `python3 preparar_preguntas.py`; `npm test` y `npm run build` ya ejecutan ese paso antes de comprobar y compilar. El formato se explica en la hoja «instrucciones» del propio libro: alternativas separadas por `|` y palabras clave o respuestas compuestas entre corchetes con partes unidas por `+`, por ejemplo `[alameda] | [plaza+españa]`. El campo `orden` se calcula automáticamente ordenando por dificultad y luego por `id`. **No se edita `preguntas.js` a mano**: es generado y se sobrescribe.
+
+El libro original se conserva sin modificar en `antiguo tridonia/TrivialMedina.xlsx` (391 filas de datos, fila 1 de cabecera) como fuente histórica; `importar_tridonia.py` puede extraerlo a `tridonia_original.json` con el número de fila de Excel como identificador. El libro maestro actual conserva esos identificadores y las 390 preguntas jugables con todas las correcciones:
 
 - **390 preguntas jugables**: se descarta la fila 246, duplicado exacto de la 36. El original sigue teniendo las 391.
 - **Sin opciones a la vista (0.61.0):** los enunciados no muestran alternativas. Las 180 preguntas que incrustaban las opciones originales se han reescrito para responderse de memoria, como las demás (por ejemplo, la 345 pregunta directamente por el término municipal más grande de Cádiz). Las opciones incorrectas originales se conservan en `descartes` para que el validador no las acepte.
