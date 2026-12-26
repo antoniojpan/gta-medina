@@ -695,20 +695,18 @@ export const PREGUNTAS = [
  },
  {
   "id": 326,
-  "pregunta": "¿En qué dos lugares de Medina se quema la Bruja Piti?",
+  "pregunta": "¿Dónde se quema la Bruja Piti?",
   "respuestas": [
    [
-    "alameda",
+    "alameda"
+   ],
+   [
     "plaza",
     "españa"
-   ],
-   "En ambas",
-   "Ambas",
-   "Las dos",
-   "Ambas son correctas"
+   ]
   ],
-  "pista": "Se quema en los dos lugares: en la alameda y en la Plaza de España.",
-  "pista2": "La respuesta menciona la alameda y la Plaza de España.",
+  "pista": "Se quema en un solo lugar: en La Alameda.",
+  "pista2": "La respuesta es «La Alameda».",
   "dificultad": 1,
   "lugar": "Calle San Juan",
   "coords": [
@@ -717,10 +715,10 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "En la alameda y en la Plaza de España",
+  "respuesta_canonica": "La Alameda",
   "descartes": [
-   "En la alameda",
-   "En la Plaza de España"
+   "Plaza de Abastos",
+   "Plaza de la Libertad"
   ],
   "orden": 29
  },

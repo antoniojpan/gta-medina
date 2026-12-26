@@ -2042,7 +2042,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(ok(214,'Ambas son correctas')&&ok(214,'Ambas')&&ok(214,'Las dos')&&!ok(214,'Una ermita'))
  assert(ok(225,'La carnicería vieja')&&ok(225,'Carnicería vieja')&&ok(225,'Estaba la carnicería vieja')&&!ok(225,'antigua plaza de abastos'))
  assert(ok(272,'Plaza de la Iglesia Mayor')&&ok(272,'En la Plaza de la Iglesia Mayor')&&!ok(272,'Puerta del Sol'))
- assert(ok(326,'Ambas son correctas')&&ok(326,'En ambas')&&!ok(326,'En la alameda'))
+ assert(ok(326,'La Alameda')&&ok(326,'En la alameda')&&ok(326,'Plaza de España')&&!ok(326,'Ambas son correctas'))
  assert(ok(381,'24 de enero')&&ok(381,'24 enero')&&!ok(381,'15 de agosto'))
  for(const id of [48,56,73,92,93,101,106,136,146,148,183,214,225,272,326,381]){
   assert(comprobarRespuesta(q(id),q(id).respuesta_canonica),'Canónica rechazada tras la revisión: '+id)
@@ -2065,7 +2065,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   [102,'iglesia Victoria'],[120,'1934'],[135,'Argelia'],[137,'1552'],[159,'siglo X'],[166,'año 1.799'],[187,'finca del Cristo de la Sangre'],
   [202,'1898'],[218,'México'],[237,'iglesia Mayor'],[257,'muralla medieval paralela'],[265,'ermita de Santa Catalina'],
   [267,'una calle'],[271,'año 1.967'],[383,'Caminillo']])assert(ok(id,text),'Conector no aceptado en '+id+': '+text)
- assert(!ok(320,'calle de la amargura')&&!ok(214,'hospital')&&!ok(326,'Plaza de España'))
+ assert(!ok(320,'calle de la amargura')&&!ok(214,'hospital')&&!ok(326,'Plaza de Abastos'))
  for(const [id,good,bad] of [[373,'mediterráneo','atlántico'],[384,'Desde el castillo','cloacas'],[386,'Árabe','Romana'],
   [391,'Calle Torreón','Calle Caldereros'],[392,'Calle Vejer','Calle Alcalá']]){
   assert(ok(id,good),'No acepta '+good+' en '+id);assert(!ok(id,bad),'Acepta '+bad+' en '+id)
@@ -2138,11 +2138,12 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!/Badalejos|San José de Malcocinado/.test(q(21).pregunta))
  assert(!/Comendador|Canaleja/.test(q(248).pregunta))
  assert(!/Mínimos|Carmelitas/.test(q(249).pregunta))
- // Las dos preguntas que respondían «Ambas son correctas» ahora piden las dos cosas.
+ // La 214 sigue pidiendo las dos cosas; la 326 se corrige en la 0.61.3.
  assert.equal(q(214).respuesta_canonica,'Una ermita y un hospital')
  assert(ok(214,'Una ermita y un hospital')&&ok(214,'ermita y hospital')&&ok(214,'Ambas')&&!ok(214,'Una ermita')&&!ok(214,'Un hospital'))
- assert.equal(q(326).respuesta_canonica,'En la alameda y en la Plaza de España')
- assert(ok(326,'En la alameda y en la Plaza de España')&&ok(326,'Ambas')&&!ok(326,'En la alameda')&&!ok(326,'En la Plaza de España'))
+ assert.equal(q(326).pregunta,'¿Dónde se quema la Bruja Piti?')
+ assert.equal(q(326).respuesta_canonica,'La Alameda')
+ assert(ok(326,'La Alameda')&&ok(326,'En la alameda')&&ok(326,'Plaza de España')&&ok(326,'En la Plaza de España')&&!ok(326,'Ambas')&&!ok(326,'Ambas son correctas')&&!ok(326,'Plaza de Abastos'))
  // Variantes naturales de las respuestas reformuladas.
  for(const [id,good] of [[9,'La iglesia de la Victoria'],[40,'22'],[43,'500 km2'],[44,'poco más de doscientos metros'],
   [49,'633 metros'],[50,'Alcalde'],[60,'Sobrino'],[61,'No existe'],[123,'Almirante'],[151,'Cuarto'],
@@ -2153,7 +2154,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  // Las opciones incorrectas originales siguen rechazadas.
  for(const [id,bad] of [[9,'actual mercadona'],[40,'Trigésimo cuarto'],[43,'250 kilómetros cuadrados'],
   [154,'obra mudéjar'],[165,'rico hacendado asidonense'],[171,'tallada en granito'],[214,'Un hospital'],
-  [326,'En la Plaza de España'],[345,'Arcos de la Frontera'],[4,'Puebla de Mujeres'],[53,'Vejer de la Frontera'],
+  [326,'Plaza de Abastos'],[345,'Arcos de la Frontera'],[4,'Puebla de Mujeres'],[53,'Vejer de la Frontera'],
   [329,'Biblioteca pública'],[383,'En mi casa']])assert(!ok(id,bad),'Acepta opción incorrecta en '+id+': '+bad)
  // Corrección posterior: la 331 cuenta también el colegio de la pedanía de San José de Malcocinado.
  assert.equal(q(331).pregunta,'¿Cuántos colegios hay en Medina Sidonia contando el de la pedanía de San José de Malcocinado?')
