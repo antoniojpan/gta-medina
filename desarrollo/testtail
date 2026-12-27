@@ -2233,13 +2233,19 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert(!missions.activate(outside.id))
   assert(missions.answer(q.id,q.respuesta_canonica),'No se pudo resolver '+q.id)
  }
- const done=missions.levelInfo()
+ const done=missions.levelInfo(1)
  assert.equal(done.done,5);assert.equal(done.pending,0);assert.equal(done.revealed,5);assert(done.complete)
- assert.equal(missions.availableQuestions().length,0);assert.equal(missions.active().length,0)
- assert.equal(missions.questionCount===undefined,true)
  assert.equal(missions.questionDoneCount(),5)
- assert.equal(missions.futureQuestion(0),null)
- console.log('Nivel 1: 5 preguntas curadas dentro de la zona, revelado y nivel completado OK')
+ assert.equal(missions.questionCount===undefined,true)
+ // Al resolver las 5 del nivel 1 se abre el nivel 2 y su paquete pasa a estar activo.
+ assert.deepEqual(missions.unlockedLevels(),[1,2])
+ const lv2=missions.levelInfo()
+ assert.equal(lv2.id,2);assert.equal(lv2.done,0);assert.equal(lv2.total,5);assert.equal(lv2.revealed,3);assert(!lv2.complete)
+ assert.deepEqual(missions.levelQuestions().map(q=>q.id),NIVELES.find(n=>n.id===2).preguntas)
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),[331,349,333])
+ assert(NIVELES.find(n=>n.id===2).preguntas.includes(missions.futureQuestion(0).id))
+ assert.equal(missions.active().length,0)
+ console.log('Nivel 1: 5 preguntas curadas dentro de la zona, revelado y nivel completado; se abre el nivel 2 OK')
 
  // Los vecinos del nivel están dentro de la zona, son alcanzables y no salen de ella.
  missions.reset();spawn();journal.close()
@@ -2435,7 +2441,8 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert.equal(n.preguntas.length,5,'El nivel '+n.id+' debe tener 5 preguntas')
   assert(n.nombre&&n.zona,'El nivel '+n.id+' debe tener nombre y zona')
   assert(Array.isArray(n.desbloqueos)&&n.desbloqueos.length>0,'El nivel '+n.id+' debe indicar qué desbloquea')
-  if(i>0)assert.equal(n.estado,'borrador')
+  if(i===1)assert.equal(n.estado,'implantado')
+  if(i>1)assert.equal(n.estado,'borrador')
   for(const id of n.preguntas){
    assert(!usadas.has(id),'Pregunta repetida en los niveles light: '+id);usadas.add(id)
    const q=PREGUNTAS.find(x=>x.id===id)
@@ -2488,4 +2495,114 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(s.pendientes.length,0)
  assert.equal(s.actual.id,9)
  console.log('Versión light: 9 niveles, 45 preguntas curadas, desbloqueos, patinete y teletransporte OK')
+}
+
+// Nivel 2 (0.64.0): al resolver las 5 preguntas del nivel 1 se abre su zona,
+// su paquete de 5 preguntas y el HUD y la ruta lo reflejan.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;auto=false;plan()
+ const n2=NIVELES.find(n=>n.id===2)
+ assert(n2,'Falta el nivel 2 en NIVELES')
+ assert.equal(n2.nombre,'Calle San Juan e Iglesia de la Victoria')
+ assert.deepEqual(n2.preguntas,PREGUNTAS_POR_NIVEL['2'])
+ assert.deepEqual(n2.preguntas,[331,349,333,245,358])
+ // Cerrado al empezar: solo nivel 1 y su máscara.
+ assert.deepEqual(missions.unlockedLevels(),[1])
+ assert.equal(missions.levelInfo().id,1)
+ assert(!inZone(-15,-118),'El Monasterio debe estar cerrado antes del nivel 2')
+ assert(!inZone(-13.5,-182.5),'La Victoria debe estar cerrada antes del nivel 2')
+ assert.equal(snapDestination(['Iglesia de la Victoria',-13.5,-182.5]),null)
+ assert(!missions.activate(331)&&!missions.completeQuestion(331),'No se puede jugar nivel 2 antes de tiempo')
+ // Completar 4 del nivel 1: sigue cerrado el nivel 2.
+ const qs1=missions.levelQuestions().slice()
+ for(const q of qs1.slice(0,4)){
+  assert(missions.activate(q.id),'No se pudo activar '+q.id)
+  assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ assert.deepEqual(missions.unlockedLevels(),[1])
+ assert(!inZone(-15,-118),'El nivel 2 no debe abrirse con 4 aciertos')
+ // La quinta se responde desde el cuaderno: dispara el desbloqueo y el aviso.
+ const lastQ=qs1[4]
+ assert(missions.activate(lastQ.id))
+ journal.showQuestion(lastQ)
+ const form=ui.choices.children.find(el=>el.className==='answer-form');assert(form)
+ form.children[0].value=lastQ.respuesta_canonica
+ form.onsubmit({preventDefault:noop})
+ assert(ui.story.textContent.includes('Nivel 1 completado')&&ui.story.textContent.includes('nivel 2'))
+ journal.close()
+ assert.deepEqual(missions.unlockedLevels(),[1,2])
+ assert.equal(missions.levelInfo().id,2)
+ assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.levelQuestions().map(q=>q.id),n2.preguntas)
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),[331,349,333])
+ hud(1300)
+ assert.equal(ui.level.textContent,'Nivel 2 · Calle San Juan e Iglesia de la Victoria')
+ assert.equal(ui.count.innerText,'0 / 5')
+ assert.equal(ui.missionCount.textContent,'0/5')
+ // La máscara de celdas une nivel 1 y nivel 2 y respeta el resto de la ciudad.
+ assert(inZone(-7,-23)&&inZone(-15,-118)&&inZone(-13.5,-182.5)&&inZone(68,-145))
+ for(const p of [[-14.4,-102.5],[-18.3,-126.6],[-23.5,-163.7],[-13.41,-185.03],[70.7,-143.0]])
+  assert(inZone(...p)&&free(...p),'Punto transitable del nivel 2 bloqueado: '+p)
+ for(const p of [[161,-148],[271,78],[-184.19,-254.81],[-57.5,-389],[-288,-912]])
+  assert(!inZone(...p),'Zona de nivel posterior abierta por error: '+p)
+ // Lugares y vecinos del nivel 2 dentro de la zona y alcanzables desde la Alameda.
+ const roles2=new Map()
+ for(const q of missions.levelQuestions()){
+  assert(inZone(q.coords[0],q.coords[1]),'Lugar fuera de la zona 2: '+q.id+' '+q.lugar)
+  for(const [name,at] of [[q.asker,q.askerAt],[q.clue,q.clueAt]]){
+   assert(inZone(at[0],at[1])&&free(at[0],at[1]),'Vecino de nivel 2 fuera de zona: '+name)
+   const p=people.find(x=>x.name===name);assert(p,'Falta vecino '+name)
+   for(let j=-20;j<=20;j+=2){
+    const u=p.x+sin(p.a)*p.r*j/20,v=p.z+cos(p.a)*p.r*j/20
+    assert(inZone(u,v),'El vecino '+name+' se sale de la zona al pasear')
+   }
+   if(!roles2.has(name))roles2.set(name,{x:at[0],z:at[1],zone:q.asker===name?q.askerZone:q.clueZone})
+  }
+ }
+ for(const [name,pos] of roles2){
+  spawn();x=2;z=4
+  travel([pos.zone,pos.x,pos.z])
+  assert(waypoint&&inZone(waypoint[1],waypoint[2])&&free(waypoint[1],waypoint[2]),'Destino del nivel 2 sin paso: '+name)
+  assert(auto&&via[idx(x,z)]>=0,'Ruta sin salida hacia '+name)
+  updatePath()
+  assert(route.length&&route.every(([u,v])=>inZone(u,v)),'Ruta de '+name+' fuera de las zonas abiertas')
+  assert.deepEqual(route.at(-1),[waypoint[1],waypoint[2]])
+  const target=waypoint
+  for(let i=0;i<20*260&&auto;i++){
+   move(1/20)
+   assert(inZone(x,z),'El paseo a '+name+' salió de la zona abierta')
+  }
+  assert(!auto&&!waypoint,'No se llegó a '+name)
+  assert(hypot(x-target[1],z-target[2])<1.3,'Llegada lejos de '+name)
+ }
+ // Destinos del nivel 2 ya se pueden marcar y viajar.
+ selectPlace(['Iglesia de la Victoria',-13.5,-182.5])
+ assert(waypoint&&waypoint[0]==='Iglesia de la Victoria'&&inZone(waypoint[1],waypoint[2]))
+ assert(travel(['Monasterio de San Cristóbal y Santa Rita',-15,-118]))
+ waypoint=null;auto=false;plan()
+ // Guardado: una partida con nivel 2 abierto y progreso se restaura con la zona abierta.
+ assert(missions.activate(331));assert(missions.answer(331,PREGUNTAS.find(q=>q.id===331).respuesta_canonica))
+ assert(missions.activate(349));assert(missions.answer(349,PREGUNTAS.find(q=>q.id===349).respuesta_canonica))
+ saveState()
+ missions.reset();syncLevelZones();journal.close()
+ assert(!inZone(-15,-118),'Al reiniciar debe volver a cerrarse el nivel 2')
+ assert(restoreState())
+ assert.equal(missions.levelInfo().id,2);assert.equal(missions.levelInfo().done,2)
+ assert(inZone(-15,-118)&&free(-14.4,-102.5),'El guardado debe reabrir la zona 2')
+ // Completar el nivel 2: nivel 2 completo y sin nivel 3 todavía.
+ for(const q of missions.levelQuestions().filter(q=>!missions.has(q.id))){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ assert.equal(missions.levelInfo(2).complete,true)
+ assert.equal(missions.levelInfo().id,2);assert.equal(missions.levelInfo().complete,true)
+ assert.equal(missions.availableQuestions().length,0)
+ // Una partida nueva vuelve a cerrar el nivel 2 y deja solo La Alameda.
+ newGame();journal.close()
+ assert.equal(missions.levelInfo().id,1)
+ assert.equal(missions.levelInfo().done,0)
+ assert(!inZone(-15,-118)&&inZone(-7,-23))
+ assert(free(-7,-23)&&free(2,4))
+ console.log('Nivel 2: se abre tras 5 aciertos, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva OK')
 }

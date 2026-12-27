@@ -2,8 +2,8 @@
 // desbloqueos y paquetes de preguntas. Los paquetes (5 preguntas curadas por
 // nivel) salen de la columna «nivel» de preguntas.xlsx a través de
 // nivelesPreguntas.js, igual que el paquete oficial del nivel 1 en el 3D.
-// Los niveles 2-9 siguen siendo el plan de la versión light: todavía no están
-// implantados como zonas del juego 3D.
+// Los niveles 1 y 2 ya están implantados como zonas del juego 3D (0.64.0);
+// los niveles 3-9 siguen siendo el plan de la versión light.
 import {PREGUNTAS_POR_NIVEL} from './nivelesPreguntas.js'
 
 const zona=(nombre,detalle)=>({tipo:'zona',nombre,detalle})
@@ -25,8 +25,8 @@ export const NIVELES_LIGHT=[
   ]
  },
  {
-  id:2,nombre:'Calle San Juan e Iglesia de la Victoria',zona:'Calle San Juan e Iglesia de la Victoria',estado:'borrador',
-  nota:'Paquete curado: 5 preguntas locales de la Calle San Juan, la Iglesia de la Victoria y el Monasterio de San Cristóbal y Santa Rita.',
+  id:2,nombre:'Calle San Juan e Iglesia de la Victoria',zona:'Calle San Juan e Iglesia de la Victoria',estado:'implantado',
+  nota:'Paquete oficial implantado en el juego 3D (0.64.0): 5 preguntas curadas que se abren al resolver las 5 del nivel 1.',
   preguntas:[...PREGUNTAS_POR_NIVEL[2]],
   desbloqueos:[
    zona('Calle San Juan e Iglesia de la Victoria','Calle San Juan, Plaza de la Cruz e Iglesia de la Victoria.')

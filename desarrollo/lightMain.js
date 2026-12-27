@@ -1,4 +1,4 @@
-// Versión light de depuración (0.63.0): solo preguntas, validador real y
+// Versión light de depuración (0.64.0): solo preguntas, validador real y
 // desbloqueos por nivel. Se compila a ../light.html con build.py.
 import {PREGUNTAS} from './preguntas.js'
 import {comprobarRespuesta} from './misiones.js'

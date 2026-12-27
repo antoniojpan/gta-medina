@@ -18,7 +18,7 @@ import {buildBelen,belenPaving,gradeVictoria} from './belen.js'
 import {atahonaDestination,umbrellaDestination,atahonaFront,atahonaRoof,atahonaPaving,underUmbrellas,buildAtahona} from './atahona.js'
 import {stairId,porch,roofLevel,arrierosDestination,arrierosRings,stepPoint,stairSurface,lowerGround,customFront,buildArrieros} from './arrieros.js'
 import {outfits,traders,createJournal,missionStore,bindPeople,TOTAL_PREGUNTAS,PREGUNTAS} from './misiones.js'
-import {NIVEL_1} from './nivelesDatos.js'
+import {NIVEL_1,NIVELES,nivelActual} from './nivelesDatos.js'
 import {CIUDADANOS} from './ciudadanos.js'
 import {shopFronts,buildNeighbors} from './recados3d.js'
 import {buildSanJuan,sanJuanRings,sanJuanPedestrian} from './sanjuan.js'
@@ -102,9 +102,9 @@ const eastOf=k=>west+(k%W-1)/2,southOf=k=>north+(floor(k/W)-1)/2
 const inside=(x,z)=>x>=west&&x<=east&&z>=north&&z<=south
 // Half-metre cells. Fill the same even-odd polygon used by both maps.
 const grid=new Uint8Array(W*H).fill(1),solidGrid=new Uint8Array(W*H)
-// Zona transitable del nivel 1. Se calcula una sola vez sobre la misma
+// Zonas transitables de los niveles desbloqueados. Se calcula sobre la misma
 // rejilla de medio metro que usa el peatón; el resto de la ciudad queda
-// cerrado hasta que se implanten los niveles siguientes.
+// cerrado hasta que se completen las preguntas del nivel anterior.
 const zonaGrid=new Uint8Array(W*H)
 function fillZone(ring){
  const maxK=Math.floor((south-north)*2+1e-9),zs=ring.map(p=>p[1])
@@ -125,7 +125,15 @@ function fillZone(ring){
   }
  }
 }
-fillZone(NIVEL_1.polygon)
+let openLevelIds=[NIVEL_1.id]
+function applyZoneLevels(ids){
+ zonaGrid.fill(0)
+ for(const id of ids){
+  const level=NIVELES.find(n=>n.id===id)
+  if(level&&level.polygon)fillZone(level.polygon)
+ }
+}
+applyZoneLevels(openLevelIds)
 function openPavement(rings,clearSolid=false){
  // Agrupar aristas por filas de la rejilla: antes se recorrían todos los
  // segmentos en cada una de las 2.805 filas de medio metro.
@@ -1033,6 +1041,7 @@ function applyPose(data){
 function applySnapshot(data){
  if(!data||typeof data!=='object')return false
  if(data.missions)missions.restore(data.missions)
+ syncLevelZones()
  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
  if(typeof data.distance==='number'&&Number.isFinite(data.distance)&&data.distance>=0)odometer=data.distance
@@ -1074,7 +1083,7 @@ function spawn(){
 }
 function newGame(){
  waypoint=null;auto=false;showGuide=true;first=false;step=0
- missions.reset();lightingRig.setTime(0);worldTime=0;odometer=0
+ missions.reset();syncLevelZones();lightingRig.setTime(0);worldTime=0;odometer=0
  if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
  for(const car of cars)car.reset()
  if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
@@ -1084,8 +1093,11 @@ function saveSummaryLine(save){
  const s=save.summary||summarizeSave(save.state)
  const dist=(s.distance/1000).toFixed(2).replace('.',',')+' km'
  const completed=save.state?.missions?.completed
- const done=Array.isArray(completed)?completed.filter(id=>NIVEL_1.preguntas.includes(id)).length:s.questions
- return 'Nivel 1 · '+Math.min(done,missions.totalQuestions())+'/'+missions.totalQuestions()+' preguntas · '+dist
+ const list=Array.isArray(completed)?completed:[]
+ const level=Array.isArray(completed)?nivelActual(list):NIVELES[0]
+ const total=level.preguntas.length
+ const done=Array.isArray(completed)?list.filter(id=>level.preguntas.includes(id)).length:Math.min(total,s.questions||0)
+ return 'Nivel '+level.id+' · '+Math.min(done,total)+'/'+total+' preguntas · '+dist
 }
 function describeSave(save){
  if(!save)return 'Vacía'
@@ -1453,7 +1465,7 @@ function travel(place){
  if(place&&!target){
   waypoint=null;auto=false;plan()
   if(place.length>=3&&!inZone(place[1],place[2]))
-   msg('Zona bloqueada · '+place[0]+' se abrirá en un nivel posterior. Ahora solo está abierta La Alameda y alrededores.')
+   msg(blockedZoneMessage(place[0]))
   else msg('No se encontró un paso libre cerca de '+place[0])
   return false
  }
@@ -1463,10 +1475,33 @@ function travel(place){
  follow();return true
 }
 const missions=missionStore()
+let syncedLevelKey='1'
+function openZoneNames(){
+ return missions.unlockedLevels().map(id=>NIVELES.find(n=>n.id===id)).filter(Boolean).map(n=>n.zona||n.nombre).join(' · ')
+}
+function blockedZoneMessage(placeName){
+ const prefix=placeName?'Zona bloqueada · '+placeName+' se abrirá en un nivel posterior.':'Zona bloqueada ·'
+ return prefix+' Ahora está abierta: '+openZoneNames()+'.'
+}
+// Abre en la máscara de celdas las zonas de todos los niveles desbloqueados y
+// recalcula la conectividad y la ruta. Se llama al restaurar, al empezar y
+// después de cada cambio de preguntas (por ejemplo al completar el nivel 1).
+function syncLevelZones(){
+ const ids=missions.unlockedLevels()
+ const key=ids.join(',')
+ if(key===syncedLevelKey)return false
+ syncedLevelKey=key
+ openLevelIds=ids.slice()
+ applyZoneLevels(openLevelIds)
+ if(waypoint&&!inZone(waypoint[1],waypoint[2])){waypoint=null;auto=false}
+ refreshGrid(driving||null)
+ plan()
+ return true
+}
 const dress=()=>hero.dress(missions.outfit(),missions.gold())
 dress()
 function investigations(){return []}
-const journal=createJournal({$,missions,save:saveState,clock:()=>lightingRig.time,travel,ring:ding,
+const journal=createJournal({$,missions,save:()=>{syncLevelZones();saveState()},clock:()=>lightingRig.time,travel,ring:ding,
  pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
 })
 // Una textura por estado, compartida por todos los interlocutores.
@@ -1566,7 +1601,8 @@ function mapToggle(){
  open=!open;$('overlay').hidden=!open;keys={};drag=null;clearSearch()
  for(const id of ['missions','tools','atlas','pad','pedals'])$(id).inert=open
  if(open){
-  $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel 1 · La Alameda y alrededores. Elige una calle o toca el plano dentro de la zona dorada.'
+  const level=missions.levelInfo()
+  $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.'
   drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
  }else{
   $('search').blur();$('atlas').focus({preventScroll:true})
@@ -1698,7 +1734,8 @@ function zoneWarn(){
  const now=typeof performance!=='undefined'?performance.now():Date.now()
  if(now<zoneWarnAt)return
  zoneWarnAt=now+2600
- msg('Zona bloqueada · Nivel 1: La Alameda y alrededores')
+ const level=missions.levelInfo()
+ msg('Zona bloqueada · Nivel '+level.id+': '+level.zona)
 }
 function move(dt){
  if(journal.open)return
@@ -1834,7 +1871,7 @@ function selectPlace(place){
  clearSearch();auto=false
  if(place&&!inZone(place[1],place[2])){
   waypoint=null;plan();drawMap(true)
-  $('mapStatus').textContent='Zona bloqueada · '+place[0]+' se abrirá en un nivel posterior. Ahora solo está abierta La Alameda y alrededores.'
+  $('mapStatus').textContent=blockedZoneMessage(place[0])
   return
  }
  waypoint=place?snapDestination(place):null
@@ -1847,7 +1884,7 @@ large.onclick=e=>{
  const [u,v]=point
  if(!inZone(u,v)){
   waypoint=null;auto=false;plan();drawMap(true)
-  $('mapStatus').textContent='Zona bloqueada · Solo está abierta La Alameda y alrededores (nivel 1).'
+  $('mapStatus').textContent=blockedZoneMessage()
   return
  }
  const landmark=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
@@ -2033,18 +2070,20 @@ function drawMap(full){
   c.beginPath();c.arc(0,-1.75,.39,0,PI*2);c.fillStyle='#fffdf2';c.fill()
   c.restore()
  }
- // Zona abierta del nivel 1: en el minimapa (mapa superior derecho) todo
- // lo que queda fuera de la zona se pinta en negro opaco; en el plano
- // grande se sombrea para poder seguir leyendo el callejero. El borde
- // dorado marca el límite accesible en ambos.
+ // Zonas abiertas de los niveles desbloqueados: en el minimapa (mapa
+ // superior derecho) todo lo que queda fuera se pinta en negro opaco; en el
+ // plano grande se sombrea para poder seguir leyendo el callejero. El borde
+ // dorado marca el límite accesible de cada zona en ambos.
  {
-  const ring=NIVEL_1.polygon
+  const rings=openLevelIds.map(id=>NIVELES.find(n=>n.id===id)).filter(n=>n&&n.polygon).map(n=>n.polygon)
   c.save()
   c.beginPath();c.rect(-700,-1300,1800,2200)
-  c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
+  for(const ring of rings){c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()}
   c.fillStyle=full?'#0b222a66':'#000';c.fill('evenodd')
-  c.beginPath();c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
-  c.strokeStyle='#ffcf70';c.lineWidth=full?2.4:1.05;c.setLineDash(full?[1.6,1.1]:[3.2,2.2]);c.stroke();c.setLineDash([])
+  for(const ring of rings){
+   c.beginPath();c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()
+   c.strokeStyle='#ffcf70';c.lineWidth=full?2.4:1.05;c.setLineDash(full?[1.6,1.1]:[3.2,2.2]);c.stroke();c.setLineDash([])
+  }
   c.restore()
  }
  if(full){

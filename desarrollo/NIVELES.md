@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 27 de diciembre de 2026 · versión 0.63.0.** El juego 3D tiene implantado el **nivel 1 (La Alameda y alrededores)**; la **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto el nivel 1 del 3D como los 9 niveles de `light.html`. Los niveles 2–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen siendo plan futuro.
+**Estado a 27 de diciembre de 2026 · versión 0.64.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores) y 2 (Calle San Juan e Iglesia de la Victoria)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 3–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen siendo plan futuro.
 
 ## Idea general
 
@@ -16,7 +16,7 @@ Al resolver las preguntas de un nivel se desbloquea el siguiente: se abre su zon
 | Nivel | Zona desbloqueada | Preguntas | Notas |
 |---:|---|---:|---|
 | 1 | **La Alameda y alrededores** | 5 | **Implantado en el 3D.** Zona inicial: La Alameda, Plaza de España/Ayuntamiento, Plaza de la Libertad y Plaza de Abastos. Único acceso al empezar. |
-| 2 | **Calle San Juan e Iglesia de la Victoria** | 5 | Incluye Calle San Juan, Iglesia de la Victoria y Monasterio de San Cristóbal y Santa Rita. |
+| 2 | **Calle San Juan e Iglesia de la Victoria** | 5 | **Implantado en 0.64.0.** Se abre al resolver las 5 preguntas del nivel 1. Incluye Calle San Juan, Monasterio de San Cristóbal y Santa Rita, Plaza de la Cruz, Iglesia de la Victoria y tramo oeste de Calle Victoria. |
 | 3 | **La Iglesia Mayor, incluyendo el Arco de Belén** | 5 | Entorno de la Iglesia Mayor y el Arco de Belén. |
 | 4 | **Convento de las Descalzas y Puerta del Sol** | 5 | Convento de Jesús, María y José (Monjas de Arriba), plaza de las Descalzas y Puerta del Sol. |
 | 5 | **Iglesia de Santiago** | 5 | **Desbloquea el patinete eléctrico** cuando se implante en el 3D. |
@@ -76,19 +76,40 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 - **Preguntones y pistas:** `NIVEL1_ROLES` en [misiones.js](misiones.js) asigna los vecinos de la zona a las cinco preguntas; todos están dentro de la zona, son alcanzables y su paseo no sale de ella. Se conservan los overrides históricos 304 Ana, 305 Miriam y 306 Rosa para el banco global.
 - **Al completar las 5:** el cuaderno muestra «¡Nivel 1 completado! Los siguientes niveles se añadirán en próximas versiones». No se abre ninguna zona nueva ni se genera código todavía.
 
-## Versión light de depuración (0.63.0)
+## Nivel 2 implantado en la 0.64.0: Calle San Juan e Iglesia de la Victoria
+
+### Zona y desbloqueo
+
+- **Datos del nivel:** [nivelesDatos.js](nivelesDatos.js) define `NIVEL_2` con `id: 2`, nombre y zona **Calle San Juan e Iglesia de la Victoria**, lugares `Calle San Juan`, `Iglesia de la Victoria` y `Monasterio de San Cristóbal y Santa Rita`, polígono `[[-45,-200],[85,-200],[85,-82],[-45,-82]]` y `preguntas: PREGUNTAS_POR_NIVEL[2]` (`331, 349, 333, 245, 358`). `NIVELES=[NIVEL_1,NIVEL_2]`.
+- **Límite y contenido:** la zona 2 linda con la zona 1 en `z = -82` y cubre el corredor de Calle San Juan, el Monasterio de San Cristóbal y Santa Rita, la Plaza de la Cruz, la Iglesia de la Victoria y el tramo oeste de Calle Victoria hasta x = 85, de modo que los vecinos de las preguntas del nivel 2 quedan dentro. Las zonas de los niveles 3–9 siguen cerradas.
+- **Desbloqueo:** `nivelesDesbloqueados(completadas)` devuelve `[1]` mientras el nivel 1 no está completo y `[1,2]` al resolver sus 5 preguntas; `nivelActual(completadas)` devuelve el nivel activo (nivel 2 al completar el 1). [misiones.js](misiones.js) usa esas funciones en `missionStore()`: el paquete activo, el revelado `3 + resueltasDelNivel`, las disponibles y `futureQuestion` son los del nivel activo, y `unlockedLevels()` expone los niveles abiertos.
+- **Máscara y mapa:** [main.js](main.js) rellena `zonaGrid` con `applyZoneLevels(ids)` a partir de los polígonos de los niveles abiertos y `syncLevelZones()` recalcula la máscara, `refreshGrid()`, `plan()` y `openLevelIds` cuando cambian los niveles desbloqueados. Se invoca al restaurar (`applySnapshot`), al empezar partida (`newGame`) y en el guardado del cuaderno tras responder o activar preguntas. El mapa y el minimapa pintan la unión de zonas abiertas y el borde dorado de cada una; los avisos de zona bloqueada listan las zonas abiertas.
+- **Aviso y HUD:** al responder la quinta pregunta del nivel 1 desde el cuaderno se muestra «¡Nivel 1 completado! Se ha abierto el nivel 2: Calle San Juan e Iglesia de la Victoria (Calle San Juan e Iglesia de la Victoria). Habla con sus vecinos: ya tienes 3 preguntas disponibles.». El HUD y el cuaderno pasan a `Nivel 2 · Calle San Juan e Iglesia de la Victoria` con `0/5`; las charlas, rangos y mensajes de completado usan el nivel activo.
+- **Guardado:** `saveSummaryLine()` calcula el nivel y el progreso con `nivelActual`; una partida guardada con el nivel 1 completo restaura el nivel 2 y su zona abierta; una partida nueva vuelve a cerrar la zona 2.
+
+### Paquete oficial de 5 preguntas
+
+| ID | Lugar | Pregunta | Respuesta canónica |
+|---:|---|---|---|
+| 331 | Iglesia de la Victoria | ¿Cuántos colegios hay en Medina Sidonia contando el de la pedanía de San José de Malcocinado? | 5 |
+| 349 | Iglesia de la Victoria | ¿Cuál es el nombre actual de la calle «Tapia»? | Dr. Thebussem |
+| 333 | Monasterio de San Cristóbal y Santa Rita | ¿Qué colegio tiene el sobrenombre de «Las Monjas»? | Colegio Nuestra Señora de la Paz |
+| 245 | Monasterio de San Cristóbal y Santa Rita | ¿Cómo es conocido el convento de San Cristóbal y Santa Rita? | Monjas de abajo |
+| 358 | Monasterio de San Cristóbal y Santa Rita | ¿Qué tres puertas históricas se conservan en Medina Sidonia? | Arco de la Pastora, Arco de Belén y Puerta del Sol |
+
+## Versión light de depuración (0.64.0)
 
 [light.html](../light.html) es una página HTML autónoma, solo de texto y sin WebGL, para depurar las preguntas y la progresión sin ir andando por el mapa. No está enlazada desde el juego ni desde la web promocional, lleva `noindex` y guarda su progreso en `localStorage` (`medina.light.1`), separado de las partidas del juego.
 
 - **Qué muestra:** al abrirse, solo está abierto el nivel 1 con sus **5 preguntas** visibles a la vez (no hay revelado de 3 en 3). Cada pregunta tiene formulario de respuesta, se marca como completada al acertar y usa el mismo validador `comprobarRespuesta()` del juego. Al completar las 5, aparece una celebración («¡Bien! Ya puedes ver el nivel 2») y se abre el paquete del nivel siguiente. Las preguntas completadas quedan señaladas en verde con su respuesta canónica.
 - **Desbloqueos por estado:** el panel de estado separa lo abierto ahora (mapas/zonas y habilidades), lo bloqueado con el nivel en que se abre y lo futuro. El coche figura como habilidad base del nivel 1; el **patinete eléctrico** se desbloquea al llegar al **nivel 5**; la **máquina de teletransporte** se muestra como idea futura sin nivel asignado. Cada nivel indica qué desbloquea al llegar, y si un nivel solo aporta una habilidad se marca como **«Solo habilidad»** (`soloHabilidad` en `estadoLight()`).
-- **Paquetes:** los 9 niveles tienen 5 preguntas curadas cada uno (45 en total, sin repetir), tomadas de `PREGUNTAS_POR_NIVEL` (columna `nivel` de `preguntas.xlsx`). El nivel 1 reutiliza el paquete oficial del 3D; los niveles 2–9 son el plan de la versión light y todavía no están implantados como zonas del 3D. El libro maestro ordena sus filas en bloques por nivel (1–9 con 5 preguntas cada uno y 345 en «Sin asignar»).
+- **Paquetes:** los 9 niveles tienen 5 preguntas curadas cada uno (45 en total, sin repetir), tomadas de `PREGUNTAS_POR_NIVEL` (columna `nivel` de `preguntas.xlsx`). Los niveles 1 y 2 usan los paquetes oficiales del 3D (ambos implantados); los niveles 3–9 son el plan de la versión light y todavía no están implantados como zonas del 3D. El libro maestro ordena sus filas en bloques por nivel (1–9 con 5 preguntas cada uno y 345 en «Sin asignar»).
 - **Utilidades de depuración:** cada pregunta despliega su solución y datos (canónica, respuestas aceptadas, opciones descartadas, pistas, lugar, coordenadas, dificultad y orden original) y permite rellenar la canónica o desmarcarla. Las opciones de depuración permiten saltar a un nivel (marca los anteriores como completados), marcar todo como completado y reiniciar el progreso.
 
 | Nivel | Zona / mapa | Desbloquea al llegar | Paquete curado (IDs) |
 |---:|---|---|---|
 | 1 | La Alameda y alrededores | Zona inicial y coche (base) | **Oficial:** 320, 321, 390, 325, 338 |
-| 2 | Calle San Juan e Iglesia de la Victoria | Zona de San Juan y la Victoria | 331, 349, 333, 245, 358 |
+| 2 | Calle San Juan e Iglesia de la Victoria | Zona de San Juan y la Victoria (implantado en 0.64.0) | 331, 349, 333, 245, 358 |
 | 3 | La Iglesia Mayor y el Arco de Belén | Zona de la Iglesia Mayor y Belén | 303, 264, 178, 365, 95 |
 | 4 | Convento de las Descalzas y Puerta del Sol | Zona de las Descalzas y Puerta del Sol | 366, 47, 104, 162, 188 |
 | 5 | Iglesia de Santiago | Zona de Santiago y **patinete eléctrico** | 310, 266, 329, 257, 106 |
@@ -137,8 +158,8 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 
 ## Decisiones pendientes antes de implementar
 
-1. Delimitación exacta de las zonas de los niveles 2–9 sobre el mapa (y definición de **El Caminillo**). La zona 1 ya está delimitada e implantada.
-2. Paquetes de 5 preguntas de los niveles 2–9: ya hay selección curada en el Excel y la versión light; falta decidir si se revisan al implantar cada zona en el 3D.
+1. Delimitación exacta de las zonas de los niveles 3–9 sobre el mapa (y definición de **El Caminillo**). Las zonas 1 y 2 ya están delimitadas e implantadas.
+2. Paquetes de 5 preguntas de los niveles 3–9: ya hay selección curada en el Excel y la versión light; falta decidir si se revisan al implantar cada zona en el 3D.
 3. Cuota exacta de desbloqueo para los niveles 2–9 y si al completar el nivel 1 debe abrirse ya el nivel 2 o esperar a que exista su contenido.
 4. Diseño visual de las fronteras y avisos de los siguientes niveles (el nivel 1 ya tiene sombreado, borde dorado y avisos de zona bloqueada).
 5. Detalles del patinete eléctrico del jugador y del joystick táctil.
