@@ -2,6 +2,7 @@
 // (La Alameda y su entorno inmediato: Plaza de España-Ayuntamiento y
 // Plaza de Abastos). Los niveles 2..9 y las expansiones quedan definidos en
 // NIVELES.md y se añadirán en versiones posteriores.
+import {PREGUNTAS_POR_NIVEL} from './nivelesPreguntas.js'
 export const NIVEL_1={
  id:1,
  nombre:'La Alameda',
@@ -11,12 +12,11 @@ export const NIVEL_1={
  // El resto de la ciudad queda cerrado hasta que existan los niveles siguientes.
  polygon:[[-48,-82],[40,-82],[40,95],[-48,95]],
  lugares:['La Alameda','Ayuntamiento','Plaza de Abastos'],
- // Paquete de 10 preguntas del nivel 1, ordenado por el orden original de
- // TrivialMedina. Todas son de dificultad 1 (las más fáciles) y su lugar
- // está dentro de la zona 1. Se han descartado las de dificultad 1 cuya
- // respuesta remite a zonas futuras (El Caminillo, Puerta del Sol) o cuyo
- // enunciado depende de una foto.
- preguntas:[311,320,321,335,338,345,360,371,372,390],
+ // Paquete de 5 preguntas curadas del nivel 1. Los IDs y su orden salen de la
+ // columna «nivel» de preguntas.xlsx (generada a nivelesPreguntas.js): son
+ // preguntas locales, autónomas y sin ambigüedad, pensadas para que las
+ // pregunte un vecino y otro cercano pueda dar la pista.
+ preguntas:[...PREGUNTAS_POR_NIVEL[1]],
  pista:'Resuelve preguntas del nivel 1 para abrir el siguiente nivel.'
 }
 export const NIVELES=[NIVEL_1]

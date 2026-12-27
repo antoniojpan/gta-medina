@@ -196,9 +196,8 @@ function hash(n,k=0){
 const ASKER_OVERRIDE={304:'Ana',305:'Miriam',306:'Rosa'}
 // Pregunton y pista del nivel 1: todos son vecinos de la zona abierta.
 const NIVEL1_ROLES={
- 311:['Celia','Luis'],320:['Paco','José'],321:['Andrés','Inés'],
- 335:['Tomás','Lucía'],338:['Lucía','Antonia'],345:['María','Tomás'],
- 360:['Antonia','Paco'],371:['Luis','Celia'],372:['Inés','Andrés'],390:['José','María']
+ 320:['Paco','José'],321:['Andrés','Inés'],390:['José','María'],
+ 325:['Celia','Luis'],338:['Lucía','Antonia']
 }
 for(const q of PREGUNTAS){
  const [qx,qz]=q.coords

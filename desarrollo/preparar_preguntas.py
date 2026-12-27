@@ -3,11 +3,12 @@
 El libro maestro `preguntas.xlsx` (hoja «preguntas») es la única fuente editable:
 contiene las 390 preguntas jugables con sus enunciados, respuestas aceptadas,
 descartes, pistas, dificultad, lugar, coordenadas e imagen. La columna `nivel`
-ordena y documenta los bloques de nivel del libro (1-9 o «Sin asignar»), pero
-los paquetes que usa el juego viven en nivelesDatos.js y nivelesLight.js. Este
-script lee el libro, valida los campos y escribe `preguntas.js`, que es el
-archivo que consume el juego. No se edita `preguntas.js` a mano: se sobrescribe
-al regenerar.
+alimenta los paquetes del juego y de la versión light (1-9 o «Sin asignar»).
+Este script lee el libro, valida los campos y escribe `preguntas.js` (banco
+completo) y `nivelesPreguntas.js` (IDs de cada nivel en el orden de la hoja),
+que consumen tanto el juego 3D como la versión light a través de
+nivelesDatos.js y nivelesLight.js. No se editan a mano: se sobrescriben al
+regenerar.
 
 El libro original `antiguo tridonia/TrivialMedina.xlsx` se conserva intacto como
 fuente histórica y no lo usa este script.
@@ -20,6 +21,7 @@ from openpyxl import load_workbook
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "preguntas.xlsx"
 OUTPUT = HERE / "preguntas.js"
+NIVELES_OUTPUT = HERE / "nivelesPreguntas.js"
 HOJA = "preguntas"
 
 CAMPOS = [
@@ -146,6 +148,7 @@ def main():
     items = []
     vistos = set()
     por_nivel = {}
+    ids_por_nivel = {}
     sin_asignar = 0
     for n, raw in enumerate(filas[1:], start=2):
         valores = list(raw) + [None] * max(0, len(cabecera) - len(raw))
@@ -167,6 +170,8 @@ def main():
         if row_id in vistos:
             raise ValueError(f"Fila {n}: id duplicado {row_id}")
         vistos.add(row_id)
+        if nivel is not None:
+            ids_por_nivel.setdefault(nivel, []).append(row_id)
         pregunta = texto(get("pregunta"))
         canonica = texto(get("respuesta_canonica"))
         pista = texto(get("pista"))
@@ -205,7 +210,15 @@ def main():
           "// No editar a mano: cambia el libro maestro o preparar_preguntas.py y vuelve a ejecutarlo.\n"
           "export const PREGUNTAS = " + json.dumps(items, ensure_ascii=False, indent=1) + "\n")
     OUTPUT.write_text(js, encoding="utf-8")
-    print(f"{len(items)} preguntas jugables generadas en {OUTPUT.name}")
+    niveles = {n: ids_por_nivel.get(n, []) for n in range(1, 10)}
+    for n in sorted(ids_por_nivel):
+        if n not in niveles:
+            niveles[n] = ids_por_nivel[n]
+    niveles_js = ("// Generado por preparar_preguntas.py desde la columna nivel de preguntas.xlsx.\n"
+                  "// No editar a mano: cambia el libro maestro o preparar_preguntas.py y vuelve a ejecutarlo.\n"
+                  "export const PREGUNTAS_POR_NIVEL = " + json.dumps(niveles, ensure_ascii=False) + "\n")
+    NIVELES_OUTPUT.write_text(niveles_js, encoding="utf-8")
+    print(f"{len(items)} preguntas jugables generadas en {OUTPUT.name} y {len(niveles)} niveles en {NIVELES_OUTPUT.name}")
     print("por dificultad:", {d: sum(1 for q in items if q["dificultad"] == d) for d in (1, 2, 3, 4)})
     print("por nivel:", dict(sorted(por_nivel.items())), "sin asignar:", sin_asignar)
     print("con imagen localizada:", sum(1 for q in items if q["imagen"]))

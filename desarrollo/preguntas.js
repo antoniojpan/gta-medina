@@ -120,7 +120,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 303,
-  "pregunta": "¿Qué iglesia es la de la Plaza de la Iglesia Mayor?",
+  "pregunta": "¿Qué iglesia es la más importante del pueblo?",
   "respuestas": [
    [
     "iglesia mayor"
@@ -150,13 +150,12 @@ export const PREGUNTAS = [
   "id": 304,
   "pregunta": "¿Qué era la torre cilíndrica de mampostería que se conserva en lo alto del cerro del Castillo?",
   "respuestas": [
-   "Un molino",
-   "Un molino de viento",
-   "Molino",
-   "Molino de viento"
+   [
+    "molino"
+   ]
   ],
-  "pista": "Ve a Molino del cerro del Castillo y fíjate en lo que allí se conserva o se ve. Descarta «Una iglesia» y «Una torre vigía».",
-  "pista2": "La respuesta empieza por «M» y tiene 1 palabra.",
+  "pista": "Es una construcción de piedra que aprovechaba el viento en lo alto del cerro. Descarta «Una iglesia» y «Una torre vigía».",
+  "pista2": "La respuesta incluye «molino».",
   "dificultad": 1,
   "lugar": "Molino del cerro del Castillo",
   "coords": [
@@ -180,8 +179,8 @@ export const PREGUNTAS = [
    "La Fuente Salada",
    "Fuente de la Salada"
   ],
-  "pista": "Ve a Fuente Salada y fíjate en lo que allí se conserva o se ve. Descarta «Fuente de los limoneros» y «Fuente grande».",
-  "pista2": "La respuesta empieza por «F» y tiene 2 palabras.",
+  "pista": "Está al pie de la muralla de la Salada, junto al Arco de la Pastora. Descarta «Fuente de los limoneros» y «Fuente grande».",
+  "pista2": "La respuesta incluye «Fuente Salada».",
   "dificultad": 1,
   "lugar": "Fuente Salada",
   "coords": [
@@ -199,16 +198,19 @@ export const PREGUNTAS = [
  },
  {
   "id": 306,
-  "pregunta": "¿Cómo se llama el instituto que ocupa este antiguo convento-hospital, junto a la iglesia?",
+  "pregunta": "¿Qué instituto ocupa hoy el antiguo convento-hospital de Medina Sidonia?",
   "respuestas": [
-   "instituto San Juan",
-   "Instituto San Juan",
-   "Instituto San Juan de Dios",
-   "IES San Juan de Dios",
-   "Instituto de Educación Secundaria San Juan de Dios"
+   [
+    "instituto",
+    "san juan"
+   ],
+   [
+    "ies",
+    "san juan de dios"
+   ]
   ],
-  "pista": "Rosa señala el instituto que ocupa el antiguo convento-hospital, junto a la iglesia. Descarta «instituto Sidón» y «El llano de la feria».",
-  "pista2": "La respuesta empieza por «I» y tiene 3 palabras.",
+  "pista": "Ocupa el antiguo convento-hospital junto a su iglesia, en el extremo noroeste del pueblo. Descarta «instituto Sidón» y «El llano de la feria».",
+  "pista2": "La respuesta es «Instituto San Juan de Dios» (también vale «IES San Juan de Dios»).",
   "dificultad": 1,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -217,7 +219,7 @@ export const PREGUNTAS = [
   ],
   "imagen": "https://farm2.staticflickr.com/1544/26707552945_d58bce086d_o.png",
   "autorfoto": "Ahinoa Fernández",
-  "respuesta_canonica": "instituto San Juan",
+  "respuesta_canonica": "Instituto San Juan de Dios",
   "descartes": [
    "instituto Sidón",
    "El llano de la feria"
@@ -311,7 +313,7 @@ export const PREGUNTAS = [
     "santiago"
    ]
   ],
-  "pista": "Descarta la Iglesia Mayor y la Iglesia de la Victoria. Está en la Iglesia de Santiago.",
+  "pista": "Descarta el Arco de la Pastora y la Iglesia Mayor. Está en la Iglesia de Santiago.",
   "pista2": "La respuesta es «Iglesia de Santiago».",
   "dificultad": 1,
   "lugar": "Iglesia de Santiago",
@@ -624,7 +626,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 323,
-  "pregunta": "¿ Cuál es el patrón de la ciudad?",
+  "pregunta": "¿Cuál es el patrón de la ciudad?",
   "respuestas": [
    "Santiago"
   ],
@@ -733,10 +735,10 @@ export const PREGUNTAS = [
   "pista": "Descarta La Alameda y la calle San Juan. Está en el Parque El Caminillo.",
   "pista2": "La respuesta incluye «El Caminillo».",
   "dificultad": 1,
-  "lugar": "Plaza de Abastos",
+  "lugar": "Pabellón Barucio Caropo",
   "coords": [
-   -27,
-   -62.5
+   -238.5,
+   -1001.5
   ],
   "imagen": null,
   "autorfoto": null,
@@ -946,10 +948,12 @@ export const PREGUNTAS = [
   "id": 336,
   "pregunta": "¿Qué Parque Natural está más próximo al municipio de Medina Sidonia?",
   "respuestas": [
-   "Los Alcornocales"
+   [
+    "alcornocales"
+   ]
   ],
-  "pista": "Descarta «Sierra de Grazalema» y «La Breña y Marismas de Barbate». La respuesta empieza por «A» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «A» y contiene 12 letras.",
+  "pista": "Es el parque natural de los Alcornocales: descarta Sierra de Grazalema y La Breña y Marismas de Barbate.",
+  "pista2": "La respuesta incluye «Alcornocales».",
   "dificultad": 1,
   "lugar": "Plaza del Punto",
   "coords": [
@@ -1257,11 +1261,11 @@ export const PREGUNTAS = [
   "id": 349,
   "pregunta": "¿Cuál es el nombre actual de la calle \"Tapia\"?",
   "respuestas": [
-   "Dr. Thebussem",
-   "Doctor Thebussem",
-   "El Dr. Thebussem"
+   [
+    "thebussem"
+   ]
   ],
-  "pista": "Descarta los otros dos nombres de la calle. La respuesta es el nombre del Doctor Thebussem.",
+  "pista": "Es el nombre del Doctor Thebussem. Descarta los otros dos nombres de la calle.",
   "pista2": "La respuesta es «Dr. Thebussem» (también vale «Doctor Thebussem»).",
   "dificultad": 1,
   "lugar": "Iglesia de la Victoria",
@@ -1402,10 +1406,12 @@ export const PREGUNTAS = [
   "id": 355,
   "pregunta": "¿Qué son las cloacas romanas de Medina Sidonia?",
   "respuestas": [
-   "construcciones hidráulicas"
+   [
+    "hidraulicas"
+   ]
   ],
-  "pista": "Descarta «Construcciones fenicias» y «construcciones funerarias». La respuesta empieza por «C» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
+  "pista": "No eran funerarias ni fenicias: eran construcciones hidráulicas.",
+  "pista2": "La respuesta incluye «hidráulicas».",
   "dificultad": 1,
   "lugar": "El castillo",
   "coords": [
@@ -1469,16 +1475,16 @@ export const PREGUNTAS = [
  },
  {
   "id": 358,
-  "pregunta": "¿Cuántas puertas se conservan en Medina Sidonia?",
+  "pregunta": "¿Qué tres puertas históricas se conservan en Medina Sidonia?",
   "respuestas": [
    [
-    "arco pastora",
-    "arco belen",
-    "puerta del sol"
+    "pastora",
+    "belen",
+    "sol"
    ]
   ],
-  "pista": "Descarta «Puerta Jerez, Arco Pastora y Puerta del Sol» y «Arco de Cortegana, Arco Belén y Puerta de Jerez». La respuesta empieza por «A» y tiene 8 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 33 letras.",
+  "pista": "Quedan tres en pie: el Arco de la Pastora, el Arco de Belén y la Puerta del Sol. Descarta las combinaciones que cambian alguna por la Puerta de Jerez u otro arco.",
+  "pista2": "La respuesta incluye «Arco de la Pastora», «Arco de Belén» y «Puerta del Sol».",
   "dificultad": 1,
   "lugar": "Monasterio de San Cristóbal y Santa Rita",
   "coords": [
@@ -1487,7 +1493,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "Arco Pastora, Arco Belén y Puerta del Sol",
+  "respuesta_canonica": "Arco de la Pastora, Arco de Belén y Puerta del Sol",
   "descartes": [
    "Puerta Jerez, Arco Pastora y Puerta del Sol",
    "Arco de Cortegana, Arco Belén y Puerta de Jerez"
@@ -1554,10 +1560,12 @@ export const PREGUNTAS = [
   "id": 361,
   "pregunta": "¿Cuál fue el último edificio en construirse del San Juan de Dios?",
   "respuestas": [
-   "la iglesia"
+   [
+    "iglesia"
+   ]
   ],
-  "pista": "Descarta «el claustro» y «dormitorios». La respuesta empieza por «I» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «I» y contiene 7 letras.",
+  "pista": "El último edificio del conjunto fue la iglesia: descarta el claustro y los dormitorios.",
+  "pista2": "La respuesta incluye «iglesia».",
   "dificultad": 1,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -1566,7 +1574,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "la iglesia",
+  "respuesta_canonica": "La iglesia",
   "descartes": [
    "el claustro",
    "dormitorios"
@@ -1649,10 +1657,15 @@ export const PREGUNTAS = [
   "id": 365,
   "pregunta": "¿Qué imagen se encuentra en la parte superior interna del Arco de Belén?",
   "respuestas": [
-   "Virgen de Belén"
+   [
+    "virgen de belen"
+   ],
+   [
+    "nuestra senora de belen"
+   ]
   ],
   "pista": "Descarta «Virgen María» y «Virgen de la Soledad». La respuesta empieza por «V» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «V» y contiene 13 letras.",
+  "pista2": "La respuesta incluye «Virgen de Belén».",
   "dificultad": 1,
   "lugar": "Arco de Belén",
   "coords": [
@@ -1682,10 +1695,10 @@ export const PREGUNTAS = [
   "pista": "Descarta que dé el sol de lleno y que haya un sol dibujado. Está orientada hacia el este.",
   "pista2": "La respuesta incluye «hacia el este».",
   "dificultad": 1,
-  "lugar": "Plazuela de Santiago",
+  "lugar": "Puerta del Sol",
   "coords": [
-   -209.83,
-   -262.03
+   179.2,
+   -333.5
   ],
   "imagen": null,
   "autorfoto": null,
@@ -2009,17 +2022,19 @@ export const PREGUNTAS = [
  },
  {
   "id": 380,
-  "pregunta": "¿Qué es el caminillo alto?",
+  "pregunta": "¿Qué es el Caminillo Alto?",
   "respuestas": [
-   "Un parque urbano"
+   [
+    "parque"
+   ]
   ],
-  "pista": "Descarta «Un bar» y «Parte delantera del hospital». La respuesta empieza por «P» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «P» y contiene 12 letras.",
+  "pista": "Es un parque urbano del pueblo: descarta que sea un bar o la parte delantera del hospital.",
+  "pista2": "La respuesta incluye «parque».",
   "dificultad": 1,
-  "lugar": "Calle San Juan",
+  "lugar": "Pabellón Barucio Caropo",
   "coords": [
-   2,
-   -60
+   -238.5,
+   -1001.5
   ],
   "imagen": null,
   "autorfoto": null,
@@ -2412,8 +2427,8 @@ export const PREGUNTAS = [
   "respuestas": [
    "3"
   ],
-  "pista": "Descarta 4 y 2. Es un número de 1 cifras.",
-  "pista2": "Empieza por 3 y tiene 1 cifras.",
+  "pista": "En el cerro se superponen tres fortificaciones de distintas épocas: descarta 2 y 4.",
+  "pista2": "La respuesta es 3 (también vale «tres»).",
   "dificultad": 2,
   "lugar": "El castillo",
   "coords": [
@@ -2456,10 +2471,12 @@ export const PREGUNTAS = [
   "id": 247,
   "pregunta": "¿Cómo se llama el Pabellón Polideportivo de Medina Sidonia?",
   "respuestas": [
-   "Barucio Caropo"
+   [
+    "barucio caropo"
+   ]
   ],
-  "pista": "Descarta «Doctor Thebussem» y «El Pabellón». La respuesta empieza por «B» y tiene 2 palabras.",
-  "pista2": "La respuesta empieza por «B» y contiene 13 letras.",
+  "pista": "Se llama Barucio Caropo: descarta «Doctor Thebussem» y «El Pabellón».",
+  "pista2": "La respuesta incluye «Barucio Caropo».",
   "dificultad": 2,
   "lugar": "Pabellón Barucio Caropo",
   "coords": [
@@ -2692,10 +2709,12 @@ export const PREGUNTAS = [
   "id": 257,
   "pregunta": "¿Por qué se llama así la calle Muro?",
   "respuestas": [
-   "a la muralla medieval paralela"
+   [
+    "muralla"
+   ]
   ],
-  "pista": "Descarta «a los muros de la antigua iglesia» y «al muro de la cárcel que había allí». La respuesta empieza por «M» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «M» y contiene 23 letras.",
+  "pista": "El nombre le viene de la muralla medieval que corre paralela a la calle. Descarta que venga de una iglesia o de una cárcel.",
+  "pista2": "La respuesta incluye «muralla».",
   "dificultad": 2,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -2704,7 +2723,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "a la muralla medieval paralela",
+  "respuesta_canonica": "Por la muralla medieval paralela",
   "descartes": [
    "a los muros de la antigua iglesia",
    "al muro de la cárcel que había allí"
@@ -2862,13 +2881,12 @@ export const PREGUNTAS = [
   "id": 264,
   "pregunta": "En la portada principal de la Iglesia Mayor hay estatuas de San Pedro y de San Pablo. ¿De qué material están talladas?",
   "respuestas": [
-   "Mármol de Carrara",
-   "Mármol de carrara",
-   "Talladas en mármol de Carrara",
-   "De mármol de Carrara"
+   [
+    "marmol"
+   ]
   ],
-  "pista": "Están talladas en mármol de Carrara: descarta el granito y el alabastro.",
-  "pista2": "La respuesta incluye «mármol de Carrara».",
+  "pista": "Las estatuas de la portada están talladas en mármol de Carrara: descarta el granito y el alabastro.",
+  "pista2": "La respuesta incluye «mármol».",
   "dificultad": 2,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -2909,12 +2927,14 @@ export const PREGUNTAS = [
  },
  {
   "id": 266,
-  "pregunta": "La Iglesia Santiago El Mayor es de estilo",
+  "pregunta": "¿De qué estilo es la Iglesia de Santiago el Mayor?",
   "respuestas": [
-   "mudéjar"
+   [
+    "mudejar"
+   ]
   ],
-  "pista": "Descarta «gótico renacentista» y «barroco». La respuesta empieza por «M» y tiene 1 palabra.",
-  "pista2": "La respuesta empieza por «M» y contiene 7 letras.",
+  "pista": "La Iglesia de Santiago el Mayor es de estilo mudéjar: descarta el gótico renacentista y el barroco.",
+  "pista2": "La respuesta es «mudéjar».",
   "dificultad": 2,
   "lugar": "Iglesia de Santiago",
   "coords": [
@@ -2923,7 +2943,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "mudéjar",
+  "respuesta_canonica": "Mudéjar",
   "descartes": [
    "gótico renacentista",
    "barroco"
@@ -5498,7 +5518,12 @@ export const PREGUNTAS = [
    "Siglo I d.C.",
    "I d.C.",
    "I d.C",
-   "Siglo I después de Cristo"
+   "Siglo I después de Cristo",
+   "Siglo 1 d.C.",
+   "Siglo 1 después de Cristo",
+   "Siglo I",
+   "Siglo 1",
+   "I"
   ],
   "pista": "Descarta el siglo I a.C. y el siglo III d.C. Son del siglo I d.C.",
   "pista2": "La respuesta es «Siglo I d.C.» (también vale «I d.C.»).",
@@ -5697,10 +5722,10 @@ export const PREGUNTAS = [
   "pista": "Descarta la Plaza de las Monjas de Arriba y la Plazuela de la Puerta del Sol. Era la Plazuela del Duque.",
   "pista2": "La respuesta incluye «Plazuela del Duque».",
   "dificultad": 4,
-  "lugar": "Calle Musulmanes",
+  "lugar": "Plazuela de las Descalzas",
   "coords": [
-   109,
-   119
+   166,
+   -250
   ],
   "imagen": null,
   "autorfoto": null,
@@ -6422,7 +6447,7 @@ export const PREGUNTAS = [
  },
  {
   "id": 78,
-  "pregunta": "¿En qué año fue fundando el convento de San Juan de Dios?",
+  "pregunta": "¿En qué año se fundó el convento de San Juan de Dios?",
   "respuestas": [
    "1579"
   ],
@@ -6836,10 +6861,12 @@ export const PREGUNTAS = [
   "id": 95,
   "pregunta": "¿Cómo se llamaba antiguamente la Puerta o Arco de Belén?",
   "respuestas": [
-   "Arco de los Gitanos"
+   [
+    "gitanos"
+   ]
   ],
-  "pista": "Descarta «Puerta de los Cristianos» y «Arco de los Moros». La respuesta empieza por «A» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «A» y contiene 16 letras.",
+  "pista": "Descarta «Puerta de los Cristianos» y «Arco de los Moros». La respuesta es «Arco de los Gitanos».",
+  "pista2": "La respuesta incluye «gitanos».",
   "dificultad": 4,
   "lugar": "Arco de Belén",
   "coords": [
@@ -7053,10 +7080,10 @@ export const PREGUNTAS = [
   "pista": "Descarta «Rompepo» y «Rompepe». La respuesta empieza por «R» y tiene 1 palabra.",
   "pista2": "La respuesta empieza por «R» y contiene 7 letras.",
   "dificultad": 4,
-  "lugar": "Monasterio de San Cristóbal y Santa Rita",
+  "lugar": "Convento de las Descalzas · Monjas de Arriba",
   "coords": [
-   -15,
-   -118
+   165.8,
+   -252.5
   ],
   "imagen": null,
   "autorfoto": null,
@@ -7540,10 +7567,12 @@ export const PREGUNTAS = [
   "id": 125,
   "pregunta": "¿Quién fundó la iglesia \"San Juan de Dios\"?",
   "respuestas": [
-   "San Juan Grande"
+   [
+    "san juan grande"
+   ]
   ],
-  "pista": "Descarta «San Juan de Dios» y «San Juan Coronado». La respuesta empieza por «S» y tiene 3 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 13 letras.",
+  "pista": "La iglesia la fundó San Juan Grande: descarta «San Juan de Dios» y «San Juan Coronado».",
+  "pista2": "La respuesta incluye «San Juan Grande».",
   "dificultad": 4,
   "lugar": "San Juan de Dios",
   "coords": [
@@ -8417,20 +8446,23 @@ export const PREGUNTAS = [
   "id": 162,
   "pregunta": "¿En qué convento están las monjas agustinas recoletas de Medina Sidonia?",
   "respuestas": [
-   "convento de Jesús, María y José",
-   "Jesús, María y José"
+   [
+    "jesus",
+    "maria",
+    "jose"
+   ]
   ],
-  "pista": "Descarta «hospital del Amor de Dios» y «colegio Nuestra Señora de la Paz». La respuesta empieza por «C» y tiene 6 palabras.",
-  "pista2": "La respuesta empieza por «C» y contiene 25 letras.",
+  "pista": "Está en la plaza de las Descalzas: es el convento de Jesús, María y José. Descarta el hospital del Amor de Dios y el colegio Nuestra Señora de la Paz.",
+  "pista2": "La respuesta incluye «Jesús, María y José».",
   "dificultad": 4,
-  "lugar": "Monasterio de San Cristóbal y Santa Rita",
+  "lugar": "Convento de las Descalzas · Monjas de Arriba",
   "coords": [
-   -15,
-   -118
+   165.8,
+   -252.5
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "convento de Jesús, María y José",
+  "respuesta_canonica": "Convento de Jesús, María y José",
   "descartes": [
    "hospital del Amor de Dios",
    "colegio Nuestra Señora de la Paz"
@@ -8807,10 +8839,12 @@ export const PREGUNTAS = [
   "id": 178,
   "pregunta": "¿Sobre qué se construyó la Iglesia de Santa María la Mayor la Coronada?",
   "respuestas": [
-   "sobre la antigua mezquita"
+   [
+    "mezquita"
+   ]
   ],
-  "pista": "Descarta «sobre las ruinas del Alcázar» y «sobre un antiguo cementerio». La respuesta empieza por «S» y tiene 4 palabras.",
-  "pista2": "La respuesta empieza por «S» y contiene 22 letras.",
+  "pista": "La iglesia se levantó sobre una mezquita anterior: descarta las ruinas del Alcázar y un antiguo cementerio.",
+  "pista2": "La respuesta menciona «mezquita».",
   "dificultad": 4,
   "lugar": "Portada de la Iglesia Mayor",
   "coords": [
@@ -8819,7 +8853,7 @@ export const PREGUNTAS = [
   ],
   "imagen": null,
   "autorfoto": null,
-  "respuesta_canonica": "sobre la antigua mezquita",
+  "respuesta_canonica": "Sobre la antigua mezquita",
   "descartes": [
    "sobre las ruinas del Alcázar",
    "sobre un antiguo cementerio"
@@ -9052,10 +9086,10 @@ export const PREGUNTAS = [
   "pista": "Descarta Santa Ana y Cartuja: es la avenida de la Sierra.",
   "pista2": "La respuesta incluye «Sierra».",
   "dificultad": 4,
-  "lugar": "Arco de la Pastora",
+  "lugar": "Puerta del Sol",
   "coords": [
-   -57.5,
-   -389
+   179.2,
+   -333.5
   ],
   "imagen": null,
   "autorfoto": null,

@@ -4,6 +4,7 @@ import {saladaPoint} from './pastora.js'
 import {insideTerrace,top as terraceTop,level as terraceLevel,northEdge as terraceNorth} from './rasanteSantiago.js'
 import {comprobarRespuesta,normalizar} from './misiones.js'
 import {NIVELES_LIGHT,DESBLOQUEOS_FUTUROS,estadoLight} from './nivelesLight.js'
+import {PREGUNTAS_POR_NIVEL} from './nivelesPreguntas.js'
 import {MURALLA_CASAS,MURALLA_TRAZADO} from './murallaDatos.js'
 import {SJD_IGLESIA as SJDIglesia,SJD_INSTITUTO as SJDInstituto,SJD_PABELLON as SJDPabellon,SJD_ANEXO_NORTE as SJDAnexoNorte} from './sjdDatos.js'
 const assert=require('node:assert/strict')
@@ -1648,7 +1649,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!comprobarRespuesta(byId(388),'Avenida de Andalucía'))
  assert(comprobarRespuesta(byId(93),'Santa María, San Pedro y San Pablo'))
  assert(comprobarRespuesta(byId(303),'Iglesia Mayor'))
- assert(byId(303).pregunta.includes('Plaza de la Iglesia Mayor')&&!/Iglesia Victoria|Iglesia San Juan/.test(byId(303).pregunta))
+ assert.equal(byId(303).pregunta,'¿Qué iglesia es la más importante del pueblo?')&&!/Iglesia Victoria|Iglesia San Juan|foto/i.test(byId(303).pregunta)
  assert(comprobarRespuesta(byId(303),'Santa María la Coronada'))
  assert(comprobarRespuesta(byId(311),'La Muy Noble y Muy Leal Ciudad de Medina Sidonia'))
  assert(!comprobarRespuesta(byId(311),'Muy Noble'))
@@ -1683,7 +1684,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const q306=PREGUNTAS.find(q=>q.id===306)
  assert(!/qué lugar es este/i.test(q306.pregunta),'La pregunta 306 no puede depender de la foto')
  assert(!/san juan de dios/i.test(q306.pregunta),'La pregunta 306 no debe revelar el nombre en el enunciado')
- assert(/instituto/i.test(q306.pregunta)&&/convento-hospital/i.test(q306.pregunta)&&/iglesia/i.test(q306.pregunta),'La pregunta 306 debe apoyarse en el edificio y la iglesia')
+ assert(/instituto/i.test(q306.pregunta)&&/convento-hospital/i.test(q306.pregunta)&&!/(este|esta|aquí)/i.test(q306.pregunta),'La pregunta 306 debe ser autónoma, sin deícticos de foto')
  assert(comprobarRespuesta(q306,'Instituto San Juan')&&comprobarRespuesta(q306,'Instituto San Juan de Dios')&&comprobarRespuesta(q306,'IES San Juan de Dios')&&comprobarRespuesta(q306,'Instituto de Educación Secundaria San Juan de Dios'))
  assert(!comprobarRespuesta(q306,'La Alameda')&&!comprobarRespuesta(q306,'La iglesia'))
  assert.equal(q306.asker,'Rosa')
@@ -1740,7 +1741,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const askers=new Set(PREGUNTAS.map(x=>x.asker));assert(askers.size>=40&&askers.size<=55)
  journal.menu()
  assert.equal(ui.chapter.textContent,'Descubre Medina')
- assert(ui.story.textContent.includes('0 de 10')&&ui.story.textContent.includes('Quedan 10 pendientes')&&ui.story.textContent.includes('Nivel 1 · La Alameda'))
+ assert(ui.story.textContent.includes('0 de 5')&&ui.story.textContent.includes('Quedan 5 pendientes')&&ui.story.textContent.includes('Nivel 1 · La Alameda'))
  assert(ui.choices.children.some(b=>b.textContent.includes('Disponible · Habla con')))
  const q=missions.availableQuestions()[0]
  const asker=people.find(p=>p.name===q.asker)
@@ -1758,7 +1759,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  form.onsubmit({preventDefault:noop})
  assert(missions.has(q.id));assert(ui.chapter.textContent.includes('resuelta'))
  assert(ui.story.textContent.includes('Respuesta:'))
- hud(1000);assert.equal(ui.missionCount.textContent,'1/10');assert.equal(ui.count.innerText,'1 / 10');assert.equal(ui.level.textContent,'Nivel 1 · La Alameda')
+ hud(1000);assert.equal(ui.missionCount.textContent,'1/5');assert.equal(ui.count.innerText,'1 / 5');assert.equal(ui.level.textContent,'Nivel 1 · La Alameda')
  const q2=missions.availableQuestions()[0];assert(q2);assert(missions.activate(q2.id))
  const clue=people.find(p=>p.name===q2.clue)
  assert(clue)
@@ -2180,18 +2181,18 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Libro maestro de preguntas (0.62.0): 390 preguntas, ids únicos y orden por dificultad e id OK')
 }
 
-// Nivel 1: La Alameda y alrededores, paquete de 10 preguntas y zona cerrada.
+// Nivel 1: La Alameda y alrededores, paquete de 5 preguntas curadas y zona cerrada.
 {
  const mem=new Map()
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
  // Restaurar la máscara real del nivel 1 tras la batería heredada.
  zonaGrid.set(zonaFisica);refreshGrid();plan();missions.reset();journal.close();spawn()
  const qs=missions.levelQuestions()
- assert.equal(qs.length,10)
+ assert.equal(qs.length,5)
  assert.deepEqual(qs.map(q=>q.id),NIVEL_1.preguntas)
- assert.equal(new Set(qs.map(q=>q.id)).size,10)
+ assert.equal(new Set(qs.map(q=>q.id)).size,5)
  assert.deepEqual(NIVEL_1.lugares,['La Alameda','Ayuntamiento','Plaza de Abastos'])
- assert.deepEqual(qs.map(q=>q.id),[311,320,321,335,338,345,360,371,372,390])
+ assert.deepEqual(qs.map(q=>q.id),[320,321,390,325,338])
  for(const q of qs){
   assert.equal(q.dificultad,1,'La pregunta '+q.id+' del nivel 1 debe ser de dificultad 1')
   assert(NIVEL_1.lugares.includes(q.lugar),'Lugar fuera del nivel 1: '+q.lugar)
@@ -2211,17 +2212,17 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  // Información de nivel y HUD.
  const li=missions.levelInfo()
  assert.deepEqual({id:li.id,nombre:li.nombre,zona:li.zona,total:li.total,done:li.done,pending:li.pending,revealed:li.revealed,complete:li.complete},
-  {id:1,nombre:'La Alameda',zona:'La Alameda y alrededores',total:10,done:0,pending:10,revealed:3,complete:false})
- assert.deepEqual(missions.availableQuestions().map(q=>q.id),[311,320,321])
+  {id:1,nombre:'La Alameda',zona:'La Alameda y alrededores',total:5,done:0,pending:5,revealed:3,complete:false})
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),[320,321,390])
  hud(1000)
  assert.equal(ui.level.textContent,'Nivel 1 · La Alameda')
- assert.equal(ui.count.innerText,'0 / 10')
- assert.equal(ui.missionCount.textContent,'0/10')
+ assert.equal(ui.count.innerText,'0 / 5')
+ assert.equal(ui.missionCount.textContent,'0/5')
  assert.equal(ui.mode.innerText,'Descubre Medina')
  journal.menu()
- assert(ui.story.textContent.includes('Nivel 1 · La Alameda')&&ui.story.textContent.includes('0 de 10')&&ui.story.textContent.includes('Quedan 10 pendientes'))
+ assert(ui.story.textContent.includes('Nivel 1 · La Alameda')&&ui.story.textContent.includes('0 de 5')&&ui.story.textContent.includes('Quedan 5 pendientes'))
  journal.close()
- // Solo se revelan y responden las 10 preguntas del nivel; el resto sigue bloqueado.
+ // Solo se revelan y responden las 5 preguntas del nivel; el resto sigue bloqueado.
  const outside=PREGUNTAS.find(q=>q.id===4)
  assert(outside&&!missions.activate(outside.id)&&!missions.completeQuestion(outside.id))
  assert(!missions.answer(outside.id,outside.respuesta_canonica))
@@ -2233,14 +2234,14 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert(missions.answer(q.id,q.respuesta_canonica),'No se pudo resolver '+q.id)
  }
  const done=missions.levelInfo()
- assert.equal(done.done,10);assert.equal(done.pending,0);assert.equal(done.revealed,10);assert(done.complete)
+ assert.equal(done.done,5);assert.equal(done.pending,0);assert.equal(done.revealed,5);assert(done.complete)
  assert.equal(missions.availableQuestions().length,0);assert.equal(missions.active().length,0)
  assert.equal(missions.questionCount===undefined,true)
- assert.equal(missions.questionDoneCount(),10)
+ assert.equal(missions.questionDoneCount(),5)
  assert.equal(missions.futureQuestion(0),null)
- console.log('Nivel 1: 10 preguntas fáciles dentro de la zona, revelado y nivel completado OK')
+ console.log('Nivel 1: 5 preguntas curadas dentro de la zona, revelado y nivel completado OK')
 
- // Los 10 vecinos del nivel están dentro de la zona, son alcanzables y no salen de ella.
+ // Los vecinos del nivel están dentro de la zona, son alcanzables y no salen de ella.
  missions.reset();spawn();journal.close()
  const roles1=new Map()
  for(const q of qs)for(const [name,at] of [[q.asker,q.askerAt],[q.clue,q.clueAt]]){
@@ -2362,7 +2363,67 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  missions.reset();journal.close();spawn();waypoint=null;auto=false;plan()
 }
 
-// Versión light de depuración (0.60.0): 9 niveles, desbloqueos y validador real.
+
+// Niveles de 5 preguntas curadas (0.63.0): Excel alimenta juego 3D y versión light.
+{
+ assert.equal(Object.keys(PREGUNTAS_POR_NIVEL).length,9)
+ const curadas=PREGUNTAS_POR_NIVEL
+ const esperado={
+  1:[320,321,390,325,338],2:[331,349,333,245,358],3:[303,264,178,365,95],
+  4:[366,47,104,162,188],5:[310,266,329,257,106],6:[304,244,241,355,39],
+  7:[341,367,386,305,336],8:[327,380,247,323,287],9:[306,125,361,90,78]
+ }
+ const usados=new Set()
+ for(let n=1;n<=9;n++){
+  assert.deepEqual(curadas[String(n)],esperado[n],'Paquete del nivel '+n)
+  assert.equal(curadas[String(n)].length,5,'El nivel '+n+' debe tener 5 preguntas')
+  for(const id of curadas[String(n)]){
+   assert(!usados.has(id),'Pregunta repetida entre niveles: '+id);usados.add(id)
+   const q=PREGUNTAS.find(x=>x.id===id)
+   assert(q&&comprobarRespuesta(q,q.respuesta_canonica),'Canónica rechazada en '+id)
+   assert(q.descartes.length&&q.descartes.every(d=>!comprobarRespuesta(q,d)),'Descarte aceptado en '+id)
+   assert(!/qué lugar es este|esta fuente|de la imagen|aparece en la imagen/i.test(q.pregunta),'Pregunta dependiente de foto o contexto en '+id)
+   assert(q.pregunta.length>10&&q.lugar&&q.coords.length===2,'Pregunta incompleta en '+id)
+  }
+ }
+ assert.equal(usados.size,45)
+ // El juego 3D y la versión light toman exactamente los IDs del libro maestro.
+ assert.deepEqual(NIVEL_1.preguntas,PREGUNTAS_POR_NIVEL['1'])
+ for(const n of NIVELES_LIGHT)assert.deepEqual(n.preguntas,PREGUNTAS_POR_NIVEL[String(n.id)])
+ for(const n of NIVELES_LIGHT)assert.equal(n.preguntas.length,5)
+ // Enunciados corregidos para que sean autónomos y naturales.
+ const q=id=>PREGUNTAS.find(x=>x.id===id)
+ assert.equal(q(303).pregunta,'¿Qué iglesia es la más importante del pueblo?')
+ assert.equal(q(358).pregunta,'¿Qué tres puertas históricas se conservan en Medina Sidonia?')
+ assert(comprobarRespuesta(q(358),'Arco de la Pastora, Arco de Belén y Puerta del Sol'))
+ assert(comprobarRespuesta(q(358),'El arco de la pastora, el arco de belen y la puerta del sol'))
+ assert(!comprobarRespuesta(q(358),'Puerta de Jerez, Arco de la Pastora y Puerta del Sol'))
+ assert.equal(q(306).pregunta,'¿Qué instituto ocupa hoy el antiguo convento-hospital de Medina Sidonia?')
+ assert(comprobarRespuesta(q(306),'IES San Juan de Dios')&&comprobarRespuesta(q(306),'Instituto San Juan de Dios'))
+ assert(!comprobarRespuesta(q(306),'instituto Sidón'))
+ assert.equal(q(78).pregunta,'¿En qué año se fundó el convento de San Juan de Dios?')
+ assert.equal(q(266).pregunta,'¿De qué estilo es la Iglesia de Santiago el Mayor?')
+ assert.equal(q(323).pregunta,'¿Cuál es el patrón de la ciudad?')
+ assert.equal(q(380).pregunta,'¿Qué es el Caminillo Alto?')
+ // Variantes naturales de las respuestas curadas.
+ for(const [id,good] of [[349,'calle Doctor Thebussem'],[264,'de mármol'],[178,'una mezquita'],
+  [95,'el Arco de los Gitanos'],[162,'convento de Jesús, María y José'],[266,'estilo mudéjar'],
+  [257,'por la muralla'],[304,'es un molino de viento'],[355,'construcciones hidráulicas'],
+  [39,'siglo I'],[336,'Parque Natural Los Alcornocales'],[380,'es un parque urbano'],
+  [247,'Pabellón Barucio Caropo'],[125,'San Juan Grande'],[361,'fue la iglesia']]){
+  assert(comprobarRespuesta(q(id),good),'No acepta «'+good+'» en '+id)
+ }
+ // Lugares corregidos para que cada pregunta tenga sentido en su zona.
+ for(const [id,lugar] of [[366,'Puerta del Sol'],[47,'Plazuela de las Descalzas'],
+  [104,'Convento de las Descalzas · Monjas de Arriba'],[162,'Convento de las Descalzas · Monjas de Arriba'],
+  [188,'Puerta del Sol'],[327,'Pabellón Barucio Caropo'],[380,'Pabellón Barucio Caropo']])
+  assert.equal(q(id).lugar,lugar,'Lugar corregido de '+id)
+ // El nivel 1 no usa preguntas con fotografía ni deícticos.
+ for(const id of NIVEL_1.preguntas)assert(!/\b(este|esta|estos|estas|aquí|foto|imagen)\b/i.test(q(id).pregunta))
+ console.log('Niveles de 5 preguntas curadas (0.63.0): 45 preguntas seguras y Excel como fuente OK')
+}
+
+// Versión light de depuración (0.63.0): 9 niveles de 5 preguntas curadas, desbloqueos y validador real.
 {
  const nivel1=NIVELES_LIGHT[0]
  assert.equal(NIVELES_LIGHT.length,9)
@@ -2371,7 +2432,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const usadas=new Set()
  for(const [i,n] of NIVELES_LIGHT.entries()){
   assert.equal(n.id,i+1)
-  assert.equal(n.preguntas.length,10,'El nivel '+n.id+' debe tener 10 preguntas')
+  assert.equal(n.preguntas.length,5,'El nivel '+n.id+' debe tener 5 preguntas')
   assert(n.nombre&&n.zona,'El nivel '+n.id+' debe tener nombre y zona')
   assert(Array.isArray(n.desbloqueos)&&n.desbloqueos.length>0,'El nivel '+n.id+' debe indicar qué desbloquea')
   if(i>0)assert.equal(n.estado,'borrador')
@@ -2382,7 +2443,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
    assert(comprobarRespuesta(q,q.respuesta_canonica),'La canónica de '+id+' no pasa el validador en la versión light')
   }
  }
- assert.equal(usadas.size,90)
+ assert.equal(usadas.size,45)
  // Estado inicial: solo nivel 1 abierto, coche base, patinete pendiente y teletransporte futuro.
  let s=estadoLight([])
  assert.equal(s.actual.id,1)
@@ -2399,7 +2460,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(s.niveles[0].completa,true)
  assert.equal(s.niveles[1].desbloqueado,true)
  assert.equal(s.niveles[2].desbloqueado,false)
- assert.equal(s.totalHechas,10)
+ assert.equal(s.totalHechas,5)
  assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='Calle San Juan e Iglesia de la Victoria'))
  // Completar los niveles 1-4 abre el nivel 5 y desbloquea el patinete eléctrico.
  s=estadoLight(NIVELES_LIGHT.slice(0,4).flatMap(n=>n.preguntas))
@@ -2422,9 +2483,9 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  s=estadoLight(NIVELES_LIGHT.flatMap(n=>n.preguntas))
  assert.equal(s.todoCompleto,true)
  assert.equal(s.nivelesCompletos,9)
- assert.equal(s.totalPreguntas,90)
- assert.equal(s.totalHechas,90)
+ assert.equal(s.totalPreguntas,45)
+ assert.equal(s.totalHechas,45)
  assert.equal(s.pendientes.length,0)
  assert.equal(s.actual.id,9)
- console.log('Versión light: 9 niveles, 90 preguntas, desbloqueos, patinete y teletransporte OK')
+ console.log('Versión light: 9 niveles, 45 preguntas curadas, desbloqueos, patinete y teletransporte OK')
 }
