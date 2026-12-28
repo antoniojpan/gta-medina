@@ -2695,6 +2695,12 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(spot,'Debe haber un hueco transitable junto al busto del Doctor Thebussem')
  ;[x,z]=spot;odometer=0
  assert(nearOracle(),'El jugador debe estar en contexto del Doctor Thebussem')
+ // Al hablar con un vecino, recuerda visitar la estatua si estás perdido.
+ const libre=people.find(p=>!missions.availableQuestions().some(q=>q.asker===p.name)&&!missions.activeQuestions().some(q=>q.asker===p.name||q.clue===p.name))
+ assert(libre,'Debe haber un vecino para charlar')
+ journal.talk(libre)
+ assert(ui.story.textContent.includes('Si estás perdido, visita la estatua del Dr. Thebussem'))
+ journal.close()
  // Primera consulta: gratis, ofrece las tres preguntas abiertas del nivel 2.
  let st=missions.oracleStatus(odometer)
  assert(st.ready&&st.remaining===0&&st.open===3&&st.candidates.length===3&&st.answered===0)
@@ -2733,9 +2739,6 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const second=st.candidates.find(q=>missions.oracleAnswer(q.id))
  assert(second,'Debe guardar la segunda respuesta del oráculo')
  journal.close()
- // Al volver a recorrer 1 km, el HUD avisa de que el Doctor Thebussem está disponible.
- odometer=1999;hud(1600);assert(!ui.toast.textContent.includes('vuelve a estar disponible'))
- odometer=2000;hud(1700);assert(ui.toast.textContent.includes('Dr. Thebussem vuelve a estar disponible'))
  // La respuesta queda visible en el cuaderno para contestarla después.
  assert(missions.activate(candidates[0].id))
  journal.showQuestion(candidates[0])

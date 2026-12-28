@@ -429,6 +429,11 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   }else curiosidad=level.complete?
    '¡Has completado el nivel '+level.id+'! Pronto habrá más rincones que descubrir.' :
    'Cada rincón de Medina tiene su historia; yo preguntaría a la gente del barrio.'
+  // Recordatorio de ayuda disponible: en vez de un aviso al recargarse,
+  // los vecinos recuerdan el busto del Dr. Thebussem cuando hay preguntas abiertas.
+  const dist=typeof distance==='function'?Number(distance())||0:0
+  if(missions.unlockedLevels().includes(2)&&missions.oracleStatus(dist).open>0)
+   curiosidad+='\n\nSi estás perdido, visita la estatua del Dr. Thebussem en Calle San Juan: puede darte la respuesta exacta de una pregunta abierta.'
   const opciones=[
    ['Otra charla',()=>talk(person)],
    ['Ver cuaderno',menu],
