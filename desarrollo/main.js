@@ -1122,6 +1122,20 @@ function refreshStartLink(){
   load.hidden=true;load.disabled=true;disc.textContent='Cerrar aviso'
  }else box.hidden=true
 }
+// Frases de arranque: una al azar en cada pantalla inicial para enseñar
+// posibilidades del juego y animar a desbloquear niveles y secretos.
+const START_FEATURES=[
+ 'Puedes recorrer Medina en coche: acércate a uno y pulsa Acción para subir.',
+ 'Puedes entrar en la Iglesia Mayor, Santiago y la Victoria y recorrer sus interiores.',
+ 'Puedes hablar con los vecinos: te harán preguntas sobre Medina Sidonia y te darán pistas.',
+ 'Puedes resolver los 9 niveles de acertijos y abrir zonas nuevas del mapa.',
+ 'Puedes visitar la Plaza de Abastos, el castillo, la muralla y el molino.',
+ 'Puedes cambiar a primera persona con «Hacer foto» para encuadrar monumentos y calles.',
+ 'Muy pronto podrás usar el patín eléctrico para cruzar el pueblo.',
+ 'Muy pronto podrás viajar al pasado y ver cómo era la Medina antigua.',
+ 'Muy pronto podrás bajar a las cloacas romanas y entrar en el castillo.',
+ 'Muy pronto habrá más secretos y logros por descubrir.'
+]
 function refreshStartScreen(){
  const save=loadSlot(PRIMARY_SLOT)
  const info=$('startSaveInfo'),cont=$('startContinue'),newBtn=$('startNew'),savesBtn=$('startSaves')
@@ -1129,6 +1143,8 @@ function refreshStartScreen(){
  if(cont){cont.hidden=!save;cont.disabled=!save}
  if(newBtn)newBtn.textContent=save?'Nueva partida':'Empezar a jugar'
  if(savesBtn)savesBtn.textContent=hasAnySave()?'Cargar partida':'Importar o cargar partida'
+ const feature=$('startFeature')
+ if(feature)feature.textContent=START_FEATURES[Math.floor(Math.random()*START_FEATURES.length)]
  const note=$('startUrlNote');if(note)note.textContent=startUrlNote()
  refreshStartLink()
 }
@@ -1381,7 +1397,7 @@ function setDrivingUI(){
  $('hud').classList.toggle('driving',active)
  $('guide').disabled=active
  $('pedals').hidden=!active
- $('camera').innerText=active?(first?'Exterior':'Capó'):(first?'3ª persona':'1ª persona')
+ $('camera').innerText=active?(first?'Exterior':'Capó'):(first?'Salir de la foto':'Hacer foto')
  $('tips').innerHTML=active?'<kbd>↑ ↓</kbd> Acelerar y retroceder　<kbd>← →</kbd> Girar　<kbd>Espacio</kbd> Frenar':
   '<kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Despacio　<kbd>Arrastra</kbd> Mirar'
  uiTime=-200
