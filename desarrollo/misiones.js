@@ -233,6 +233,9 @@ export function bindPeople(people){
 export const TOTAL_PREGUNTAS=PREGUNTAS.length
 export const MAX_ACTIVE=3
 export const MAX_OPEN_MISSIONS=MAX_ACTIVE
+// El oráculo del Doctor Thebussem: primera consulta gratis al llegar al busto;
+// después hay que recorrer 1 km (a pie o en coche) entre consultas.
+export const ORACLE_COOLDOWN_M=1000
 // Paquete del nivel 1 (se conserva como export histórico); el nivel activo y
 // su paquete se calculan a partir de las preguntas completadas.
 export const PREGUNTAS_NIVEL_1=NIVEL_1.preguntas.map(id=>PREGUNTAS.find(q=>q.id===id)).filter(Boolean)
@@ -244,8 +247,8 @@ export const outfits=[['base','Camiseta original','#137677']]
 
 const STORE_KEY='medina.descubre.1'
 export function missionStore(){
- const completed=new Set(),active=[],hints={}
- let outfit='base',gold=false
+ const completed=new Set(),active=[],hints={},oracleAnswers={}
+ let outfit='base',gold=false,oracleLastUse=null
  const question=id=>PREGUNTAS.find(q=>q.id===id)
  const questionsDone=()=>PREGUNTAS.reduce((n,q)=>n+(completed.has(q.id)?1:0),0)
  const levelQuestionsFor=nivel=>nivel.preguntas.map(question).filter(Boolean)
@@ -259,6 +262,20 @@ export function missionStore(){
   const list=levelQuestionsFor(nivel)
   const i=list.findIndex(item=>item.id===q.id)
   return i>=0&&i<revealedFor(nivel)
+ }
+ // Preguntas abiertas ahora mismo: las ya reveladas del nivel activo que aún
+ // no están resueltas (activas o disponibles). Nunca son más de tres.
+ const oracleOpen=()=>{
+  const nivel=currentLevel(),n=revealedFor(nivel)
+  return levelQuestionsFor(nivel).slice(0,n).filter(q=>!completed.has(q.id))
+ }
+ const oracleStatusFor=(distance=0)=>{
+  const d=Number.isFinite(distance)?distance:0
+  const remaining=oracleLastUse===null?0:Math.max(0,ORACLE_COOLDOWN_M-Math.max(0,d-oracleLastUse))
+  const open=oracleOpen()
+  return {ready:remaining<=0,remaining,cooldown:ORACLE_COOLDOWN_M,lastUse:oracleLastUse,
+   candidates:open.filter(q=>!oracleAnswers[q.id]),open:open.length,
+   answered:open.filter(q=>!!oracleAnswers[q.id]).length}
  }
  function load(){
   try{
@@ -274,11 +291,16 @@ export function missionStore(){
    if(data.hints&&typeof data.hints==='object')for(const [id,n] of Object.entries(data.hints)){
     if(question(+id)&&Number.isInteger(n)&&n>0)hints[+id]=Math.min(2,n)
    }
+   if(typeof data.oracleLastUse==='number'&&Number.isFinite(data.oracleLastUse))oracleLastUse=data.oracleLastUse
+   if(data.oracleAnswers&&typeof data.oracleAnswers==='object')for(const [id,ans] of Object.entries(data.oracleAnswers)){
+    const q=question(+id);if(q&&typeof ans==='string'&&ans&&!completed.has(+id))oracleAnswers[+id]=ans
+   }
   }catch{}
  }
  function save(){
   try{localStorage.setItem(STORE_KEY,JSON.stringify({
-   v:1,completed:[...completed],active:[...active],hints,outfit,gold
+   v:1,completed:[...completed],active:[...active],hints,outfit,gold,
+   oracleLastUse,oracleAnswers:{...oracleAnswers}
   }))}catch{}
  }
  load()
@@ -299,6 +321,19 @@ export function missionStore(){
     revealed:isCurrent?revealedFor(level,done):total,complete:done>=total}
   },
   unlockedLevels:()=>unlockedIds(),
+  oracleStatus:distance=>oracleStatusFor(distance),
+  oracleAnswer:id=>oracleAnswers[id]||null,
+  oracleAsk(id,distance=0){
+   const d=Number.isFinite(distance)?distance:0
+   const status=oracleStatusFor(d)
+   if(!status.ready)return null
+   const q=status.candidates.find(x=>x.id===id)
+   if(!q)return null
+   oracleLastUse=d
+   oracleAnswers[id]=q.respuesta_canonica
+   save()
+   return {id:q.id,answer:q.respuesta_canonica,cooldown:ORACLE_COOLDOWN_M,remaining:ORACLE_COOLDOWN_M}
+  },
   futureQuestion(offset=0){
    const pool=levelQuestionsFor(currentLevel()).filter(q=>!completed.has(q.id))
    return pool.length?pool[Math.abs(offset)%pool.length]:null
@@ -330,7 +365,7 @@ export function missionStore(){
   completeQuestion(id){
    const q=question(id);if(!q||completed.has(id)||!isUnlocked(q))return false
    completed.add(id);const i=active.indexOf(id);if(i>=0)active.splice(i,1)
-   delete hints[id];save();return true
+   delete hints[id];delete oracleAnswers[id];save();return true
   },
   answer(id,text){
    const q=question(id)
@@ -343,11 +378,11 @@ export function missionStore(){
   earned:id=>id==='base',
   wear:id=>id==='base',
   toggleCap:()=>false,
-  reset(){completed.clear();active.length=0;for(const k in hints)delete hints[k];outfit='base';gold=false;save()},
-  snapshot(){return {completed:[...completed],active:[...active],hints:{...hints},outfit,gold}},
+  reset(){completed.clear();active.length=0;for(const k in hints)delete hints[k];for(const k in oracleAnswers)delete oracleAnswers[k];oracleLastUse=null;outfit='base';gold=false;save()},
+  snapshot(){return {completed:[...completed],active:[...active],hints:{...hints},outfit,gold,oracleLastUse,oracleAnswers:{...oracleAnswers}}},
   restore(data){
    if(!data||typeof data!=='object')return false
-   completed.clear();active.length=0;for(const k in hints)delete hints[k]
+   completed.clear();active.length=0;for(const k in hints)delete hints[k];for(const k in oracleAnswers)delete oracleAnswers[k];oracleLastUse=null
    if(Array.isArray(data.completed))for(const id of data.completed)if(question(id))completed.add(id)
    if(Array.isArray(data.active))for(const id of data.active){
     const q=question(id)
@@ -355,6 +390,10 @@ export function missionStore(){
    }
    if(data.hints&&typeof data.hints==='object')for(const [id,n] of Object.entries(data.hints))
     if(question(+id)&&Number.isInteger(n)&&n>0)hints[+id]=Math.min(2,n)
+   if(typeof data.oracleLastUse==='number'&&Number.isFinite(data.oracleLastUse))oracleLastUse=data.oracleLastUse
+   if(data.oracleAnswers&&typeof data.oracleAnswers==='object')for(const [id,ans] of Object.entries(data.oracleAnswers)){
+    const q=question(+id);if(q&&typeof ans==='string'&&ans&&!completed.has(+id))oracleAnswers[+id]=ans
+   }
    outfit='base';gold=false;save();return true
   }
  }
@@ -363,7 +402,7 @@ export function missionStore(){
 // ---------------------------------------------------------------------------
 // Cuaderno, conversaciones y formulario de respuesta por teclado.
 // ---------------------------------------------------------------------------
-export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()=>'12:00'}){
+export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()=>'12:00',distance=()=>0}){
  const panel=$('journal')
  const byId=id=>PREGUNTAS.find(q=>q.id===id)
  const truncate=(s,n=58)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s
@@ -435,8 +474,44 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
    next:level.complete?'Nivel '+level.id+' completado · Próximos niveles en camino':next?'Siguiente rango · '+next[1]+' ('+done+'/'+next[0]+')':'Sigue explorando'}
  }
  function questionSummary(q){
-  const hint=missions.hintLevel(q.id)
-  return 'Activa · '+q.asker+' · '+truncate(q.pregunta)+(hint?' · pista recibida':' · pista: '+q.clue+' en '+q.clueZone)
+  const hint=missions.hintLevel(q.id),oracle=missions.oracleAnswer(q.id)
+  return 'Activa · '+q.asker+' · '+truncate(q.pregunta)+(hint?' · pista recibida':' · pista: '+q.clue+' en '+q.clueZone)+(oracle?' · oráculo: '+oracle:'')
+ }
+ // Diálogo del oráculo (busto del Doctor Thebussem en Calle San Juan).
+ function oracle(){
+  const d=typeof distance==='function'?Number(distance())||0:0
+  const status=missions.oracleStatus(d)
+  const label='Oráculo · Dr. Thebussem'
+  if(!status.ready){
+   const falta=Math.ceil(status.remaining)
+   show(label,'El oráculo aún descansa',
+    'El busto del Doctor Thebussem permanece en silencio. Para volver a consultarlo tienes que recorrer más kilómetros por Medina: te faltan '+falta+' m (se recarga cada '+Math.round(status.cooldown/1000)+' km).\n\nLlevas '+(d/1000).toFixed(2).replace('.',',')+' km recorridos.',
+    [['Seguir explorando',close],['Ver cuaderno',menu]])
+   return
+  }
+  const open=status.candidates
+  if(!open.length){
+   const msg=status.open>0
+    ?'Ya te he dado la respuesta de todas las preguntas abiertas que tienes ahora mismo. Ve a contestarlas; cuando tengas nuevas preguntas, vuelve a consultarme.'
+    :'No te quedan preguntas abiertas en este nivel. Cuando desbloquees otras, podrás preguntarme por ellas.'
+   show(label,'El oráculo calla',msg,[['Seguir explorando',close],['Ver cuaderno',menu]])
+   return
+  }
+  const options=open.map(q=>{
+   const activa=missions.active().includes(q.id)
+   return ['Preguntar por: '+truncate(q.pregunta,48)+' ('+(activa?'activa':'disponible')+')',()=>{
+    const res=missions.oracleAsk(q.id,d)
+    if(!res){oracle();return}
+    save()
+    show(label,'La respuesta del oráculo',
+     'Pregunta: «'+q.pregunta+'»\n\nRespuesta exacta: '+res.answer+'\n\nAnótala: cuando te la vuelvan a preguntar, contéstala así. El oráculo se recargará cuando recorras '+Math.round(res.cooldown/1000)+' km más por Medina.',
+     [['Ver cuaderno',menu],['Seguir explorando',close]])
+   }]
+  })
+  options.push(['Seguir explorando',close])
+  show(label,'Pregunta al oráculo',
+   'El busto del Doctor Thebussem cobra vida un instante: «Llevas '+(d/1000).toFixed(2).replace('.',',')+' km recorridos por Medina. Elige una de las preguntas abiertas y te daré su respuesta exacta; después tendrás que recorrer '+Math.round(status.cooldown/1000)+' km para volver a consultarme.»',
+   options)
  }
  function showQuestion(q,opts={}){
   const err=opts.error||''
@@ -446,6 +521,8 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   lines.push('«'+q.pregunta+'»','')
   if(opts.mode==='ask')lines.push('Te la ha preguntado '+q.asker+' ('+q.askerZone+'). Si no la sabes, busca a '+q.clue+' cerca de '+q.clueZone+'.')
   else lines.push('Pregunta de '+q.asker+' ('+q.askerZone+') · pista: '+q.clue+' en '+q.clueZone+'.')
+  const oracleAns=missions.oracleAnswer(q.id)
+  if(oracleAns)lines.push('El oráculo te dijo: '+oracleAns,'')
   if(hint>=1)lines.push('Pista de '+q.clue+': '+q.pista)
   if(hint>=2)lines.push('Segunda pista: '+q.pista2)
   lines.push('','Escribe la respuesta y pulsa Enter. No distingue mayúsculas, tildes ni el orden de las partes.')
@@ -614,7 +691,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   return out
  }
  $('missions').onclick=menu;$('dismiss').onclick=close
- return {menu,talk,close,newCount,hasLead,stats,markers,reviewQuestion,showQuestion,contacts,
+ return {menu,talk,close,newCount,hasLead,stats,markers,reviewQuestion,showQuestion,contacts,oracle,
   get open(){return !!panel.open},
   investigate(){
    show('Descubre Medina','Pista en el entorno',

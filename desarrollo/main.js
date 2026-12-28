@@ -968,6 +968,8 @@ const iglesiaSJDDest=iglesiaSJDDestination,institutoSJDDest=institutoSJDDestinat
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 // Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
+// Oráculo del Doctor Thebussem: busto en la esquina de San Juan con Hércules.
+const ORACLE={x:-23.9,z:-123.9,r:3.1,label:'Oráculo · Dr. Thebussem'}
 const updateNeighbors=buildNeighbors({person,model,unit})
 const scooter=buildScooter(scene,height)
 const residents=[...people,...traders,{npc:scooter}]
@@ -1134,6 +1136,7 @@ const START_FEATURES=[
  'Muy pronto podrás usar el patín eléctrico para cruzar el pueblo.',
  'Muy pronto podrás viajar al pasado y ver cómo era la Medina antigua.',
  'Muy pronto podrás bajar a las cloacas romanas y entrar en el castillo.',
+ 'Puedes consultar al oráculo del Doctor Thebussem en Calle San Juan: te dará la respuesta exacta de una pregunta abierta a cambio de kilómetros recorridos.',
  'Muy pronto habrá más secretos y logros por descubrir.'
 ]
 function refreshStartScreen(){
@@ -1474,6 +1477,7 @@ function nearby(){
  })
  return best
 }
+function nearOracle(){return !driving&&hypot(x-ORACLE.x,z-ORACLE.z)<=ORACLE.r}
 function travel(place){
  const target=place?snapDestination(place):null
  if(place&&!target){
@@ -1517,7 +1521,7 @@ function syncLevelZones(){
 const dress=()=>hero.dress(missions.outfit(),missions.gold())
 dress()
 function investigations(){return []}
-const journal=createJournal({$,missions,save:()=>{syncLevelZones();saveState()},clock:()=>lightingRig.time,travel,ring:ding,
+const journal=createJournal({$,missions,save:()=>{syncLevelZones();saveState()},clock:()=>lightingRig.time,travel,ring:ding,distance:()=>odometer,
  pause:()=>{cancelAuto();keys={};drag=null;resetJoystick();uiTime=-200;$('toast').classList.remove('show')}
 })
 // Una textura por estado, compartida por todos los interlocutores.
@@ -1531,7 +1535,10 @@ function bubble(mark,color){
  },1)
  return new T.SpriteMaterial({map,depthWrite:false})
 }
-const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd')
+const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd'),oracleBubble=bubble('★','#b58cf0')
+const oracleSprite=new T.Sprite(oracleBubble)
+oracleSprite.position.set(ORACLE.x,height(ORACLE.x,ORACLE.z)+2.95,ORACLE.z)
+oracleSprite.scale.setScalar(.62);oracleSprite.name='Oráculo Dr. Thebussem';scene.add(oracleSprite)
 const speakers=[...people.map(({npc,name},index)=>({npc,name,index})),...traders].map(person=>{
  const node=person.npc.m
  const sprite=node.children.find(child=>child.isSprite)||new T.Sprite(freshBubble)
@@ -1549,6 +1556,7 @@ function updateBubbles(){
   sprite.material=lead?leadBubble:fresh?freshBubble:original||freshBubble
   sprite.visible=!!(original||lead||fresh)
  }
+ oracleSprite.visible=!driving&&openLevelIds.includes(2)&&hypot(x-ORACLE.x,z-ORACLE.z)<55
 }
 function action(){
  if(open||journal.open)return
@@ -1557,6 +1565,7 @@ function action(){
  if(clues.length){journal.investigate(clues);return}
  const item=nearby()
  if(item){journal.talk(item);return}
+ if(nearOracle()){journal.oracle();return}
  const near=nearCar()
  if(near){enterCar(near);return}
  msg('Acércate a un vecino o a un coche para usar Acción.')
@@ -1986,7 +1995,7 @@ const labels=[
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
  ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
  ['San Francisco de Asís',-201,-221,-65],['La Loba',-155,-209,43],
- ['San Juan',-15,-105,80],['Atahona',61,-99,-5],['Victoria',68,-145,37],
+ ['San Juan',-15,-105,80],['Atahona',61,-99,-5],['Victoria',68,-145,37],['Oráculo',-30,-128,0],
  ['Arrieros',104,6,-79],['Basurto',37,-25,-13],['Ganado',65,14,76],
  ['Varos',-52,-73,65],['Hércules',-47,-124,-8],['Sidón',52,-63,73],
  ['Tartesos',158,53,80],['Tintoreros',94,-188,61],['San José',138,-222,39],
@@ -2145,7 +2154,9 @@ function hud(t){
  if($('level'))$('level').textContent=levelText
  const clue=!driving&&investigations()[0]
  const item=!clue&&!driving&&nearby()
- const close=clue||item||!driving&&nearCar()
+ const oracle=!driving&&!clue&&!item&&nearOracle()
+ const oracleState=oracle?missions.oracleStatus(odometer):null
+ const close=clue||item||oracle||(!driving&&nearCar())
  $('missionCount').textContent=level.done+'/'+level.total
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
@@ -2154,8 +2165,9 @@ function hud(t){
  $('action').classList.toggle('inspect',!!clue)
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
- $('actionText').textContent=driving?'Bajar':clue?'Investigar':item?'Hablar':close?'Entrar':'Acción'
- $('task').innerText=clue?.title||destination()?.[0]||'Descubre Medina'
+ $('action').classList.toggle('oracle',!!oracle)
+ $('actionText').textContent=driving?'Bajar':clue?'Investigar':item?'Hablar':oracle?'Oráculo':close?'Entrar':'Acción'
+ $('task').innerText=clue?.title||(oracle?ORACLE.label:(destination()?.[0]||'Descubre Medina'))
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   (driving.blockedBy==='Límite del mapa'?'Zona bloqueada':driving.blockedBy)+(driving.blocked>0?' · Retrocede':' · Avanza')
@@ -2164,7 +2176,7 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
+ $('mode').innerText=driving?gear:clue?'Investiga la pista':oracle?(oracleState.ready?'Oráculo disponible':'Oráculo · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))

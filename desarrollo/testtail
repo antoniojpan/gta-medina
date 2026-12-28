@@ -2676,3 +2676,79 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert(!comprobarRespuesta(q,bad),'La 366 debe rechazar: '+bad)
  console.log('Pregunta 366: Puerta del Sol acepta salida del sol, amanecer, este y oriente OK')
 }
+
+// Oráculo del Doctor Thebussem (0.67.0): respuestas a cambio de kilómetros.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan();odometer=0;keys={};resetJoystick();first=false
+ assert(missions.oracleStatus(0).cooldown===1000)
+ assert(START_FEATURES.some(t=>/oráculo/i.test(t)),'La feature del oráculo debe estar en START_FEATURES')
+ // Completar el nivel 1 para abrir la zona 2 donde está el busto.
+ for(const q of missions.levelQuestions().slice()){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ syncLevelZones();assert.equal(missions.levelInfo().id,2)
+ const spot=nearest(ORACLE.x,ORACLE.z,3)
+ assert(spot,'Debe haber un hueco transitable junto al busto del Doctor Thebussem')
+ ;[x,z]=spot;odometer=0
+ assert(nearOracle(),'El jugador debe estar en contexto del oráculo')
+ // Primera consulta: gratis, ofrece las tres preguntas abiertas del nivel 2.
+ let st=missions.oracleStatus(odometer)
+ assert(st.ready&&st.remaining===0&&st.open===3&&st.candidates.length===3&&st.answered===0)
+ hud(1400)
+ assert.equal(ui.actionText.textContent,'Oráculo')
+ assert(ui.mode.innerText.includes('Oráculo disponible'))
+ action()
+ assert(journal.open&&ui.speaker.textContent.includes('Oráculo'))
+ assert(ui.story.textContent.includes('Elige una de las preguntas abiertas'))
+ let opts=ui.choices.children.filter(b=>b.textContent.startsWith('Preguntar por:'))
+ assert.equal(opts.length,3,'Debe ofrecer las tres preguntas abiertas')
+ const candidates=st.candidates.slice()
+ opts[0].onclick()
+ assert(ui.story.textContent.includes('Respuesta exacta: '+candidates[0].respuesta_canonica))
+ assert.equal(missions.oracleAnswer(candidates[0].id),candidates[0].respuesta_canonica)
+ st=missions.oracleStatus(0)
+ assert(!st.ready&&Math.abs(st.remaining-1000)<1e-6)
+ assert.equal(st.candidates.length,2);assert.equal(st.answered,1)
+ journal.close()
+ hud(1500)
+ assert.equal(ui.actionText.textContent,'Oráculo')
+ assert(ui.mode.innerText.includes('faltan 1000 m'))
+ // En recarga: explica cuántos metros faltan y no ofrece preguntas.
+ action()
+ assert(journal.open&&ui.chapter.textContent.includes('aún descansa')&&ui.story.textContent.includes('te faltan 1000 m'))
+ assert(!ui.choices.children.some(b=>b.textContent.startsWith('Preguntar por:')))
+ journal.close()
+ odometer=999;assert(!missions.oracleStatus(odometer).ready)
+ assert.equal(missions.oracleAsk(candidates[1].id,odometer),null)
+ odometer=1000;assert(missions.oracleStatus(odometer).ready)
+ action()
+ opts=ui.choices.children.filter(b=>b.textContent.startsWith('Preguntar por:'))
+ assert.equal(opts.length,2,'La pregunta ya revelada por el oráculo no se vuelve a ofrecer')
+ opts[0].onclick()
+ assert(ui.story.textContent.includes('Respuesta exacta:'))
+ const second=st.candidates.find(q=>missions.oracleAnswer(q.id))
+ assert(second,'Debe guardar la segunda respuesta del oráculo')
+ journal.close()
+ // La respuesta queda visible en el cuaderno para contestarla después.
+ assert(missions.activate(candidates[0].id))
+ journal.showQuestion(candidates[0])
+ assert(ui.story.textContent.includes('El oráculo te dijo: '+candidates[0].respuesta_canonica))
+ journal.close()
+ // Persistencia del oráculo en el snapshot y al recargar el almacén.
+ const snap=missions.snapshot()
+ assert.equal(snap.oracleLastUse,1000);assert(snap.oracleAnswers&&snap.oracleAnswers[candidates[0].id])
+ missions.reset();assert(missions.oracleStatus(0).ready&&missions.oracleAnswer(candidates[0].id)===null)
+ assert(missions.restore(snap))
+ assert.equal(missions.oracleAnswer(candidates[0].id),candidates[0].respuesta_canonica)
+ assert.equal(missions.oracleStatus(1000).remaining,1000)
+ const other=missionStore()
+ assert.equal(other.oracleAnswer(candidates[0].id),candidates[0].respuesta_canonica)
+ assert(!other.oracleStatus(1000).ready)
+ // Al completar la pregunta, la respuesta del oráculo se limpia.
+ assert(missions.answer(candidates[0].id,candidates[0].respuesta_canonica))
+ assert.equal(missions.oracleAnswer(candidates[0].id),null)
+ missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan();odometer=0;keys={};resetJoystick()
+ console.log('Oráculo del Doctor Thebussem: 3 preguntas abiertas, respuesta exacta, recarga de 1 km y persistencia OK')
+}
