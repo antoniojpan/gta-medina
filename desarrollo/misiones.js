@@ -317,7 +317,7 @@ export function missionStore(){
    const level=id==null?currentLevel():(NIVELES.find(n=>n.id===id)||currentLevel())
    const total=level.preguntas.length,done=doneIn(level)
    const isCurrent=level.id===currentLevel().id
-   return {id:level.id,nombre:level.nombre,zona:level.zona,total,done,pending:total-done,
+   return {id:level.id,nombre:level.nombre,zona:level.zona,novedades:level.novedades||[],total,done,pending:total-done,
     revealed:isCurrent?revealedFor(level,done):total,complete:done>=total}
   },
   unlockedLevels:()=>unlockedIds(),
@@ -563,10 +563,11 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   const level=nextLevel?missions.levelInfo(before.id):after
   const done=level.done,total=level.total,pending=level.pending
   const next=nextLevel?null:missions.availableQuestions()[0]
-  const extra=nextLevel?'¡Nivel '+before.id+' completado! Se ha abierto el nivel '+nextLevel.id+': '+nextLevel.nombre+' ('+nextLevel.zona+'). Habla con sus vecinos: ya tienes 3 preguntas disponibles.':
+  const novedades=nextLevel?(nextLevel.novedades||[]):[]
+  const extra=nextLevel?'¡Nivel '+before.id+' completado! Se ha abierto el nivel '+nextLevel.id+': '+nextLevel.nombre+' ('+nextLevel.zona+').'+(novedades.length?'\nNovedades: '+novedades.join(' · '):'')+'\nHabla con sus vecinos: ya tienes 3 preguntas disponibles.':
    next?'Nueva pregunta disponible: habla con '+next.asker+' en '+next.askerZone+'.':
    level.complete?'¡Nivel '+level.id+' completado! Los siguientes niveles se añadirán en próximas versiones.':'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
-  show('¡Correcto! · Descubre Medina','Pregunta '+missions.levelPosition(q.id)+' resuelta',
+  show('¡Correcto! · Descubre Medina',nextLevel?'¡Nivel '+nextLevel.id+' desbloqueado!':'Pregunta '+missions.levelPosition(q.id)+' resuelta',
    'Respuesta: '+q.respuesta_canonica+'\n\nNivel '+level.id+' · '+done+'/'+total+' completadas · '+pending+' pendientes · Activas '+missions.active().length+'/3\n\n'+extra,
    [['Ver cuaderno',menu],['Seguir explorando',close]])
   banner('Nivel '+level.id+' · '+done+'/'+total,'Completadas · '+pending+' pendientes',done,total)

@@ -979,7 +979,7 @@ const {sky}=lightingRig
 mark('vecinos, luces y horneado')
 let odometer=0
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},via,route=[],toastEnd=0,audio
-let waypoint=null,showGuide=true
+let waypoint=null,showGuide=true,oracleReadySeen=true
 const destination=()=>waypoint
 // Estado completo de la partida: postura, coche, hora y preguntas.
 // Formato v3 en guardado.js: partida principal, ranuras manuales, migración v2,
@@ -1052,6 +1052,7 @@ function applySnapshot(data){
  else waypoint=null
  const ok=data.pose?applyPose(data.pose):false
  if(typeof dress==='function')dress()
+ oracleReadySeen=missions.oracleStatus(odometer).ready
  plan()
  return ok
 }
@@ -1085,7 +1086,7 @@ function spawn(){
 }
 function newGame(){
  waypoint=null;auto=false;showGuide=true;first=false;step=0;resetJoystick()
- missions.reset();syncLevelZones();lightingRig.setTime(0);worldTime=0;odometer=0
+ missions.reset();syncLevelZones();lightingRig.setTime(0);worldTime=0;odometer=0;oracleReadySeen=true
  if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
  if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
@@ -1361,6 +1362,7 @@ function updatePath(){
 plan()
 mark('planificación inicial')
 function msg(s,d=3100){$('toast').textContent=s;$('toast').classList.add('show');toastEnd=performance.now()+d}
+function unlockNotice(text){msg(text,5600);try{ding()}catch{}}
 function ding(){
  try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()
  for(let [i,h] of [659,988].entries()){
@@ -2182,6 +2184,9 @@ function hud(t){
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
  $('odometer').textContent='Recorrido · '+(odometer/1000).toFixed(2).replace('.',',')+' km'
+ const oracleNow=missions.oracleStatus(odometer).ready
+ if(oracleNow&&!oracleReadySeen&&!startOpen&&!journal.open)unlockNotice('¡Dr. Thebussem vuelve a estar disponible en Calle San Juan!')
+ oracleReadySeen=oracleNow
  updateSaveStatus()
  if(t>toastEnd)$('toast').classList.remove('show')
 }

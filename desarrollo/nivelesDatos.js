@@ -30,6 +30,10 @@ export const NIVEL_2={
  polygon:[[-45,-200],[85,-200],[85,-82],[-45,-82]],
  lugares:['Calle San Juan','Iglesia de la Victoria','Monasterio de San Cristóbal y Santa Rita'],
  preguntas:[...PREGUNTAS_POR_NIVEL[2]],
+ novedades:[
+  'Nueva zona transitable: Calle San Juan, Monasterio, Plaza de la Cruz e Iglesia de la Victoria',
+  'Dr. Thebussem en Calle San Juan: consulta al busto para obtener la respuesta exacta de una pregunta abierta (se recarga cada 1 km)'
+ ],
  pista:'Resuelve preguntas del nivel 2 para abrir el siguiente nivel.'
 }
 export const NIVELES=[NIVEL_1,NIVEL_2]
