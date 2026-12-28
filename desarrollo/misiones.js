@@ -475,16 +475,16 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
  }
  function questionSummary(q){
   const hint=missions.hintLevel(q.id),oracle=missions.oracleAnswer(q.id)
-  return 'Activa · '+q.asker+' · '+truncate(q.pregunta)+(hint?' · pista recibida':' · pista: '+q.clue+' en '+q.clueZone)+(oracle?' · oráculo: '+oracle:'')
+  return 'Activa · '+q.asker+' · '+truncate(q.pregunta)+(hint?' · pista recibida':' · pista: '+q.clue+' en '+q.clueZone)+(oracle?' · Dr. Thebussem: '+oracle:'')
  }
  // Diálogo del oráculo (busto del Doctor Thebussem en Calle San Juan).
  function oracle(){
   const d=typeof distance==='function'?Number(distance())||0:0
   const status=missions.oracleStatus(d)
-  const label='Oráculo · Dr. Thebussem'
+  const label='Dr. Thebussem'
   if(!status.ready){
    const falta=Math.ceil(status.remaining)
-   show(label,'El oráculo aún descansa',
+   show(label,'El Doctor Thebussem aún descansa',
     'El busto del Doctor Thebussem permanece en silencio. Para volver a consultarlo tienes que recorrer más kilómetros por Medina: te faltan '+falta+' m (se recarga cada '+Math.round(status.cooldown/1000)+' km).\n\nLlevas '+(d/1000).toFixed(2).replace('.',',')+' km recorridos.',
     [['Seguir explorando',close],['Ver cuaderno',menu]])
    return
@@ -494,7 +494,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
    const msg=status.open>0
     ?'Ya te he dado la respuesta de todas las preguntas abiertas que tienes ahora mismo. Ve a contestarlas; cuando tengas nuevas preguntas, vuelve a consultarme.'
     :'No te quedan preguntas abiertas en este nivel. Cuando desbloquees otras, podrás preguntarme por ellas.'
-   show(label,'El oráculo calla',msg,[['Seguir explorando',close],['Ver cuaderno',menu]])
+   show(label,'El Doctor Thebussem calla',msg,[['Seguir explorando',close],['Ver cuaderno',menu]])
    return
   }
   const options=open.map(q=>{
@@ -503,13 +503,13 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
     const res=missions.oracleAsk(q.id,d)
     if(!res){oracle();return}
     save()
-    show(label,'La respuesta del oráculo',
-     'Pregunta: «'+q.pregunta+'»\n\nRespuesta exacta: '+res.answer+'\n\nAnótala: cuando te la vuelvan a preguntar, contéstala así. El oráculo se recargará cuando recorras '+Math.round(res.cooldown/1000)+' km más por Medina.',
+    show(label,'La respuesta del Doctor Thebussem',
+     'Pregunta: «'+q.pregunta+'»\n\nRespuesta exacta: '+res.answer+'\n\nAnótala: cuando te la vuelvan a preguntar, contéstala así. El Doctor Thebussem volverá a estar disponible cuando recorras '+Math.round(res.cooldown/1000)+' km más por Medina.',
      [['Ver cuaderno',menu],['Seguir explorando',close]])
    }]
   })
   options.push(['Seguir explorando',close])
-  show(label,'Pregunta al oráculo',
+  show(label,'Pregunta al Doctor Thebussem',
    'El busto del Doctor Thebussem cobra vida un instante: «Llevas '+(d/1000).toFixed(2).replace('.',',')+' km recorridos por Medina. Elige una de las preguntas abiertas y te daré su respuesta exacta; después tendrás que recorrer '+Math.round(status.cooldown/1000)+' km para volver a consultarme.»',
    options)
  }
@@ -522,7 +522,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   if(opts.mode==='ask')lines.push('Te la ha preguntado '+q.asker+' ('+q.askerZone+'). Si no la sabes, busca a '+q.clue+' cerca de '+q.clueZone+'.')
   else lines.push('Pregunta de '+q.asker+' ('+q.askerZone+') · pista: '+q.clue+' en '+q.clueZone+'.')
   const oracleAns=missions.oracleAnswer(q.id)
-  if(oracleAns)lines.push('El oráculo te dijo: '+oracleAns,'')
+  if(oracleAns)lines.push('El Doctor Thebussem te dijo: '+oracleAns,'')
   if(hint>=1)lines.push('Pista de '+q.clue+': '+q.pista)
   if(hint>=2)lines.push('Segunda pista: '+q.pista2)
   lines.push('','Escribe la respuesta y pulsa Enter. No distingue mayúsculas, tildes ni el orden de las partes.')

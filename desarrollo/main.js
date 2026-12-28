@@ -969,7 +969,7 @@ const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 // Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
 // Oráculo del Doctor Thebussem: busto en la esquina de San Juan con Hércules.
-const ORACLE={x:-23.9,z:-123.9,r:3.1,label:'Oráculo · Dr. Thebussem'}
+const ORACLE={x:-23.9,z:-123.9,r:3.1,label:'Dr. Thebussem'}
 const updateNeighbors=buildNeighbors({person,model,unit})
 const scooter=buildScooter(scene,height)
 const residents=[...people,...traders,{npc:scooter}]
@@ -1136,7 +1136,7 @@ const START_FEATURES=[
  'Muy pronto podrás usar el patín eléctrico para cruzar el pueblo.',
  'Muy pronto podrás viajar al pasado y ver cómo era la Medina antigua.',
  'Muy pronto podrás bajar a las cloacas romanas y entrar en el castillo.',
- 'Puedes consultar al oráculo del Doctor Thebussem en Calle San Juan: te dará la respuesta exacta de una pregunta abierta a cambio de kilómetros recorridos.',
+ 'Puedes consultar al Doctor Thebussem en Calle San Juan: te dará la respuesta exacta de una pregunta abierta a cambio de kilómetros recorridos.',
  'Muy pronto habrá más secretos y logros por descubrir.'
 ]
 function refreshStartScreen(){
@@ -1538,7 +1538,7 @@ function bubble(mark,color){
 const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd'),oracleBubble=bubble('★','#b58cf0')
 const oracleSprite=new T.Sprite(oracleBubble)
 oracleSprite.position.set(ORACLE.x,height(ORACLE.x,ORACLE.z)+2.95,ORACLE.z)
-oracleSprite.scale.setScalar(.62);oracleSprite.name='Oráculo Dr. Thebussem';scene.add(oracleSprite)
+oracleSprite.scale.setScalar(.62);oracleSprite.name='Dr. Thebussem';scene.add(oracleSprite)
 const speakers=[...people.map(({npc,name},index)=>({npc,name,index})),...traders].map(person=>{
  const node=person.npc.m
  const sprite=node.children.find(child=>child.isSprite)||new T.Sprite(freshBubble)
@@ -1995,7 +1995,7 @@ const labels=[
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
  ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
  ['San Francisco de Asís',-201,-221,-65],['La Loba',-155,-209,43],
- ['San Juan',-15,-105,80],['Atahona',61,-99,-5],['Victoria',68,-145,37],['Oráculo',-30,-128,0],
+ ['San Juan',-15,-105,80],['Atahona',61,-99,-5],['Victoria',68,-145,37],['Dr. Thebussem',-30,-128,0],
  ['Arrieros',104,6,-79],['Basurto',37,-25,-13],['Ganado',65,14,76],
  ['Varos',-52,-73,65],['Hércules',-47,-124,-8],['Sidón',52,-63,73],
  ['Tartesos',158,53,80],['Tintoreros',94,-188,61],['San José',138,-222,39],
@@ -2166,7 +2166,7 @@ function hud(t){
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
  $('action').classList.toggle('oracle',!!oracle)
- $('actionText').textContent=driving?'Bajar':clue?'Investigar':item?'Hablar':oracle?'Oráculo':close?'Entrar':'Acción'
+ $('actionText').textContent=driving?'Bajar':clue?'Investigar':item?'Hablar':oracle?'Dr. Thebussem':close?'Entrar':'Acción'
  $('task').innerText=clue?.title||(oracle?ORACLE.label:(destination()?.[0]||'Descubre Medina'))
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
@@ -2176,7 +2176,7 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:clue?'Investiga la pista':oracle?(oracleState.ready?'Oráculo disponible':'Oráculo · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
+ $('mode').innerText=driving?gear:clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))

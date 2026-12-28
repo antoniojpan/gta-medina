@@ -2683,7 +2683,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
  missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan();odometer=0;keys={};resetJoystick();first=false
  assert(missions.oracleStatus(0).cooldown===1000)
- assert(START_FEATURES.some(t=>/oráculo/i.test(t)),'La feature del oráculo debe estar en START_FEATURES')
+ assert(START_FEATURES.some(t=>/Thebussem/i.test(t)),'La feature del Doctor Thebussem debe estar en START_FEATURES')
  // Completar el nivel 1 para abrir la zona 2 donde está el busto.
  for(const q of missions.levelQuestions().slice()){
   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
@@ -2692,15 +2692,15 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  const spot=nearest(ORACLE.x,ORACLE.z,3)
  assert(spot,'Debe haber un hueco transitable junto al busto del Doctor Thebussem')
  ;[x,z]=spot;odometer=0
- assert(nearOracle(),'El jugador debe estar en contexto del oráculo')
+ assert(nearOracle(),'El jugador debe estar en contexto del Doctor Thebussem')
  // Primera consulta: gratis, ofrece las tres preguntas abiertas del nivel 2.
  let st=missions.oracleStatus(odometer)
  assert(st.ready&&st.remaining===0&&st.open===3&&st.candidates.length===3&&st.answered===0)
  hud(1400)
- assert.equal(ui.actionText.textContent,'Oráculo')
- assert(ui.mode.innerText.includes('Oráculo disponible'))
+ assert.equal(ui.actionText.textContent,'Dr. Thebussem')
+ assert(ui.mode.innerText.includes('Dr. Thebussem disponible'))
  action()
- assert(journal.open&&ui.speaker.textContent.includes('Oráculo'))
+ assert(journal.open&&ui.speaker.textContent.includes('Dr. Thebussem'))
  assert(ui.story.textContent.includes('Elige una de las preguntas abiertas'))
  let opts=ui.choices.children.filter(b=>b.textContent.startsWith('Preguntar por:'))
  assert.equal(opts.length,3,'Debe ofrecer las tres preguntas abiertas')
@@ -2713,7 +2713,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(st.candidates.length,2);assert.equal(st.answered,1)
  journal.close()
  hud(1500)
- assert.equal(ui.actionText.textContent,'Oráculo')
+ assert.equal(ui.actionText.textContent,'Dr. Thebussem')
  assert(ui.mode.innerText.includes('faltan 1000 m'))
  // En recarga: explica cuántos metros faltan y no ofrece preguntas.
  action()
@@ -2734,7 +2734,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  // La respuesta queda visible en el cuaderno para contestarla después.
  assert(missions.activate(candidates[0].id))
  journal.showQuestion(candidates[0])
- assert(ui.story.textContent.includes('El oráculo te dijo: '+candidates[0].respuesta_canonica))
+ assert(ui.story.textContent.includes('El Doctor Thebussem te dijo: '+candidates[0].respuesta_canonica))
  journal.close()
  // Persistencia del oráculo en el snapshot y al recargar el almacén.
  const snap=missions.snapshot()
@@ -2750,5 +2750,5 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(missions.answer(candidates[0].id,candidates[0].respuesta_canonica))
  assert.equal(missions.oracleAnswer(candidates[0].id),null)
  missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan();odometer=0;keys={};resetJoystick()
- console.log('Oráculo del Doctor Thebussem: 3 preguntas abiertas, respuesta exacta, recarga de 1 km y persistencia OK')
+ console.log('Doctor Thebussem: 3 preguntas abiertas, respuesta exacta, recarga de 1 km y persistencia OK')
 }
