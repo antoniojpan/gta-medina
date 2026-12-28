@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 28 de diciembre de 2026 · Versión 0.66.0**
+**Estado a 28 de diciembre de 2026 · Versión 0.66.1**
 
 **Controles táctiles** · [Joystick en móvil 0.65.0](desarrollo/referencias/joystick-0.65.0.jpg)
 
@@ -834,6 +834,13 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Cambios.** [page.html](desarrollo/page.html) renombra `#camera` a **Hacer foto** (con `title`) y la ayuda pasa a «C · Hacer foto (1ª persona)». [main.js](desarrollo/main.js) actualiza `setDrivingUI()` (a pie: **Hacer foto**/**Salir de la foto**; en coche: **Exterior**/**Capó**) y añade `START_FEATURES` con diez frases (coches, interiores de la Iglesia Mayor/Santiago/Victoria, preguntas y pistas, los 9 niveles, Abastos/castillo/muralla/molino, «Hacer foto» y avances futuros: patín, viaje al pasado, cloacas, más secretos). `refreshStartScreen()` elige una al azar y la escribe en `#startFeature`; las futuras empiezan por «Muy pronto…».
 - **Pruebas y compilación.** `npm test` supera toda la batería; el bloque de pantalla inicial comprueba el texto del botón de cámara y que la feature de arranque pertenece a `START_FEATURES`. `npm run build` regenera `Medina.html` (3.824.417 bytes), `index.html`, `light.html` (230.862 bytes), 14 chunks y `sw.js` con caché `medina-0.66.0-ced7d9758c`; MD5 de `Medina.html` `7d37b700e4c490f7afd80990ca1c10aa`, `index.html` `00f3170296666d0705b235adeda5cedd`, `light.html` `930aef9c7b4edaf1867777bb730889a4` y `sw.js` `da400202b57a55832f9136596d0d779b`.
 - **Pendiente.** Revisar en móvil que la feature aleatoria no alargue en exceso la pantalla inicial y que el botón «Hacer foto» se entienda en táctil.
+
+### Pregunta 366: Puerta del Sol acepta «salida del sol» · 28 de diciembre de 2026 · versión 0.66.1
+
+- **Encargo.** Antonio pidió aceptar «salida del sol» y respuestas parecidas en la pregunta 366.
+- **Cambio.** [preguntas.xlsx](desarrollo/preguntas.xlsx) añade a la 366 las respuestas `[al este]`, `[por el este]`, `[salida del sol]`, `[sale el sol]`, `[salir el sol]`, `[amanecer]`, `[amanece]`, `[naciente]` y `[oriente]`; mantiene la canónica **Está orientada hacia el este**, añade descartes opuestos (`al oeste`, `hacia el oeste`, `por el oeste`, `mira al oeste`, `porque el sol se pone`) para bloquear la tolerancia con «por el oeste» y actualiza las pistas. [preguntas.js](desarrollo/preguntas.js) se regenera.
+- **Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Pregunta 366 (0.66.1)` comprueba las variantes aceptadas y rechazadas. `npm run build` regenera `Medina.html` (3.824.677 bytes), `index.html`, `light.html` (231.122 bytes), 14 chunks y `sw.js` con caché `medina-0.66.1-255431bb2d`; MD5 de `Medina.html` `735cb0912a720558e335011d1009a8e4`, `index.html` `bec05940ea9118ae26f400ba913f2e42`, `light.html` `79585212869c665c81e915fbbe34a9c8` y `sw.js` `be9e045a253426bd702d42cd23b74a98`.
+- **Pendiente.** Ninguno específico de la 366.
 
 ## 5. Trabajo pendiente y continuidad
 

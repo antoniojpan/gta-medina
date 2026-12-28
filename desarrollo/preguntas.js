@@ -1690,10 +1690,37 @@ export const PREGUNTAS = [
    ],
    [
     "hacia el este"
+   ],
+   [
+    "al este"
+   ],
+   [
+    "por el este"
+   ],
+   [
+    "salida del sol"
+   ],
+   [
+    "sale el sol"
+   ],
+   [
+    "salir el sol"
+   ],
+   [
+    "amanecer"
+   ],
+   [
+    "amanece"
+   ],
+   [
+    "naciente"
+   ],
+   [
+    "oriente"
    ]
   ],
-  "pista": "Descarta que dé el sol de lleno y que haya un sol dibujado. Está orientada hacia el este.",
-  "pista2": "La respuesta incluye «hacia el este».",
+  "pista": "Descarta que dé el sol de lleno y que haya un sol dibujado. Está orientada hacia el este, hacia la salida del sol.",
+  "pista2": "La respuesta habla de la salida del sol, del este o del amanecer.",
   "dificultad": 1,
   "lugar": "Puerta del Sol",
   "coords": [
@@ -1705,7 +1732,12 @@ export const PREGUNTAS = [
   "respuesta_canonica": "Está orientada hacia el este",
   "descartes": [
    "porque da el sol de lleno",
-   "porque hay un sol dibujado en la cornisa"
+   "porque hay un sol dibujado en la cornisa",
+   "al oeste",
+   "hacia el oeste",
+   "por el oeste",
+   "mira al oeste",
+   "porque el sol se pone"
   ],
   "orden": 69
  },

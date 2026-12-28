@@ -2,6 +2,12 @@
 
 Abre **Medina.html** en la carpeta superior con un navegador con WebGL 2. El juego funciona sin conexión. Pulsa **M** para ver el callejero y **G** para seguir la ruta. Al recargar se retoman la posición, la orientación, la cámara, el coche si ibas conduciendo, la hora del día, el recorrido acumulado en kilómetros y todo el progreso de las preguntas. En la versión 0.66.0 el juego arranca en el nivel 1 (La Alameda y alrededores) y al resolver sus 5 preguntas se abre el nivel 2 (Calle San Juan e Iglesia de la Victoria), con su zona transitable y 5 preguntas nuevas; Acción funciona solo en contexto, no hay botón de paseo automático, en táctil se usa un joystick y la pantalla inicial muestra una feature aleatoria del juego; las preguntas y la asignación de niveles se editan en el libro maestro [preguntas.xlsx](preguntas.xlsx), y la **versión light de depuración** ([light.html](../light.html)) permite revisar las 5 preguntas de cada uno de los 9 niveles y su desbloqueo sin recorrer la ciudad. El [índice del proyecto](../INDICE.md) recoge las decisiones y comprobaciones pendientes.
 
+## Pregunta 366: Puerta del Sol y «salida del sol» (0.66.1)
+
+**Cambio.** En [preguntas.xlsx](preguntas.xlsx), la fila 366 amplía `respuestas` con `[al este]`, `[por el este]`, `[salida del sol]`, `[sale el sol]`, `[salir el sol]`, `[amanecer]`, `[amanece]`, `[naciente]` y `[oriente]`, manteniendo la canónica **Está orientada hacia el este**. Se añaden descartes opuestos (`al oeste`, `hacia el oeste`, `por el oeste`, `mira al oeste`, `porque el sol se pone`) porque la tolerancia de edición aceptaba «por el oeste» frente a «por el este». Las pistas mencionan la salida del sol y el amanecer. [preguntas.js](preguntas.js) se regeneró.
+
+**Pruebas y compilación.** `npm test` supera toda la batería; el bloque `Pregunta 366 (0.66.1)` de `testtail` cubre las variantes aceptadas y las rechazadas. `npm run build` regenera `Medina.html` (3.824.677 bytes), `index.html`, `light.html` (231.122 bytes), 14 chunks y `sw.js` con caché `medina-0.66.1-255431bb2d`; MD5 de `Medina.html` `735cb0912a720558e335011d1009a8e4`, `index.html` `bec05940ea9118ae26f400ba913f2e42`, `light.html` `79585212869c665c81e915fbbe34a9c8` y `sw.js` `be9e045a253426bd702d42cd23b74a98`.
+
 ## Botón «Hacer foto» y features aleatorias en el arranque (0.66.0)
 
 **Encargo.** Antonio pidió renombrar el botón **1ª persona** como **Hacer foto** y que el texto de arranque muestre features del juego de forma aleatoria para animar a desbloquear logros.

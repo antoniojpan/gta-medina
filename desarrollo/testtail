@@ -2664,3 +2664,15 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  missions.reset();syncLevelZones();spawn();waypoint=null;plan();resetJoystick();keys={}
  console.log('Acción contextual, botones de paseo automático retirados y joystick táctil OK')
 }
+
+// Pregunta 366: la Puerta del Sol también admite «salida del sol» y similares (0.66.1).
+{
+ const q=PREGUNTAS.find(x=>x.id===366)
+ assert(q&&q.pregunta==='¿Por qué la Puerta del Sol recibe ese nombre?')
+ assert.equal(q.respuesta_canonica,'Está orientada hacia el este')
+ for(const good of ['hacia el este','Está orientada hacia el este','orientada al este','mira al este','salida del sol','Por la salida del sol','porque sale el sol','por donde sale el sol','al amanecer','por el amanecer','hacia el oriente','al naciente','sale por el este'])
+  assert(comprobarRespuesta(q,good),'La 366 debe aceptar: '+good)
+ for(const bad of ['porque da el sol de lleno','porque hay un sol dibujado en la cornisa','por el oeste','mira al oeste','porque el sol se pone','sol dibujado'])
+  assert(!comprobarRespuesta(q,bad),'La 366 debe rechazar: '+bad)
+ console.log('Pregunta 366: Puerta del Sol acepta salida del sol, amanecer, este y oriente OK')
+}
