@@ -927,13 +927,28 @@ function person(shirt,skin,player){
 }
 const cars=[...parking,...puntoParking,...santiagoParking].map(space=>vehicle(scene,space,(x,z)=>height(x,z)+kerbRise(x,z)))
 const groundGrid=grid.slice()
-let driving=null,viewOffset=0,shoulder=0
+let driving=null,viewOffset=0,shoulder=0,usingScooter=false
 function parkObstacles(except){
  grid.set(groundGrid)
  for(const car of cars)if(car!==except)poly(outline(car),.47,[],false)
 }
 parkObstacles(null)
 const hero=person(0x137677,0xe29d6e,true),people=[];hero.m.rotation.y=.36
+// Patinete eléctrico del jugador: se muestra bajo el personaje al activarlo.
+const playerScooter=new T.Group();playerScooter.name='Patinete eléctrico del jugador';playerScooter.visible=false
+{
+ const sm=c=>new T.MeshLambertMaterial({color:c})
+ const sb=(x,y,z,w,h,d,c,rx=0,rz=0)=>{const m=new T.Mesh(unit,sm(c));m.position.set(x,y,z);m.scale.set(w,h,d);m.rotation.x=rx;m.rotation.z=rz;m.castShadow=true;playerScooter.add(m);return m}
+ sb(0,.145,0,.18,.045,.64,0x202126);sb(0,.174,0,.17,.014,.58,0xed9b22)
+ const wheelGeo=new T.CylinderGeometry(.095,.095,.045,16),hubGeo=new T.CylinderGeometry(.055,.055,.052,12)
+ for(const zz of [-.31,.31]){
+  const w=new T.Mesh(wheelGeo,sm(0x202126));w.rotation.z=PI/2;w.position.set(0,.11,zz);w.castShadow=true;playerScooter.add(w)
+  const h=new T.Mesh(hubGeo,sm(0x41444a));h.rotation.z=PI/2;h.position.copy(w.position);playerScooter.add(h)
+ }
+ sb(0,.56,.33,.055,.86,.055,0x202126,-.18);sb(0,.94,.245,.5,.045,.055,0x202126)
+ sb(0,.94,.245,.18,.07,.08,0xed9b22);sb(0,.92,.285,.05,.05,.03,0xfffacf);sb(0,.2,-.322,.09,.035,.04,0xff3525)
+}
+hero.m.add(playerScooter)
 // Colocar a los vecinos en el primer hueco libre cercano a su punto de paso.
 function walkerSpot(c){
  for(const r of [c.r,min(c.r,4),min(c.r,2.5),1.2]){
@@ -994,7 +1009,7 @@ function currentPose(){
 }
 function exportSnapshot(){
  return {pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
-  distance:+odometer.toFixed(3),missions:missions.snapshot(),
+  distance:+odometer.toFixed(3),missions:missions.snapshot(),scooter:!!usingScooter,
   showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
 }
 function updateSaveStatus(){
@@ -1014,7 +1029,7 @@ function applyPose(data){
   if(car&&inZone(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inZone)){
    for(const other of cars)other.reset()
    Object.assign(car,{x:data.x,z:data.z,yaw:data.yaw})
-   driving=car;auto=false;keys={};drag=null;viewOffset=0;shoulder=null
+   driving=car;auto=false;usingScooter=false;playerScooter.visible=false;keys={};drag=null;viewOffset=0;shoulder=null
    x=car.x;z=car.z;yaw=car.yaw;first=savedFirst
    pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-.55,.87)
    car.active(true);refreshGrid(car);plan();setDrivingUI()
@@ -1043,6 +1058,7 @@ function applyPose(data){
 function applySnapshot(data){
  if(!data||typeof data!=='object')return false
  if(data.missions)missions.restore(data.missions)
+ usingScooter=data.scooter===true
  syncLevelZones()
  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
@@ -1051,6 +1067,8 @@ function applySnapshot(data){
  if(Array.isArray(data.waypoint)&&data.waypoint.length===3&&Array.isArray(data.waypoint.slice(1)))waypoint=snapDestination(data.waypoint)
  else waypoint=null
  const ok=data.pose?applyPose(data.pose):false
+ if(usingScooter&&(!scooterUnlocked()||insideBuilding(x,z)))usingScooter=false
+ playerScooter.visible=usingScooter;updateScooterUI()
  if(typeof dress==='function')dress()
  plan()
  return ok
@@ -1084,8 +1102,8 @@ function spawn(){
  plan();saveState()
 }
 function newGame(){
- waypoint=null;auto=false;showGuide=true;first=false;step=0;resetJoystick()
- missions.reset();syncLevelZones();lightingRig.setTime(0);worldTime=0;odometer=0
+ waypoint=null;auto=false;showGuide=true;first=false;step=0;usingScooter=false;playerScooter.visible=false;resetJoystick()
+ missions.reset();syncLevelZones();updateScooterUI();lightingRig.setTime(0);worldTime=0;odometer=0
  if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
  if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
@@ -1133,7 +1151,7 @@ const START_FEATURES=[
  'Puedes resolver los 9 niveles de acertijos y abrir zonas nuevas del mapa.',
  'Puedes visitar la Plaza de Abastos, el castillo, la muralla y el molino.',
  'Puedes cambiar a primera persona con «Hacer foto» para encuadrar monumentos y calles.',
- 'Muy pronto podrás usar el patín eléctrico para cruzar el pueblo.',
+ 'Puedes usar el patín eléctrico desde el nivel 3 con el botón Patín o la tecla P; se desactiva al entrar en un edificio.',
  'Muy pronto podrás viajar al pasado y ver cómo era la Medina antigua.',
  'Muy pronto podrás bajar a las cloacas romanas y entrar en el castillo.',
  'Puedes consultar al Doctor Thebussem en Calle San Juan: te dará la respuesta exacta de una pregunta abierta a cambio de kilómetros recorridos.',
@@ -1402,6 +1420,7 @@ function setDrivingUI(){
  $('guide').disabled=active
  $('pedals').hidden=!active
  $('camera').innerText=active?(first?'Exterior':'Capó'):(first?'Salir de la foto':'Hacer foto')
+ updateScooterUI()
  $('tips').innerHTML=active?'<kbd>↑ ↓</kbd> Acelerar y retroceder　<kbd>← →</kbd> Girar　<kbd>Espacio</kbd> Frenar':
   '<kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Despacio　<kbd>Arrastra</kbd> Mirar'
  uiTime=-200
@@ -1440,6 +1459,7 @@ function cancelAuto(){
 }
 function enterCar(car){
  if(!accessible(car,x,z)){msg('Acércate un poco más al coche.');return}
+ if(usingScooter){usingScooter=false;playerScooter.visible=false}
  driving=car;auto=false;keys={};drag=null;viewOffset=0;resetJoystick()
  x=car.x;z=car.z;yaw=car.yaw;pitch=first?.04:.154
  shoulder=null;car.active(true);refreshGrid(car);plan();setDrivingUI()
@@ -1479,6 +1499,26 @@ function nearby(){
  return best
 }
 function nearOracle(){return !driving&&hypot(x-ORACLE.x,z-ORACLE.z)<=ORACLE.r}
+function scooterUnlocked(){return missions.unlockedLevels().includes(3)}
+function insideBuilding(u,v){return !!(mayorRoom(u,v)||santiagoRoom(u,v)||victoriaRoom(u,v)||marketFloor(u,v)!==null)}
+function updateScooterUI(){
+ const btn=$('scooter');if(!btn)return
+ btn.hidden=!scooterUnlocked()||!!driving
+ btn.textContent=usingScooter?'Bajar patín':'Patín'
+ btn.classList.toggle('active',!!usingScooter)
+}
+function toggleScooter(){
+ if(!scooterUnlocked()){msg('El patín eléctrico se desbloquea al llegar al nivel 3.');return}
+ if(driving){msg('Baja del coche para usar el patín.');return}
+ if(!usingScooter){
+  if(insideBuilding(x,z)){msg('No puedes usar el patín dentro de un edificio.');return}
+  usingScooter=true;auto=false;playerScooter.visible=true;updateScooterUI()
+  msg('Patín eléctrico activado · pulsa P o «Bajar patín» para bajarte.')
+ }else{
+  usingScooter=false;playerScooter.visible=false;updateScooterUI()
+  msg('Te has bajado del patín.')
+ }
+}
 function travel(place){
  const target=place?snapDestination(place):null
  if(place&&!target){
@@ -1517,6 +1557,7 @@ function syncLevelZones(){
  if(waypoint&&!inZone(waypoint[1],waypoint[2])){waypoint=null;auto=false}
  refreshGrid(driving||null)
  plan()
+ updateScooterUI()
  return true
 }
 const dress=()=>hero.dress(missions.outfit(),missions.gold())
@@ -1619,7 +1660,7 @@ function mapToggle(){
  }
 }
 function cameraToggle(){first=!first;pitch=first?.04:.154;viewOffset=0;setDrivingUI()}
-$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
+$('camera').onclick=cameraToggle;$('scooter').onclick=toggleScooter;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
 // Inicio, partidas, ranuras, copias JSON y códigos/enlaces de partida.
 $('startContinue').onclick=()=>{
@@ -1694,6 +1735,7 @@ window.onkeydown=e=>{
  if(open)return
  if(k.startsWith('Arrow')||k==='Space')e.preventDefault()
  if(k==='KeyE'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){action();return}
+ if(k==='KeyP'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){toggleScooter();return}
  if(k==='KeyC')cameraToggle();if(k==='KeyR')spawn()
  if(/^Arrow|^Key[WASD]/.test(k))cancelAuto();keys[k]=true
 }
@@ -1822,8 +1864,8 @@ function move(dt){
  yaw+=atan2(sin(dif),cos(dif))*min(1,dt*6)
  }
  // Paso rápido por defecto; Mayús reduce la marcha para mirar con calma.
- // El joystick táctil dosifica la velocidad según cuánto se inclina.
- let l=hypot(u,v),speed=auto?8:key('ShiftLeft')||key('ShiftRight')?3:7
+ // El patín eléctrico acelera el paseo; el joystick táctil dosifica la velocidad.
+ let l=hypot(u,v),speed=auto?8:usingScooter?11:key('ShiftLeft')||key('ShiftRight')?3:7
  if(!auto&&!keyF&&!keyR&&(jx||jy))speed*=max(.25,min(1,hypot(jx,jy)))
  if(l>.001&&dt>0){
  let fromX=x,fromZ=z
@@ -1843,6 +1885,11 @@ function move(dt){
  const faceTarget=auto&&arrivalViews.has(waypoint)&&hypot(x-waypoint[1],z-waypoint[2])<2
  let dir=(faceTarget?yaw:atan2(u,v))-hero.m.rotation.y
  if(l>.001)hero.m.rotation.y+=atan2(sin(dir),cos(dir))*min(1,dt*13)
+ if(usingScooter&&insideBuilding(x,z)){
+  usingScooter=false;auto=false;playerScooter.visible=false;updateScooterUI()
+  msg('Te has bajado del patín al entrar en el edificio.')
+ }
+ playerScooter.visible=usingScooter
  hero.pose(step,l>.001?1:0);collect()
 }
 const mini=$('mini'),large=$('large')
@@ -2151,6 +2198,7 @@ function hud(t){
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
  const level=missions.levelInfo()
  $('count').innerText=level.done+' / '+level.total
+ updateScooterUI()
  const levelText='Nivel '+level.id+' · '+level.nombre
  if($('level'))$('level').textContent=levelText
  const clue=!driving&&investigations()[0]
@@ -2177,7 +2225,7 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
+ $('mode').innerText=driving?gear:usingScooter?'Patín eléctrico':clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))
@@ -2210,6 +2258,7 @@ function frameLoop(t){
  let y=surface(x,z),s=sin(yaw),c=cos(yaw),time=worldTime
  updateNeighbors(x,z,time)
  hero.m.visible=!first&&!driving
+ playerScooter.visible=usingScooter&&!driving
  if(driving)driveCamera(y,dt)
  else{
   hero.place(x,z)

@@ -48,7 +48,8 @@ export const NIVEL_3={
  preguntas:[...PREGUNTAS_POR_NIVEL[3]],
  novedades:[
   'Nueva zona transitable: Arco de Belén, Calle Cilla y Plaza de la Iglesia Mayor',
-  'Entorno de Santa María la Coronada y su interior visitable'
+  'Entorno de Santa María la Coronada y su interior visitable',
+  'Patinete eléctrico: actívalo con el botón Patín o la tecla P; se desactiva al entrar en un edificio'
  ],
  pista:'Resuelve preguntas del nivel 3 para abrir el siguiente nivel.'
 }

@@ -2468,7 +2468,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='La Alameda y alrededores'))
  assert(s.desbloqueados.some(d=>d.tipo==='habilidad'&&d.nombre==='Coche'&&d.base))
  assert(!s.desbloqueados.some(d=>d.nombre==='Patinete eléctrico'))
- assert(s.pendientes.some(d=>d.tipo==='habilidad'&&d.nombre==='Patinete eléctrico'&&d.nivelId===5))
+ assert(s.pendientes.some(d=>d.tipo==='habilidad'&&d.nombre==='Patinete eléctrico'&&d.nivelId===3))
  assert(DESBLOQUEOS_FUTUROS.some(d=>d.nombre==='Máquina de teletransporte'))
  // Completar el nivel 1 (10/10) abre el nivel 2 y su zona.
  s=estadoLight(NIVELES_LIGHT[0].preguntas)
@@ -2478,13 +2478,18 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(s.niveles[2].desbloqueado,false)
  assert.equal(s.totalHechas,5)
  assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='Calle San Juan e Iglesia de la Victoria'))
- // Completar los niveles 1-4 abre el nivel 5 y desbloquea el patinete eléctrico.
+ // Completar los niveles 1-2 abre el nivel 3 y desbloquea el patinete eléctrico.
+ s=estadoLight(NIVELES_LIGHT.slice(0,2).flatMap(n=>n.preguntas))
+ assert.equal(s.actual.id,3)
+ assert.equal(s.niveles[2].desbloqueado,true)
+ assert.equal(s.niveles[3].desbloqueado,false)
+ assert(s.desbloqueados.some(d=>d.tipo==='habilidad'&&d.nombre==='Patinete eléctrico'))
+ assert(!s.pendientes.some(d=>d.nombre==='Patinete eléctrico'))
+ assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='La Iglesia Mayor y el Arco de Belén'))
+ // Completar los niveles 1-4 abre el nivel 5 (sin patinete, que ya está en el 3).
  s=estadoLight(NIVELES_LIGHT.slice(0,4).flatMap(n=>n.preguntas))
  assert.equal(s.actual.id,5)
  assert.equal(s.niveles[4].desbloqueado,true)
- assert.equal(s.niveles[5].desbloqueado,false)
- assert(s.desbloqueados.some(d=>d.tipo==='habilidad'&&d.nombre==='Patinete eléctrico'))
- assert(!s.pendientes.some(d=>d.nombre==='Patinete eléctrico'))
  assert(s.desbloqueados.some(d=>d.tipo==='zona'&&d.nombre==='Iglesia de Santiago'))
  // Un nivel de solo habilidad se marca como tal.
  s=estadoLight([1],[
@@ -2804,6 +2809,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(ui.chapter.textContent.includes('Nivel 3 desbloqueado'))
  assert(ui.story.textContent.includes('Nivel 2 completado')&&ui.story.textContent.includes('nivel 3'))
  assert(ui.story.textContent.includes('Iglesia Mayor'),'El desbloqueo del nivel 3 debe anunciar la Iglesia Mayor y el Arco de Belén')
+ assert(ui.story.textContent.includes('Patinete eléctrico'),'El desbloqueo del nivel 3 debe anunciar el patín eléctrico')
  journal.close()
  assert.deepEqual(missions.unlockedLevels(),[1,2,3])
  assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().done,0)
@@ -2872,4 +2878,73 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(missions.levelInfo().id,1)
  assert(!inZone(151.9,-161.7)&&!inZone(-15,-118)&&inZone(-7,-23))
  console.log('Nivel 3: se abre tras completar el nivel 2, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva OK')
+}
+
+// Patinete eléctrico del jugador desde el nivel 3 (0.70.0).
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close()
+ assert(!usingScooter&&!playerScooter.visible)
+ assert(!scooterUnlocked(),'El patín no debe estar disponible antes del nivel 3')
+ hud(2000)
+ assert(ui.scooter.hidden===true,'El botón Patín debe estar oculto antes del nivel 3')
+ onkeydown({code:'KeyP'});onkeyup({code:'KeyP'})
+ assert(!usingScooter&&ui.toast.textContent.includes('se desbloquea al llegar al nivel 3'))
+ // Completar niveles 1 y 2 para abrir el nivel 3.
+ for(const q of missions.levelQuestions().slice()){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ syncLevelZones()
+ for(const q of missions.levelQuestions().slice()){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ syncLevelZones()
+ assert.equal(missions.levelInfo().id,3)
+ assert(scooterUnlocked(),'El patín debe estar disponible en el nivel 3')
+ hud(2100)
+ assert(ui.scooter.hidden===false,'El botón Patín debe verse en el nivel 3')
+ assert.equal(ui.scooter.textContent,'Patín')
+ // Botón táctil: activa el patín y muestra el estado.
+ ui.scooter.onclick()
+ assert(usingScooter&&playerScooter.visible)
+ assert(ui.toast.textContent.includes('Patín eléctrico activado'))
+ assert.equal(ui.scooter.textContent,'Bajar patín')
+ hud(2200);assert(ui.mode.innerText.includes('Patín eléctrico'))
+ // Velocidad: con patín se recorre bastante más que a pie en los mismos pasos.
+ x=2;z=4;yaw=.36;keys={ArrowUp:true};const walkX=x,walkZ=z
+ for(let i=0;i<10;i++)move(.05)
+ const scooterStep=hypot(x-walkX,z-walkZ)
+ onkeydown({code:'KeyP'});onkeyup({code:'KeyP'})
+ assert(!usingScooter&&!playerScooter.visible)
+ x=2;z=4;yaw=.36;keys={ArrowUp:true}
+ for(let i=0;i<10;i++)move(.05)
+ const footStep=hypot(x-2,z-4)
+ assert(scooterStep>footStep*1.4,'El patín debe ser claramente más rápido que caminar')
+ keys={}
+ // Tecla P: vuelve a activar el patín.
+ onkeydown({code:'KeyP'});onkeyup({code:'KeyP'})
+ assert(usingScooter&&playerScooter.visible)
+ // Al entrar en un edificio se baja automáticamente del patín.
+ const [ix,iz]=mpPoint(0,5.2)
+ x=ix;z=iz;keys={}
+ assert(insideBuilding(x,z),'El punto de prueba debe estar dentro de Santa María')
+ move(.01)
+ assert(!usingScooter&&!playerScooter.visible)
+ assert(ui.toast.textContent.includes('Te has bajado del patín al entrar en el edificio'))
+ // Dentro del edificio no se puede volver a activar.
+ toggleScooter()
+ assert(!usingScooter&&ui.toast.textContent.includes('No puedes usar el patín dentro de un edificio'))
+ // Guardado: el estado del patín se conserva al restaurar una partida en nivel 3.
+ spawn();assert(scooterUnlocked())
+ toggleScooter();assert(usingScooter)
+ saveState()
+ usingScooter=false;playerScooter.visible=false
+ missions.reset();syncLevelZones()
+ assert(restoreState())
+ assert(usingScooter&&playerScooter.visible&&scooterUnlocked())
+ hud(2300);assert(ui.scooter.hidden===false&&ui.scooter.textContent==='Bajar patín')
+ newGame();journal.close()
+ assert(!usingScooter&&!playerScooter.visible&&!scooterUnlocked())
+ console.log('Patinete eléctrico: disponible desde el nivel 3, botón táctil y tecla P, más rápido, baja al entrar en edificios, guardado y reinicio OK')
 }

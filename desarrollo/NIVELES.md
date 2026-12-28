@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 28 de diciembre de 2026 · versión 0.69.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores), 2 (Calle San Juan e Iglesia de la Victoria) y 3 (La Iglesia Mayor y el Arco de Belén)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1 y el nivel 3 al completar el nivel 2. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 4–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico y las expansiones siguen siendo plan futuro.
+**Estado a 28 de diciembre de 2026 · versión 0.70.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores), 2 (Calle San Juan e Iglesia de la Victoria) y 3 (La Iglesia Mayor y el Arco de Belén)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1 y el nivel 3 al completar el nivel 2. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 4–9 como zonas del 3D, los códigos de nivel y las expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
 
 ## Idea general
 
@@ -17,9 +17,9 @@ Al resolver las preguntas de un nivel se desbloquea el siguiente: se abre su zon
 |---:|---|---:|---|
 | 1 | **La Alameda y alrededores** | 5 | **Implantado en el 3D.** Zona inicial: La Alameda, Plaza de España/Ayuntamiento, Plaza de la Libertad y Plaza de Abastos. Único acceso al empezar. |
 | 2 | **Calle San Juan e Iglesia de la Victoria** | 5 | **Implantado en 0.64.0.** Se abre al resolver las 5 preguntas del nivel 1. Incluye Calle San Juan, Monasterio de San Cristóbal y Santa Rita, Plaza de la Cruz, Iglesia de la Victoria y tramo oeste de Calle Victoria. |
-| 3 | **La Iglesia Mayor, incluyendo el Arco de Belén** | 5 | **Implantado en 0.69.0.** Se abre al resolver las 5 preguntas del nivel 2. Incluye el corredor de Calle Victoria, Arco de Belén, Calle Cilla, Plaza de la Iglesia Mayor y el entorno/interior de Santa María la Coronada. |
+| 3 | **La Iglesia Mayor, incluyendo el Arco de Belén** | 5 | **Implantado en 0.69.0.** Se abre al resolver las 5 preguntas del nivel 2. Incluye el corredor de Calle Victoria, Arco de Belén, Calle Cilla, Plaza de la Iglesia Mayor y el entorno/interior de Santa María la Coronada. **Desbloquea el patinete eléctrico** (0.70.0). |
 | 4 | **Convento de las Descalzas y Puerta del Sol** | 5 | Convento de Jesús, María y José (Monjas de Arriba), plaza de las Descalzas y Puerta del Sol. |
-| 5 | **Iglesia de Santiago** | 5 | **Desbloquea el patinete eléctrico** cuando se implante en el 3D. |
+| 5 | **Iglesia de Santiago** | 5 | Zona de la iglesia y la plazuela de Santiago. |
 | 6 | **El Castillo** | 5 | Cerro del Castillo, fortificaciones, cloacas romanas y molino de viento. |
 | 7 | **Arco de la Pastora** | 5 | Arco de la Pastora, Fuente Salada, Calle Álamo, El Show de Tapas y Plaza del Punto. |
 | 8 | **El Caminillo** | 5 | Parque El Caminillo, biblioteca pública y Pabellón Barucio Caropo; zona pendiente de delimitar en el mapa. |
@@ -108,7 +108,7 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 [light.html](../light.html) es una página HTML autónoma, solo de texto y sin WebGL, para depurar las preguntas y la progresión sin ir andando por el mapa. No está enlazada desde el juego ni desde la web promocional, lleva `noindex` y guarda su progreso en `localStorage` (`medina.light.1`), separado de las partidas del juego.
 
 - **Qué muestra:** al abrirse, solo está abierto el nivel 1 con sus **5 preguntas** visibles a la vez (no hay revelado de 3 en 3). Cada pregunta tiene formulario de respuesta, se marca como completada al acertar y usa el mismo validador `comprobarRespuesta()` del juego. Al completar las 5, aparece una celebración («¡Bien! Ya puedes ver el nivel 2») y se abre el paquete del nivel siguiente. Las preguntas completadas quedan señaladas en verde con su respuesta canónica.
-- **Desbloqueos por estado:** el panel de estado separa lo abierto ahora (mapas/zonas y habilidades), lo bloqueado con el nivel en que se abre y lo futuro. El coche figura como habilidad base del nivel 1; el **patinete eléctrico** se desbloquea al llegar al **nivel 5**; la **máquina de teletransporte** se muestra como idea futura sin nivel asignado. Cada nivel indica qué desbloquea al llegar, y si un nivel solo aporta una habilidad se marca como **«Solo habilidad»** (`soloHabilidad` en `estadoLight()`).
+- **Desbloqueos por estado:** el panel de estado separa lo abierto ahora (mapas/zonas y habilidades), lo bloqueado con el nivel en que se abre y lo futuro. El coche figura como habilidad base del nivel 1; el **patinete eléctrico** se desbloquea al llegar al **nivel 3**; la **máquina de teletransporte** se muestra como idea futura sin nivel asignado. Cada nivel indica qué desbloquea al llegar, y si un nivel solo aporta una habilidad se marca como **«Solo habilidad»** (`soloHabilidad` en `estadoLight()`).
 - **Paquetes:** los 9 niveles tienen 5 preguntas curadas cada uno (45 en total, sin repetir), tomadas de `PREGUNTAS_POR_NIVEL` (columna `nivel` de `preguntas.xlsx`). Los niveles 1, 2 y 3 usan los paquetes oficiales del 3D (los tres implantados); los niveles 4–9 son el plan de la versión light y todavía no están implantados como zonas del 3D. El libro maestro ordena sus filas en bloques por nivel (1–9 con 5 preguntas cada uno y 345 en «Sin asignar»).
 - **Utilidades de depuración:** cada pregunta despliega su solución y datos (canónica, respuestas aceptadas, opciones descartadas, pistas, lugar, coordenadas, dificultad y orden original) y permite rellenar la canónica o desmarcarla. Las opciones de depuración permiten saltar a un nivel (marca los anteriores como completados), marcar todo como completado y reiniciar el progreso.
 
@@ -116,9 +116,9 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 |---:|---|---|---|
 | 1 | La Alameda y alrededores | Zona inicial y coche (base) | **Oficial:** 320, 321, 390, 325, 338 |
 | 2 | Calle San Juan e Iglesia de la Victoria | Zona de San Juan y la Victoria (implantado en 0.64.0) | 331, 349, 333, 245, 358 |
-| 3 | La Iglesia Mayor y el Arco de Belén | Zona de la Iglesia Mayor y Belén (implantado en 0.69.0) | 303, 264, 178, 365, 95 |
+| 3 | La Iglesia Mayor y el Arco de Belén | Zona de la Iglesia Mayor y Belén (implantado en 0.69.0) y **patinete eléctrico** | 303, 264, 178, 365, 95 |
 | 4 | Convento de las Descalzas y Puerta del Sol | Zona de las Descalzas y Puerta del Sol | 366, 47, 104, 162, 188 |
-| 5 | Iglesia de Santiago | Zona de Santiago y **patinete eléctrico** | 310, 266, 329, 257, 106 |
+| 5 | Iglesia de Santiago | Zona de Santiago | 310, 266, 329, 257, 106 |
 | 6 | El Castillo | Zona del castillo y el molino | 304, 244, 241, 355, 39 |
 | 7 | Arco de la Pastora | Zona de la Pastora, Fuente Salada y Punto | 341, 367, 386, 305, 336 |
 | 8 | El Caminillo | Zona del Caminillo (sin delimitar) | 327, 380, 247, 323, 287 |
@@ -148,12 +148,13 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 - **Guardado y compatibilidad:** las zonas abiertas se derivarán de las preguntas completadas. Las partidas antiguas con preguntas de varias zonas o pose en zona cerrada se migrarán sin romperse (se abrirán las zonas acreditadas y, si hace falta, se recolocará la pose o el coche en zona válida).
 - **Rendimiento y pruebas:** la máscara de zonas se construye una vez, las aperturas actualizan la rejilla y la ruta sin trabajo por fotograma, y las pruebas cubrirán bloqueo a pie/en coche, rutas, preguntas y pistas en zona abierta, desbloqueo de cada nivel, migración de guardados y presupuesto de arranque.
 
-## Patinete eléctrico y controles
+## Patinete eléctrico y controles (implantado en 0.70.0)
 
-- **Desbloqueo:** el patinete eléctrico del jugador se desbloquea al llegar al **nivel 5 (Iglesia de Santiago)**, o en el nivel que se decida cuando el mapa resulte grande y haya que recorrer distancias. Antes de ese nivel no está disponible.
-- **Sustitución del control actual:** el actual control de **caminar despacio** (`Mayús`/`Shift`, mostrado en las ayudas como «Despacio»; y su equivalente táctil si existe) se reemplazará por la acción de **montar/desmontar el patinete eléctrico** cuando esté desbloqueado.
-- **Dispositivos táctiles:** el botón del patinete debe ser un **botón visual** en pantalla; no puede depender de una tecla o de un modificador de teclado. Tendrá estado visible/oculto según nivel y estado de montado.
-- **Patinete del jugador:** será un vehículo controlable nuevo, distinto del `Vecino en patinete` ambiental que ya existe en `patinete.js`. Quedan por definir al implementarlo: velocidad, aceleración, frenado, colisiones, cámara, plegado/aparcado, interacción con zonas y guardado.
+- **Desbloqueo:** el patinete eléctrico del jugador se desbloquea al llegar al **nivel 3 (La Iglesia Mayor y el Arco de Belén)** y sigue disponible en los niveles siguientes. Antes del nivel 3 el botón está oculto y la tecla P avisa de que se desbloquea en el nivel 3.
+- **Activación:** botón táctil **Patín** (`#scooter`) en las herramientas, que pasa a **Bajar patín** cuando está activo; en escritorio se alterna con la tecla **P**. El HUD muestra `Patín eléctrico` y el personaje lleva un modelo de patinete visible.
+- **Movimiento:** velocidad de paseo 11 m/s (frente a 7 a pie); el joystick táctil dosifica la velocidad. Usa el mismo movimiento, colisiones y zonas que a pie.
+- **Edificios:** al entrar en Santa María, Santiago, Victoria o la Plaza de Abastos se desmonta automáticamente con aviso; dentro de un edificio no se puede activar. Entrar en un coche también desmonta el patín.
+- **Guardado:** el estado `scooter` se guarda en el snapshot y se restaura validando nivel y edificio; una partida nueva lo desactiva.
 - **Joystick táctil (implantado en 0.65.0):** la cruceta `#pad` se sustituyó por `#joystick` + `#stick`: base circular con knob en la esquina inferior izquierda, zona muerta de 0,12, velocidad proporcional al caminar y control de giro/aceleración al conducir, combinado con los pedales táctiles. No tapa Acción, cámara ni pedales. El botón de paseo automático se retiró en la misma versión.
 
 ## Expansiones futuras
@@ -168,6 +169,6 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 2. Paquetes de 5 preguntas de los niveles 4–9: ya hay selección curada en el Excel y la versión light; falta decidir si se revisan al implantar cada zona en el 3D.
 3. Cuota exacta de desbloqueo para los niveles 2–9 y si al completar el nivel 1 debe abrirse ya el nivel 2 o esperar a que exista su contenido.
 4. Diseño visual de las fronteras y avisos de los siguientes niveles (el nivel 1 ya tiene sombreado, borde dorado y avisos de zona bloqueada).
-5. Detalles del patinete eléctrico del jugador y pulido del joystick táctil en móvil físico.
+5. Pulido del patín eléctrico (modelo y animación al montar) y del joystick táctil en móvil físico.
 6. Contenido y numeración de las expansiones de viaje al pasado y cloacas del castillo.
 7. Códigos de nivel: formato exacto, si al introducirlos las preguntas de niveles anteriores cuentan como resueltas o quedan pendientes, y si se aplican sobre partida nueva o sobre la partida en curso.

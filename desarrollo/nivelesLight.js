@@ -34,10 +34,11 @@ export const NIVELES_LIGHT=[
  },
  {
   id:3,nombre:'La Iglesia Mayor y el Arco de Belén',zona:'La Iglesia Mayor y el Arco de Belén',estado:'implantado',
-  nota:'Paquete oficial implantado en el juego 3D (0.69.0): 5 preguntas curadas que se abren al resolver las 5 del nivel 2.',
+  nota:'Paquete oficial implantado en el juego 3D (0.69.0): 5 preguntas curadas que se abren al resolver las 5 del nivel 2. Desbloquea el patinete eléctrico.',
   preguntas:[...PREGUNTAS_POR_NIVEL[3]],
   desbloqueos:[
-   zona('La Iglesia Mayor y el Arco de Belén','Entorno de Santa María la Coronada, Cilla y el Arco de Belén.')
+   zona('La Iglesia Mayor y el Arco de Belén','Entorno de Santa María la Coronada, Cilla y el Arco de Belén.'),
+   habilidad('Patinete eléctrico','Se activa con el botón táctil Patín o la tecla P desde el nivel 3; se desactiva al entrar en un edificio.')
   ]
  },
  {
@@ -50,11 +51,10 @@ export const NIVELES_LIGHT=[
  },
  {
   id:5,nombre:'Iglesia de Santiago',zona:'Iglesia de Santiago',estado:'borrador',
-  nota:'Paquete curado: 5 preguntas locales de la Iglesia y la Plazuela de Santiago. Al llegar a este nivel se desbloquea el patinete eléctrico.',
+  nota:'Paquete curado: 5 preguntas locales de la Iglesia y la Plazuela de Santiago.',
   preguntas:[...PREGUNTAS_POR_NIVEL[5]],
   desbloqueos:[
-   zona('Iglesia de Santiago','Plazuela e Iglesia de Santiago el Mayor.'),
-   habilidad('Patinete eléctrico','Sustituye al control de caminar despacio (Mayús) cuando se implante en el juego 3D. Se desbloquea al llegar al nivel 5.')
+   zona('Iglesia de Santiago','Plazuela e Iglesia de Santiago el Mayor.')
   ]
  },
  {
