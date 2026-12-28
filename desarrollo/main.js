@@ -923,7 +923,8 @@ function person(shirt,skin,player){
  },place:(x,z)=>{
   m.position.set(x,footHeight(x,z),z)
   shadow.quaternion.setFromUnitVectors(new V(0,0,1),groundNormal(x,z,.44).applyAxisAngle(new V(0,1,0),-m.rotation.y))
- },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v}}
+ },pose:(p,v)=>{for(let [arm,leg,s] of limbs){arm.rotation.x=sin(p)*.57*s*v;leg.rotation.x=-sin(p)*.67*s*v}body.position.y=.025+abs(sin(p))*.084*v},
+ scooterPose:()=>{for(let [arm,leg] of limbs){arm.rotation.x=-1.12;leg.rotation.x=0}body.position.y=.025},limbs}
 }
 const cars=[...parking,...puntoParking,...santiagoParking].map(space=>vehicle(scene,space,(x,z)=>height(x,z)+kerbRise(x,z)))
 const groundGrid=grid.slice()
@@ -1890,7 +1891,9 @@ function move(dt){
   msg('Te has bajado del patín al entrar en el edificio.')
  }
  playerScooter.visible=usingScooter
- hero.pose(step,l>.001?1:0);collect()
+ if(usingScooter)hero.scooterPose()
+ else hero.pose(step,l>.001?1:0)
+ collect()
 }
 const mini=$('mini'),large=$('large')
 function streetName(x,z){

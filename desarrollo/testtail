@@ -2912,8 +2912,10 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(ui.scooter.textContent,'Bajar patín')
  hud(2200);assert(ui.mode.innerText.includes('Patín eléctrico'))
  // Velocidad: con patín se recorre bastante más que a pie en los mismos pasos.
+ // En patín las piernas quedan quietas (pose de deslizamiento, no de caminar).
  x=2;z=4;yaw=.36;keys={ArrowUp:true};const walkX=x,walkZ=z
  for(let i=0;i<10;i++)move(.05)
+ assert(hero.limbs.every(([,leg])=>leg.rotation.x===0),'Las piernas no deben moverse al ir en patín')
  const scooterStep=hypot(x-walkX,z-walkZ)
  onkeydown({code:'KeyP'});onkeyup({code:'KeyP'})
  assert(!usingScooter&&!playerScooter.visible)
