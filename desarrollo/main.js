@@ -1128,7 +1128,7 @@ function refreshStartLink(){
 // posibilidades del juego y animar a desbloquear niveles y secretos.
 const START_FEATURES=[
  'Puedes recorrer Medina en coche: acércate a uno y pulsa Acción para subir.',
- 'Puedes entrar en la Iglesia Mayor, Santiago y la Victoria y recorrer sus interiores.',
+ 'Puedes entrar en la Iglesia Mayor, Santiago y la Victoria, recorrer sus interiores y pasear por el Arco de Belén.',
  'Puedes hablar con los vecinos: te harán preguntas sobre Medina Sidonia y te darán pistas.',
  'Puedes resolver los 9 niveles de acertijos y abrir zonas nuevas del mapa.',
  'Puedes visitar la Plaza de Abastos, el castillo, la muralla y el molino.',

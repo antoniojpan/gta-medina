@@ -36,7 +36,23 @@ export const NIVEL_2={
  ],
  pista:'Resuelve preguntas del nivel 2 para abrir el siguiente nivel.'
 }
-export const NIVELES=[NIVEL_1,NIVEL_2]
+export const NIVEL_3={
+ id:3,
+ nombre:'La Iglesia Mayor y el Arco de Belén',
+ zona:'La Iglesia Mayor y el Arco de Belén',
+ // Zona del nivel 3: corredor de Calle Victoria desde el borde este de la
+ // zona 2 (x = 85), Arco de Belén, Calle Cilla, Plaza de la Iglesia Mayor y
+ // entorno de Santa María la Coronada. Se abre al completar el nivel 2.
+ polygon:[[85,-150],[120,-190],[200,-180],[200,-95],[150,-60],[105,-60],[100,-80],[85,-95]],
+ lugares:['Portada de la Iglesia Mayor','Arco de Belén'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[3]],
+ novedades:[
+  'Nueva zona transitable: Arco de Belén, Calle Cilla y Plaza de la Iglesia Mayor',
+  'Entorno de Santa María la Coronada y su interior visitable'
+ ],
+ pista:'Resuelve preguntas del nivel 3 para abrir el siguiente nivel.'
+}
+export const NIVELES=[NIVEL_1,NIVEL_2,NIVEL_3]
 export const NIVEL_ACTUAL=1
 export function enPoligono(ring,x,z){
  let inside=false

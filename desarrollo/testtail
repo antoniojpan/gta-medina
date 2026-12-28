@@ -2450,8 +2450,8 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert.equal(n.preguntas.length,5,'El nivel '+n.id+' debe tener 5 preguntas')
   assert(n.nombre&&n.zona,'El nivel '+n.id+' debe tener nombre y zona')
   assert(Array.isArray(n.desbloqueos)&&n.desbloqueos.length>0,'El nivel '+n.id+' debe indicar qué desbloquea')
-  if(i===1)assert.equal(n.estado,'implantado')
-  if(i>1)assert.equal(n.estado,'borrador')
+  if(i<=2)assert.equal(n.estado,'implantado')
+  if(i>2)assert.equal(n.estado,'borrador')
   for(const id of n.preguntas){
    assert(!usadas.has(id),'Pregunta repetida en los niveles light: '+id);usadas.add(id)
    const q=PREGUNTAS.find(x=>x.id===id)
@@ -2602,20 +2602,21 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(restoreState())
  assert.equal(missions.levelInfo().id,2);assert.equal(missions.levelInfo().done,2)
  assert(inZone(-15,-118)&&free(-14.4,-102.5),'El guardado debe reabrir la zona 2')
- // Completar el nivel 2: nivel 2 completo y sin nivel 3 todavía.
+ // Completar el nivel 2: nivel 2 completo y se abre el nivel 3.
  for(const q of missions.levelQuestions().filter(q=>!missions.has(q.id))){
   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
  }
  assert.equal(missions.levelInfo(2).complete,true)
- assert.equal(missions.levelInfo().id,2);assert.equal(missions.levelInfo().complete,true)
- assert.equal(missions.availableQuestions().length,0)
+ assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().complete,false)
+ assert.deepEqual(missions.levelQuestions().map(q=>q.id),[303,264,178,365,95])
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),[303,264,178])
  // Una partida nueva vuelve a cerrar el nivel 2 y deja solo La Alameda.
  newGame();journal.close()
  assert.equal(missions.levelInfo().id,1)
  assert.equal(missions.levelInfo().done,0)
  assert(!inZone(-15,-118)&&inZone(-7,-23))
  assert(free(-7,-23)&&free(2,4))
- console.log('Nivel 2: se abre tras 5 aciertos, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva OK')
+ console.log('Nivel 2: se abre tras 5 aciertos, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva; abre nivel 3 OK')
 }
 
 // Acción contextual, sin paseo automático visible y joystick táctil (0.65.0).
@@ -2759,4 +2760,116 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(missions.oracleAnswer(candidates[0].id),null)
  missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan();odometer=0;keys={};resetJoystick()
  console.log('Doctor Thebussem: 3 preguntas abiertas, respuesta exacta, recarga de 1 km y persistencia OK')
+}
+
+// Nivel 3 (0.69.0): La Iglesia Mayor y el Arco de Belén, al completar el nivel 2.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan();odometer=0;keys={};resetJoystick();first=false
+ const n3=NIVELES.find(n=>n.id===3)
+ assert(n3,'Falta el nivel 3 en NIVELES')
+ assert.equal(n3.nombre,'La Iglesia Mayor y el Arco de Belén')
+ assert.deepEqual(n3.preguntas,PREGUNTAS_POR_NIVEL['3'])
+ assert.deepEqual(n3.preguntas,[303,264,178,365,95])
+ assert(n3.novedades&&n3.novedades.some(t=>/Iglesia Mayor/.test(t)))
+ // Cerrado al empezar.
+ assert.deepEqual(missions.unlockedLevels(),[1])
+ assert(!inZone(151.9,-161.7)&&!inZone(128.5,-79),'La Iglesia Mayor y el Arco de Belén deben estar cerrados antes del nivel 3')
+ assert.equal(snapDestination(['Iglesia de la Victoria',-13.5,-182.5]),null)
+ assert(!missions.activate(303)&&!missions.completeQuestion(303),'No se puede jugar nivel 3 antes de tiempo')
+ // Completar nivel 1: se abre nivel 2, pero el nivel 3 sigue cerrado.
+ for(const q of missions.levelQuestions().slice()){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ syncLevelZones();assert.equal(missions.levelInfo().id,2)
+ assert(inZone(-15,-118))
+ assert(!inZone(151.9,-161.7)&&!inZone(128.5,-79),'El nivel 3 no debe abrirse al completar el nivel 1')
+ // Completar 4 del nivel 2: el nivel 3 sigue cerrado.
+ const qs2=missions.levelQuestions().slice()
+ for(const q of qs2.slice(0,4)){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ syncLevelZones()
+ assert.equal(missions.levelInfo().id,2);assert.equal(missions.levelInfo().done,4)
+ assert.deepEqual(missions.unlockedLevels(),[1,2])
+ assert(!inZone(151.9,-161.7),'El nivel 3 no debe abrirse con 4 aciertos del nivel 2')
+ // La quinta del nivel 2 desde el cuaderno dispara el desbloqueo del nivel 3.
+ const lastQ=qs2[4]
+ assert(missions.activate(lastQ.id))
+ journal.showQuestion(lastQ)
+ const form=ui.choices.children.find(el=>el.className==='answer-form');assert(form)
+ form.children[0].value=lastQ.respuesta_canonica
+ form.onsubmit({preventDefault:noop})
+ assert(ui.chapter.textContent.includes('Nivel 3 desbloqueado'))
+ assert(ui.story.textContent.includes('Nivel 2 completado')&&ui.story.textContent.includes('nivel 3'))
+ assert(ui.story.textContent.includes('Iglesia Mayor'),'El desbloqueo del nivel 3 debe anunciar la Iglesia Mayor y el Arco de Belén')
+ journal.close()
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3])
+ assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.levelQuestions().map(q=>q.id),n3.preguntas)
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),[303,264,178])
+ hud(1800)
+ assert.equal(ui.level.textContent,'Nivel 3 · La Iglesia Mayor y el Arco de Belén')
+ assert.equal(ui.count.innerText,'0 / 5');assert.equal(ui.missionCount.textContent,'0/5')
+ // Zonas abiertas: las tres unidas; las zonas 4–9 siguen cerradas.
+ for(const p of [[85,-120],[94.2,-125.1],[110.1,-103.4],[121.5,-87.6],[128.5,-79],[134.2,-111.7],[151.9,-161.7],[160,-139],[190,-170]])
+  assert(inZone(...p),'Punto del nivel 3 fuera de zona: '+p)
+ for(const p of [[166,-250],[179.2,-333.5],[-184.19,-254.81],[271,78],[-57.5,-389],[-288,-912]])
+  assert(!inZone(...p),'Zona de nivel posterior abierta por error: '+p)
+ // Vecinos, lugares y rutas del nivel 3 dentro de las zonas abiertas.
+ const roles3=new Map()
+ for(const q of missions.levelQuestions()){
+  assert(inZone(q.coords[0],q.coords[1]),'Lugar fuera de la zona 3: '+q.id+' '+q.lugar)
+  for(const [name,at] of [[q.asker,q.askerAt],[q.clue,q.clueAt]]){
+   assert(inZone(at[0],at[1])&&free(at[0],at[1]),'Vecino de nivel 3 fuera de zona: '+name)
+   const p=people.find(x=>x.name===name);assert(p,'Falta vecino '+name)
+   for(let j=-20;j<=20;j+=2){
+    const u=p.x+sin(p.a)*p.r*j/20,v=p.z+cos(p.a)*p.r*j/20
+    assert(inZone(u,v),'El vecino '+name+' se sale de la zona al pasear')
+   }
+   if(!roles3.has(name))roles3.set(name,{x:at[0],z:at[1],zone:q.asker===name?q.askerZone:q.clueZone})
+  }
+ }
+ for(const [name,pos] of roles3){
+  spawn();x=2;z=4
+  travel([pos.zone,pos.x,pos.z])
+  assert(waypoint&&inZone(waypoint[1],waypoint[2])&&free(waypoint[1],waypoint[2]),'Destino del nivel 3 sin paso: '+name)
+  assert(auto&&via[idx(x,z)]>=0,'Ruta sin salida hacia '+name)
+  updatePath()
+  assert(route.length&&route.every(([u,v])=>inZone(u,v)),'Ruta de '+name+' fuera de las zonas abiertas')
+  assert.deepEqual(route.at(-1),[waypoint[1],waypoint[2]])
+  const target=waypoint
+  for(let i=0;i<20*520&&auto;i++){
+   move(1/20)
+   assert(inZone(x,z),'El paseo a '+name+' salió de la zona abierta')
+  }
+  assert(!auto&&!waypoint,'No se llegó a '+name)
+  assert(hypot(x-target[1],z-target[2])<1.3,'Llegada lejos de '+name)
+ }
+ // Destinos del nivel 3 ya se pueden marcar y viajar.
+ selectPlace(['Portada de la Iglesia Mayor',151.9,-161.7])
+ assert(waypoint&&waypoint[0]==='Portada de la Iglesia Mayor'&&inZone(waypoint[1],waypoint[2]))
+ assert(travel(['Arco de Belén',128.5,-79]))
+ waypoint=null;auto=false;plan()
+ // Guardado: nivel 3 abierto con un acierto se restaura correctamente.
+ const q303=PREGUNTAS.find(q=>q.id===303)
+ assert(missions.activate(303));assert(missions.answer(303,q303.respuesta_canonica))
+ saveState()
+ missions.reset();syncLevelZones();journal.close()
+ assert(!inZone(151.9,-161.7),'Al reiniciar debe cerrarse el nivel 3')
+ assert(restoreState())
+ assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().done,1)
+ assert(inZone(151.9,-161.7)&&free(2,4))
+ // Completar el nivel 3: último nivel implantado; sin nivel 4 todavía.
+ for(const q of missions.levelQuestions().filter(q=>!missions.has(q.id))){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ assert.equal(missions.levelInfo(3).complete,true)
+ assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().complete,true)
+ assert.equal(missions.availableQuestions().length,0)
+ newGame();journal.close()
+ assert.equal(missions.levelInfo().id,1)
+ assert(!inZone(151.9,-161.7)&&!inZone(-15,-118)&&inZone(-7,-23))
+ console.log('Nivel 3: se abre tras completar el nivel 2, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva OK')
 }

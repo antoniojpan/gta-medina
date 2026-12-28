@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 28 de diciembre de 2026 · versión 0.65.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores) y 2 (Calle San Juan e Iglesia de la Victoria)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 3–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen siendo plan futuro.
+**Estado a 28 de diciembre de 2026 · versión 0.69.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores), 2 (Calle San Juan e Iglesia de la Victoria) y 3 (La Iglesia Mayor y el Arco de Belén)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1 y el nivel 3 al completar el nivel 2. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 4–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico y las expansiones siguen siendo plan futuro.
 
 ## Idea general
 
@@ -17,7 +17,7 @@ Al resolver las preguntas de un nivel se desbloquea el siguiente: se abre su zon
 |---:|---|---:|---|
 | 1 | **La Alameda y alrededores** | 5 | **Implantado en el 3D.** Zona inicial: La Alameda, Plaza de España/Ayuntamiento, Plaza de la Libertad y Plaza de Abastos. Único acceso al empezar. |
 | 2 | **Calle San Juan e Iglesia de la Victoria** | 5 | **Implantado en 0.64.0.** Se abre al resolver las 5 preguntas del nivel 1. Incluye Calle San Juan, Monasterio de San Cristóbal y Santa Rita, Plaza de la Cruz, Iglesia de la Victoria y tramo oeste de Calle Victoria. |
-| 3 | **La Iglesia Mayor, incluyendo el Arco de Belén** | 5 | Entorno de la Iglesia Mayor y el Arco de Belén. |
+| 3 | **La Iglesia Mayor, incluyendo el Arco de Belén** | 5 | **Implantado en 0.69.0.** Se abre al resolver las 5 preguntas del nivel 2. Incluye el corredor de Calle Victoria, Arco de Belén, Calle Cilla, Plaza de la Iglesia Mayor y el entorno/interior de Santa María la Coronada. |
 | 4 | **Convento de las Descalzas y Puerta del Sol** | 5 | Convento de Jesús, María y José (Monjas de Arriba), plaza de las Descalzas y Puerta del Sol. |
 | 5 | **Iglesia de Santiago** | 5 | **Desbloquea el patinete eléctrico** cuando se implante en el 3D. |
 | 6 | **El Castillo** | 5 | Cerro del Castillo, fortificaciones, cloacas romanas y molino de viento. |
@@ -97,20 +97,26 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 | 245 | Monasterio de San Cristóbal y Santa Rita | ¿Cómo es conocido el convento de San Cristóbal y Santa Rita? | Monjas de abajo |
 | 358 | Monasterio de San Cristóbal y Santa Rita | ¿Qué tres puertas históricas se conservan en Medina Sidonia? | Arco de la Pastora, Arco de Belén y Puerta del Sol |
 
-## Versión light de depuración (0.64.0)
+## Nivel 3 implantado en la 0.69.0: La Iglesia Mayor y el Arco de Belén
+
+- **Datos:** `NIVEL_3` en [nivelesDatos.js](nivelesDatos.js), con lugares `Portada de la Iglesia Mayor` y `Arco de Belén`, polígono `[[85,-150],[120,-190],[200,-180],[200,-95],[150,-60],[105,-60],[100,-80],[85,-95]]` y paquete `PREGUNTAS_POR_NIVEL[3]` (`303, 264, 178, 365, 95`). `NIVELES=[NIVEL_1,NIVEL_2,NIVEL_3]`. La zona 3 linda con la 2 en `x=85` a lo largo de Calle Victoria y cubre el corredor hasta el Arco de Belén, Calle Cilla, la Plaza de la Iglesia Mayor y Santa María la Coronada. `novedades`: nueva zona, entorno de Santa María la Coronada y su interior visitable.
+- **Desbloqueo:** al completar el nivel 2, el diálogo se titula «¡Nivel 3 desbloqueado!» y enumera las novedades; el HUD pasa a `Nivel 3 · La Iglesia Mayor y el Arco de Belén` con `0/5` y 3 preguntas disponibles (`303, 264, 178`). La máscara, el mapa, el guardado y la partida nueva funcionan con las tres zonas; las zonas 4–9 siguen cerradas.
+- **Pruebas:** bloque `Nivel 3 (0.69.0)` en `testtail`: cierre previo, apertura con la quinta respuesta del nivel 2 desde el cuaderno, HUD, puntos transitables, zonas 4–9 cerradas, lugares/vecinos/rutas, destinos, guardado/restauración, nivel 3 completo y partida nueva.
+
+## Versión light de depuración (0.69.0)
 
 [light.html](../light.html) es una página HTML autónoma, solo de texto y sin WebGL, para depurar las preguntas y la progresión sin ir andando por el mapa. No está enlazada desde el juego ni desde la web promocional, lleva `noindex` y guarda su progreso en `localStorage` (`medina.light.1`), separado de las partidas del juego.
 
 - **Qué muestra:** al abrirse, solo está abierto el nivel 1 con sus **5 preguntas** visibles a la vez (no hay revelado de 3 en 3). Cada pregunta tiene formulario de respuesta, se marca como completada al acertar y usa el mismo validador `comprobarRespuesta()` del juego. Al completar las 5, aparece una celebración («¡Bien! Ya puedes ver el nivel 2») y se abre el paquete del nivel siguiente. Las preguntas completadas quedan señaladas en verde con su respuesta canónica.
 - **Desbloqueos por estado:** el panel de estado separa lo abierto ahora (mapas/zonas y habilidades), lo bloqueado con el nivel en que se abre y lo futuro. El coche figura como habilidad base del nivel 1; el **patinete eléctrico** se desbloquea al llegar al **nivel 5**; la **máquina de teletransporte** se muestra como idea futura sin nivel asignado. Cada nivel indica qué desbloquea al llegar, y si un nivel solo aporta una habilidad se marca como **«Solo habilidad»** (`soloHabilidad` en `estadoLight()`).
-- **Paquetes:** los 9 niveles tienen 5 preguntas curadas cada uno (45 en total, sin repetir), tomadas de `PREGUNTAS_POR_NIVEL` (columna `nivel` de `preguntas.xlsx`). Los niveles 1 y 2 usan los paquetes oficiales del 3D (ambos implantados); los niveles 3–9 son el plan de la versión light y todavía no están implantados como zonas del 3D. El libro maestro ordena sus filas en bloques por nivel (1–9 con 5 preguntas cada uno y 345 en «Sin asignar»).
+- **Paquetes:** los 9 niveles tienen 5 preguntas curadas cada uno (45 en total, sin repetir), tomadas de `PREGUNTAS_POR_NIVEL` (columna `nivel` de `preguntas.xlsx`). Los niveles 1, 2 y 3 usan los paquetes oficiales del 3D (los tres implantados); los niveles 4–9 son el plan de la versión light y todavía no están implantados como zonas del 3D. El libro maestro ordena sus filas en bloques por nivel (1–9 con 5 preguntas cada uno y 345 en «Sin asignar»).
 - **Utilidades de depuración:** cada pregunta despliega su solución y datos (canónica, respuestas aceptadas, opciones descartadas, pistas, lugar, coordenadas, dificultad y orden original) y permite rellenar la canónica o desmarcarla. Las opciones de depuración permiten saltar a un nivel (marca los anteriores como completados), marcar todo como completado y reiniciar el progreso.
 
 | Nivel | Zona / mapa | Desbloquea al llegar | Paquete curado (IDs) |
 |---:|---|---|---|
 | 1 | La Alameda y alrededores | Zona inicial y coche (base) | **Oficial:** 320, 321, 390, 325, 338 |
 | 2 | Calle San Juan e Iglesia de la Victoria | Zona de San Juan y la Victoria (implantado en 0.64.0) | 331, 349, 333, 245, 358 |
-| 3 | La Iglesia Mayor y el Arco de Belén | Zona de la Iglesia Mayor y Belén | 303, 264, 178, 365, 95 |
+| 3 | La Iglesia Mayor y el Arco de Belén | Zona de la Iglesia Mayor y Belén (implantado en 0.69.0) | 303, 264, 178, 365, 95 |
 | 4 | Convento de las Descalzas y Puerta del Sol | Zona de las Descalzas y Puerta del Sol | 366, 47, 104, 162, 188 |
 | 5 | Iglesia de Santiago | Zona de Santiago y **patinete eléctrico** | 310, 266, 329, 257, 106 |
 | 6 | El Castillo | Zona del castillo y el molino | 304, 244, 241, 355, 39 |
@@ -158,8 +164,8 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 
 ## Decisiones pendientes antes de implementar
 
-1. Delimitación exacta de las zonas de los niveles 3–9 sobre el mapa (y definición de **El Caminillo**). Las zonas 1 y 2 ya están delimitadas e implantadas.
-2. Paquetes de 5 preguntas de los niveles 3–9: ya hay selección curada en el Excel y la versión light; falta decidir si se revisan al implantar cada zona en el 3D.
+1. Delimitación exacta de las zonas de los niveles 4–9 sobre el mapa (y definición de **El Caminillo**). Las zonas 1, 2 y 3 ya están delimitadas e implantadas.
+2. Paquetes de 5 preguntas de los niveles 4–9: ya hay selección curada en el Excel y la versión light; falta decidir si se revisan al implantar cada zona en el 3D.
 3. Cuota exacta de desbloqueo para los niveles 2–9 y si al completar el nivel 1 debe abrirse ya el nivel 2 o esperar a que exista su contenido.
 4. Diseño visual de las fronteras y avisos de los siguientes niveles (el nivel 1 ya tiene sombreado, borde dorado y avisos de zona bloqueada).
 5. Detalles del patinete eléctrico del jugador y pulido del joystick táctil en móvil físico.

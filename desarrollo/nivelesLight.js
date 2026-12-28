@@ -2,8 +2,8 @@
 // desbloqueos y paquetes de preguntas. Los paquetes (5 preguntas curadas por
 // nivel) salen de la columna «nivel» de preguntas.xlsx a través de
 // nivelesPreguntas.js, igual que el paquete oficial del nivel 1 en el 3D.
-// Los niveles 1 y 2 ya están implantados como zonas del juego 3D (0.64.0);
-// los niveles 3-9 siguen siendo el plan de la versión light.
+// Los niveles 1, 2 y 3 ya están implantados como zonas del juego 3D (0.64.0 y
+// 0.69.0); los niveles 4-9 siguen siendo el plan de la versión light.
 import {PREGUNTAS_POR_NIVEL} from './nivelesPreguntas.js'
 
 const zona=(nombre,detalle)=>({tipo:'zona',nombre,detalle})
@@ -33,8 +33,8 @@ export const NIVELES_LIGHT=[
   ]
  },
  {
-  id:3,nombre:'La Iglesia Mayor y el Arco de Belén',zona:'La Iglesia Mayor y el Arco de Belén',estado:'borrador',
-  nota:'Paquete curado: 5 preguntas locales de la Portada de la Iglesia Mayor y el Arco de Belén.',
+  id:3,nombre:'La Iglesia Mayor y el Arco de Belén',zona:'La Iglesia Mayor y el Arco de Belén',estado:'implantado',
+  nota:'Paquete oficial implantado en el juego 3D (0.69.0): 5 preguntas curadas que se abren al resolver las 5 del nivel 2.',
   preguntas:[...PREGUNTAS_POR_NIVEL[3]],
   desbloqueos:[
    zona('La Iglesia Mayor y el Arco de Belén','Entorno de Santa María la Coronada, Cilla y el Arco de Belén.')
