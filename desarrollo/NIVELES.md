@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 27 de diciembre de 2026 · versión 0.64.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores) y 2 (Calle San Juan e Iglesia de la Victoria)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 3–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen siendo plan futuro.
+**Estado a 28 de diciembre de 2026 · versión 0.65.0.** El juego 3D tiene implantados los **niveles 1 (La Alameda y alrededores) y 2 (Calle San Juan e Iglesia de la Victoria)**: el nivel 2 se abre al resolver las 5 preguntas del nivel 1. La **versión light** de depuración muestra los 9 niveles del plan. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los niveles 3–9 como zonas del 3D, los códigos de nivel, el patinete eléctrico, el joystick táctil y las expansiones siguen siendo plan futuro.
 
 ## Idea general
 
@@ -148,7 +148,7 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 - **Sustitución del control actual:** el actual control de **caminar despacio** (`Mayús`/`Shift`, mostrado en las ayudas como «Despacio»; y su equivalente táctil si existe) se reemplazará por la acción de **montar/desmontar el patinete eléctrico** cuando esté desbloqueado.
 - **Dispositivos táctiles:** el botón del patinete debe ser un **botón visual** en pantalla; no puede depender de una tecla o de un modificador de teclado. Tendrá estado visible/oculto según nivel y estado de montado.
 - **Patinete del jugador:** será un vehículo controlable nuevo, distinto del `Vecino en patinete` ambiental que ya existe en `patinete.js`. Quedan por definir al implementarlo: velocidad, aceleración, frenado, colisiones, cámara, plegado/aparcado, interacción con zonas y guardado.
-- **Joystick táctil:** en dispositivos táctiles, la actual **cruceta** de flechas (`#pad` con ↑←↓→) se sustituirá por una **especie de joystick virtual** para moverse y girar. Debe conservar la equivalencia con teclado/WASD, funcionar con multitáctil, tener zona muerta y no tapar los botones de Acción, cámara, paseo automático ni el nuevo botón del patinete.
+- **Joystick táctil (implantado en 0.65.0):** la cruceta `#pad` se sustituyó por `#joystick` + `#stick`: base circular con knob en la esquina inferior izquierda, zona muerta de 0,12, velocidad proporcional al caminar y control de giro/aceleración al conducir, combinado con los pedales táctiles. No tapa Acción, cámara ni pedales. El botón de paseo automático se retiró en la misma versión.
 
 ## Expansiones futuras
 
@@ -162,6 +162,6 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 2. Paquetes de 5 preguntas de los niveles 3–9: ya hay selección curada en el Excel y la versión light; falta decidir si se revisan al implantar cada zona en el 3D.
 3. Cuota exacta de desbloqueo para los niveles 2–9 y si al completar el nivel 1 debe abrirse ya el nivel 2 o esperar a que exista su contenido.
 4. Diseño visual de las fronteras y avisos de los siguientes niveles (el nivel 1 ya tiene sombreado, borde dorado y avisos de zona bloqueada).
-5. Detalles del patinete eléctrico del jugador y del joystick táctil.
+5. Detalles del patinete eléctrico del jugador y pulido del joystick táctil en móvil físico.
 6. Contenido y numeración de las expansiones de viaje al pasado y cloacas del castillo.
 7. Códigos de nivel: formato exacto, si al introducirlos las preguntas de niveles anteriores cuentan como resueltas o quedan pendientes, y si se aplican sobre partida nueva o sobre la partida en curso.

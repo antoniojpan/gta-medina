@@ -242,13 +242,14 @@ assert.equal(lightingRig.time,'06:00')
 assert.equal(ui.clock.textContent,'06:00')
 prev=null;uiTime=-200
 console.log('Ciclo automático de 7 + 3 minutos, luces, medianoche y pausas OK')
-// Sin sellos no hay ruta por defecto: el paseo automático pide un destino.
+// Sin el antiguo botón de paseo automático: sin destino no hay movimiento solo.
+assert.equal(typeof follow,'undefined')
+assert.equal(ui.walk,undefined)
 for(const fps of [13,20,30,60,120]){
  spawn();plan();const ox=x,oz=z
- follow();assert(!auto)
+ assert(!auto)
  for(let i=0;i<fps*2;i++)move(1/fps)
  assert(abs(x-ox)<1e-9&&abs(z-oz)<1e-9)
- assert(ui.toast.textContent.includes('Elige un destino'))
 }
 const oldZ=z
 onkeydown({code:'ArrowUp',preventDefault:noop})
@@ -526,7 +527,8 @@ function walkThere(place){
   assert(through(patioEdge),'El paseo debe cruzar la reja del patio')
   if(place!==patioVisit[0])assert(through(8.15),'El paseo debe entrar por el sur')
  }
- ui.go.onclick();assert(!open&&auto)
+ mapToggle();assert(!open)
+ assert(travel(place));assert(auto)
  const current=waypoint
  lightingRig.advance(15)
  assert(waypoint===current&&auto)
@@ -817,7 +819,8 @@ console.log('Iglesia Mayor, foto frontal, escalinata y paso por la plaza OK')
  assert.equal(waypoint[0],mpDest[0][0])
  tapMap(...mpPoint(0,12.1))
  assert.equal(waypoint[0],'Coro y órgano de Santa María')
- ui.go.onclick();assert(!open&&auto)
+ const destCoro=waypoint
+ mapToggle();assert(travel(destCoro));assert(auto)
  for(let i=0;i<20*300&&auto;i++)move(1/20)
  assert(!auto&&!waypoint&&abs(x-mpPoint(0,12.1)[0])<.01&&abs(z-mpPoint(0,12.1)[1])<.01)
  assert.equal(streetName(x,z),'Nave central · Santa María')
@@ -953,10 +956,12 @@ resetDrive()
 const parkedPeople=people.splice(0,people.length)
 const parkedPos=parkedPeople.map(p=>p.npc.m.position.clone())
 for(const p of parkedPeople)p.npc.m.position.set(999,0,999)
-mapToggle();onkeydown({code:'KeyE'});assert(!boarding&&!driving);mapToggle()
-onkeydown({code:'KeyE'});onkeyup({code:'KeyE'});assert(boarding&&auto)
-onkeydown({code:'KeyE',repeat:true});assert(boarding)
-ui.action.onclick();assert(!boarding&&!auto)
+// Acción solo en contexto: lejos de coches y vecinos no se mueve ni entra.
+resetDrive()
+const farX=x,farZ=z
+onkeydown({code:'KeyE'});onkeyup({code:'KeyE'})
+assert(!driving&&!auto&&x===farX&&z===farZ&&ui.toast.textContent.includes('Acércate'))
+ui.action.onclick();assert(!driving&&!auto&&x===farX&&z===farZ)
 for(const car of cars){
  resetDrive()
  const a=car.x,b=car.z
@@ -983,12 +988,12 @@ for(const fps of [13,30,60,120]){
  waypoint=places.find(([n])=>n==='Calle Atahona')
  const saved=waypoint
  plan()
+ ;[x,z]=door(cars[1])
  ui.action.onclick()
- for(let j=0;j<fps*14&&boarding;j++)move(1/fps)
  assert(driving===cars[1]&&!auto&&waypoint===saved)
  frameLoop(400);assert(!hero.m.visible&&shader.uniforms.headlamps.value.w===1)
  cameraToggle();assert(first);cameraToggle();assert(!first)
- mapToggle();assert(ui.go.hidden);mapToggle()
+ mapToggle();assert.equal(ui.go,undefined);mapToggle()
  runKeys({ArrowUp:true},fps*4,fps)
  assert(z< -8&&z> -10&&driving.speed<.25,'Debe detenerse detrás del coche rojo')
  runKeys({ArrowUp:true},fps*3,fps)
@@ -1471,7 +1476,7 @@ console.log('700 independent steering sequences, reverse after',stops,'stops OK'
 resetDrive()
 frameLoop(600)
 assert(hero.m.visible&&!driving&&shader.uniforms.headlamps.value.w===0)
-console.log('10 cars, approach, boarding, driving, brakes, reverse, parking, collisions and reset OK')
+console.log('10 cars, contexto de Acción, driving, brakes, reverse, parking, collisions and reset OK')
 people.push(...parkedPeople)
 people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
 
@@ -1490,7 +1495,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  spawn();frameLoop(700)
  const neighbour=people[0].npc.m.position
  x=neighbour.x;z=neighbour.z
- press('KeyE');assert(journal.open&&!boarding);assert((ui.chapter.textContent+ui.speaker.textContent).includes('Inés'))
+ press('KeyE');assert(journal.open&&!driving&&!auto);assert((ui.chapter.textContent+ui.speaker.textContent).includes('Inés'))
  const previousX=x
  press('ArrowUp');move(.05);assert.equal(x,previousX)
  press('Escape');assert(!journal.open)
@@ -2605,4 +2610,53 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!inZone(-15,-118)&&inZone(-7,-23))
  assert(free(-7,-23)&&free(2,4))
  console.log('Nivel 2: se abre tras 5 aciertos, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva OK')
+}
+
+// Acción contextual, sin paseo automático visible y joystick táctil (0.65.0).
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ missions.reset();syncLevelZones();journal.close();spawn();waypoint=null;plan()
+ assert.equal(typeof follow,'undefined')
+ assert.equal(ui.walk,undefined)
+ assert.equal(ui.go,undefined)
+ assert.equal(ui.pad,undefined)
+ assert(joystick&&typeof joystick.x==='number'&&typeof joystick.y==='number')
+ // Joystick caminando: adelante avanza, lado gira y al soltar se detiene.
+ spawn();yaw=0;keys={};resetJoystick()
+ joystick.active=true;joystick.x=0;joystick.y=1
+ const z0=z
+ for(let i=0;i<10;i++)move(.05)
+ assert(z>z0+2,'El joystick hacia arriba debe avanzar')
+ joystick.x=1;joystick.y=0
+ const yaw0=yaw
+ for(let i=0;i<10;i++)move(.05)
+ assert(yaw<yaw0-.5,'El joystick a la derecha debe girar')
+ resetJoystick()
+ const px=x,pz=z
+ move(.05)
+ assert(x===px&&z===pz,'Sin joystick ni teclas no debe moverse')
+ // Joystick en el coche: arriba acelera y a la izquierda gira.
+ resetDrive()
+ ;[x,z]=door(cars[0])
+ ui.action.onclick()
+ assert(driving===cars[0])
+ const cy0=yaw
+ joystick.active=true;joystick.x=-1;joystick.y=1
+ for(let i=0;i<22;i++)move(.05)
+ assert(cars[0].speed>1.5,'El joystick hacia arriba debe acelerar el coche')
+ assert(yaw>cy0+.05,'El joystick a la izquierda debe girar el coche')
+ resetJoystick();keys={}
+ // Acción solo en contexto: lejos no hace nada; junto a un vecino habla.
+ resetDrive()
+ const fx=x,fz=z
+ action()
+ assert(!driving&&x===fx&&z===fz&&ui.toast.textContent.includes('Acércate'))
+ const person=people[0],pos=person.npc.m.position
+ x=pos.x;z=pos.z
+ action()
+ assert(journal.open,'Acción junto a un vecino debe abrir la conversación')
+ journal.close()
+ missions.reset();syncLevelZones();spawn();waypoint=null;plan();resetJoystick();keys={}
+ console.log('Acción contextual, botones de paseo automático retirados y joystick táctil OK')
 }

@@ -927,7 +927,7 @@ function person(shirt,skin,player){
 }
 const cars=[...parking,...puntoParking,...santiagoParking].map(space=>vehicle(scene,space,(x,z)=>height(x,z)+kerbRise(x,z)))
 const groundGrid=grid.slice()
-let driving=null,boarding=null,viewOffset=0,shoulder=0
+let driving=null,viewOffset=0,shoulder=0
 function parkObstacles(except){
  grid.set(groundGrid)
  for(const car of cars)if(car!==except)poly(outline(car),.47,[],false)
@@ -978,7 +978,7 @@ mark('vecinos, luces y horneado')
 let odometer=0
 let x=2,z=4,yaw=.36,pitch=.154,first=false,auto=false,open=false,step=0,keys={},via,route=[],toastEnd=0,audio
 let waypoint=null,showGuide=true
-const destination=()=>boarding?.target||waypoint
+const destination=()=>waypoint
 // Estado completo de la partida: postura, coche, hora y preguntas.
 // Formato v3 en guardado.js: partida principal, ranuras manuales, migración v2,
 // copias JSON y códigos/enlaces comprimidos.
@@ -1012,7 +1012,7 @@ function applyPose(data){
   if(car&&inZone(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inZone)){
    for(const other of cars)other.reset()
    Object.assign(car,{x:data.x,z:data.z,yaw:data.yaw})
-   driving=car;boarding=null;auto=false;keys={};drag=null;viewOffset=0;shoulder=null
+   driving=car;auto=false;keys={};drag=null;viewOffset=0;shoulder=null
    x=car.x;z=car.z;yaw=car.yaw;first=savedFirst
    pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-.55,.87)
    car.active(true);refreshGrid(car);plan();setDrivingUI()
@@ -1030,11 +1030,11 @@ function applyPose(data){
   if(!q)q=[2,4]
   px=q[0];pz=q[1]
  }
- if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
+ if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
  x=px;z=pz;yaw=num(data.yaw)?data.yaw:.36;first=savedFirst
  pitch=clamp(num(data.pitch)?data.pitch:(first?.04:.154),-1.28,.87)
- auto=false;keys={};drag=null;viewOffset=0;step=0
+ auto=false;keys={};drag=null;viewOffset=0;step=0;resetJoystick()
  refreshGrid();plan();setDrivingUI();hero.m.rotation.y=yaw
  return true
 }
@@ -1074,17 +1074,17 @@ function loadSaveObject(save,asPrimary=true){
  return true
 }
 function spawn(){
- if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
+ if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
- x=2;z=4;yaw=.36;pitch=first?.04:.154;auto=false;keys={};viewOffset=0
+ x=2;z=4;yaw=.36;pitch=first?.04:.154;auto=false;keys={};viewOffset=0;resetJoystick()
  refreshGrid()
  if(waypoint)waypoint=snapDestination(waypoint)
  plan();saveState()
 }
 function newGame(){
- waypoint=null;auto=false;showGuide=true;first=false;step=0
+ waypoint=null;auto=false;showGuide=true;first=false;step=0;resetJoystick()
  missions.reset();syncLevelZones();lightingRig.setTime(0);worldTime=0;odometer=0
- if(driving||boarding){driving=null;boarding=null;setDrivingUI()}
+ if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
  if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
  spawn();plan();if(typeof dress==='function')dress();saveState()
@@ -1351,7 +1351,7 @@ function collect(){
  // Check graph proximity too, so a thin wall cannot count as arrival.
  const photo=arrivalViews.get(waypoint)?.photo
  const arrivalRadius=auto&&photo ? .37 : 1.25
- if(!boarding&&waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<arrivalRadius){
+ if(waypoint&&hypot(waypoint[1]-x,waypoint[2]-z)<arrivalRadius){
   let k=idx(x,z)
   for(let i=0;i<3;i++)k=via[k]
   if(k===idx(waypoint[1],waypoint[2])){
@@ -1379,10 +1379,8 @@ function collect(){
 function setDrivingUI(){
  const active=!!driving
  $('hud').classList.toggle('driving',active)
- $('walk').hidden=active
  $('guide').disabled=active
  $('pedals').hidden=!active
- $('pad').classList.toggle('steer',active)
  $('camera').innerText=active?(first?'Exterior':'Capó'):(first?'3ª persona':'1ª persona')
  $('tips').innerHTML=active?'<kbd>↑ ↓</kbd> Acelerar y retroceder　<kbd>← →</kbd> Girar　<kbd>Espacio</kbd> Frenar':
   '<kbd>↑ ↓</kbd> Caminar　<kbd>← →</kbd> Girar　<kbd>Mayús</kbd> Despacio　<kbd>Arrastra</kbd> Mirar'
@@ -1416,13 +1414,13 @@ function door(car){
   if(free(a,b)&&accessible(car,a,b))return [a,b]
  }
 }
-function cancelApproach(){
- auto=false
- if(boarding){boarding=null;plan();uiTime=-200}
+function cancelAuto(){
+ if(!auto)return
+ auto=false;uiTime=-200
 }
 function enterCar(car){
- if(!accessible(car,x,z)){cancelApproach();msg('Acércate un poco más al coche.');return}
- driving=car;boarding=null;auto=false;keys={};drag=null;viewOffset=0
+ if(!accessible(car,x,z)){msg('Acércate un poco más al coche.');return}
+ driving=car;auto=false;keys={};drag=null;viewOffset=0;resetJoystick()
  x=car.x;z=car.z;yaw=car.yaw;pitch=first?.04:.154
  shoulder=null;car.active(true);refreshGrid(car);plan();setDrivingUI()
  msg('Acelera, gira y frena. Para bajar, detén el coche y pulsa Bajar.')
@@ -1436,7 +1434,7 @@ function leaveCar(){
  }
  driving.active(false);driving=null
  x=point[0];z=point[1]
- keys={};drag=null;viewOffset=0;pitch=first?.04:.154
+ keys={};drag=null;viewOffset=0;pitch=first?.04:.154;resetJoystick()
  plan();setDrivingUI();msg('Coche aparcado · Pulsa Entrar para volver a subir.')
 }
 // Misma selección para el rótulo de Acción y para E. Comprobar la línea
@@ -1472,7 +1470,9 @@ function travel(place){
  waypoint=target;plan()
  if(driving){mapToggle();return true}
  if(!destination()){journal.menu();return false}
- follow();return true
+ auto=true;keys={};pitch=.197
+ msg('Yendo hacia '+place[0]+' · usa el joystick o pulsa una dirección para tomar el control.')
+ return true
 }
 const missions=missionStore()
 let syncedLevelKey='1'
@@ -1502,7 +1502,7 @@ const dress=()=>hero.dress(missions.outfit(),missions.gold())
 dress()
 function investigations(){return []}
 const journal=createJournal({$,missions,save:()=>{syncLevelZones();saveState()},clock:()=>lightingRig.time,travel,ring:ding,
- pause:()=>{cancelApproach();keys={};drag=null;uiTime=-200;$('toast').classList.remove('show')}
+ pause:()=>{cancelAuto();keys={};drag=null;resetJoystick();uiTime=-200;$('toast').classList.remove('show')}
 })
 // Una textura por estado, compartida por todos los interlocutores.
 // El bocadillo original de los comerciantes se recupera al agotar los temas.
@@ -1537,23 +1537,13 @@ function updateBubbles(){
 function action(){
  if(open||journal.open)return
  if(driving){leaveCar();return}
- if(boarding){cancelApproach();msg('Recorrido cancelado.');return}
  const clues=investigations()
  if(clues.length){journal.investigate(clues);return}
  const item=nearby()
  if(item){journal.talk(item);return}
  const near=nearCar()
  if(near){enterCar(near);return}
- let distance=Infinity
- for(const car of cars){
-  const point=door(car)
-  if(!point)continue
-  const d=hypot(x-point[0],z-point[1])
-  if(d<distance){distance=d;boarding={car,target:['Subir al coche',...point]}}
- }
- if(!boarding){msg('No hay un coche accesible.');return}
- keys={};auto=true;plan();uiTime=-200
- msg('Vas al coche. Pulsa Acción otra vez para cancelar.')
+ msg('Acércate a un vecino o a un coche para usar Acción.')
 }
 $('action').onclick=action
 function driveCamera(y,dt){
@@ -1590,16 +1580,9 @@ function driveCamera(y,dt){
   cam.lookAt(x+s*2.6,y+1.08+2.6*Math.tan(slope),z+c*2.6)
  }
 }
-function follow(){
- if(driving){msg('Aparca y baja para usar el paseo automático.');return}
- if(boarding){cancelApproach();return}
- if(!destination()){msg('Elige un destino en el mapa (M) para usar el paseo automático.');return}
- auto=!auto;keys={};if(auto){pitch=.197;msg('Paseo automático. Usa las flechas para tomar el control.')}
-}
 function mapToggle(){
- if(boarding)cancelApproach()
- open=!open;$('overlay').hidden=!open;keys={};drag=null;clearSearch()
- for(const id of ['missions','tools','atlas','pad','pedals'])$(id).inert=open
+ open=!open;$('overlay').hidden=!open;keys={};drag=null;resetJoystick();clearSearch()
+ for(const id of ['missions','tools','atlas','joystick','pedals'])$(id).inert=open
  if(open){
   const level=missions.levelInfo()
   $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.'
@@ -1610,7 +1593,7 @@ function mapToggle(){
  }
 }
 function cameraToggle(){first=!first;pitch=first?.04:.154;viewOffset=0;setDrivingUI()}
-$('walk').onclick=follow;$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
+$('camera').onclick=cameraToggle;$('atlas').onclick=$('close').onclick=mapToggle
 $('home').onclick=()=>{spawn();mapToggle();msg('De vuelta en la Alameda')}
 // Inicio, partidas, ranuras, copias JSON y códigos/enlaces de partida.
 $('startContinue').onclick=()=>{
@@ -1685,17 +1668,38 @@ window.onkeydown=e=>{
  if(open)return
  if(k.startsWith('Arrow')||k==='Space')e.preventDefault()
  if(k==='KeyE'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){action();return}
- if(k==='KeyG')follow();if(k==='KeyC')cameraToggle();if(k==='KeyR')spawn()
- if(/^Arrow|^Key[WASD]/.test(k))cancelApproach();keys[k]=true
+ if(k==='KeyC')cameraToggle();if(k==='KeyR')spawn()
+ if(/^Arrow|^Key[WASD]/.test(k))cancelAuto();keys[k]=true
 }
-window.onkeyup=e=>keys[e.code]=false;window.onblur=()=>{keys={};drag=null}
+window.onkeyup=e=>keys[e.code]=false;window.onblur=()=>{keys={};drag=null;resetJoystick()}
 let drag=null
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
-canvas.onpointermove=e=>{if(!drag)return;cancelApproach();if(driving)viewOffset-=(e.clientX-drag[0])*.005;else yaw-=(e.clientX-drag[0])*.005;pitch=clamp(pitch+(e.clientY-drag[1])*.004,driving?-.55:-1.28,.87);drag=[e.clientX,e.clientY]}
+canvas.onpointermove=e=>{if(!drag)return;cancelAuto();if(driving)viewOffset-=(e.clientX-drag[0])*.005;else yaw-=(e.clientX-drag[0])*.005;pitch=clamp(pitch+(e.clientY-drag[1])*.004,driving?-.55:-1.28,.87);drag=[e.clientX,e.clientY]}
 canvas.onpointercancel=canvas.onpointerup=()=>drag=null
 for(let button of document.querySelectorAll('[data-k]')){
- button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelApproach();keys[button.dataset.k]=true}
+ button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);cancelAuto();keys[button.dataset.k]=true}
  button.onpointercancel=button.onlostpointercapture=button.onpointerup=()=>keys[button.dataset.k]=false}
+// Joystick táctil: sustituye a la antigua cruceta y controla el paseo (y el
+// coche: arriba/abajo acelera o frena y los lados giran).
+const joystickPad=$('joystick'),joystickKnob=$('stick'),joystick={active:false,x:0,y:0}
+let joyPointer=null
+function renderJoystick(){
+ if(joystickKnob&&joystickKnob.style)joystickKnob.style.transform='translate('+(joystick.x*34).toFixed(1)+'px,'+(-joystick.y*34).toFixed(1)+'px)'
+}
+function resetJoystick(){joystick.active=false;joystick.x=0;joystick.y=0;joyPointer=null;renderJoystick()}
+function updateJoystick(e){
+ if(!joystickPad||typeof joystickPad.getBoundingClientRect!=='function')return
+ const r=joystickPad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=Math.max(1,r.width*.34)
+ let dx=e.clientX-cx,dy=e.clientY-cy
+ const len=hypot(dx,dy)
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ joystick.x=dx/max;joystick.y=-dy/max;joystick.active=true;renderJoystick();cancelAuto()
+}
+if(joystickPad&&typeof joystickPad.addEventListener==='function'){
+ joystickPad.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;try{joystickPad.setPointerCapture(e.pointerId)}catch{};updateJoystick(e)})
+ joystickPad.addEventListener('pointermove',e=>{if(joyPointer===e.pointerId)updateJoystick(e)})
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])joystickPad.addEventListener(name,e=>{if(joyPointer===e.pointerId)resetJoystick()})
+}
 const arrivalViews=new Map([
  ...castleViews,...santiagoVisits,...mayorVisits,
  [goals[4],{aim:[277,79.25],first:-.12,third:.04}],
@@ -1737,11 +1741,23 @@ function zoneWarn(){
  const level=missions.levelInfo()
  msg('Zona bloqueada · Nivel '+level.id+': '+level.zona)
 }
+const driveInput={Space:false,KeyW:false,KeyS:false,KeyA:false,KeyD:false}
+function joystickVector(){
+ if(!joystick.active)return [0,0]
+ const m=hypot(joystick.x,joystick.y)
+ return m<.12?[0,0]:[joystick.x,joystick.y]
+}
 function move(dt){
  if(journal.open)return
+ const [jx,jy]=joystickVector()
  if(driving){
   const fromX=x,fromZ=z
-  drive(driving,dt,keys,p=>collision(p,driving,cars,residents,lanes,inZone))
+  driveInput.Space=!!keys.Space
+  driveInput.KeyW=!!(keys.KeyW||keys.ArrowUp||jy>.18)
+  driveInput.KeyS=!!(keys.KeyS||keys.ArrowDown||jy<-.18)
+  driveInput.KeyA=!!(keys.KeyA||keys.ArrowLeft||jx<-.18)
+  driveInput.KeyD=!!(keys.KeyD||keys.ArrowRight||jx>.18)
+  drive(driving,dt,driveInput,p=>collision(p,driving,cars,residents,lanes,inZone))
   x=driving.x;z=driving.z;yaw=driving.yaw
   odometer+=hypot(x-fromX,z-fromZ)
   if(driving.blocked&&driving.blockedBy==='Límite del mapa')zoneWarn()
@@ -1749,12 +1765,10 @@ function move(dt){
   collect()
   return
  }
- if(boarding&&idx(x,z)===idx(boarding.target[1],boarding.target[2])){
-  enterCar(boarding.car);return
- }
  const key=k=>keys[k]?1:0
- yaw+=dt*2.15*(key('ArrowLeft')-key('ArrowRight'))
- let f=key('KeyW')+key('ArrowUp')-key('KeyS')-key('ArrowDown'),r=key('KeyD')-key('KeyA')
+ const keyF=key('KeyW')+key('ArrowUp')-key('KeyS')-key('ArrowDown'),keyR=key('KeyD')-key('KeyA')
+ yaw+=dt*2.15*(key('ArrowLeft')-key('ArrowRight')-jx)
+ let f=keyF+jy,r=keyR
  let u=sin(yaw)*f-cos(yaw)*r,v=cos(yaw)*f+sin(yaw)*r
  if(auto&&destination()){
  let k=idx(x,z),p=via[k]
@@ -1782,7 +1796,9 @@ function move(dt){
  yaw+=atan2(sin(dif),cos(dif))*min(1,dt*6)
  }
  // Paso rápido por defecto; Mayús reduce la marcha para mirar con calma.
+ // El joystick táctil dosifica la velocidad según cuánto se inclina.
  let l=hypot(u,v),speed=auto?8:key('ShiftLeft')||key('ShiftRight')?3:7
+ if(!auto&&!keyF&&!keyR&&(jx||jy))speed*=max(.25,min(1,hypot(jx,jy)))
  if(l>.001&&dt>0){
  let fromX=x,fromZ=z
  let travel=min(dt*speed,auto?l:1),rise=surface(x+u*travel/l,z+v*travel/l)-surface(x,z)
@@ -1932,14 +1948,13 @@ $('panel').onpointerdown=e=>{
  if(!e.target.closest('.finder'))clearSearch()
 }
 $('guide').onchange=e=>{showGuide=e.target.checked}
-$('go').onclick=()=>{auto=false;mapToggle();follow()}
 $('manual').onclick=()=>{auto=false;mapToggle()}
 function itinerary(){
  const dest=destination(),stats=profile($('profile'),route,(u,v)=>altitude+surface(u,v))
  $('where').textContent=dest?dest[0]:'Ruta completada'
  $('kind').textContent=driving?'Referencia del recorrido a pie':waypoint?'Destino libre':'Sin destino'
- $('stats').hidden=!stats;$('go').hidden=!stats||!!driving
- $('manual').textContent=driving?'Seguir conduciendo':stats?'Ir a pie':'Explorar'
+ $('stats').hidden=!stats
+ $('manual').textContent=driving?'Seguir conduciendo':stats?'Caminar':'Explorar'
  if(!stats)return
  $('length').textContent=round(stats.distance)+' m'
  const metres=v=>v.toFixed(1).replace('.',',')+' m'
@@ -2109,12 +2124,12 @@ function hud(t){
  $('phase').textContent=lightingRig.name
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
  const level=missions.levelInfo()
- $('count').innerText=level.done+' / '+level.total;$('walk').innerText=auto?'Detener paseo':'Paseo automático'
+ $('count').innerText=level.done+' / '+level.total
  const levelText='Nivel '+level.id+' · '+level.nombre
  if($('level'))$('level').textContent=levelText
- const clue=!driving&&!boarding&&investigations()[0]
- const item=!clue&&!driving&&!boarding&&nearby()
- const close=clue||item||!driving&&!boarding&&nearCar()
+ const clue=!driving&&investigations()[0]
+ const item=!clue&&!driving&&nearby()
+ const close=clue||item||!driving&&nearCar()
  $('missionCount').textContent=level.done+'/'+level.total
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
@@ -2123,7 +2138,7 @@ function hud(t){
  $('action').classList.toggle('inspect',!!clue)
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
- $('actionText').textContent=driving?'Bajar':boarding?'Cancelar':clue?'Investigar':item?'Hablar':close?'Entrar':'Acción'
+ $('actionText').textContent=driving?'Bajar':clue?'Investigar':item?'Hablar':close?'Entrar':'Acción'
  $('task').innerText=clue?.title||destination()?.[0]||'Descubre Medina'
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
@@ -2133,7 +2148,7 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:boarding?'Hacia el coche':clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
+ $('mode').innerText=driving?gear:clue?'Investiga la pista':lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))
