@@ -194,10 +194,15 @@ function hash(n,k=0){
  return h>>>0
 }
 const ASKER_OVERRIDE={304:'Ana',305:'Miriam',306:'Rosa'}
-// Pregunton y pista del nivel 1: todos son vecinos de la zona abierta.
-const NIVEL1_ROLES={
+// Pregunton y pista explícitos. En el nivel 1 todos son vecinos de la zona
+// abierta; en el nivel 8 se usan los tres vecinos del Pabellón y del Paseo de
+// la Feria para que las pistas no obliguen a entrar en San Juan de Dios, que
+// todavía pertenece al nivel 9.
+const ROLE_OVERRIDES={
  320:['Paco','José'],321:['Andrés','Inés'],390:['José','María'],
- 325:['Celia','Luis'],338:['Lucía','Antonia']
+ 325:['Celia','Luis'],338:['Lucía','Antonia'],
+ 327:['Fernando','Patricia'],380:['Cristina','Patricia'],247:['Fernando','Cristina'],
+ 323:['Patricia','Cristina'],287:['Cristina','Fernando']
 }
 for(const q of PREGUNTAS){
  const [qx,qz]=q.coords
@@ -208,7 +213,7 @@ for(const q of PREGUNTAS){
  let clue=pool[(h%pool.length+1+((h>>>5)%Math.max(1,pool.length-1)))%pool.length]
  const forced=ASKER_OVERRIDE[q.id]&&personaPool.find(p=>p.name===ASKER_OVERRIDE[q.id])
  if(forced)asker=forced
- const lvlRole=NIVEL1_ROLES[q.id]
+ const lvlRole=ROLE_OVERRIDES[q.id]
  if(lvlRole){
   asker=personaPool.find(p=>p.name===lvlRole[0])||asker
   clue=personaPool.find(p=>p.name===lvlRole[1])||clue
@@ -427,7 +432,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
    ]
    curiosidad=modelos[(idx+done+turno)%modelos.length]
   }else curiosidad=level.complete?
-   '¡Has completado el nivel '+level.id+'! Pronto habrá más rincones que descubrir.' :
+   (level.id===NIVELES[NIVELES.length-1].id?'¡Has completado todos los niveles! Pronto habrá más rincones que descubrir.':'¡Has completado el nivel '+level.id+'! Pronto habrá más rincones que descubrir.') :
    'Cada rincón de Medina tiene su historia; yo preguntaría a la gente del barrio.'
   // Recordatorio de ayuda disponible: en vez de un aviso al recargarse,
   // los vecinos recuerdan el busto del Dr. Thebussem cuando hay preguntas abiertas.
@@ -571,7 +576,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   const novedades=nextLevel?(nextLevel.novedades||[]):[]
   const extra=nextLevel?'¡Nivel '+before.id+' completado! Se ha abierto el nivel '+nextLevel.id+': '+nextLevel.nombre+' ('+nextLevel.zona+').'+(novedades.length?'\nNovedades: '+novedades.join(' · '):'')+'\nHabla con sus vecinos: ya tienes 3 preguntas disponibles.':
    next?'Nueva pregunta disponible: habla con '+next.asker+' en '+next.askerZone+'.':
-   level.complete?'¡Nivel '+level.id+' completado! Los siguientes niveles se añadirán en próximas versiones.':'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
+   level.complete?(level.id===NIVELES[NIVELES.length-1].id?'¡Has completado el nivel '+level.id+'! Has terminado los '+NIVELES.length+' niveles disponibles.':'¡Nivel '+level.id+' completado! Los siguientes niveles se añadirán en próximas versiones.'):'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
   show('¡Correcto! · Descubre Medina',nextLevel?'¡Nivel '+nextLevel.id+' desbloqueado!':'Pregunta '+missions.levelPosition(q.id)+' resuelta',
    'Respuesta: '+q.respuesta_canonica+'\n\nNivel '+level.id+' · '+done+'/'+total+' completadas · '+pending+' pendientes · Activas '+missions.active().length+'/3\n\n'+extra,
    [['Ver cuaderno',menu],['Seguir explorando',close]])
@@ -636,7 +641,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   tasks.push(['Completadas · '+level.done,()=>archive('completed'),{className:'mission-quick'}])
   tasks.push(['Pendientes · '+level.pending,()=>archive('pending'),{className:'mission-quick'}])
   const summary='Nivel '+level.id+' · '+level.nombre+'. Llevas '+st.done+' de '+st.total+' preguntas del nivel. Quedan '+st.pending+' pendientes y tienes '+st.active+' activas de 3. '+
-   (level.complete?'¡Nivel completado! Los siguientes niveles se añadirán en próximas versiones.':'Responde o pide pistas para liberar nuevas preguntas.')
+   (level.complete?(level.id===NIVELES[NIVELES.length-1].id?'¡Has completado todos los niveles!':'¡Nivel completado! Los siguientes niveles se añadirán en próximas versiones.'):'Responde o pide pistas para liberar nuevas preguntas.')
   show('Descubre Medina · Cuaderno','Descubre Medina',summary,tasks)
   banner('Nivel '+level.id+' · '+st.done+'/'+st.total,st.pending+' pendientes · '+st.active+'/3 activas',st.done,st.total)
  }

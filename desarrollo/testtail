@@ -2450,8 +2450,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
   assert.equal(n.preguntas.length,5,'El nivel '+n.id+' debe tener 5 preguntas')
   assert(n.nombre&&n.zona,'El nivel '+n.id+' debe tener nombre y zona')
   assert(Array.isArray(n.desbloqueos)&&n.desbloqueos.length>0,'El nivel '+n.id+' debe indicar qué desbloquea')
-  if(i<=2)assert.equal(n.estado,'implantado')
-  if(i>2)assert.equal(n.estado,'borrador')
+  assert.equal(n.estado,'implantado')
   for(const id of n.preguntas){
    assert(!usadas.has(id),'Pregunta repetida en los niveles light: '+id);usadas.add(id)
    const q=PREGUNTAS.find(x=>x.id===id)
@@ -2867,17 +2866,137 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(restoreState())
  assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().done,1)
  assert(inZone(151.9,-161.7)&&free(2,4))
- // Completar el nivel 3: último nivel implantado; sin nivel 4 todavía.
+ // Completar el nivel 3: se abre el nivel 4 (Convento de las Descalzas y Puerta del Sol).
  for(const q of missions.levelQuestions().filter(q=>!missions.has(q.id))){
   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
  }
+ syncLevelZones()
  assert.equal(missions.levelInfo(3).complete,true)
- assert.equal(missions.levelInfo().id,3);assert.equal(missions.levelInfo().complete,true)
- assert.equal(missions.availableQuestions().length,0)
+ assert.equal(missions.levelInfo().id,4);assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4])
+ assert(inZone(166,-250)&&inZone(179.2,-333.5),'Al completar el nivel 3 debe abrirse el nivel 4')
  newGame();journal.close()
  assert.equal(missions.levelInfo().id,1)
  assert(!inZone(151.9,-161.7)&&!inZone(-15,-118)&&inZone(-7,-23))
  console.log('Nivel 3: se abre tras completar el nivel 2, zona, 5 preguntas, vecinos, rutas, guardado y partida nueva OK')
+}
+
+// Niveles 4–9 (0.71.0): Convento de las Descalzas y Puerta del Sol, Iglesia de
+// Santiago, El Castillo, Arco de la Pastora, El Caminillo y San Juan de Dios.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close();syncLevelZones()
+ assert.equal(NIVELES.length,9,'Deben estar definidos los 9 niveles')
+ const data={
+  4:{nombre:'Convento de las Descalzas y Puerta del Sol',ids:[366,47,104,162,188],points:[[166,-250],[179.2,-333.5]],dest:['Puerta del Sol',179.2,-333.5]},
+  5:{nombre:'Iglesia de Santiago',ids:[310,266,329,257,106],points:[[-184.19,-254.81],[-209.83,-262.03]],dest:['Iglesia de Santiago',-184.19,-254.81]},
+  6:{nombre:'El Castillo',ids:[304,244,241,355,39],points:[[271,78],[267.06,-76.11]],dest:['El castillo',271,78]},
+  7:{nombre:'Arco de la Pastora',ids:[341,367,386,305,336],points:[[-57.5,-389],[-89,-414],[-116.06,-483.82]],dest:['Fuente Salada',-89,-414]},
+  8:{nombre:'El Caminillo',ids:[327,380,247,323,287],points:[[-238.5,-1001.5],[-240,-995]],dest:['Pabellón Barucio Caropo',-238.5,-1001.5]},
+  9:{nombre:'Iglesia de San Juan de Dios y el Instituto',ids:[306,125,361,90,78],points:[[-288,-912]],dest:['Iglesia de San Juan de Dios',-275.5,-902]}
+ }
+ for(let id=4;id<=9;id++)for(const p of data[id].points)
+  assert(!inZone(p[0],p[1]),'La zona '+id+' debe estar cerrada al empezar: '+p)
+ // Completar los niveles 1–3 para abrir el nivel 4.
+ for(let lvl=1;lvl<=3;lvl++){
+  for(const q of missions.levelQuestions().slice()){
+   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+  }
+  syncLevelZones()
+ }
+ for(let lvl=4;lvl<=9;lvl++){
+  const d=data[lvl],n=NIVELES.find(x=>x.id===lvl)
+  assert(n,'Falta el nivel '+lvl+' en NIVELES')
+  assert.equal(n.nombre,d.nombre)
+  assert.deepEqual(n.preguntas,d.ids)
+  assert.deepEqual(n.preguntas,PREGUNTAS_POR_NIVEL[String(lvl)])
+  assert(n.novedades&&n.novedades.length,'El nivel '+lvl+' debe anunciar sus novedades')
+  assert(n.polygon||n.polygons,'El nivel '+lvl+' debe delimitar su zona')
+  assert.deepEqual(missions.unlockedLevels(),Array.from({length:lvl},(_,i)=>i+1))
+  assert.equal(missions.levelInfo().id,lvl)
+  assert.equal(missions.levelInfo().done,0)
+  assert.deepEqual(missions.availableQuestions().map(q=>q.id),d.ids.slice(0,3))
+  for(const p of d.points)assert(inZone(p[0],p[1])&&free(p[0],p[1]),'Punto del nivel '+lvl+' fuera de zona o sin paso: '+p)
+  if(lvl<9)for(const p of data[lvl+1].points)
+   assert(!inZone(p[0],p[1]),'La zona '+(lvl+1)+' no debe abrirse antes de completar el nivel '+lvl+': '+p)
+  hud(3000+lvl)
+  assert.equal(ui.level.textContent,'Nivel '+lvl+' · '+d.nombre)
+  assert.equal(ui.count.innerText,'0 / 5');assert.equal(ui.missionCount.textContent,'0/5')
+  // Vecinos, lugares y rutas del nivel dentro de las zonas abiertas.
+  const roles=new Map()
+  for(const q of missions.levelQuestions()){
+   assert(inZone(q.coords[0],q.coords[1]),'Lugar fuera de la zona '+lvl+': '+q.id+' '+q.lugar)
+   for(const [name,at] of [[q.asker,q.askerAt],[q.clue,q.clueAt]]){
+    assert(inZone(at[0],at[1])&&free(at[0],at[1]),'Vecino de nivel '+lvl+' fuera de zona: '+name)
+    const p=people.find(x=>x.name===name);assert(p,'Falta vecino '+name)
+    for(let j=-20;j<=20;j+=2){
+     const u=p.x+sin(p.a)*p.r*j/20,v=p.z+cos(p.a)*p.r*j/20
+     assert(inZone(u,v),'El vecino '+name+' se sale de la zona al pasear')
+    }
+    if(!roles.has(name))roles.set(name,{x:at[0],z:at[1],zone:q.asker===name?q.askerZone:q.clueZone})
+   }
+  }
+  for(const [name,pos] of roles){
+   spawn();x=2;z=4
+   assert(travel([pos.zone,pos.x,pos.z]),'No se pudo marcar destino a '+name+' (nivel '+lvl+')')
+   assert(waypoint&&inZone(waypoint[1],waypoint[2])&&free(waypoint[1],waypoint[2]),'Destino de nivel '+lvl+' sin paso: '+name)
+   assert(auto&&via[idx(x,z)]>=0,'Ruta sin salida hacia '+name)
+   updatePath()
+   assert(route.length&&route.every(([u,v])=>inZone(u,v)),'Ruta de '+name+' fuera de las zonas abiertas')
+   assert.deepEqual(route.at(-1),[waypoint[1],waypoint[2]])
+   const target=waypoint
+   for(let i=0;i<20*520&&auto;i++){
+    move(1/20)
+    assert(inZone(x,z),'El paseo a '+name+' salió de la zona abierta')
+   }
+   assert(!auto&&!waypoint,'No se llegó a '+name)
+   assert(hypot(x-target[1],z-target[2])<1.3,'Llegada lejos de '+name)
+  }
+  // Destino singular del nivel: se marca y se puede viajar.
+  spawn();x=2;z=4;waypoint=null;auto=false;plan()
+  assert(travel(d.dest),'No se pudo viajar al destino del nivel '+lvl)
+  waypoint=null;auto=false;plan()
+  // Guardado y restauración con un acierto en el nivel 4.
+  if(lvl===4){
+   const firstQ=missions.levelQuestions()[0]
+   assert(missions.activate(firstQ.id));assert(missions.answer(firstQ.id,firstQ.respuesta_canonica));syncLevelZones()
+   saveState()
+   missions.reset();syncLevelZones();journal.close()
+   assert(!inZone(d.points[0][0],d.points[0][1]),'Al reiniciar debe cerrarse la zona 4')
+   assert(restoreState())
+   assert.equal(missions.levelInfo().id,4);assert.equal(missions.levelInfo().done,1)
+   assert(inZone(d.points[0][0],d.points[0][1]))
+  }
+  // Completar el nivel: las cuatro primeras por API y la última desde el cuaderno.
+  const pending=missions.levelQuestions().filter(q=>!missions.has(q.id))
+  for(const q of pending.slice(0,-1)){
+   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+  }
+  const lastQ=pending.at(-1)
+  if(lvl<9){
+   assert(missions.activate(lastQ.id))
+   journal.showQuestion(lastQ)
+   const form=ui.choices.children.find(el=>el.className==='answer-form');assert(form)
+   form.children[0].value=lastQ.respuesta_canonica
+   form.onsubmit({preventDefault:noop})
+   assert(ui.chapter.textContent.includes('Nivel '+(lvl+1)+' desbloqueado'),'El desbloqueo del nivel '+(lvl+1)+' debe anunciarse')
+   assert(ui.story.textContent.includes('Nivel '+lvl+' completado')&&ui.story.textContent.includes('nivel '+(lvl+1)))
+   assert(ui.story.textContent.includes(data[lvl+1].nombre),'El desbloqueo debe nombrar la zona del nivel '+(lvl+1))
+   journal.close()
+   assert.equal(missions.levelInfo().id,lvl+1);assert.equal(missions.levelInfo().done,0)
+   assert.deepEqual(missions.unlockedLevels(),Array.from({length:lvl+1},(_,i)=>i+1))
+  }else{
+   assert(missions.activate(lastQ.id));assert(missions.answer(lastQ.id,lastQ.respuesta_canonica))
+   assert.equal(missions.levelInfo().id,9);assert.equal(missions.levelInfo().complete,true)
+   assert.equal(missions.availableQuestions().length,0)
+  }
+ }
+ newGame();journal.close();syncLevelZones()
+ assert.equal(missions.levelInfo().id,1)
+ for(let id=4;id<=9;id++)for(const p of data[id].points)
+  assert(!inZone(p[0],p[1]),'Una partida nueva debe cerrar la zona '+id)
+ console.log('Niveles 4–9: desbloqueo en cadena, zonas, 30 preguntas, vecinos, rutas, destinos, guardado y partida nueva OK')
 }
 
 // Patinete eléctrico del jugador desde el nivel 3 (0.70.0).

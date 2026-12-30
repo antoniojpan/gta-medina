@@ -125,12 +125,16 @@ function fillZone(ring){
   }
  }
 }
+function levelRings(level){
+ if(!level)return []
+ return [...(level.polygon?[level.polygon]:[]),...(level.polygons||[])]
+}
 let openLevelIds=[NIVEL_1.id]
 function applyZoneLevels(ids){
  zonaGrid.fill(0)
  for(const id of ids){
   const level=NIVELES.find(n=>n.id===id)
-  if(level&&level.polygon)fillZone(level.polygon)
+  for(const ring of levelRings(level))fillZone(ring)
  }
 }
 applyZoneLevels(openLevelIds)
@@ -2166,7 +2170,7 @@ function drawMap(full){
  // plano grande se sombrea para poder seguir leyendo el callejero. El borde
  // dorado marca el límite accesible de cada zona en ambos.
  {
-  const rings=openLevelIds.map(id=>NIVELES.find(n=>n.id===id)).filter(n=>n&&n.polygon).map(n=>n.polygon)
+  const rings=openLevelIds.flatMap(id=>levelRings(NIVELES.find(n=>n.id===id)))
   c.save()
   c.beginPath();c.rect(-700,-1300,1800,2200)
   for(const ring of rings){c.moveTo(ring[0][0],ring[0][1]);for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0],ring[i][1]);c.closePath()}

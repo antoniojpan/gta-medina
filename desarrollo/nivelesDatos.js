@@ -1,8 +1,6 @@
-// Datos del sistema de niveles. La versión 0.64.0 implanta el nivel 2
-// (Calle San Juan e Iglesia de la Victoria), que se abre al resolver las
-// 5 preguntas del nivel 1 (La Alameda y alrededores). Los niveles 3..9 y las
-// expansiones quedan definidos en NIVELES.md y se añadirán en versiones
-// posteriores.
+// Niveles 1–9: la máscara de celdas abre la unión de sus zonas y cada nivel
+// aporta su paquete de 5 preguntas curadas. La versión 0.71.0 implanta los
+// niveles 4–9, que se abren en cadena al completar el nivel anterior.
 import {PREGUNTAS_POR_NIVEL} from './nivelesPreguntas.js'
 export const NIVEL_1={
  id:1,
@@ -53,7 +51,101 @@ export const NIVEL_3={
  ],
  pista:'Resuelve preguntas del nivel 3 para abrir el siguiente nivel.'
 }
-export const NIVELES=[NIVEL_1,NIVEL_2,NIVEL_3]
+export const NIVEL_4={
+ id:4,
+ nombre:'Convento de las Descalzas y Puerta del Sol',
+ zona:'Convento de las Descalzas y Puerta del Sol',
+ // Zona 4: Plazuela de las Descalzas, convento de las Monjas de Arriba,
+ // corredor de Calle Alarcón, Puerta del Sol y plazoleta de la muralla.
+ polygon:[[110,-175],[230,-175],[230,-360],[110,-360]],
+ lugares:['Plazuela de las Descalzas','Convento de las Descalzas · Monjas de Arriba','Puerta del Sol'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[4]],
+ novedades:[
+  'Nueva zona transitable: Plazuela de las Descalzas, Convento de las Monjas de Arriba, Calle Alarcón y Puerta del Sol',
+  'Nuevos rincones: el convento de Jesús, María y José y la plazoleta de la Puerta del Sol'
+ ],
+ pista:'Resuelve preguntas del nivel 4 para abrir el siguiente nivel.'
+}
+export const NIVEL_5={
+ id:5,
+ nombre:'Iglesia de Santiago',
+ zona:'Iglesia de Santiago',
+ // Zona 5: plazuela, atrio, iglesia, patio y campanario de Santiago el Mayor,
+ // enlazada con Calle San Juan y Calle Herrete.
+ polygon:[[-250,-195],[-25,-195],[-25,-315],[-250,-315]],
+ lugares:['Iglesia de Santiago','Plazuela de Santiago','Patio de Santiago','Campanario de Santiago'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[5]],
+ novedades:[
+  'Nueva zona transitable: Plazuela, iglesia, patio y campanario de Santiago el Mayor',
+  'Puedes recorrer Calle Herrete, Calle Moritos y la plazuela hasta la portada de Santiago'
+ ],
+ pista:'Resuelve preguntas del nivel 5 para abrir el siguiente nivel.'
+}
+export const NIVEL_6={
+ id:6,
+ nombre:'El Castillo',
+ zona:'El Castillo',
+ // Zona 6: cerro del Castillo, fortificaciones, cisternas, muralla oeste,
+ // molino de viento y calles de acceso desde la zona 3.
+ polygon:[[88,-185],[335,-185],[335,140],[88,140]],
+ lugares:['El castillo','Molino del cerro del Castillo'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[6]],
+ novedades:[
+  'Nueva zona transitable: el Cerro del Castillo, sus fortificaciones, cisternas y el molino de viento',
+  'Puedes subir al castillo y rodearlo por el foso, el mirador y la muralla oeste'
+ ],
+ pista:'Resuelve preguntas del nivel 6 para abrir el siguiente nivel.'
+}
+export const NIVEL_7={
+ id:7,
+ nombre:'Arco de la Pastora',
+ zona:'Arco de la Pastora',
+ // Zona 7: Calle Álamo desde el sur de Santiago, Arco de la Pastora, Fuente
+ // Salada, El Show de Tapas, Calle Salada y Plaza del Punto.
+ polygon:[[-170,-305],[-25,-305],[-25,-525],[-170,-525]],
+ lugares:['Arco de la Pastora','Fuente Salada','Plaza del Punto','El Show de Tapas'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[7]],
+ novedades:[
+  'Nueva zona transitable: Arco de la Pastora, Fuente Salada, Calle Álamo, El Show de Tapas y Plaza del Punto'
+ ],
+ pista:'Resuelve preguntas del nivel 7 para abrir el siguiente nivel.'
+}
+export const NIVEL_8={
+ id:8,
+ nombre:'El Caminillo',
+ zona:'El Caminillo',
+ // Zona 8: ruta larga desde la Plaza del Punto por la Avenida del Mar hasta
+ // el Paseo de la Feria y el Pabellón Barucio Caropo. La zona se compone de
+ // varias piezas unidas por una calle estrecha que rodea San Juan de Dios sin
+ // abrir su conjunto, reservado al nivel 9.
+ polygons:[
+  [[-250,-480],[-100,-480],[-100,-700],[-250,-700]],
+  [[-250,-650],[-190,-650],[-190,-865],[-250,-865]],
+  [[-229.2,-839],[-231.5,-841.7],[-244.8,-861.2],[-251.3,-870.9],[-268.1,-896.3],[-269.7,-900.4],[-274.6,-922.6],[-277.5,-933.1],[-281.5,-947.4],[-285.7,-958],[-287.4,-961],[-286.2,-966.1],[-283.5,-967.9],[-281.4,-973.1],[-291.8,-976.9],[-292.5,-974.3],[-296.2,-970.9],[-298.4,-960.6],[-295.9,-953.8],[-291.9,-944],[-288.1,-930.1],[-285.2,-920],[-280.3,-897.6],[-277.5,-890.5],[-260.5,-864.9],[-254,-855],[-240.5,-835.3],[-237.4,-831.8]],
+  [[-300,-968],[-150,-968],[-150,-1060],[-300,-1060]]
+ ],
+ lugares:['Pabellón Barucio Caropo','Parque El Caminillo','Paseo de la Feria'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[8]],
+ novedades:[
+  'Nueva zona transitable: Avenida del Mar, Paseo de la Feria, Pabellón Barucio Caropo y El Caminillo'
+ ],
+ pista:'Resuelve preguntas del nivel 8 para abrir el siguiente nivel.'
+}
+export const NIVEL_9={
+ id:9,
+ nombre:'Iglesia de San Juan de Dios y el Instituto',
+ zona:'Iglesia de San Juan de Dios y el Instituto',
+ // Zona 9: conjunto de San Juan de Dios, su iglesia, instituto, pabellón
+ // oeste, anexo y plaza, al final de Calle San Juan de Dios.
+ polygon:[[-385,-880],[-250,-880],[-250,-985],[-385,-985]],
+ lugares:['San Juan de Dios','Iglesia de San Juan de Dios','Instituto San Juan de Dios'],
+ preguntas:[...PREGUNTAS_POR_NIVEL[9]],
+ novedades:[
+  'Nueva zona transitable: San Juan de Dios, su iglesia, el instituto y la plaza'
+ ],
+ pista:'Has completado todos los niveles disponibles.'
+}
+export const NIVELES=[NIVEL_1,NIVEL_2,NIVEL_3,NIVEL_4,NIVEL_5,NIVEL_6,NIVEL_7,NIVEL_8,NIVEL_9]
 export const NIVEL_ACTUAL=1
 export function enPoligono(ring,x,z){
  let inside=false
