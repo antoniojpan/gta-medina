@@ -34,7 +34,7 @@ import {mapView,mapPoint,roadAliases,directory,searchBox,profile,createGuide,cre
 import relief from './relieve.json'
 import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,puntoView,moeveView,puntoMap} from './punto.js'
 import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazoletaSol,apronSol,apronWB,escaleraSol,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas,descalzasFloor,gradeDescalzasSol} from './descalzas.js'
-import {PRIMARY_SLOT,SLOT_IDS,SLOT_NAMES,SAVE_VERSION,CANONICAL_URL,LEGACY_POSE_KEY,slotKey,loadSlot,saveToSlot,writeSlot,deleteSlot,listSlots,makeSave,migrateSave,summarizeSave,formatAgo,encodeSaveCode,decodeSaveCode,extractCode,requestPersistence} from './guardado.js'
+import {PRIMARY_SLOT,DEV_SLOT,SLOT_IDS,SLOT_NAMES,SAVE_VERSION,CANONICAL_URL,LEGACY_POSE_KEY,slotKey,loadSlot,saveToSlot,writeSlot,deleteSlot,listSlots,makeSave,migrateSave,summarizeSave,formatAgo,encodeSaveCode,decodeSaveCode,extractCode,requestPersistence} from './guardado.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
 import {MURALLA_ROADS,MURALLA_LABELS,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
 import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
@@ -43,6 +43,21 @@ import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
 import {openSJDPavement,sjdCollision} from './colisionSanJuanDios.js'
 import {SJD_PLAZA,SJD_PAVING,SJD_CENTER,iglesiaSJDDestination,institutoSJDDestination,sjdMap,sjdPick,sjdStreetName} from './sjdDatos.js'
 import {showPerfPanel,mark,measure} from './perf.js'
+// Modo desarrollador (?dev=1[&nivel=N]): se evalúa antes de crear el estado de
+// guardado para que la sesión de depuración use la ranura dev y no la partida
+// principal. Sin ?dev=1, devMode queda en false y no se activa nada.
+function parseDevQuery(search){
+ let params
+ try{params=new URLSearchParams(String(search||'').replace(/^\?/,''))}catch{return {activo:false,nivel:0}}
+ const flag=params.get('dev')
+ const activo=params.has('dev')&&(flag==='1'||flag===''||flag==='true')
+ const raw=Number(params.get('nivel'))
+ const nivel=Number.isInteger(raw)&&raw>=1&&raw<=NIVELES.length?raw:0
+ return {activo,nivel:activo?nivel:0}
+}
+const devQuery=parseDevQuery(typeof location!=='undefined'?location.search:'')
+const devMode=devQuery.activo
+let currentSlot=devMode?DEV_SLOT:PRIMARY_SLOT
 const roads=[...baseRoads,...puntoRoads]
 const namedRoads=[...roads,...MURALLA_ROADS]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
@@ -1023,7 +1038,7 @@ function updateSaveStatus(){
  if(el.textContent!==text)el.textContent=text
 }
 function saveState(){
- const save=saveToSlot(PRIMARY_SLOT,exportSnapshot())
+ const save=saveToSlot(currentSlot,exportSnapshot())
  if(save){lastSavedAt=save.savedAt;lastSaveOk=true;updateSaveStatus();return save}
  lastSaveOk=false;updateSaveStatus();return null
 }
@@ -1079,7 +1094,7 @@ function applySnapshot(data){
  return ok
 }
 function restoreState(){
- const save=loadSlot(PRIMARY_SLOT)
+ const save=loadSlot(currentSlot)
  if(save){
   lastSavedAt=save.savedAt||0;lastSaveOk=true
   const ok=applySnapshot(save.state)
@@ -1724,6 +1739,7 @@ $('loadShare').onclick=async()=>{
  }catch(err){setTransferMsg(err&&err.message?err.message:'Código de partida no válido')}
 }
 window.onkeydown=e=>{
+ if(e.target&&typeof e.target.closest==='function'&&e.target.closest('#devPanel'))return
  let k=e.code
  if(savesOpen){if(k==='Escape'){e.preventDefault();closeSaves()}return}
  if(startOpen)return
@@ -2310,11 +2326,172 @@ function frameLoop(t){
  if(t-uiTime>100){drawMap(false);hud(t);uiTime=t}
  renderer.render(scene,cam);$('loading').hidden=true
 }
+// --- Modo desarrollador (?dev=1[&nivel=N]) ---------------------------------
+// Permite saltar a cualquier nivel sin responder preguntas, completar el nivel
+// actual o marcar preguntas sueltas, con una ranura de guardado propia
+// (medina.partida.3.dev) para no pisar la partida real. Sin ?dev=1 no se crea
+// el panel ni se llama a ninguna de estas funciones.
+function devNivel(id){return NIVELES.find(n=>n.id===id)||null}
+function devSetCompleted(ids,{save=true}={}){
+ const done=new Set((ids||[]).filter(id=>PREGUNTAS.some(q=>q.id===id)))
+ const snap=missions.snapshot()
+ const hints={},oracleAnswers={}
+ for(const [k,v] of Object.entries(snap.hints||{}))if(!done.has(+k))hints[k]=v
+ for(const [k,v] of Object.entries(snap.oracleAnswers||{}))if(!done.has(+k))oracleAnswers[k]=v
+ missions.restore({completed:[...done],active:(snap.active||[]).filter(id=>!done.has(id)),hints,oracleAnswers,oracleLastUse:snap.oracleLastUse})
+ syncLevelZones()
+ if(save)saveState()
+ return done
+}
+function devTeleport(level){
+ const start=level&&level.inicio
+ if(!Array.isArray(start)||!Number.isFinite(start[0])||!Number.isFinite(start[1]))return false
+ if(driving){driving=null;setDrivingUI()}
+ for(const car of cars)car.reset()
+ let px=start[0],pz=start[1]
+ if(!free(px,pz)){const q=nearest(px,pz,8);if(q){px=q[0];pz=q[1]}}
+ x=px;z=pz;yaw=Number.isFinite(start[2])?start[2]:.36;pitch=.154;first=false
+ auto=false;keys={};drag=null;viewOffset=0;shoulder=null;resetJoystick()
+ waypoint=null;step=0;usingScooter=false;playerScooter.visible=false;updateScooterUI()
+ refreshGrid();plan();hero.m.rotation.y=yaw
+ return true
+}
+function devJumpToLevel(id,{save=true}={}){
+ const level=devNivel(id)
+ if(!level)return false
+ const done=[]
+ for(const lv of NIVELES){if(lv.id<id)done.push(...lv.preguntas);else break}
+ devSetCompleted(done,{save:false})
+ devTeleport(level)
+ if(save)saveState()
+ devRenderPanel()
+ return true
+}
+function devCompleteCurrentLevel(){
+ const info=missions.levelInfo(),level=devNivel(info.id)
+ const done=new Set(missions.snapshot().completed)
+ for(const id of level?level.preguntas||[]:[])done.add(id)
+ devSetCompleted([...done])
+ const now=missions.levelInfo()
+ msg('Nivel '+info.id+' completado (dev) · Nivel actual: '+now.id+' · '+now.nombre)
+ devRenderPanel()
+ return now
+}
+function devOpenAll(){
+ devSetCompleted(NIVELES.flatMap(n=>n.preguntas))
+ msg('Todos los niveles abiertos (dev)')
+ devRenderPanel()
+ return missions.levelInfo()
+}
+function devResetSession(){
+ newGame()
+ devRenderPanel()
+ msg('Partida de desarrollo reiniciada')
+ return true
+}
+function devToggleQuestion(id){
+ const q=PREGUNTAS.find(x=>x.id===id)
+ if(!q)return false
+ const done=new Set(missions.snapshot().completed)
+ if(done.has(id))done.delete(id);else done.add(id)
+ devSetCompleted([...done])
+ devRenderPanel()
+ return true
+}
+function devPanelEl(){
+ return typeof document!=='undefined'&&typeof document.getElementById==='function'?document.getElementById('devPanel'):null
+}
+function devEnsurePanel(){
+ if(typeof document==='undefined'||!document.body||typeof document.createElement!=='function')return null
+ let panel=devPanelEl()
+ if(panel)return panel
+ panel=document.createElement('aside');panel.id='devPanel'
+ panel.innerHTML='<div class="dev-head"><strong>🛠 Depuración</strong><span id="devActual"></span><button type="button" id="devCollapse" title="Plegar">▾</button></div>'+
+  '<div class="dev-body"><label class="dev-row">Nivel <select id="devSelect" aria-label="Ir a un nivel"></select></label>'+
+  '<div class="dev-btns"><button type="button" id="devCompletar">✓ Completar nivel</button><button type="button" id="devTodo">Abrir todos</button><button type="button" id="devReiniciar">↺ Reiniciar</button></div>'+
+  '<ul id="devPreguntas"></ul><p class="dev-nota">Ranura dev · no toca tu partida real · <code>?dev=1&amp;nivel=N</code></p></div>'
+ document.body.append(panel)
+ const style=document.createElement('style');style.id='devStyle'
+ style.textContent='#devPanel{position:fixed;right:12px;bottom:12px;z-index:9999;width:min(370px,calc(100vw - 24px));max-height:min(72vh,560px);display:flex;flex-direction:column;background:#0e1f24f2;color:#eaf5f2;border:1px solid #f0c66a99;border-radius:12px;font:13px/1.35 system-ui,sans-serif;box-shadow:0 8px 28px #0008;overflow:hidden}'+
+  '#devPanel.plegado .dev-body{display:none}'+
+  '#devPanel .dev-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#15343cdd;border-bottom:1px solid #f0c66a44}'+
+  '#devPanel .dev-head strong{white-space:nowrap}#devPanel #devActual{flex:1;font-size:11.5px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+  '#devPanel #devCollapse{border:0;background:transparent;color:#ffcf70;font-size:15px;cursor:pointer;padding:0 4px}'+
+  '#devPanel .dev-body{display:flex;flex-direction:column;gap:7px;padding:9px 10px 8px;overflow:auto}'+
+  '#devPanel .dev-row{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.95}'+
+  '#devPanel select{flex:1;min-width:0;background:#0b191d;color:#eaf5f2;border:1px solid #ffffff33;border-radius:7px;padding:4px 6px;font:inherit}'+
+  '#devPanel .dev-btns{display:flex;flex-wrap:wrap;gap:5px}'+
+  '#devPanel button{background:#1d4a45;color:#f3fbf8;border:1px solid #64bfa866;border-radius:7px;padding:4px 8px;font:inherit;cursor:pointer}'+
+  '#devPanel button:hover{background:#28615a}'+
+  '#devPanel #devPreguntas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;overflow:auto}'+
+  '#devPanel #devPreguntas label{display:flex;align-items:flex-start;gap:6px;font-size:12px;cursor:pointer}'+
+  '#devPanel #devPreguntas input{margin-top:2px;flex:none}'+
+  '#devPanel .dev-nota{margin:0;font-size:10.5px;opacity:.65}'
+ ;(document.head||document.body).append(style)
+ panel.addEventListener('change',ev=>{
+  const t=ev.target
+  if(t&&t.id==='devSelect'){const id=Number(t.value);if(devJumpToLevel(id))msg('Nivel '+id+' abierto (dev)')}
+  else if(t&&t.dataset&&t.dataset.q)devToggleQuestion(Number(t.dataset.q))
+ })
+ panel.addEventListener('click',ev=>{
+  const t=ev.target&&typeof ev.target.closest==='function'?ev.target.closest('button'):null
+  if(!t)return
+  if(t.id==='devCollapse'){panel.classList.toggle('plegado');t.textContent=panel.classList.contains('plegado')?'▸':'▾'}
+  else if(t.id==='devCompletar')devCompleteCurrentLevel()
+  else if(t.id==='devTodo')devOpenAll()
+  else if(t.id==='devReiniciar'){if(confirmAction('¿Reiniciar la partida de desarrollo?'))devResetSession()}
+ })
+ return panel
+}
+function devRenderPanel(){
+ const panel=devPanelEl()
+ if(!panel||typeof panel.querySelector!=='function')return
+ const level=missions.levelInfo()
+ const actual=panel.querySelector('#devActual')
+ if(actual)actual.textContent='Nivel '+level.id+' · '+level.nombre+' · '+level.done+'/'+level.total
+ const sel=panel.querySelector('#devSelect')
+ if(sel){
+  sel.replaceChildren()
+  for(const n of NIVELES){
+   const info=missions.levelInfo(n.id)
+   const opt=document.createElement('option')
+   opt.value=String(n.id);opt.textContent=n.id+' · '+n.nombre+' ('+info.done+'/'+info.total+')'
+   if(n.id===level.id)opt.selected=true
+   sel.append(opt)
+  }
+ }
+ const list=panel.querySelector('#devPreguntas')
+ if(list){
+  list.replaceChildren()
+  const levelDef=devNivel(level.id)
+  for(const id of (levelDef?levelDef.preguntas:[])){
+   const q=PREGUNTAS.find(x=>x.id===id);if(!q)continue
+   const li=document.createElement('li'),lab=document.createElement('label')
+   const cb=document.createElement('input');cb.type='checkbox';cb.checked=missions.has(id);cb.dataset.q=String(id)
+   const txt=document.createElement('span');txt.textContent=id+' · '+q.pregunta
+   lab.title='Respuesta canónica: '+q.respuesta_canonica
+   lab.append(cb,txt);li.append(lab);list.append(li)
+  }
+ }
+}
+function iniciarModoDesarrollador(restored){
+ if(!devMode)return false
+ finishStartScreen()
+ if(devQuery.nivel)devJumpToLevel(devQuery.nivel)
+ else if(restored){
+  if(typeof dress==='function')dress()
+  updateSaveStatus();devRenderPanel()
+ }else newGame()
+ devEnsurePanel();devRenderPanel()
+ msg('Modo desarrollador · nivel '+missions.levelInfo().id+' · añade &nivel=N para abrir otro')
+ return true
+}
 mark('listo')
 showPerfPanel()
-restoreState()
+const restoredAtStart=restoreState()
 showStartScreen()
 decodeHashLink()
+iniciarModoDesarrollador(restoredAtStart)
 if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
  // Precarga escalonada tras mostrar la pantalla inicial: el primer fotograma
  // llega antes y los interiores quedan listos sin bloquear la entrada.

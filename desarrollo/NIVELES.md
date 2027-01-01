@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 30 de diciembre de 2026 · versión 0.71.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. Los códigos de nivel y las expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
+**Estado a 1 de enero de 2027 · versión 0.72.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Los códigos de nivel y las expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
 
 ## Idea general
 
@@ -139,6 +139,21 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 | — | Máquina de teletransporte | Idea futura, sin nivel asignado | — |
 
 Los datos viven en [nivelesLight.js](nivelesLight.js) (`NIVELES_LIGHT`, `DESBLOQUEOS_FUTUROS`, `estadoLight()`) y en el generado `nivelesPreguntas.js`; el nivel se abre cuando el anterior está completo (todas sus preguntas acertadas). Para añadir un nivel de solo habilidad basta declarar `desbloqueos` con entradas `{tipo:'habilidad', ...}` y sin `zona`; para añadir un desbloqueo futuro, a `DESBLOQUEOS_FUTUROS`.
+
+## Modo desarrollador y estrategia de depuración (0.72.0)
+
+Para depurar sin repetir las 45 preguntas cada vez hay tres herramientas complementarias:
+
+1. **Preguntas y validador: [light.html](../light.html).** Solo texto, sin 3D: muestra los 9 niveles, permite saltar de nivel (marca los anteriores como completados), completar todo, reiniciar y desplegar la solución y los datos de cada pregunta. Es la vía rápida para revisar enunciados, respuestas aceptadas, descartes y desbloqueos.
+2. **Juego 3D: modo desarrollador (`?dev=1`).** Añade el parámetro a `Medina.html` o `index.html`:
+   - `?dev=1&nivel=N` (N = 1–9): abre directamente el nivel N con los anteriores completados, las zonas abiertas hasta N, el paquete del nivel con 0/5 y sus 3 primeras preguntas reveladas, y teletransporta al jugador al punto `inicio` del nivel. Las zonas posteriores siguen cerradas.
+   - `?dev=1` sin `nivel`: retoma la ranura de desarrollo o, si no existe, empieza en el nivel 1.
+   - En la esquina inferior derecha aparece un **panel de depuración** plegable: selector de nivel, lista de las 5 preguntas del nivel actual con casilla para marcarlas o desmarcarlas (marcar revela la siguiente y, al marcar la quinta, abre el nivel siguiente), botones **Completar nivel**, **Abrir todos** y **Reiniciar**.
+   - **Ranura separada:** el progreso de desarrollo se guarda en `medina.partida.3.dev` (`DEV_SLOT='dev'`), que no aparece en las ranuras del jugador ni toca la partida principal (`medina.partida.3.principal`). Sin `?dev=1` no existe panel ni atajo alguno.
+   - Cada nivel define `inicio` en [nivelesDatos.js](nivelesDatos.js): punto dentro de su zona y transitable que usan el teletransporte y las pruebas.
+3. **Pruebas automáticas: `npm test`.** El bloque `Modo desarrollador (?dev=1) (0.72.0)` de [testtail](testtail) comprueba la URL, los nueve `inicio`, el salto y teletransporte, el cierre de zonas posteriores, las operaciones del panel, la ranura dev y la restauración.
+
+Al añadir un nivel nuevo: declara su `inicio` en `nivelesDatos.js`, añade su paquete a `preguntas.xlsx` (columna `nivel`) y ejecuta `npm test && npm run build`; después abre `?dev=1&nivel=N` para revisarlo en 3D sin jugar los anteriores.
 
 ## Códigos de nivel (continuación tipo juego antiguo)
 

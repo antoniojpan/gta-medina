@@ -3069,3 +3069,89 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!usingScooter&&!playerScooter.visible&&!scooterUnlocked())
  console.log('Patinete eléctrico: disponible desde el nivel 3, botón táctil y tecla P, más rápido, baja al entrar en edificios, guardado y reinicio OK')
 }
+
+// Modo desarrollador (?dev=1): saltar a cualquier nivel sin responder las
+// preguntas, con ranura de guardado separada de la partida principal (0.72.0).
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ const prevSlot=currentSlot
+ currentSlot=DEV_SLOT
+ // Lectura de parámetros: sin dev=1 no se activa nada.
+ assert.deepEqual(parseDevQuery(''),{activo:false,nivel:0})
+ assert.deepEqual(parseDevQuery('?nivel=6'),{activo:false,nivel:0})
+ assert.deepEqual(parseDevQuery('?dev=0&nivel=6'),{activo:false,nivel:0})
+ assert.deepEqual(parseDevQuery('?dev=1'),{activo:true,nivel:0})
+ assert.deepEqual(parseDevQuery('?dev=1&nivel=6'),{activo:true,nivel:6})
+ assert.deepEqual(parseDevQuery('?dev=1&nivel=99'),{activo:true,nivel:0})
+ assert.deepEqual(parseDevQuery('?dev=1&nivel=abc'),{activo:true,nivel:0})
+ // Los nueve niveles definen un inicio válido, transitable y dentro de zona.
+ devResetSession();journal.close()
+ devOpenAll()
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6,7,8,9])
+ assert.equal(missions.levelInfo().id,9);assert(missions.levelInfo().complete)
+ for(const n of NIVELES){
+  assert(Array.isArray(n.inicio)&&n.inicio.length>=2,'Falta inicio del nivel '+n.id)
+  assert(inZone(n.inicio[0],n.inicio[1])&&free(n.inicio[0],n.inicio[1]),'Inicio de nivel '+n.id+' no transitable: '+n.inicio)
+ }
+ // Saltar a un nivel: marca los anteriores, cierra los posteriores y teletransporta.
+ assert(devJumpToLevel(6))
+ assert.equal(missions.levelInfo().id,6)
+ assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6])
+ for(let lvl=1;lvl<6;lvl++)for(const id of NIVELES.find(n=>n.id===lvl).preguntas)assert(missions.has(id))
+ for(const id of NIVELES.find(n=>n.id===6).preguntas)assert(!missions.has(id))
+ assert(!inZone(...NIVELES.find(n=>n.id===7).inicio)&&!inZone(...NIVELES.find(n=>n.id===9).inicio),'Al abrir el nivel 6 las zonas 7–9 deben seguir cerradas')
+ assert.equal(x,NIVELES.find(n=>n.id===6).inicio[0]);assert.equal(z,NIVELES.find(n=>n.id===6).inicio[1])
+ assert(inZone(x,z)&&free(x,z),'El jugador debe quedar en un punto transitable del nivel 6')
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),NIVELES.find(n=>n.id===6).preguntas.slice(0,3))
+ hud(3100)
+ assert.equal(ui.level.textContent,'Nivel 6 · El Castillo')
+ assert.equal(ui.count.innerText,'0 / 5')
+ // Solo se escribe la ranura dev; la partida principal no se toca.
+ assert(mem.has('medina.partida.3.dev'),'El salto debe guardar en la ranura dev')
+ assert(!mem.has('medina.partida.3.principal'),'La ranura principal no debe tocarse en modo desarrollador')
+ assert(!listSlots().some(s=>s.id===DEV_SLOT),'La ranura dev no debe aparecer entre las ranuras del jugador')
+ // Marcar y desmarcar una pregunta concreta revela la cuarta al acertar.
+ const q6=NIVELES.find(n=>n.id===6).preguntas[0]
+ assert(devToggleQuestion(q6))
+ assert(missions.has(q6));assert.equal(missions.levelInfo().done,1)
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),NIVELES.find(n=>n.id===6).preguntas.slice(1,4))
+ assert(devToggleQuestion(q6))
+ assert(!missions.has(q6));assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.availableQuestions().map(q=>q.id),NIVELES.find(n=>n.id===6).preguntas.slice(0,3))
+ // Completar el nivel actual abre el siguiente sin responder.
+ devCompleteCurrentLevel()
+ assert.equal(missions.levelInfo().id,7);assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6,7])
+ assert(inZone(...NIVELES.find(n=>n.id===7).inicio),'Al completar el nivel 6 debe abrirse el 7')
+ // Volver a saltar al 6 cierra otra vez el 7.
+ assert(devJumpToLevel(6))
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6])
+ assert(!inZone(...NIVELES.find(n=>n.id===7).inicio))
+ assert(!devJumpToLevel(99),'Un nivel inexistente debe rechazarse')
+ assert.equal(missions.levelInfo().id,6)
+ // Abrir todos deja los nueve niveles completos y todas las zonas abiertas.
+ devOpenAll()
+ assert.equal(missions.levelInfo().id,9);assert(missions.levelInfo().complete)
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6,7,8,9])
+ for(const n of NIVELES)assert(inZone(n.inicio[0],n.inicio[1]))
+ // Reiniciar deja una partida nueva en el nivel 1 y en La Alameda.
+ devResetSession();journal.close()
+ assert.equal(missions.levelInfo().id,1);assert.equal(missions.levelInfo().done,0)
+ assert.deepEqual(missions.unlockedLevels(),[1]);assert.equal(x,2);assert.equal(z,4)
+ for(const n of NIVELES.filter(n=>n.id>1))assert(!inZone(n.inicio[0],n.inicio[1]))
+ assert(!mem.has('medina.partida.3.principal'),'Reiniciar en dev tampoco toca la partida principal')
+ // Guardado y restauración de la ranura dev con dos aciertos en el nivel 5.
+ assert(devJumpToLevel(5))
+ for(const id of NIVELES.find(n=>n.id===5).preguntas.slice(0,2))assert(devToggleQuestion(id))
+ saveState()
+ missions.reset();syncLevelZones()
+ assert(!inZone(...NIVELES.find(n=>n.id===5).inicio))
+ assert(restoreState())
+ assert.equal(missions.levelInfo().id,5);assert.equal(missions.levelInfo().done,2)
+ assert(inZone(x,z),'Al restaurar la ranura dev debe volver al nivel 5')
+ assert(!mem.has('medina.partida.3.principal'))
+ currentSlot=prevSlot
+ console.log('Modo desarrollador (?dev=1): salto de nivel sin responder, teletransporte, marcar/completar preguntas, abrir todos, reiniciar y ranura dev separada OK')
+}

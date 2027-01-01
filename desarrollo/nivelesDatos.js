@@ -9,6 +9,8 @@ export const NIVEL_1={
  // Zona transitable del nivel 1: Alameda, Plaza de España y Ayuntamiento,
  // Plaza de la Libertad y Plaza de Abastos, con sus calles de enlace.
  polygon:[[-48,-82],[40,-82],[40,95],[-48,95]],
+ // Punto de inicio y teletransporte del modo desarrollador (?dev=1&nivel=N).
+ inicio:[2,4],
  lugares:['La Alameda','Ayuntamiento','Plaza de Abastos'],
  // Paquete de 5 preguntas curadas del nivel 1. Los IDs y su orden salen de la
  // columna «nivel» de preguntas.xlsx (generada a nivelesPreguntas.js): son
@@ -26,6 +28,7 @@ export const NIVEL_2={
  // Calle Victoria. Se abre al completar las 5 preguntas del nivel 1 y linda
  // con la zona 1 en z = -82.
  polygon:[[-45,-200],[85,-200],[85,-82],[-45,-82]],
+ inicio:[-14.4,-102.5],
  lugares:['Calle San Juan','Iglesia de la Victoria','Monasterio de San Cristóbal y Santa Rita'],
  preguntas:[...PREGUNTAS_POR_NIVEL[2]],
  novedades:[
@@ -42,6 +45,7 @@ export const NIVEL_3={
  // zona 2 (x = 85), Arco de Belén, Calle Cilla, Plaza de la Iglesia Mayor y
  // entorno de Santa María la Coronada. Se abre al completar el nivel 2.
  polygon:[[85,-150],[120,-190],[200,-180],[200,-95],[150,-60],[105,-60],[100,-80],[85,-95]],
+ inicio:[151.9,-161.7],
  lugares:['Portada de la Iglesia Mayor','Arco de Belén'],
  preguntas:[...PREGUNTAS_POR_NIVEL[3]],
  novedades:[
@@ -58,6 +62,7 @@ export const NIVEL_4={
  // Zona 4: Plazuela de las Descalzas, convento de las Monjas de Arriba,
  // corredor de Calle Alarcón, Puerta del Sol y plazoleta de la muralla.
  polygon:[[110,-175],[230,-175],[230,-360],[110,-360]],
+ inicio:[166,-250],
  lugares:['Plazuela de las Descalzas','Convento de las Descalzas · Monjas de Arriba','Puerta del Sol'],
  preguntas:[...PREGUNTAS_POR_NIVEL[4]],
  novedades:[
@@ -73,6 +78,7 @@ export const NIVEL_5={
  // Zona 5: plazuela, atrio, iglesia, patio y campanario de Santiago el Mayor,
  // enlazada con Calle San Juan y Calle Herrete.
  polygon:[[-250,-195],[-25,-195],[-25,-315],[-250,-315]],
+ inicio:[-184.19,-254.81],
  lugares:['Iglesia de Santiago','Plazuela de Santiago','Patio de Santiago','Campanario de Santiago'],
  preguntas:[...PREGUNTAS_POR_NIVEL[5]],
  novedades:[
@@ -88,6 +94,7 @@ export const NIVEL_6={
  // Zona 6: cerro del Castillo, fortificaciones, cisternas, muralla oeste,
  // molino de viento y calles de acceso desde la zona 3.
  polygon:[[88,-185],[335,-185],[335,140],[88,140]],
+ inicio:[271,78],
  lugares:['El castillo','Molino del cerro del Castillo'],
  preguntas:[...PREGUNTAS_POR_NIVEL[6]],
  novedades:[
@@ -103,6 +110,7 @@ export const NIVEL_7={
  // Zona 7: Calle Álamo desde el sur de Santiago, Arco de la Pastora, Fuente
  // Salada, El Show de Tapas, Calle Salada y Plaza del Punto.
  polygon:[[-170,-305],[-25,-305],[-25,-525],[-170,-525]],
+ inicio:[-57.5,-389],
  lugares:['Arco de la Pastora','Fuente Salada','Plaza del Punto','El Show de Tapas'],
  preguntas:[...PREGUNTAS_POR_NIVEL[7]],
  novedades:[
@@ -124,6 +132,7 @@ export const NIVEL_8={
   [[-229.2,-839],[-231.5,-841.7],[-244.8,-861.2],[-251.3,-870.9],[-268.1,-896.3],[-269.7,-900.4],[-274.6,-922.6],[-277.5,-933.1],[-281.5,-947.4],[-285.7,-958],[-287.4,-961],[-286.2,-966.1],[-283.5,-967.9],[-281.4,-973.1],[-291.8,-976.9],[-292.5,-974.3],[-296.2,-970.9],[-298.4,-960.6],[-295.9,-953.8],[-291.9,-944],[-288.1,-930.1],[-285.2,-920],[-280.3,-897.6],[-277.5,-890.5],[-260.5,-864.9],[-254,-855],[-240.5,-835.3],[-237.4,-831.8]],
   [[-300,-968],[-150,-968],[-150,-1060],[-300,-1060]]
  ],
+ inicio:[-238.5,-1001.5],
  lugares:['Pabellón Barucio Caropo','Parque El Caminillo','Paseo de la Feria'],
  preguntas:[...PREGUNTAS_POR_NIVEL[8]],
  novedades:[
@@ -138,6 +147,7 @@ export const NIVEL_9={
  // Zona 9: conjunto de San Juan de Dios, su iglesia, instituto, pabellón
  // oeste, anexo y plaza, al final de Calle San Juan de Dios.
  polygon:[[-385,-880],[-250,-880],[-250,-985],[-385,-985]],
+ inicio:[-288,-912],
  lugares:['San Juan de Dios','Iglesia de San Juan de Dios','Instituto San Juan de Dios'],
  preguntas:[...PREGUNTAS_POR_NIVEL[9]],
  novedades:[

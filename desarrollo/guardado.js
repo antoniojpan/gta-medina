@@ -2,6 +2,9 @@
 // copias JSON y códigos/enlaces comprimidos con suma de comprobación.
 export const SAVE_VERSION=3
 export const PRIMARY_SLOT='principal'
+// Ranura propia del modo desarrollador (?dev=1): no aparece en listSlots ni
+// sustituye a la partida principal.
+export const DEV_SLOT='dev'
 export const SLOT_IDS=['principal','ranura-1','ranura-2','ranura-3']
 export const SLOT_NAMES={principal:'Partida principal','ranura-1':'Ranura 1','ranura-2':'Ranura 2','ranura-3':'Ranura 3'}
 export const SLOT_KEY_PREFIX='medina.partida.3.'
@@ -69,7 +72,7 @@ export function loadSlot(id){
 }
 
 export function writeSlot(id,save){
- const s=storage();if(!s||!SLOT_IDS.includes(id)||!save)return null
+ const s=storage();if(!s||!(SLOT_IDS.includes(id)||id===DEV_SLOT)||!save)return null
  try{s.setItem(slotKey(id),JSON.stringify(save));return save}catch{return null}
 }
 
