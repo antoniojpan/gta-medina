@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 1 de enero de 2027 · Versión 0.73.0**
+**Estado a 1 de enero de 2027 · Versión 0.73.1**
 
 **Controles táctiles** · [Joystick en móvil 0.65.0](desarrollo/referencias/joystick-0.65.0.jpg)
 
@@ -919,9 +919,17 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Comprobación en navegador.** Chrome sin interfaz con `Medina.html?dev=1&nivel=9` y **Completar nivel** (45/45): el plano muestra todo el mapa sin sombreado de zona y anuncia «Todo el mapa de Medina Sidonia abierto. Elige una calle o toca el plano.»; vista: [plano completo](desarrollo/referencias/mapa-completo-nivel9-0.73.0.jpg).
 - **Pendiente.** Decidir con Antonio la entrada al pasado (recomendado Arco de la Pastora/Fuente Salada), la época y el disparador del nivel 10; no implementar hasta entonces.
 
+### Investigación de la época óptima para el viaje al tiempo · 1 de enero de 2027 · versión 0.73.1
+
+- **Encargo.** Antonio pidió investigar qué época es óptima para visitar en el viaje al tiempo, con la mayor cantidad de monumentos ya construidos y una fecha significativa.
+- **Investigación.** [NIVELES.md](desarrollo/NIVELES.md#época-óptima-para-visitar-investigación-1-de-enero-de-2027) recoge la cronología constructiva y las fechas significativas con fuentes (Turismo de Medina Sidonia, BOE, tesis de la UC3M y de la US, estudio arqueológico de la muralla). Conclusión: **1492** es el óptimo si se exige una ciudad dentro de la muralla (muralla y puertas, castillo nuevo terminado, Iglesia Mayor mudéjar, Santiago en transición, Fuente Salada; año mayor y fin de la rivalidad Guzmán–Ponce de León); **25 de marzo de 1472** (título de Ciudad) es la fecha local más significativa, con el castillo aún en obras; **1709–1728** es el máximo de monumentos actuales construidos, pero la ciudad ya había desbordado la muralla desde el siglo XVI.
+- **Documentación y versión.** [README.md](README.md), [desarrollo/README.md](desarrollo/README.md), [NIVELES.md](desarrollo/NIVELES.md), [package.json](desarrollo/package.json), [package-lock.json](desarrollo/package-lock.json), [page.html](desarrollo/page.html), [lightPage.html](desarrollo/lightPage.html) y [lightMain.js](desarrollo/lightMain.js) suben a 0.73.1. Sin cambios de código de juego.
+- **Pruebas y compilación.** `npm test` supera toda la batería. `npm run build` regenera `Medina.html` (3.844.411 bytes), `index.html` (36.321 bytes), `light.html` (236.291 bytes), 14 chunks y `sw.js` con caché `medina-0.73.1-89ddde7b4c`; MD5 de `Medina.html` `9a76551246bb8dfc288698b9c6c4dd6c`, `index.html` `aaed11a6426f9cd18383828e1e80b24f`, `light.html` `1783d1c238bff8ea936936fff21a6ebf` y `sw.js` `2d66ff31a2a472b219f28a42317bb85c`.
+- **Pendiente.** Decidir con Antonio la fecha definitiva (recomendado 1492), la entrada al pasado (recomendado Arco de la Pastora/Fuente Salada) y el disparador; no implementar hasta entonces.
+
 ## 5. Trabajo pendiente y continuidad
 
-**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
+**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Época recomendada para visitar: 1492 (investigación en 0.73.1). [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 

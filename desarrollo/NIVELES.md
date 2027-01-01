@@ -141,6 +141,40 @@ El nivel 10 es el siguiente nivel acordado; el 11 es una expansión posterior si
 
 **Recomendación provisional:** **Arco de la Pastora (Puerta de la Salada)**, por antigüedad, simbolismo, conservación y por ser una puerta física al recinto amurallado. La Fuente Salada sirve además como pista visible (agua que nace al pie de la muralla) y permite un disparador tangible sin inventar un botón moderno. Si se prefiere una entrada vinculada al tiempo, la **Puerta del Sol** es la alternativa temática; si se prefiere el corazón cristiano medieval, **Arco de Belén + Iglesia Mayor**.
 
+### Época óptima para visitar (investigación, 1 de enero de 2027)
+
+**Criterio:** que la ciudad siga encerrada en la muralla, que estén ya construidos el mayor número de monumentos posible y que la fecha sea significativa.
+
+**Cronología de construcción (fuentes: Turismo de Medina Sidonia, BOE, tesis doctorales y estudios arqueológicos citados al final).**
+
+| Monumento | Fecha clave |
+|---|---|
+| Muralla urbana y puertas (Salada/Pastora, Belén, Sol, Jerez y postigos) | Medieval islámica; bula de Nicolás V en 1453 y campaña del II duque para reparar murallas y castillo; el dibujo de Barrantes Maldonado (1541) muestra el recinto completo |
+| Arco de la Pastora / Puerta de la Salada | Siglo X (califal) |
+| Arco de Belén | Puerta original islámica; el hueco actual es de finales del siglo XVI o principios del XVII |
+| Puerta del Sol | Original medieval; la forma actual es de la remodelación del siglo XIX |
+| Castillo | *Castellum* romano (siglo I a. C.), alcázar islámico (siglo XI) y castillo medieval desde mediados del siglo XV por el II duque Enrique de Guzmán (bula de 1453), culminado en vida de este († 1492) |
+| Iglesia Mayor de Santa María la Coronada | Sobre la mezquita; iglesia mudéjar desde finales del siglo XIV; el edificio gótico-plateresco actual se inicia en 1514/1518 y se termina en 1615; torre en 1623 |
+| Iglesia de Santiago | Ermita/parroquia desde finales del siglo XIV; fábrica actual entre finales del XV y principios del XVI; reformas en 1636 y 1726 |
+| Caballerizas del Duque | Siglo XVI |
+| San Juan de Dios e Iglesia de la Victoria | Fundación en 1579 extramuros; permuta en 1650; templos actuales de finales del XVII (Victoria 1676–1709; San Juan de Dios reformado en la misma época) |
+| Convento de San Cristóbal y Santa Rita (Monjas de Abajo) | Beaterío desde 1490 en la ermita extramuros de San Cristóbal; convento actual en el centro 1646–1651 |
+| Convento de las Descalzas (Monjas de Arriba) | Fundado en 1687; obras entre 1688 y 1692 |
+| Ayuntamiento | Obras desde 1673 (primer cabildo en 1677); ampliación 1728–1778; última planta en el siglo XIX |
+| Plaza de Abastos | 1871 |
+
+**Cuándo empieza a desbordar la muralla:** ya en la primera mitad del siglo XVI el vecindario había abierto postigos y formado arrabales a la salida de las puertas; los estudios urbanos sitúan la expansión extramuros a partir del siglo XVI. Por tanto, una ciudad «limitada a la muralla y su interior» obliga a quedarse, como máximo, en torno a 1500.
+
+**Fechas significativas:** 1440 (señorío de la Casa de Guzmán), 1444–1445 (título de duque), 1453 (bula de Nicolás V para el castillo y las murallas), **25 de marzo de 1472** (Enrique IV otorga a Medina Sidonia el **título de Ciudad** en Badajoz), 14 de abril de 1472 (licencia para que el cabildo catedralicio de Cádiz resida en Medina), 27 de diciembre de 1473 (toma temporal de la villa por Rodrigo Ponce de León), 1492 (muerte del II duque Enrique de Guzmán y de su rival Rodrigo Ponce de León; fin de las guerras señoriales; año de 1492), 1515 (ordenanza para impedir que se sacara piedra de las murallas).
+
+**Conclusión.**
+
+- **Óptimo si se exige ciudad limitada a la muralla: 1492 (finales del siglo XV).** Es el último momento con la ciudad todavía intramuros y reúne ya la muralla y sus puertas, el castillo nuevo terminado en vida del II duque († 1492), la Iglesia Mayor mudéjar con su claustro, la iglesia de Santiago en su fábrica de transición y la Fuente Salada. Además 1492 es una fecha mayor (conquista de Granada, viaje de Colón) y localmente cierra la rivalidad entre Guzmanes y Ponce de León con la muerte de ambos señores.
+- **Fecha local más significativa: 25 de marzo de 1472**, título de Ciudad (y cabildo catedralicio en abril). Tiene un monumento menos: el castillo ducal está en obras y el alcázar islámico, arruinado.
+- **Si no se exige intramuros y se prioriza «máxima cantidad de monumentos»: 1709–1728.** Están todos los edificios actuales salvo la Plaza de Abastos (1871), pero la ciudad ya había desbordado la muralla desde el siglo XVI y las murallas se usaban como cantera, así que no cumple la premisa de la ciudad amurallada.
+
+**Fuentes principales:** [Recinto amurallado](https://www.turismomedinasidonia.es/arte-y-cultura/patrimonio-historico/recinto-amurallado), [Iglesia Mayor](https://www.turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/iglesia-santa-maria-mayor-la-coronada), [Santiago](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/santiago-el-mayor), [Victoria](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/iglesia-victoria), [San Cristóbal](https://www.turismomedinasidonia.es/arte-y-cultura/patrimonio-eclesiastico/convento-san-cristobal), [Descalzas](https://guiadigital.iaph.es/sys/productos/ClausurasCadiz/medinasidonia/jesusmariajose/conventoJesusMariaJoseFundacion.html), [Caballerizas](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-historico/caballerizas), [Ayuntamiento](https://www.turismomedinasidonia.es/arte-y-cultura/patrimonio-historico/ayuntamiento), [Castillo](https://turismomedinasidonia.es/arte-y-cultura/patrimonio-historico/castillo), [BOE-A-2002-687](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2002-687), [Guzmán. La casa ducal de Medina Sidonia…](https://e-archivo.uc3m.es/rest/api/core/bitstreams/d64a6a83-ee9b-4338-9cf2-aebfc34c8f1d/content), [representación artística y poder de los duques…](https://idus.us.es/server/api/core/bitstreams/5ac4d208-c3a7-4833-bacc-b4d519eb41f8/content) y [estudio arqueológico de la muralla](https://www.juntadeandalucia.es/cultura/tabula/bitstream/20.500.11947/26043/1/AAA_2013_398_oca%c3%b1aerdozain_victoria19_cadiz.pdf).
+
 **Qué implicará cuando se implemente.** Todo el mapa ya abierto facilita llegar a la entrada. Hará falta una versión alternativa del mundo intramuros (calles, casas y monumentos de época, muralla completa con torres y puertas, fuera de la muralla campos/huertas/arrabales), el disparador y su animación/aviso, la vuelta al presente, guardado del estado (presente/pasado), mensajes de desbloqueo del nivel 10 y pruebas en `testtail`. Las preguntas del nivel 10 y el número exacto de ellas están por definir.
 
 ## Versión light de depuración (0.71.0)
