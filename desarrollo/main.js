@@ -58,6 +58,12 @@ function parseDevQuery(search){
 const devQuery=parseDevQuery(typeof location!=='undefined'?location.search:'')
 const devMode=devQuery.activo
 let currentSlot=devMode?DEV_SLOT:PRIMARY_SLOT
+// Viaje al tiempo (nivel 10, Medina Sidonia 1728). Se desbloquea al completar
+// el nivel 9 y la entrada está en el Arco de la Pastora / Fuente Salada.
+const VIAJE_1728={x:-61.2,z:-392.2,r:8,anio:1728}
+const NIVELES_1728=[1,2,3,4,5,6,7]
+let en1728=false
+let portalSprite=null
 const roads=[...baseRoads,...puntoRoads]
 const namedRoads=[...roads,...MURALLA_ROADS]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
@@ -954,6 +960,7 @@ const groundGrid=grid.slice()
 let driving=null,viewOffset=0,shoulder=0,usingScooter=false
 function parkObstacles(except){
  grid.set(groundGrid)
+ if(en1728)return
  for(const car of cars)if(car!==except)poly(outline(car),.47,[],false)
 }
 parkObstacles(null)
@@ -1034,7 +1041,7 @@ function currentPose(){
 function exportSnapshot(){
  return {pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
   distance:+odometer.toFixed(3),missions:missions.snapshot(),scooter:!!usingScooter,
-  showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
+  viaje:!!en1728,showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
 }
 function updateSaveStatus(){
  const el=$('saveStatus');if(!el)return
@@ -1048,7 +1055,7 @@ function saveState(){
 }
 function applyPose(data){
  const num=v=>typeof v==='number'&&Number.isFinite(v),savedFirst=!!data.first
- if(data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
+ if(!en1728&&data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
   const car=Number.isInteger(data.car)?cars[data.car]:null
   if(car&&inZone(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inZone)){
    for(const other of cars)other.reset()
@@ -1082,7 +1089,8 @@ function applyPose(data){
 function applySnapshot(data){
  if(!data||typeof data!=='object')return false
  if(data.missions)missions.restore(data.missions)
- usingScooter=data.scooter===true
+ en1728=data.viaje===true&&viajeDesbloqueado()
+ usingScooter=data.scooter===true&&!en1728
  syncLevelZones()
  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
@@ -1094,6 +1102,7 @@ function applySnapshot(data){
  if(usingScooter&&(!scooterUnlocked()||insideBuilding(x,z)))usingScooter=false
  playerScooter.visible=usingScooter;updateScooterUI()
  if(typeof dress==='function')dress()
+ applyViajeVisuals()
  plan()
  return ok
 }
@@ -1127,7 +1136,8 @@ function spawn(){
 }
 function newGame(){
  waypoint=null;auto=false;showGuide=true;first=false;step=0;usingScooter=false;playerScooter.visible=false;resetJoystick()
- missions.reset();syncLevelZones();updateScooterUI();lightingRig.setTime(0);worldTime=0;odometer=0
+ en1728=false
+ missions.reset();syncLevelZones();applyViajeVisuals();updateScooterUI();lightingRig.setTime(0);worldTime=0;odometer=0
  if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
  if(typeof journal!=='undefined'&&journal&&journal.open&&typeof journal.close==='function')journal.close()
@@ -1176,7 +1186,7 @@ const START_FEATURES=[
  'Puedes visitar la Plaza de Abastos, el castillo, la muralla y el molino.',
  'Puedes cambiar a primera persona con «Hacer foto» para encuadrar monumentos y calles.',
  'Puedes usar el patín eléctrico desde el nivel 3 con el botón Patín o la tecla P; se desactiva al entrar en un edificio.',
- 'Muy pronto podrás viajar al pasado y ver cómo era la Medina antigua.',
+ 'Al completar el nivel 9 podrás viajar al Medina Sidonia de 1728 desde el Arco de la Pastora.',
  'Muy pronto podrás bajar a las cloacas romanas y entrar en el castillo.',
  'Puedes consultar al Doctor Thebussem en Calle San Juan: te dará la respuesta exacta de una pregunta abierta a cambio de kilómetros recorridos.',
  'Muy pronto habrá más secretos y logros por descubrir.'
@@ -1458,6 +1468,7 @@ function accessible(car,u,v){
  return true
 }
 function nearCar(){
+ if(en1728)return null
  let best=null,dist=Infinity
  for(const car of cars){
   const d=hypot(car.x-x,car.z-z)
@@ -1482,6 +1493,7 @@ function cancelAuto(){
  auto=false;uiTime=-200
 }
 function enterCar(car){
+ if(en1728){msg('En 1728 todavía no hay coches.');return}
  if(!accessible(car,x,z)){msg('Acércate un poco más al coche.');return}
  if(usingScooter){usingScooter=false;playerScooter.visible=false}
  driving=car;auto=false;keys={};drag=null;viewOffset=0;resetJoystick()
@@ -1507,7 +1519,7 @@ function inReach(u,v,range){
  if(hypot(x-u,z-v)>range)return false
  for(let j=1;j<=10;j++){
   const a=x+(u-x)*j/10,b=z+(v-z)*j/10
-  if(solidGrid[idx(a,b)]||cars.some(car=>covers(car,a,b,.06)))return false
+  if(solidGrid[idx(a,b)]||(!en1728&&cars.some(car=>covers(car,a,b,.06))))return false
  }
  return true
 }
@@ -1522,16 +1534,17 @@ function nearby(){
  })
  return best
 }
-function nearOracle(){return !driving&&hypot(x-ORACLE.x,z-ORACLE.z)<=ORACLE.r}
+function nearOracle(){return !en1728&&!driving&&hypot(x-ORACLE.x,z-ORACLE.z)<=ORACLE.r}
 function scooterUnlocked(){return missions.unlockedLevels().includes(3)}
 function insideBuilding(u,v){return !!(mayorRoom(u,v)||santiagoRoom(u,v)||victoriaRoom(u,v)||marketFloor(u,v)!==null)}
 function updateScooterUI(){
  const btn=$('scooter');if(!btn)return
- btn.hidden=!scooterUnlocked()||!!driving
+ btn.hidden=!scooterUnlocked()||!!driving||en1728
  btn.textContent=usingScooter?'Bajar patín':'Patín'
  btn.classList.toggle('active',!!usingScooter)
 }
 function toggleScooter(){
+ if(en1728){msg('En 1728 todavía no hay patinetes eléctricos.');return}
  if(!scooterUnlocked()){msg('El patín eléctrico se desbloquea al llegar al nivel 3.');return}
  if(driving){msg('Baja del coche para usar el patín.');return}
  if(!usingScooter){
@@ -1565,20 +1578,25 @@ function openZoneNames(){
  return missions.unlockedLevels().map(id=>NIVELES.find(n=>n.id===id)).filter(Boolean).map(n=>n.zona||n.nombre).join(' · ')
 }
 function blockedZoneMessage(placeName){
+ if(en1728)return 'Zona bloqueada · En 1728 aún no se puede salir de Medina Sidonia y sus alrededores ('+placeName+').'
  const prefix=placeName?'Zona bloqueada · '+placeName+' se abrirá en un nivel posterior.':'Zona bloqueada ·'
  return prefix+' Ahora está abierta: '+openZoneNames()+'.'
 }
 function allLevelsComplete(){
  return NIVELES.every(nivel=>nivel.preguntas.every(id=>missions.has(id)))
 }
+function viajeDesbloqueado(){return allLevelsComplete()}
 // Abre en la máscara de celdas las zonas de todos los niveles desbloqueados y
 // recalcula la conectividad y la ruta. Se llama al restaurar, al empezar y
 // después de cada cambio de preguntas (por ejemplo al completar el nivel 1).
-// Cuando el nivel 9 está completo, la máscara abre todo el mapa.
+// Cuando el nivel 9 está completo, la máscara abre todo el mapa. En 1728 la
+// máscara se cierra a los niveles 1–7 (Medina y alrededores, sin Caminillo ni
+// San Juan de Dios, que quedan fuera de la ciudad de la época).
 function syncLevelZones(){
- const ids=missions.unlockedLevels()
- const full=allLevelsComplete()
- const key=ids.join(',')+(full?',full':'')
+ const ids=en1728?NIVELES_1728.slice():missions.unlockedLevels()
+ const full=!en1728&&allLevelsComplete()
+ const key=ids.join(',')+(full?',full':'')+(en1728?',1728':'')
+ if(portalSprite)portalSprite.visible=viajeDesbloqueado()
  if(key===syncedLevelKey)return false
  syncedLevelKey=key
  openLevelIds=ids.slice()
@@ -1611,6 +1629,18 @@ const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd'),oracleB
 const oracleSprite=new T.Sprite(oracleBubble)
 oracleSprite.position.set(ORACLE.x,height(ORACLE.x,ORACLE.z)+2.95,ORACLE.z)
 oracleSprite.scale.setScalar(.62);oracleSprite.name='Dr. Thebussem';scene.add(oracleSprite)
+// Portal del viaje al tiempo (nivel 10, año 1728) sobre el Arco de la Pastora.
+const portalTex=paintTex(256,c=>{
+ c.clearRect(0,0,256,256)
+ c.fillStyle='#1b1208cc';c.beginPath();c.arc(128,128,112,0,6.3);c.fill()
+ c.lineWidth=12;c.strokeStyle='#ffcf70';c.beginPath();c.arc(128,128,96,0,6.3);c.stroke()
+ c.lineWidth=4;c.strokeStyle='#fff3c9';c.beginPath();c.arc(128,128,79,0,6.3);c.stroke()
+ c.fillStyle='#fff3c9';c.font='bold 54px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('1728',128,128)
+},1)
+portalSprite=new T.Sprite(new T.SpriteMaterial({map:portalTex,transparent:true,depthWrite:false}))
+portalSprite.position.set(-62.6,height(-62.6,-394.1)+8.9,-394.1)
+portalSprite.scale.set(3.6,3.6,1);portalSprite.name='Portal del viaje al tiempo'
+portalSprite.visible=viajeDesbloqueado();scene.add(portalSprite)
 const speakers=[...people.map(({npc,name},index)=>({npc,name,index})),...traders].map(person=>{
  const node=person.npc.m
  const sprite=node.children.find(child=>child.isSprite)||new T.Sprite(freshBubble)
@@ -1628,11 +1658,46 @@ function updateBubbles(){
   sprite.material=lead?leadBubble:fresh?freshBubble:original||freshBubble
   sprite.visible=!!(original||lead||fresh)
  }
- oracleSprite.visible=!driving&&openLevelIds.includes(2)&&hypot(x-ORACLE.x,z-ORACLE.z)<55
+ oracleSprite.visible=!en1728&&!driving&&openLevelIds.includes(2)&&hypot(x-ORACLE.x,z-ORACLE.z)<55
+}
+// --- Viaje al tiempo (nivel 10, Medina Sidonia 1728) ------------------------
+// Se desbloquea al completar el nivel 9. En 1728 se ocultan los coches, el
+// patín y el busto del Doctor Thebussem, se cierra la máscara a los niveles
+// 1–7 y se aplica una atmósfera sepia; el estado viaja en el guardado.
+function applyViajeVisuals(){
+ const on=!!en1728
+ for(const car of cars){car.root.visible=!on;if(on)car.reset()}
+ if(on){usingScooter=false;playerScooter.visible=false;updateScooterUI()}
+ if(scooter&&scooter.m)scooter.m.visible=false
+ if(portalSprite){
+  portalSprite.visible=viajeDesbloqueado()
+  portalSprite.material.color.setHex(on?0x9fe7ff:0xffffff)
+ }
+ if(typeof document!=='undefined'&&document.body&&document.body.classList)document.body.classList.toggle('viaje-1728',on)
+ if(canvas&&canvas.classList)canvas.classList.toggle('viaje-1728',on)
+ const badge=$('timeTravelBadge');if(badge)badge.hidden=!on
+}
+function nearViaje(){return !driving&&viajeDesbloqueado()&&hypot(x-VIAJE_1728.x,z-VIAJE_1728.z)<=VIAJE_1728.r}
+function viajarEnTiempo(){
+ if(!viajeDesbloqueado()){msg('El viaje al tiempo se desbloquea al completar el nivel 9.');return false}
+ if(driving){msg('Baja del coche para viajar al tiempo.');return false}
+ en1728=!en1728
+ if(en1728){
+  usingScooter=false;playerScooter.visible=false;auto=false;waypoint=null;keys={};drag=null
+  resetJoystick();updateScooterUI()
+ }
+ applyViajeVisuals()
+ syncLevelZones()
+ refreshGrid(driving||null);plan()
+ saveState()
+ if(typeof journal!=='undefined'&&journal&&journal.viajeTiempo)journal.viajeTiempo(en1728)
+ else msg(en1728?'Viaje al tiempo · Medina Sidonia, 1728':'De vuelta en 2027',4800)
+ return true
 }
 function action(){
  if(open||journal.open)return
  if(driving){leaveCar();return}
+ if(nearViaje()){viajarEnTiempo();return}
  const clues=investigations()
  if(clues.length){journal.investigate(clues);return}
  const item=nearby()
@@ -1682,7 +1747,7 @@ function mapToggle(){
  for(const id of ['missions','tools','atlas','joystick','pedals'])$(id).inert=open
  if(open){
   const level=missions.levelInfo()
-  $('mapStatus').textContent=fullMapOpen?(driving?'La ruta verde es peatonal. Puedes marcar cualquier destino del mapa.':'Todo el mapa de Medina Sidonia abierto. Elige una calle o toca el plano.'):(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.')
+  $('mapStatus').textContent=fullMapOpen?(driving?'La ruta verde es peatonal. Puedes marcar cualquier destino del mapa.':'Todo el mapa de Medina Sidonia abierto. Elige una calle o toca el plano.'):en1728?(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la Medina de 1728.':'Medina Sidonia en 1728. Elige una calle o toca el plano dentro de la zona dorada.'):(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.')
   drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
  }else{
   $('search').blur();$('atlas').focus({preventScroll:true})
@@ -2231,16 +2296,17 @@ function hud(t){
  $('phase').textContent=lightingRig.name
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
  const level=missions.levelInfo()
- $('count').innerText=level.done+' / '+level.total
+ const viajeCerca=!driving&&nearViaje()
+ $('count').innerText=en1728?'1728':level.done+' / '+level.total
  updateScooterUI()
  const levelText='Nivel '+level.id+' · '+level.nombre
- if($('level'))$('level').textContent=levelText
+ if($('level'))$('level').textContent=en1728?'Nivel 10 · Viaje al tiempo · Medina Sidonia, 1728':levelText
  const clue=!driving&&investigations()[0]
  const item=!clue&&!driving&&nearby()
  const oracle=!driving&&!clue&&!item&&nearOracle()
  const oracleState=oracle?missions.oracleStatus(odometer):null
- const close=clue||item||oracle||(!driving&&nearCar())
- $('missionCount').textContent=level.done+'/'+level.total
+ const close=clue||item||oracle||(!driving&&nearCar())||viajeCerca
+ $('missionCount').textContent=en1728?'1728':level.done+'/'+level.total
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
  $('action').classList.toggle('fresh',!!topics&&!lead)
@@ -2249,8 +2315,9 @@ function hud(t){
  $('action').classList.toggle('talk',!!item?.npc)
  $('action').classList.toggle('ready',!!close||!!driving)
  $('action').classList.toggle('oracle',!!oracle)
- $('actionText').textContent=driving?'Bajar':clue?'Investigar':item?'Hablar':oracle?'Dr. Thebussem':close?'Entrar':'Acción'
- $('task').innerText=clue?.title||(oracle?ORACLE.label:(destination()?.[0]||'Descubre Medina'))
+ $('action').classList.toggle('viaje',!!viajeCerca)
+ $('actionText').textContent=driving?'Bajar':viajeCerca?(en1728?'Volver a 2027':'Viajar a 1728'):clue?'Investigar':item?'Hablar':oracle?'Dr. Thebussem':close?'Entrar':'Acción'
+ $('task').innerText=clue?.title||(oracle?ORACLE.label:(viajeCerca?'Arco de la Pastora · Viaje al tiempo':destination()?.[0]||(en1728?'Medina Sidonia, 1728':'Descubre Medina')))
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   (driving.blockedBy==='Límite del mapa'?'Zona bloqueada':driving.blockedBy)+(driving.blocked>0?' · Retrocede':' · Avanza')
@@ -2259,8 +2326,8 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:usingScooter?'Patín eléctrico':clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):'Descubre Medina'
- $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
+ $('mode').innerText=driving?gear:viajeCerca?'Viaje al tiempo':usingScooter?'Patín eléctrico':clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):en1728?'Medina Sidonia, 1728':'Descubre Medina'
+ $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics||viajeCerca?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))
  $('altitude').innerText='Altitud aprox. '+f1(altitude+surface(x,z))+' m'
@@ -2300,7 +2367,7 @@ function frameLoop(t){
   for(let i=.35;i<dist;i+=.17){
    const u=x-s*i,v=z-c*i
    const lintel=hitsMarketLintel(x-s*i*cos(pitch),y+1.62+i*sin(pitch),z-c*i*cos(pitch))
-   if(lintel||inside(u,v)&&(solidGrid[idx(u,v)]||cars.some(car=>covers(car,u,v,.12)))){
+   if(lintel||inside(u,v)&&(solidGrid[idx(u,v)]||(!en1728&&cars.some(car=>covers(car,u,v,.12))))){
     dist=max(.25,i-.25);break
    }
   }
@@ -2333,7 +2400,7 @@ function frameLoop(t){
  // Al llegar a un coche, invertir la marcha en el mismo punto de la acera.
  if(cars.some(car=>covers(car,u,v,.28))){people[i].offset=offset+PI-2*phase;return}
  npc.m.rotation.y=a+(cos(phase)<0?PI:0);npc.place(u,v);npc.pose(time*4.2+i,.7)})
- scooter.update(dt,cars,people,x,z)
+ if(en1728)scooter.m.visible=false;else scooter.update(dt,cars,people,x,z)
  if(t-uiTime>100){drawMap(false);hud(t);uiTime=t}
  renderer.render(scene,cam);$('loading').hidden=true
 }
@@ -2343,6 +2410,7 @@ function frameLoop(t){
 // (medina.partida.3.dev) para no pisar la partida real. Sin ?dev=1 no se crea
 // el panel ni se llama a ninguna de estas funciones.
 function devNivel(id){return NIVELES.find(n=>n.id===id)||null}
+function devSalirViaje(){if(en1728){en1728=false;applyViajeVisuals()}}
 function devSetCompleted(ids,{save=true}={}){
  const done=new Set((ids||[]).filter(id=>PREGUNTAS.some(q=>q.id===id)))
  const snap=missions.snapshot()
@@ -2370,6 +2438,7 @@ function devTeleport(level){
 function devJumpToLevel(id,{save=true}={}){
  const level=devNivel(id)
  if(!level)return false
+ devSalirViaje()
  const done=[]
  for(const lv of NIVELES){if(lv.id<id)done.push(...lv.preguntas);else break}
  devSetCompleted(done,{save:false})
@@ -2389,12 +2458,14 @@ function devCompleteCurrentLevel(){
  return now
 }
 function devOpenAll(){
+ devSalirViaje()
  devSetCompleted(NIVELES.flatMap(n=>n.preguntas))
  msg('Todos los niveles abiertos (dev)')
  devRenderPanel()
  return missions.levelInfo()
 }
 function devResetSession(){
+ en1728=false
  newGame()
  devRenderPanel()
  msg('Partida de desarrollo reiniciada')
@@ -2409,6 +2480,19 @@ function devToggleQuestion(id){
  devRenderPanel()
  return true
 }
+function devViajar(){
+ const target=devNivel(7).inicio
+ if(en1728){
+  x=target[0];z=target[1];refreshGrid();plan()
+  const ok=viajarEnTiempo();devRenderPanel();return ok
+ }
+ if(!viajeDesbloqueado())devOpenAll()
+ x=target[0];z=target[1];yaw=.36;pitch=.154;first=false;auto=false;keys={};resetJoystick();waypoint=null
+ if(driving){driving=null;setDrivingUI()}
+ for(const car of cars)car.reset()
+ refreshGrid();plan()
+ const ok=viajarEnTiempo();devRenderPanel();return ok
+}
 function devPanelEl(){
  return typeof document!=='undefined'&&typeof document.getElementById==='function'?document.getElementById('devPanel'):null
 }
@@ -2419,7 +2503,7 @@ function devEnsurePanel(){
  panel=document.createElement('aside');panel.id='devPanel'
  panel.innerHTML='<div class="dev-head"><strong>🛠 Depuración</strong><span id="devActual"></span><button type="button" id="devCollapse" title="Plegar">▾</button></div>'+
   '<div class="dev-body"><label class="dev-row">Nivel <select id="devSelect" aria-label="Ir a un nivel"></select></label>'+
-  '<div class="dev-btns"><button type="button" id="devCompletar">✓ Completar nivel</button><button type="button" id="devTodo">Abrir todos</button><button type="button" id="devReiniciar">↺ Reiniciar</button></div>'+
+  '<div class="dev-btns"><button type="button" id="devCompletar">✓ Completar nivel</button><button type="button" id="devTodo">Abrir todos</button><button type="button" id="devViaje">Viaje 1728</button><button type="button" id="devReiniciar">↺ Reiniciar</button></div>'+
   '<ul id="devPreguntas"></ul><p class="dev-nota">Ranura dev · no toca tu partida real · <code>?dev=1&amp;nivel=N</code></p></div>'
  document.body.append(panel)
  const style=document.createElement('style');style.id='devStyle'
@@ -2450,6 +2534,7 @@ function devEnsurePanel(){
   if(t.id==='devCollapse'){panel.classList.toggle('plegado');t.textContent=panel.classList.contains('plegado')?'▸':'▾'}
   else if(t.id==='devCompletar')devCompleteCurrentLevel()
   else if(t.id==='devTodo')devOpenAll()
+  else if(t.id==='devViaje')devViajar()
   else if(t.id==='devReiniciar'){if(confirmAction('¿Reiniciar la partida de desarrollo?'))devResetSession()}
  })
  return panel

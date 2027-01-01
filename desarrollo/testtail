@@ -3218,3 +3218,85 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(DESBLOQUEOS_FUTUROS.some(d=>d.nombre==='Máquina de teletransporte'))
  console.log('Mapa completo al completar el nivel 9: calles abiertas, aviso de viaje al tiempo, guardado/restauración y partida nueva OK')
 }
+
+// Viaje al tiempo (nivel 10, Medina Sidonia 1728) (0.74.0).
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close();syncLevelZones()
+ assert(!viajeDesbloqueado(),'El viaje al tiempo no puede estar disponible al empezar')
+ assert.equal(en1728,false)
+ assert(!portalSprite.visible,'El portal no debe verse antes de completar el nivel 9')
+ assert(!nearViaje())
+ assert(!viajarEnTiempo(),'No se puede viajar al tiempo antes de completar el nivel 9')
+ assert.equal(en1728,false)
+ // Completar los nueve niveles.
+ for(let lvl=1;lvl<=9;lvl++){
+  for(const q of missions.levelQuestions().slice()){
+   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+  }
+  syncLevelZones()
+ }
+ assert(viajeDesbloqueado(),'Al completar los nueve niveles debe desbloquearse el viaje al tiempo')
+ assert(portalSprite.visible,'El portal debe verse al completar el nivel 9')
+ assert(fullMapOpen,'En 2027 todo el mapa sigue abierto')
+ // Acercarse al Arco de la Pastora / Fuente Salada.
+ x=-57.5;z=-389;yaw=.36;keys={};auto=false;waypoint=null
+ assert(inZone(x,z)&&free(x,z),'El punto de entrada debe ser transitable')
+ assert(nearViaje(),'Cerca del Arco de la Pastora debe poder viajarse al tiempo')
+ hud(4000)
+ assert.equal(ui.actionText.textContent,'Viajar a 1728')
+ // Viajar a 1728.
+ assert(viajarEnTiempo())
+ assert.equal(en1728,true)
+ assert(fullMapOpen===false,'En 1728 el mapa se cierra a la ciudad de la época')
+ assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6,7,8,9])
+ assert(inZone(-7,-23)&&inZone(-57.5,-389),'Las zonas 1 y 7 deben estar abiertas en 1728')
+ for(const id of [8,9]){
+  const ini=NIVELES.find(n=>n.id===id).inicio
+  assert(!inZone(ini[0],ini[1]),'El nivel '+id+' queda fuera de la Medina de 1728')
+ }
+ assert(ui.chapter.textContent.includes('1728'),'El diálogo de llegada debe anunciar 1728')
+ assert(ui.story.textContent.includes('Ayuntamiento')&&ui.story.textContent.includes('Iglesia Mayor'))
+ journal.close()
+ assert(!cars[0].root.visible,'Los coches deben ocultarse en 1728')
+ assert.equal(nearCar(),null)
+ assert.equal(nearOracle(),false)
+ toggleScooter()
+ assert(ui.toast.textContent.includes('1728'),'El patín no debe funcionar en 1728')
+ hud(4100)
+ assert.equal(ui.actionText.textContent,'Volver a 2027')
+ assert(ui.level.textContent.includes('1728'))
+ assert.equal(ui.count.innerText,'1728')
+ assert.equal(ui.missionCount.textContent,'1728')
+ assert.equal(ui.timeTravelBadge.hidden,false,'Debe verse el distintivo de 1728')
+ // Guardado y restauración en 1728.
+ saveState()
+ const raw=JSON.parse(localStorage.getItem('medina.partida.3.principal'))
+ assert.equal(raw.state.viaje,true,'El guardado debe incluir viaje=true')
+ en1728=false;applyViajeVisuals();missions.reset();syncedLevelKey='';syncLevelZones();journal.close()
+ assert(restoreState())
+ assert.equal(en1728,true,'Al cargar la partida debe restaurarse el viaje a 1728')
+ assert(fullMapOpen===false)
+ assert(inZone(-7,-23))
+ for(const id of [8,9]){
+  const ini=NIVELES.find(n=>n.id===id).inicio
+  assert(!inZone(ini[0],ini[1]))
+ }
+ assert.equal(ui.timeTravelBadge.hidden,false)
+ // Volver a 2027 desde el Arco de la Pastora.
+ assert(nearViaje())
+ assert(viajarEnTiempo())
+ assert.equal(en1728,false)
+ assert(fullMapOpen===true,'Al volver a 2027 debe reabrirse todo el mapa')
+ assert(ui.chapter.textContent.includes('2027'),'El diálogo de vuelta debe anunciar 2027')
+ journal.close()
+ assert(cars[0].root.visible,'Los coches vuelven en 2027')
+ assert.equal(ui.timeTravelBadge.hidden,true)
+ // Partida nueva: se cierra el portal y el viaje.
+ newGame();journal.close();syncLevelZones()
+ assert.equal(en1728,false)
+ assert.equal(portalSprite.visible,false)
+ assert(!fullMapOpen)
+ console.log('Viaje al tiempo (nivel 10, 1728): desbloqueo tras el nivel 9, portal en el Arco de la Pastora, mapa de época, coches ocultos, guardado/restauración y vuelta a 2027 OK')
+}

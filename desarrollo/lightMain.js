@@ -1,4 +1,4 @@
-// Versión light de depuración (0.73.1): solo preguntas, validador real y
+// Versión light de depuración (0.74.0): solo preguntas, validador real y
 // desbloqueos por nivel. Se compila a ../light.html con build.py.
 import {PREGUNTAS} from './preguntas.js'
 import {comprobarRespuesta} from './misiones.js'
@@ -84,14 +84,14 @@ function renderEstado(){
  if(!e.pendientes.length&&!e.futuro.length)pend.append(el('span','nota','Nada pendiente.'))
  const sig=$('#estado-siguiente');sig.replaceChildren()
  if(e.todoCompleto){
-  sig.append('Has completado todos los niveles de esta versión light. Al completar el nivel 9 se abre todo el mapa. El siguiente nivel será el viaje al tiempo, todavía sin implementar. Quedan como ideas futuras: ')
+  sig.append('Has completado todos los niveles de esta versión light. Al completar el nivel 9 se abre todo el mapa y se desbloquea el viaje al tiempo a 1728 (nivel 10) en el juego 3D. Quedan como ideas futuras: ')
   for(const d of DESBLOQUEOS_FUTUROS)sig.append(chipFuturo(d))
   return
  }
  const idx=e.niveles.findIndex(n=>n.id===e.actual.id)
  const next=e.niveles[idx+1]
  if(!next){
-  sig.append('El nivel '+e.actual.id+' es el último de esta versión light. Al completarlo se abre todo el mapa y queda apuntado como siguiente nivel el viaje al tiempo, todavía sin implementar.')
+  sig.append('El nivel '+e.actual.id+' es el último de esta versión light. Al completarlo se abre todo el mapa y se desbloquea el viaje al tiempo a 1728 (nivel 10) en el juego 3D.')
   return
  }
  const falta=Math.max(0,e.actual.total-e.actual.hechas)
@@ -310,7 +310,7 @@ function mostrarCelebracion(nivel,siguiente){
   dlg.dataset.destino=String(siguiente.id)
   cerrar.hidden=false;cerrar.textContent='Seguir aquí'
  }else{
-  texto.append('Has respondido las '+nivel.total+' preguntas del nivel '+nivel.id+' y los '+estado.niveles.length+' niveles de esta versión light están completos. En el juego 3D se abre todo el mapa. El siguiente nivel será el viaje al tiempo, todavía sin implementar; la máquina de teletransporte sigue apuntada como idea futura.')
+  texto.append('Has respondido las '+nivel.total+' preguntas del nivel '+nivel.id+' y los '+estado.niveles.length+' niveles de esta versión light están completos. En el juego 3D se abre todo el mapa y se desbloquea el viaje al tiempo a 1728 (nivel 10); la máquina de teletransporte sigue apuntada como idea futura.')
   ver.hidden=false;ver.textContent='Ver mi estado'
   dlg.dataset.destino='0'
   cerrar.hidden=true

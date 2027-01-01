@@ -11,7 +11,7 @@ const habilidad=(nombre,detalle,base=false)=>({tipo:'habilidad',nombre,detalle,.
 
 // Ideas de desbloqueo aún sin nivel asignado. Se muestran siempre como futuro.
 export const DESBLOQUEOS_FUTUROS=[
- habilidad('Viaje al tiempo','Nivel 10: viajar a la época en la que Medina Sidonia se limitaba a la muralla y su interior. Se abre al completar el nivel 9 y todo el mapa; todavía sin implementar.'),
+ habilidad('Viaje al tiempo','Nivel 10: en el juego 3D ya se puede viajar a la Medina Sidonia de 1728 al completar el nivel 9 desde el Arco de la Pastora. Preguntas del nivel 10 por definir.'),
  habilidad('Máquina de teletransporte','Para viajar entre puntos del mapa sin ir andando. Idea futura, todavía sin nivel asignado.')
 ]
 
@@ -84,7 +84,7 @@ export const NIVELES_LIGHT=[
  },
  {
   id:9,nombre:'Iglesia de San Juan de Dios y el Instituto',zona:'Iglesia de San Juan de Dios y el Instituto',estado:'implantado',
-  nota:'Paquete oficial implantado en el juego 3D (0.71.0): 5 preguntas curadas que se abren al resolver las 5 del nivel 8. Al completar el nivel 9 se abre todo el mapa de Medina Sidonia; el siguiente nivel será el viaje al tiempo (sin implementar).',
+  nota:'Paquete oficial implantado en el juego 3D (0.71.0): 5 preguntas curadas que se abren al resolver las 5 del nivel 8. Al completar el nivel 9 se abre todo el mapa de Medina Sidonia y se desbloquea el viaje al tiempo a 1728 (nivel 10, implantado en el 3D en 0.74.0; sin preguntas todavía).',
   preguntas:[...PREGUNTAS_POR_NIVEL[9]],
   desbloqueos:[
    zona('Iglesia de San Juan de Dios y el Instituto','Iglesia de San Juan de Dios, IES y plaza, en el extremo noroeste del mapa.')
