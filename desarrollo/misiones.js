@@ -432,7 +432,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
    ]
    curiosidad=modelos[(idx+done+turno)%modelos.length]
   }else curiosidad=level.complete?
-   (level.id===NIVELES[NIVELES.length-1].id?'¡Has completado todos los niveles! Pronto habrá más rincones que descubrir.':'¡Has completado el nivel '+level.id+'! Pronto habrá más rincones que descubrir.') :
+   (level.id===NIVELES[NIVELES.length-1].id?'¡Has completado todos los niveles! Ya puedes recorrer todo el mapa de Medina Sidonia. Pronto podrás viajar al tiempo.':'¡Has completado el nivel '+level.id+'! Pronto habrá más rincones que descubrir.') :
    'Cada rincón de Medina tiene su historia; yo preguntaría a la gente del barrio.'
   // Recordatorio de ayuda disponible: en vez de un aviso al recargarse,
   // los vecinos recuerdan el busto del Dr. Thebussem cuando hay preguntas abiertas.
@@ -576,7 +576,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   const novedades=nextLevel?(nextLevel.novedades||[]):[]
   const extra=nextLevel?'¡Nivel '+before.id+' completado! Se ha abierto el nivel '+nextLevel.id+': '+nextLevel.nombre+' ('+nextLevel.zona+').'+(novedades.length?'\nNovedades: '+novedades.join(' · '):'')+'\nHabla con sus vecinos: ya tienes 3 preguntas disponibles.':
    next?'Nueva pregunta disponible: habla con '+next.asker+' en '+next.askerZone+'.':
-   level.complete?(level.id===NIVELES[NIVELES.length-1].id?'¡Has completado el nivel '+level.id+'! Has terminado los '+NIVELES.length+' niveles disponibles.':'¡Nivel '+level.id+' completado! Los siguientes niveles se añadirán en próximas versiones.'):'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
+   level.complete?(level.id===NIVELES[NIVELES.length-1].id?'¡Has completado el nivel '+level.id+'! Has terminado los '+NIVELES.length+' niveles disponibles y se ha abierto todo el mapa de Medina Sidonia. El siguiente nivel será un viaje al tiempo.':'¡Nivel '+level.id+' completado! Los siguientes niveles se añadirán en próximas versiones.'):'Ya tienes tres preguntas activas; responde alguna para abrir otra.'
   show('¡Correcto! · Descubre Medina',nextLevel?'¡Nivel '+nextLevel.id+' desbloqueado!':'Pregunta '+missions.levelPosition(q.id)+' resuelta',
    'Respuesta: '+q.respuesta_canonica+'\n\nNivel '+level.id+' · '+done+'/'+total+' completadas · '+pending+' pendientes · Activas '+missions.active().length+'/3\n\n'+extra,
    [['Ver cuaderno',menu],['Seguir explorando',close]])
@@ -641,7 +641,7 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
   tasks.push(['Completadas · '+level.done,()=>archive('completed'),{className:'mission-quick'}])
   tasks.push(['Pendientes · '+level.pending,()=>archive('pending'),{className:'mission-quick'}])
   const summary='Nivel '+level.id+' · '+level.nombre+'. Llevas '+st.done+' de '+st.total+' preguntas del nivel. Quedan '+st.pending+' pendientes y tienes '+st.active+' activas de 3. '+
-   (level.complete?(level.id===NIVELES[NIVELES.length-1].id?'¡Has completado todos los niveles!':'¡Nivel completado! Los siguientes niveles se añadirán en próximas versiones.'):'Responde o pide pistas para liberar nuevas preguntas.')
+   (level.complete?(level.id===NIVELES[NIVELES.length-1].id?'¡Has completado todos los niveles! Todo el mapa de Medina Sidonia queda abierto.':'¡Nivel completado! Los siguientes niveles se añadirán en próximas versiones.'):'Responde o pide pistas para liberar nuevas preguntas.')
   show('Descubre Medina · Cuaderno','Descubre Medina',summary,tasks)
   banner('Nivel '+level.id+' · '+st.done+'/'+st.total,st.pending+' pendientes · '+st.active+'/3 activas',st.done,st.total)
  }

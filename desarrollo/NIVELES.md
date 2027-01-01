@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 1 de enero de 2027 · versión 0.72.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Los códigos de nivel y las expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
+**Estado a 1 de enero de 2027 · versión 0.73.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Al completar el nivel 9 se abre **todo el mapa** de Medina Sidonia (0.73.0). El siguiente nivel será el **viaje al tiempo** (nivel 10, anotado pero no implementado). Los códigos de nivel y las demás expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
 
 ## Idea general
 
@@ -23,11 +23,11 @@ Al resolver las preguntas de un nivel se desbloquea el siguiente: se abre su zon
 | 6 | **El Castillo** | 5 | **Implantado en 0.71.0.** Se abre al completar el nivel 5. Cerro del Castillo, fortificaciones, cisternas, muralla oeste y molino de viento. |
 | 7 | **Arco de la Pastora** | 5 | **Implantado en 0.71.0.** Se abre al completar el nivel 6. Arco de la Pastora, Fuente Salada, Calle Álamo, El Show de Tapas y Plaza del Punto. |
 | 8 | **El Caminillo** | 5 | **Implantado en 0.71.0.** Se abre al completar el nivel 7. Ruta por la Avenida del Mar hasta el Paseo de la Feria, Pabellón Barucio Caropo y El Caminillo. |
-| 9 | **Iglesia de San Juan de Dios y el Instituto** | 5 | **Implantado en 0.71.0.** Se abre al completar el nivel 8. Iglesia, instituto, pabellón oeste, anexo y plaza de San Juan de Dios. |
-| 10 y siguientes | **Expansión: viaje al pasado** | expansión | Reestructurará el mundo para ver cómo eran antiguamente las casas, con la muralla antigua completa y los cambios históricos que se definan. |
+| 9 | **Iglesia de San Juan de Dios y el Instituto** | 5 | **Implantado en 0.71.0.** Se abre al completar el nivel 8. Iglesia, instituto, pabellón oeste, anexo y plaza de San Juan de Dios. **Al completarlo se abre todo el mapa** (0.73.0). |
+| 10 | **Viaje al tiempo** | por definir | **Siguiente nivel, no implementado.** Se abre al completar el nivel 9. Lleva a la época en la que la ciudad se limitaba a la muralla y su interior. La entrada al pasado estará en un monumento o lugar emblemático; ver [Nivel 10: Viaje al tiempo](#nivel-10-viaje-al-tiempo-plan-no-implementado). |
 | 11 y siguientes | **Expansión: cuevas y cloacas del castillo** | expansión | Submundo dentro del castillo a través de las cloacas romanas o una excavación; se definirá cuando se implementen esas piezas. |
 
-Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración y contenido exacto quedan abiertos.
+El nivel 10 es el siguiente nivel acordado; el 11 es una expansión posterior sin numeración cerrada.
 
 ## Paquetes de preguntas por nivel
 
@@ -116,6 +116,33 @@ Los niveles 10 y 11 son ejemplos de **expansiones posteriores**; su numeración 
 - **Vecinos:** [misiones.js](misiones.js) sustituye `NIVEL1_ROLES` por `ROLE_OVERRIDES`; en el nivel 8 las preguntas y pistas usan a Fernando, Patricia y Cristina, vecinos del Pabellón y del Paseo de la Feria, para no depender de Rosa (San Juan de Dios, nivel 9).
 - **Pruebas:** bloque `Niveles 4–9 (0.71.0)` en `testtail`: comprueba los nueve niveles, el cierre previo de cada zona, la apertura en cadena, el HUD, las 30 preguntas, lugares, vecinos y rutas simuladas hasta cada rol, destinos, guardado/restauración con nivel 4 y partida nueva.
 
+## Todo el mapa abierto al completar el nivel 9 (0.73.0)
+
+- **Regla:** al resolver las 5 preguntas del nivel 9 (45/45 y los nueve niveles completos), `allLevelsComplete()` activa `fullMapOpen=true` y `applyZoneLevels(ids,true)` llena toda la máscara `zonaGrid`: cualquier calle, plaza o camino transitable de la ciudad queda accesible a pie, en coche o en patín. Hasta ese momento la máscara sigue limitada a las zonas de los niveles desbloqueados.
+- **Mapa y minimapa:** con `fullMapOpen` activo no se sombrean las zonas cerradas ni se dibuja el borde dorado de zona; se ve todo el callejero. Al guardar y restaurar una partida con el nivel 9 completo se recupera el mapa entero; una partida nueva vuelve a cerrar las zonas y deja solo La Alameda.
+- **Aviso:** al responder la quinta pregunta del nivel 9 el cuaderno anuncia «Has terminado los 9 niveles disponibles y se ha abierto todo el mapa de Medina Sidonia. El siguiente nivel será un viaje al tiempo.» Las charlas de los vecinos y el cuaderno también recuerdan que todo el mapa queda abierto.
+- **Pruebas:** el bloque `Mapa completo al completar el nivel 9 (0.73.0)` de `testtail` comprueba que con 4 aciertos del nivel 9 aún no se abre, que la quinta lo abre, que hay celdas transitables fuera de los nueve polígonos que pasan a ser libres, que un destino físico exterior se puede marcar, que el guardado lo conserva, que una partida nueva lo cierra y que la versión light anota el viaje al tiempo.
+
+## Nivel 10: Viaje al tiempo (plan, no implementado)
+
+**Estado:** siguiente nivel acordado con Antonio el 1 de enero de 2027. **No implementado todavía**: solo se anota para no perder la idea.
+
+**Idea.** Al completar el nivel 9 se abre todo el mapa y se desbloquea el nivel 10: un **viaje al tiempo** a la época en la que Medina Sidonia se limitaba a la muralla y su interior. La entrada al pasado será un elemento interactivo en un monumento o lugar emblemático: pulsar un botón, accionar un mecanismo o entrar y tocar algo. El aspecto y la época exactos están por decidir.
+
+**Dónde podría estar la entrada (candidatos).**
+
+| Lugar | Por qué encaja | Disparador posible | Época natural |
+|---|---|---|---|
+| **Arco de la Pastora / Puerta de la Salada** (recomendado) | Es la puerta más antigua y emblemática (siglo X, andalusí), el tramo de muralla mejor conservado y el acceso noroccidental al recinto; el arco es literalmente una puerta al pasado y está junto a la Fuente Salada | Tocar la dovela central o una columna reutilizada del arco, o tocar el agua de la Fuente Salada; al cruzar el arco se transforma el mundo | Medina andalusí/califal (siglo X), con la mezquita en el solar de la Iglesia Mayor y el alcázar en el cerro |
+| **Puerta del Sol** | Oriente y sol: símbolo del tiempo; puerta este del recinto, con plazoleta y escalera; la forma actual es del siglo XIX pero el paso es original | Tocar una clave o un reloj de sol en la puerta, o accionarlo al amanecer/atardecer | Transición desde el recinto medieval hacia la ciudad moderna |
+| **Arco de Belén e Iglesia Mayor** | Entrada suroeste al corazón medieval (Plaza de la Iglesia Mayor: mezquita/iglesia, concejo, cárcel, mercado); la puerta islámica original está enmascarada tras una vivienda y el arco actual es de los siglos XVI–XVII | Tocar la hornacina de la Virgen de Belén o una columna antigua de Santa María la Coronada | Medina cristiana medieval / Ducado de Medina Sidonia (siglos XIII–XV) |
+| **Castillo y cisternas romanas** | Origen y cota más alta de la ciudad; las cisternas y aljibes son un submundo ya modelado, muy misterioso | Bajar a la cisterna y tocar una piedra o el agua | Asido romana o la Medina primitiva de la fortaleza |
+| Puerta de Jerez, Postiguillo y Puerta de la Carnicería | Restos de puertas desaparecidas, poco reconocibles | Segundo acceso o pistas ocultas | Cualquiera de las anteriores |
+
+**Recomendación provisional:** **Arco de la Pastora (Puerta de la Salada)**, por antigüedad, simbolismo, conservación y por ser una puerta física al recinto amurallado. La Fuente Salada sirve además como pista visible (agua que nace al pie de la muralla) y permite un disparador tangible sin inventar un botón moderno. Si se prefiere una entrada vinculada al tiempo, la **Puerta del Sol** es la alternativa temática; si se prefiere el corazón cristiano medieval, **Arco de Belén + Iglesia Mayor**.
+
+**Qué implicará cuando se implemente.** Todo el mapa ya abierto facilita llegar a la entrada. Hará falta una versión alternativa del mundo intramuros (calles, casas y monumentos de época, muralla completa con torres y puertas, fuera de la muralla campos/huertas/arrabales), el disparador y su animación/aviso, la vuelta al presente, guardado del estado (presente/pasado), mensajes de desbloqueo del nivel 10 y pruebas en `testtail`. Las preguntas del nivel 10 y el número exacto de ellas están por definir.
+
 ## Versión light de depuración (0.71.0)
 
 [light.html](../light.html) es una página HTML autónoma, solo de texto y sin WebGL, para depurar las preguntas y la progresión sin ir andando por el mapa. No está enlazada desde el juego ni desde la web promocional, lleva `noindex` y guarda su progreso en `localStorage` (`medina.light.1`), separado de las partidas del juego.
@@ -187,7 +214,7 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 
 ## Expansiones futuras
 
-- **Viaje al pasado:** reestructurar el mundo para mostrar cómo eran antiguamente las casas, la muralla antigua completa y los cambios históricos que se acuerden. Podrá ser el nivel 10 o posteriores.
+- **Viaje al tiempo (nivel 10, siguiente):** ver [Nivel 10: Viaje al tiempo](#nivel-10-viaje-al-tiempo-plan-no-implementado). Reestructurará el mundo para mostrar la Medina intramuros de otra época, con la muralla completa y los cambios históricos que se acuerden.
 - **Cuevas y cloacas del castillo:** acceder a cuevas dentro del castillo a través de las cloacas romanas o de una excavación, como submundo. Podrá ser el nivel 11 o posteriores.
 - **Otras expansiones:** cualquier ampliación futura seguirá el mismo esquema de nivel/zona/paquete y se documentará en este archivo y en [INDICE.md](../INDICE.md).
 
@@ -198,5 +225,6 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 3. Cuota exacta de desbloqueo para los niveles 2–9: **resuelta**; se abre un nivel al resolver las 5 preguntas del anterior.
 4. Diseño visual de las fronteras y avisos de los siguientes niveles: las zonas ya tienen sombreado, borde dorado y avisos de zona bloqueada; revisar en navegador la unión de las nueve zonas.
 5. Pulido del patín eléctrico (modelo y animación al montar) y del joystick táctil en móvil físico.
-6. Contenido y numeración de las expansiones de viaje al pasado y cloacas del castillo.
+6. Contenido y numeración de las expansiones: el viaje al tiempo es el nivel 10 (siguiente, no implementado) y las cloacas del castillo quedan para el 11 o posteriores.
 7. Códigos de nivel: formato exacto, si al introducirlos las preguntas de niveles anteriores cuentan como resueltas o quedan pendientes, y si se aplican sobre partida nueva o sobre la partida en curso.
+8. **Viaje al tiempo (nivel 10):** lugar exacto de la entrada al pasado (recomendado Arco de la Pastora/Fuente Salada; alternativas Puerta del Sol, Arco de Belén/Iglesia Mayor o Castillo/cisternas), época concreta, disparador, si la vuelta es por el mismo sitio y contenido del nivel. No implementar hasta que Antonio lo indique.

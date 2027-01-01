@@ -145,8 +145,12 @@ function levelRings(level){
  return [...(level.polygon?[level.polygon]:[]),...(level.polygons||[])]
 }
 let openLevelIds=[NIVEL_1.id]
-function applyZoneLevels(ids){
- zonaGrid.fill(0)
+// Al completar el nivel 9 se abre todo el mapa: la máscara deja de limitar y
+// cualquier calle transitable de la ciudad queda accesible.
+let fullMapOpen=false
+function applyZoneLevels(ids,full=false){
+ zonaGrid.fill(full?1:0)
+ if(full)return
  for(const id of ids){
   const level=NIVELES.find(n=>n.id===id)
   for(const ring of levelRings(level))fillZone(ring)
@@ -1564,16 +1568,22 @@ function blockedZoneMessage(placeName){
  const prefix=placeName?'Zona bloqueada · '+placeName+' se abrirá en un nivel posterior.':'Zona bloqueada ·'
  return prefix+' Ahora está abierta: '+openZoneNames()+'.'
 }
+function allLevelsComplete(){
+ return NIVELES.every(nivel=>nivel.preguntas.every(id=>missions.has(id)))
+}
 // Abre en la máscara de celdas las zonas de todos los niveles desbloqueados y
 // recalcula la conectividad y la ruta. Se llama al restaurar, al empezar y
 // después de cada cambio de preguntas (por ejemplo al completar el nivel 1).
+// Cuando el nivel 9 está completo, la máscara abre todo el mapa.
 function syncLevelZones(){
  const ids=missions.unlockedLevels()
- const key=ids.join(',')
+ const full=allLevelsComplete()
+ const key=ids.join(',')+(full?',full':'')
  if(key===syncedLevelKey)return false
  syncedLevelKey=key
  openLevelIds=ids.slice()
- applyZoneLevels(openLevelIds)
+ fullMapOpen=full
+ applyZoneLevels(openLevelIds,fullMapOpen)
  if(waypoint&&!inZone(waypoint[1],waypoint[2])){waypoint=null;auto=false}
  refreshGrid(driving||null)
  plan()
@@ -1672,7 +1682,7 @@ function mapToggle(){
  for(const id of ['missions','tools','atlas','joystick','pedals'])$(id).inert=open
  if(open){
   const level=missions.levelInfo()
-  $('mapStatus').textContent=driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.'
+  $('mapStatus').textContent=fullMapOpen?(driving?'La ruta verde es peatonal. Puedes marcar cualquier destino del mapa.':'Todo el mapa de Medina Sidonia abierto. Elige una calle o toca el plano.'):(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.')
   drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
  }else{
   $('search').blur();$('atlas').focus({preventScroll:true})
@@ -2184,8 +2194,9 @@ function drawMap(full){
  // Zonas abiertas de los niveles desbloqueados: en el minimapa (mapa
  // superior derecho) todo lo que queda fuera se pinta en negro opaco; en el
  // plano grande se sombrea para poder seguir leyendo el callejero. El borde
- // dorado marca el límite accesible de cada zona en ambos.
- {
+ // dorado marca el límite accesible de cada zona en ambos. Con todo el mapa
+ // abierto (nivel 9 completado) no se sombrea ni se dibuja borde de zona.
+ if(!fullMapOpen){
   const rings=openLevelIds.flatMap(id=>levelRings(NIVELES.find(n=>n.id===id)))
   c.save()
   c.beginPath();c.rect(-700,-1300,1800,2200)

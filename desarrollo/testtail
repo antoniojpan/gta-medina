@@ -3155,3 +3155,66 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  currentSlot=prevSlot
  console.log('Modo desarrollador (?dev=1): salto de nivel sin responder, teletransporte, marcar/completar preguntas, abrir todos, reiniciar y ranura dev separada OK')
 }
+
+// Mapa completo al completar el nivel 9 (0.73.0): se abren todas las calles
+// de la ciudad, el aviso anuncia el viaje al tiempo y se conserva al guardar.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close();syncLevelZones()
+ assert(!fullMapOpen,'Al empezar el mapa no puede estar completo')
+ for(let lvl=1;lvl<=8;lvl++){
+  for(const q of missions.levelQuestions().slice()){
+   assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+  }
+  syncLevelZones()
+ }
+ assert.equal(missions.levelInfo().id,9)
+ assert(!fullMapOpen,'Con el nivel 9 pendiente el mapa no puede estar completo')
+ const before=zonaGrid.slice()
+ const qs9=missions.levelQuestions().slice()
+ for(const q of qs9.slice(0,4)){
+  assert(missions.activate(q.id));assert(missions.answer(q.id,q.respuesta_canonica))
+ }
+ syncLevelZones()
+ assert(!fullMapOpen,'Con 4 aciertos del nivel 9 aún no se abre todo el mapa')
+ // La quinta respuesta desde el cuaderno: anuncia mapa completo y viaje al tiempo.
+ const lastQ=qs9[4]
+ assert(missions.activate(lastQ.id));journal.showQuestion(lastQ)
+ const form=ui.choices.children.find(el=>el.className==='answer-form');assert(form)
+ form.children[0].value=lastQ.respuesta_canonica
+ form.onsubmit({preventDefault:noop})
+ assert(ui.story.textContent.includes('Has terminado los 9 niveles disponibles'),'Debe anunciar el final de los nueve niveles')
+ assert(ui.story.textContent.includes('todo el mapa'),'Debe anunciar que se abre todo el mapa')
+ assert(ui.story.textContent.includes('viaje al tiempo'),'Debe anunciar el siguiente nivel: viaje al tiempo')
+ journal.close()
+ syncLevelZones()
+ assert(fullMapOpen,'Al completar el nivel 9 debe abrirse todo el mapa')
+ assert.equal(missions.levelInfo().id,9);assert(missions.levelInfo().complete)
+ // Hay celdas transitables fuera de los nueve polígonos que ahora quedan libres.
+ let opened=0,p=null
+ for(let k=0;k<grid.length;k++){
+  const a=eastOf(k),b=southOf(k)
+  if(inside(a,b)&&free(a,b)&&!before[idx(a,b)]){opened++;if(!p)p=[a,b]}
+ }
+ assert(opened>50,'Deben abrirse calles transitables fuera de los nueve polígonos: '+opened)
+ // Cualquier destino físico de una calle nueva (fuera de zonas) ya se puede marcar.
+ const outsideDest=places.find(pl=>pl.length>=3&&typeof pl[1]==='number'&&typeof pl[2]==='number'&&inside(pl[1],pl[2])&&free(pl[1],pl[2])&&!before[idx(pl[1],pl[2])])
+ if(outsideDest)assert(snapDestination(outsideDest),'Un destino fuera de las nueve zonas debe poder marcarse con todo el mapa abierto: '+outsideDest[0])
+ // Guardado y restauración conservan todo el mapa abierto.
+ saveState()
+ missions.reset();syncLevelZones()
+ assert(!fullMapOpen,'Al reiniciar el estado debe cerrarse el mapa')
+ assert(!inZone(p[0],p[1]))
+ assert(restoreState())
+ assert(fullMapOpen,'La partida guardada con nivel 9 completo debe reabrir todo el mapa')
+ assert(inZone(p[0],p[1])&&free(p[0],p[1]))
+ // Partida nueva: vuelve a cerrarse todo el mapa.
+ newGame();journal.close();syncLevelZones()
+ assert(!fullMapOpen,'Una partida nueva debe cerrar el mapa completo')
+ assert(!inZone(p[0],p[1]),'Una partida nueva debe volver a cerrar las calles fuera de los niveles')
+ // La versión light anota el viaje al tiempo como siguiente nivel futuro.
+ assert(DESBLOQUEOS_FUTUROS.some(d=>d.nombre==='Viaje al tiempo'),'La versión light debe anotar el viaje al tiempo')
+ assert(DESBLOQUEOS_FUTUROS.some(d=>d.nombre==='Máquina de teletransporte'))
+ console.log('Mapa completo al completar el nivel 9: calles abiertas, aviso de viaje al tiempo, guardado/restauración y partida nueva OK')
+}
