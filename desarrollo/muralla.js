@@ -242,7 +242,11 @@ function buildGateRemains({scene,meshes,height,tex}){
   const mat=new T.MeshLambertMaterial({map:t,color:0xefe2cc})
   const m=new T.Mesh(new T.BoxGeometry(side,alto+.8,depth),mat)
   m.position.set(p[0],height(p[0],p[1])+alto/2-.35,p[1]);m.rotation.y=angle
-  m.name=name;m.castShadow=m.receiveShadow=true;scene.add(m);meshes.push(m);out.push(m)
+  m.name=name;m.castShadow=m.receiveShadow=true
+  // Los restos aproximados de la Puerta de la Carnicería solo se muestran en
+  // el viaje a 1492; en el presente la plaza del Llanete queda despejada.
+  if(name.startsWith('Puerta de la Carnicería'))m.userData.soloEn1492=true
+  scene.add(m);meshes.push(m);out.push(m)
  }
  const na=tramo('norte_a').puntos,nb=tramo('norte_b').puntos,po=tramo('postiguillo').puntos
  const ti=tramo('tintoreros').puntos,mu=tramo('muro').puntos

@@ -895,8 +895,13 @@ const descalzasMeshes=hideIn1492(()=>buildDescalzas({scene,height,spacing,piece,
 // Paquete diferido de la muralla completa: no se construye en el arranque.
 let murallaBuilt=null,murallaPromise=null
 const murallaBuildArgs=()=>({scene,paintTex,height,spacing})
+function syncMuralla1492(){
+ if(!murallaBuilt)return
+ for(const m of murallaBuilt.meshes)if(m.userData.soloEn1492)m.visible=!!en1492
+}
 function buildMurallaPackage(mod){
  murallaBuilt=measure('muralla completa',()=>mod.buildMuralla(murallaBuildArgs()))
+ syncMuralla1492()
  renderer.shadowMap.needsUpdate=true
  return murallaBuilt
 }
@@ -1920,6 +1925,7 @@ function applyViajeVisuals(){
  if(on){const oh=ensureOldHouseMesh();oh.visible=true;const oi=ensureOldIglesiaMesh();oi.visible=true}else{if(oldHouseMesh)oldHouseMesh.visible=false;if(oldIglesiaMesh)oldIglesiaMesh.visible=false}
  if(houseMesh)houseMesh.visible=!on
  for(const o of hiddenSceneObjects)o.visible=!on
+ syncMuralla1492()
  for(const m of houseDetailMeshes)m.visible=!on
  for(const m of streetMeshes){
   const n=m.name||''

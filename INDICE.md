@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 2 de enero de 2027 · Versión 0.77.0**
+**Estado a 2 de enero de 2027 · Versión 0.78.0**
 
 **Controles táctiles** · [Joystick en móvil 0.65.0](desarrollo/referencias/joystick-0.65.0.jpg)
 
@@ -962,9 +962,16 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Comprobación en navegador.** Chrome sin interfaz con `?dev=1` y `window.__medinaDev.teleport(2,4,.36)` en 1492: la Alameda se ve como campos abiertos con parcelas y caminos de tierra, sin ninguna casa ni edificio moderno. Vista: [campos extramuros de 1492](desarrollo/referencias/campos-extramuros-1492-0.77.0.jpg).
 - **Pendiente.** Colisiones invisibles de casas eliminadas extramuros, revisar Santiago en 1492, farolas sueltas de módulos no envueltos y preguntas del nivel 10.
 
+### Plaza del Llanete despejada en el presente · 2 de enero de 2027 · versión 0.78.0
+
+- **Consulta histórica.** En la plaza del Llanete de Herederos existió la **Puerta de la Carnicería Vieja**, postigo secundario de la muralla urbana entre la plaza y Calle San Francisco de Paula (entre la Puerta de la Salada y el Arco de Belén); hoy está desaparecido sin restos visibles. En 1492 se modela como ruina; en el presente no debe haber piedras.
+- **Cambio.** [muralla.js](desarrollo/muralla.js) marca las jambas `Puerta de la Carnicería · jamba oeste/este` con `userData.soloEn1492=true`; [main.js](desarrollo/main.js) añade `syncMuralla1492()` y la llama al construir el paquete de muralla y desde `applyViajeVisuals()`: ocultas en 2027, visibles en 1492. `testtail` comprueba ambos estados y la vuelta. [package.json](desarrollo/package.json), [package-lock.json](desarrollo/package-lock.json), [page.html](desarrollo/page.html), [lightPage.html](desarrollo/lightPage.html) y [lightMain.js](desarrollo/lightMain.js) suben a 0.78.0.
+- **Pruebas y compilación.** `npm test` supera toda la batería. `npm run build` regenera `Medina.html` (3.858.138 bytes), `index.html` (36.999 bytes), `light.html` (236.279 bytes), 14 chunks y `sw.js` con caché `medina-0.78.0-c590b5c725`; MD5 de `Medina.html` `e5e8e73056487a95fe9e0fc611b67a7e`, `index.html` `e6c130b5e4914b192346768e92ec593c`, `light.html` `5f957eff1d76f03558e2ea717a2f55a8` y `sw.js` `d46739b9a02c8199224d04eba8e6db9f`.
+- **Comprobación en navegador.** Chrome sin interfaz en la plaza del Llanete en 2027: sin bloques de piedra en el centro de la plaza. Vista: [plaza del Llanete en 2027](desarrollo/referencias/llanete-presente-0.78.0.jpg).
+
 ## 5. Trabajo pendiente y continuidad
 
-**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. En 0.77.0 las casas de 1492 se limitan al recinto amurallado y al arrabal de Santiago; fuera solo hay campos. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
+**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. En 0.77.0 las casas de 1492 se limitan al recinto amurallado y al arrabal de Santiago; fuera solo hay campos. En 0.78.0 las piedras de la Puerta de la Carnicería solo se ven en 1492 y no en el presente. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 
