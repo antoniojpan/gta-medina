@@ -149,7 +149,11 @@ function buildHouses({scene,meshes,height,spacing,tex}){
   }
  }
  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,map:tex})
- return meshFrom(pos,uv,col,mat,'Casas de la muralla',scene,meshes)
+ const m=meshFrom(pos,uv,col,mat,'Casas de la muralla',scene,meshes)
+ // Las casas actuales del Catastro solo se ven en 2027; en 1492 se sustituyen
+ // por el caserío antiguo (oldHouseMesh).
+ m.userData.soloEn2027=true
+ return m
 }
 
 function buildPaving({scene,meshes,height,tex,spacing}){

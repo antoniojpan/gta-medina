@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 2 de enero de 2027 · versión 0.81.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Al completar el nivel 9 se abre **todo el mapa** de Medina Sidonia (0.73.0) y se desbloquea el **nivel 10: Viaje al tiempo**, con entrada en el Arco de la Pastora / Fuente Salada y destino en la **Medina Sidonia de 1492** (finales del siglo XV), con todo el mapa también desbloqueado y caserío y calles de estilo medieval (0.75.0). Los códigos de nivel y las demás expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0). En 0.79.1 el nivel 8 incorpora el **Parque El Caminillo** en su polígono OSM real junto al Arco de la Pastora y la Plaza del Punto, entre la Avenida del Mar y la Avenida de Pascual Cervera (corrige la ubicación provisional de la 0.79.0). En 0.79.2 la **Calle Muro** completa conecta la Plaza del Llanete con el Arco de la Pastora por dentro de la muralla, en 2027 y en 1492. En 0.79.3 la muralla solo muestra en 2027 los restos existentes (puertas conservadas y tres tramos cortos de Calle Muro), mientras que en 1492 se ve el perímetro completo con torres y las puertas de Jerez, Postiguillo y Carnicería construidas. En 0.80.0 la Calle Puerta de Jerez continúa hacia fuera y enlaza por Avenida de la Sierra, glorieta y Avenida de Andalucía con Avenida de Pascual Cervera y El Caminillo en ambos tiempos. En 0.81.0 se añaden casas aproximadas, muros y árboles de la Avenida de Andalucía y de la Calle Puerta de Jerez según Street View, ocultos los edificios modernos en 1492.
+**Estado a 2 de enero de 2027 · versión 0.82.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Al completar el nivel 9 se abre **todo el mapa** de Medina Sidonia (0.73.0) y se desbloquea el **nivel 10: Viaje al tiempo**, con entrada en el Arco de la Pastora / Fuente Salada y destino en la **Medina Sidonia de 1492** (finales del siglo XV), con todo el mapa también desbloqueado y caserío y calles de estilo medieval (0.75.0). Los códigos de nivel y las demás expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0). En 0.79.1 el nivel 8 incorpora el **Parque El Caminillo** en su polígono OSM real junto al Arco de la Pastora y la Plaza del Punto, entre la Avenida del Mar y la Avenida de Pascual Cervera (corrige la ubicación provisional de la 0.79.0). En 0.79.2 la **Calle Muro** completa conecta la Plaza del Llanete con el Arco de la Pastora por dentro de la muralla, en 2027 y en 1492. En 0.79.3 la muralla solo muestra en 2027 los restos existentes (puertas conservadas y tres tramos cortos de Calle Muro), mientras que en 1492 se ve el perímetro completo con torres y las puertas de Jerez, Postiguillo y Carnicería construidas. En 0.80.0 la Calle Puerta de Jerez continúa hacia fuera y enlaza por Avenida de la Sierra, glorieta y Avenida de Andalucía con Avenida de Pascual Cervera y El Caminillo en ambos tiempos. En 0.81.0 se añaden casas aproximadas, muros y árboles de la Avenida de Andalucía y de la Calle Puerta de Jerez según Street View, ocultos los edificios modernos en 1492. En 0.82.0 se implanta la Torre de Doña Blanca junto a la Iglesia Mayor, visible en 2027 y 1492, y se ocultan en 1492 las casas actuales de la muralla, sustituidas por caserío de tapial.
 
 ## Idea general
 
@@ -172,6 +172,15 @@ El nivel 10 es el siguiente nivel acordado; el 11 es una expansión posterior si
 - **Pruebas:** `testtail` comprueba `enRecinto1492` (Iglesia Mayor dentro, Alameda y San Juan de Dios fuera, Santiago dentro), que una casa extramuros no está en `oldHouseIds1492` y una de dentro sí, y que el terreno usa `oldMaps.field` en 1492 y vuelve a `null` en 2027.
 - **Vista:** [campos extramuros de 1492](referencias/campos-extramuros-1492-0.77.0.jpg).
 
+### Implantado en la 0.82.0: Torre de Doña Blanca y casas de la muralla en 1492
+
+- **Torre de Doña Blanca:** [torreBlancaDatos.js](torreBlancaDatos.js) define la torre medieval de planta cuadrada junto a la fachada sur de la Iglesia Mayor (centro 177,7, −128,3; giro −0,755; lado 6,7 m en la base y 5,9 m arriba; altura estimada 15,2 m), su colisión, el destino **Torre de Doña Blanca** (160, −143,5), `torreBlancaPick` y `torreBlancaMap`.
+- **Paquete diferido `torre-blanca`:** [torreBlanca.js](torreBlanca.js) construye `Torre de Doña Blanca · torre` (mampostería con verdugadas de ladrillo, ataluzado, mechinales y remate plano) y `Torre de Doña Blanca · lápida y barandilla` (detalles actuales, `soloEn2027`). La torre se ve en 2027 y en 1492; la lápida y la barandilla solo en 2027, con `syncTorreBlanca()`.
+- **Integración:** [main.js](main.js) añade colisión, paquete, destino, vista de llegada, clic y dibujo en el plano, etiqueta y precarga. El directorio pasa a **159 destinos**.
+- **Casas de la muralla en 1492:** [muralla.js](muralla.js) marca `Casas de la muralla` con `soloEn2027`; `ensureOldHouseMesh()` en [main.js](main.js) incluye las huellas de `murallaCasas.json` dentro de `enRecinto1492()` y construye su versión de tapial de 1492. Así no quedan casas blancas actuales ni huecos en el casco antiguo.
+- **Pruebas:** `testtail` comprueba la colisión de la torre, su destino transitable, la ausencia de la malla antes de `ensure()`, la marca de rendimiento, la visibilidad en 2027 y 1492, la ocultación de lápida y barandilla en 1492, la ocultación de `Casas de la muralla` en 1492, la presencia de las casas de la muralla en el caserío antiguo y la vuelta a 2027.
+- **Vistas:** [Torre de Doña Blanca en 2027](referencias/torre-dona-blanca-2027-0.82.0.jpg), [Torre de Doña Blanca en 1492](referencias/torre-dona-blanca-1492-0.82.0.jpg) y [casas de la muralla en 1492](referencias/casas-muralla-1492-0.82.0.jpg).
+
 ### Implantado en la 0.81.0: casas de la Avenida de Andalucía y de la Calle Puerta de Jerez
 
 - **Referencias:** enlaces de Google Maps de Antonio con GPS y Street View para Avenida de Andalucía (Av. de Andalucía 19; panorama en 36.4623881, −5.9285654) y Calle Puerta de Jerez (panorama en 36.4627042, −5.928057).
@@ -300,6 +309,35 @@ Además del guardado normal, cada vez que se supera un nivel el juego **entregar
 - **Viaje al tiempo (nivel 10, siguiente):** ver [Nivel 10: Viaje al tiempo](#nivel-10-viaje-al-tiempo-plan-no-implementado). Reestructurará el mundo para mostrar la Medina intramuros de otra época, con la muralla completa y los cambios históricos que se acuerden.
 - **Cuevas y cloacas del castillo:** acceder a cuevas dentro del castillo a través de las cloacas romanas o de una excavación, como submundo. Podrá ser el nivel 11 o posteriores.
 - **Otras expansiones:** cualquier ampliación futura seguirá el mismo esquema de nivel/zona/paquete y se documentará en este archivo y en [INDICE.md](../INDICE.md).
+
+## Edificios emblemáticos pendientes (auditoría de 2 de enero de 2027)
+
+Auditoría de los monumentos principales de Medina Sidonia (Turismo de Medina Sidonia, ExplicArte Sevilla, Wikipedia, IAPH, OSM y Catastro) frente a los modelos del juego. Queda como lista de trabajo para versiones futuras. La **Torre de Doña Blanca** se implantó en la 0.82.0; el resto sigue pendiente.
+
+### Sin implementar o fuera del ámbito actual
+
+- **Villa Vieja:** yacimiento arqueológico junto a la Torre de Doña Blanca y la Iglesia Mayor (OSM 186301297); conserva restos de viviendas del XVI, una calle empedrada, silos y aljibe. No tiene modelo ni visita; la zona está bloqueada como jardín. Se puede resolver junto a la Torre de Doña Blanca.
+- **Ermita del Cristo de la Sangre:** antigua ermita y convento de San Cristóbal del siglo XV, en ruinas, al norte del pueblo (≈ X 46, Z −580), cerca del trazado de la muralla norte. No existe en el modelo.
+- **Ermita de Santa Ana:** ermita del XVI muy deteriorada, sin cubiertas, en la vertiente oriental del cerro del Castillo (≈ X 388, Z −215), fuera del borde este del mapa actual.
+- **Ermita de los Santos Mártires:** ermita visigoda del siglo VII, la más antigua de Andalucía, en las afueras sur (≈ X −353, Z +831), muy lejos de los límites jugables.
+- **Monasterio del Cuervo**, **Castillo de Torrestrella**, **Iglesia de San Fermín**, **Parroquia de San Isidro Labrador**, **Molino de Trigo**, **puentes romanos** y la mayoría de **fuentes** (Fuente Chica, Azocarrem, Grande, Comendador, Naranjos, Canaleja): fuera del casco o de los límites actuales; solo la Fuente Salada tiene modelo propio.
+- **Conjunto Arqueológico Romano / cloacas / calzada romana:** atractivo visitable del subsuelo; no está representado como recorrido ni museo.
+
+### Representados como casa genérica (pendientes de modelo propio)
+
+- **Caballerizas del Duque:** nave del siglo XVI de una planta, muros de mampostería, un arco de medio punto, cuatro ventanales y bóveda de cañón; hoy salón de actos y exposiciones. En el juego es la casa genérica `-1049395485`, añadida con 2 plantas en `barrio.py`.
+- **Iglesia del Convento de San Agustín (Nuestra Señora de la Paz):** iglesia del XVII de una nave con cúpula y torre, parcialmente derrumbada en 2013 y destinada a Museo Arqueológico; en el juego es un bloque genérico de `murallaCasas.json` (clave `7791214TF3379S`).
+- **Capilla del Hospital del Amor de Dios:** capilla de una nave reconstruida en 1796 junto al antiguo hospital; en el juego forma parte del bloque genérico `7891002TF3379S` de `murallaCasas.json`.
+- **Teatro Municipal Miguel Mihura Álvarez (antiguo Teatro Thebussem):** teatro moderno que conserva el ábside de la iglesia franciscana; en el juego es la casa genérica 578 de `barrio.json`, sin destino ni rótulo.
+- **Museo Etnográfico / palacete de los Enrile:** casa señorial del XVII–XVIII en Calle Altamirano; en el juego es la casa genérica 306, de una planta.
+
+### Prioridad propuesta
+
+1. **Caballerizas del Duque:** ya tienen destino y preguntas, y ahora parecen una casa de dos plantas.
+2. **San Agustín y Capilla del Amor de Dios:** edificios históricos dentro del recinto, hoy bloques genéricos.
+3. **Teatro Miguel Mihura y Museo Etnográfico:** arquitectura civil visitable en zonas abiertas.
+4. **Villa Vieja:** completar el entorno arqueológico de la Torre de Doña Blanca.
+5. **Ermita del Cristo de la Sangre:** ruina extramuros enlazable con la muralla norte.
 
 ## Decisiones pendientes antes de implementar
 

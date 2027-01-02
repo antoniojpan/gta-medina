@@ -38,7 +38,8 @@ import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,punt
 import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazoletaSol,apronSol,apronWB,escaleraSol,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas,descalzasFloor,gradeDescalzasSol} from './descalzas.js'
 import {PRIMARY_SLOT,DEV_SLOT,SLOT_IDS,SLOT_NAMES,SAVE_VERSION,CANONICAL_URL,LEGACY_POSE_KEY,slotKey,loadSlot,saveToSlot,writeSlot,deleteSlot,listSlots,makeSave,migrateSave,summarizeSave,formatAgo,encodeSaveCode,decodeSaveCode,extractCode,requestPersistence} from './guardado.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
-import {MURALLA_ROADS,MURALLA_LABELS,MURALLA_TRAZADO as MURALLA_TRAZADO_1492,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
+import {MURALLA_ROADS,MURALLA_CASAS as MURALLA_CASAS_1492,MURALLA_LABELS,MURALLA_TRAZADO as MURALLA_TRAZADO_1492,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
+import {TORRE_BLANCA,torreBlancaDestination,torreBlancaMap,torreBlancaCollision,torreBlancaPick} from './torreBlancaDatos.js'
 import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
 import {murallaMap} from './murallaMap.js'
 import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
@@ -664,6 +665,7 @@ molinoCollision({poly})
 parqueCollision({poly})
 casasJerezCollision({poly})
 sjdCollision({poly})
+torreBlancaCollision({poly})
 // Abrir el suelo interior de la Victoria y limpiar su máscara sólida; los
 // muros y pilares se registran después con el resto de colisiones.
 for(const [u0,d0,u1,d1] of victoriaOpenRects)
@@ -925,6 +927,10 @@ function syncCallesJerez(){
  if(!callesJerezBuilt)return
  for(const m of callesJerezBuilt.meshes)if(m.userData.soloEn2027)m.visible=!en1492
 }
+function syncTorreBlanca(){
+ if(!torreBlancaBuilt)return
+ for(const m of torreBlancaBuilt.meshes)if(m.userData.soloEn2027)m.visible=!en1492
+}
 function buildMurallaPackage(mod){
  murallaBuilt=measure('muralla completa',()=>mod.buildMuralla(murallaBuildArgs()))
  syncMuralla1492()
@@ -1094,6 +1100,42 @@ const sanJuanDios={
   return true
  }
 }
+
+// Paquete diferido de la Torre de Doña Blanca, junto a la Iglesia Mayor.
+let torreBlancaBuilt=null,torreBlancaPromise=null
+const torreBlancaBuildArgs=()=>({scene,paintTex,height,spacing})
+function buildTorreBlancaPackage(mod){
+ torreBlancaBuilt=measure('Torre de Doña Blanca',()=>mod.buildTorreBlanca(torreBlancaBuildArgs()))
+ syncTorreBlanca()
+ renderer.shadowMap.needsUpdate=true
+ return torreBlancaBuilt
+}
+function ensureTorreBlanca(){
+ if(torreBlancaBuilt)return torreBlancaBuilt
+ const ready=registeredPackage('torre-blanca')
+ if(ready)return buildTorreBlancaPackage(ready)
+ if(!torreBlancaPromise){
+  torreBlancaPromise=loadPackage('torre-blanca',()=>import('./torreBlanca.js')).then(mod=>{
+   torreBlancaPromise=null;return torreBlancaBuilt||buildTorreBlancaPackage(mod)
+  }).catch(err=>{torreBlancaPromise=null;throw err})
+ }
+ return torreBlancaPromise
+}
+const torreBlanca={
+ get meshes(){return torreBlancaBuilt?.meshes??[]},
+ ensure:ensureTorreBlanca,
+ update(x,z){
+  if(!torreBlancaBuilt){
+   if(hypot(x-TORRE_BLANCA.center[0],z-TORRE_BLANCA.center[1])>120)return false
+   try{
+    const pending=ensureTorreBlanca()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Torre de Doña Blanca:',err))
+   }catch(err){console.warn('Torre de Doña Blanca:',err)}
+   if(!torreBlancaBuilt)return false
+  }
+  return true
+ }
+}
 const gardens=garden({scene,height,spacing,block,piece,ball,box},arrierosMeshes[0].material.map,belen.at(-1).material.map,plazaTex)
 castle=buildCastle({scene,paintTex,height,spacing,box,poly,lanes,openPavement,
  perimeter:monuments[3],boundary:walls[1],inner:walls[2],road:roads.find(r=>r.id===1320132830).p})
@@ -1219,6 +1261,7 @@ const molinoDestination=['Molino del cerro del Castillo',257.4,-74.5]
 const iglesiaSJDDest=iglesiaSJDDestination,institutoSJDDest=institutoSJDDestination
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
 const parqueCaminilloDestination=['Parque El Caminillo',...PARQUE_CAMINILLO.center]
+const torreBlancaDest=torreBlancaDestination
 // Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
 // Oráculo del Doctor Thebussem: busto en la esquina de San Juan con Hércules.
@@ -1879,11 +1922,7 @@ function ensureOldHouseMesh(){
  const wallPalette=[0xb08a5e,0xa57d54,0x9a744e,0x8c7157,0xc0a47a,0x8f7b63,0xd6c7aa,0xbfa780]
  const roofPalette=[0x8b4a2c,0x7d3f26,0x95522e,0x6f3924,0x8a5130]
  oldHouseIds1492=[]
- for(const [p,fac,floors,holes,id] of houses){
-  if(id===21)continue
-  let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
-  if(!enRecinto1492(cx0,cz0))continue
-  oldHouseIds1492.push(id)
+ function addOldBuilding(p,holes,id){
   const ringAll=[p,...holes],pts=ringAll.flat()
   let base=-Infinity,minY=Infinity
   for(const [x,z] of pts){const y=height(x,z);if(y>base)base=y;if(y<minY)minY=y}
@@ -1898,8 +1937,8 @@ function ensureOldHouseMesh(){
    if(ax===bx&&az===bz)continue
    addQuad([ax,bottom,az],[ax,top,az],[bx,top,bz],[bx,bottom,bz],wallColor)
   }
+  let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
   if(holes.length===0&&p.length>2){
-   let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
    const apex=[cx0,top+1.0+((h>>>8)%5)*.12,cz0]
    for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];addTri([a[0],top,a[1]],[b[0],top,b[1]],apex,roofColor)}
   }else{
@@ -1932,6 +1971,24 @@ function ensureOldHouseMesh(){
     panel(t-w/2,t+w/2,v0,v0+hh,0x261810)
     if(len>3.6)panel(t+w/2+.55,t+w/2+.55+w,v0,v0+hh,0x261810)
    }
+  }
+ }
+ for(const [p,fac,floors,holes,id] of houses){
+  if(id===21)continue
+  let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
+  if(!enRecinto1492(cx0,cz0))continue
+  oldHouseIds1492.push(id)
+  addOldBuilding(p,holes,id)
+ }
+ // Las casas nuevas de la muralla (murallaCasas.json) no están en barrio.json;
+ // en 1492 se construyen también como caserío de tapial sobre sus huellas.
+ for(const [hi,h] of MURALLA_CASAS_1492.casas.entries()){
+  for(const [pi,[ring]] of h.parts.entries()){
+   let cx=0,cz=0;for(const [x,z] of ring){cx+=x;cz+=z}cx/=ring.length;cz/=ring.length
+   if(!enRecinto1492(cx,cz))continue
+   const id=900000+hi*20+pi
+   oldHouseIds1492.push(id)
+   addOldBuilding(ring,[],id)
   }
  }
  const g=new T.BufferGeometry()
@@ -2023,6 +2080,7 @@ function applyViajeVisuals(){
  for(const o of hiddenSceneObjects)if(!o.userData.visibleEn1492)o.visible=!on
  syncMuralla1492()
  syncCallesJerez()
+ syncTorreBlanca()
  for(const m of houseDetailMeshes)m.visible=!on
  for(const m of streetMeshes){
   const n=m.name||''
@@ -2251,6 +2309,7 @@ const arrivalViews=new Map([
  [arcoPastoraDestination,{aim:[-62.6,-394.1],first:-.15,third:-.11}],
  [pabellonDestination,{aim:[-224.5,-1037],first:.03,third:.02}],
  [parqueCaminilloDestination,{aim:[PARQUE_CAMINILLO.play.slide[0],PARQUE_CAMINILLO.play.slide[1]],first:.02,third:.08}],
+ [torreBlancaDest,{aim:[TORRE_BLANCA.center[0],TORRE_BLANCA.center[1]],first:-.2,third:-.06}],
  [santiagoDestination,southView],[santiagoSquare,squareView],
  [santiagoTower,{aim:[-162,-265],first:-.336,third:-.2,photo:()=>-2.23}],
  [mayorView,{aim:[177,-155.8],first:-.414,third:-.27,photo:()=>1.34}],
@@ -2425,7 +2484,7 @@ function nearest(u,v,radius,physical=false){
  }
  return point
 }
-const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,iglesiaSJDDest,institutoSJDDest,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,parqueCaminilloDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],(u,v,r)=>nearest(u,v,r,true),streetName)
+const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,iglesiaSJDDest,institutoSJDDest,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,parqueCaminilloDestination,torreBlancaDest,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],(u,v,r)=>nearest(u,v,r,true),streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
@@ -2453,6 +2512,7 @@ large.onclick=e=>{
  const landmark=goals.find(([,a,b])=>hypot(a-u,b-v)<=6)
  if(landmark){selectPlace(landmark);return}
  if(hypot(u-santiagoTower[1],v-santiagoTower[2])<2.5){selectPlace(santiagoTower);return}
+ if(torreBlancaPick(u,v)||hypot(u-torreBlancaDest[1],v-torreBlancaDest[2])<7){selectPlace(torreBlancaDest);return}
  if(mayorRoom(u,v)){
   for(const [p] of mayorVisits)if(hypot(p[1]-u,p[2]-v)<2.4){selectPlace(p);return}
   selectPlace(mayorInteriorDestination[0]);return
@@ -2533,6 +2593,7 @@ const labels=[
  ['Pasillo',97,234,-5],['Benalup',-41,199,48],['Conil',-96,195,8],
  ['Trafalgar',-121,227,82],['Barbate',-88,228,89],['Fernando Moreno',15,191,126],
  ['Descalzas',163.5,-252.5,-72],['Monjas de Arriba',166,-237.5,-58],['Caballerizas',140,-46,0],['Molino del cerro',268.5,-79.8,0],
+ ['Torre de Doña Blanca',170,-120,0],
  ['Puerta del Sol',181.5,-345,0],['Alarcón',172.8,-310,71],
  ['San Juan de Dios',-343,-966,0],['Iglesia S. Juan de Dios',-299,-902,-55],
  ...MURALLA_LABELS
@@ -2565,6 +2626,7 @@ function drawMap(full){
  c.fillStyle='#8c5847';for(let p of [...monuments.slice(0,3),santiagoRing]){line(p);c.fill()}
  if(full||hypot(x+182,z+272)<140)santiagoMap(c,line)
  mayorMap(c)
+ torreBlancaMap(c,line)
  if(full||hypot(x-196,z+155)<140)mayorInteriorMap(c,line)
  if(full||hypot(x-victoriaPoint(0,-13)[0],z-victoriaPoint(0,-13)[1])<140)victoriaInteriorMap(c,line)
  descalzasMap(c,line,full)
@@ -2764,6 +2826,7 @@ function frameLoop(t){
  parqueCaminillo.update(x,z)
  callesJerez.update(x,z)
  sanJuanDios.update(x,z)
+ torreBlanca.update(x,z)
  if(insideSantiago||insideMayor||insideVictoria)cam.layers.disable(1)
  else cam.layers.enable(1)
  lightingRig.headlights(driving)
@@ -2995,6 +3058,10 @@ if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
         setTimeout(()=>{
          try{const r=ensureCallesJerez();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
          catch(err){console.warn('Precarga:',err)}
+         setTimeout(()=>{
+          try{const r=ensureTorreBlanca();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+          catch(err){console.warn('Precarga:',err)}
+         },200)
         },200)
        },200)
       },200)
