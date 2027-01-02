@@ -703,9 +703,9 @@ export function createJournal({$,missions,travel,ring,pause,save=()=>{},clock=()
  }
  function viajeTiempo(enPasado){
   if(enPasado){
-   show('Viaje al tiempo · Medina Sidonia','Año 1728',
-    'Estás en Medina Sidonia en el año 1728. La villa mantiene el título de Ciudad concedido en 1472 y la muralla y sus puertas siguen en pie. Ya se han levantado la Iglesia Mayor (torre acabada en 1623), Santiago, la Victoria (1709), San Juan de Dios, San Cristóbal, las Descalzas y las Caballerizas del Duque; el Ayuntamiento acaba de recibir el nuevo plano de ampliación. Todavía no existen la Plaza de Abastos, la Puerta del Sol actual ni el paseo de la Alameda. Para volver a 2027, acércate al Arco de la Pastora y pulsa Acción.',
-    [['Explorar la Medina de 1728',close]])
+   show('Viaje al tiempo · Medina Sidonia','Año 1492',
+    'Estás en Medina Sidonia en 1492, a finales del siglo XV. La villa mantiene el título de Ciudad concedido en 1472 y se encierra en su muralla y sus puertas. Ya están en pie la vieja Iglesia Mayor mudéjar, la iglesia de Santiago y el castillo nuevo del II duque. Las casas son de tapial, adobe y piedra, con tejados de teja árabe y ventanas pequeñas; las calles son de tierra y empedrado irregular, sin coches ni farolas modernas. Para volver a 2027, acércate al Arco de la Pastora y pulsa Acción.',
+    [['Explorar la Medina de 1492',close]])
   }else{
    show('Viaje al tiempo · Medina Sidonia','De vuelta en 2027',
     'El Arco de la Pastora te devuelve al presente. Medina Sidonia recupera sus calles, sus coches y su mapa completo.',

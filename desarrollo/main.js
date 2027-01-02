@@ -58,12 +58,35 @@ function parseDevQuery(search){
 const devQuery=parseDevQuery(typeof location!=='undefined'?location.search:'')
 const devMode=devQuery.activo
 let currentSlot=devMode?DEV_SLOT:PRIMARY_SLOT
-// Viaje al tiempo (nivel 10, Medina Sidonia 1728). Se desbloquea al completar
+// Viaje al tiempo (nivel 10, Medina Sidonia 1492). Se desbloquea al completar
 // el nivel 9 y la entrada está en el Arco de la Pastora / Fuente Salada.
-const VIAJE_1728={x:-61.2,z:-392.2,r:8,anio:1728}
-const NIVELES_1728=[1,2,3,4,5,6,7]
-let en1728=false
+const VIAJE_1492={x:-61.2,z:-392.2,r:8,anio:1492}
+let en1492=false
 let portalSprite=null
+let oldHouseMesh=null
+let houseMesh=null
+let timeBefore1492=null
+const houseDetailMeshes=[]
+let cableMesh=null,numbersMesh=null
+const streetSigns=[]
+// Piezas y objetos de la Medina actual que se ocultan en 1492. hideIn1492()
+// envuelve las construcciones modernas (casas actuales, Ayuntamiento,
+// Alameda, plaza de Abastos, conventos posteriores...): marca con bandera las
+// piezas de meshData y los hijos directos de scene añadidos durante la llamada.
+let hidePiece=false
+const hiddenSceneObjects=[]
+function hideIn1492(fn){
+ const before=scene.children.length,prev=hidePiece
+ hidePiece=true
+ try{return fn()}finally{
+  hidePiece=prev
+  for(let i=before;i<scene.children.length;i++){
+   const o=scene.children[i]
+   if(!o)continue
+   o.userData.ocultoEn1492=true;o.visible=!en1492;hiddenSceneObjects.push(o)
+  }
+ }
+}
 const roads=[...baseRoads,...puntoRoads]
 const namedRoads=[...roads,...MURALLA_ROADS]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
@@ -298,7 +321,7 @@ function piece(g,x,y,z,w,h,d,c,a=0,tilt=0,roll=0){
   c=c.color
  }
  if(!meshData.has(key))meshData.set(key,{g,arr:[],kind})
- meshData.get(key).arr.push([tmp.matrix.clone(),new T.Color(c)])}
+ meshData.get(key).arr.push([tmp.matrix.clone(),new T.Color(c),hidePiece])}
 const box=(...a)=>piece(unit,...a),orb=(x,y,z,w,h,d,c)=>piece(ball,x,y,z,w,h,d,c,rand()*6),cyl=(x,y,z,w,h,c)=>piece(tube,x,y,z,w,h,w,c)
 function frame(x,z,a,y=height(x,z)){return(u,v,f,w,h,d,c,roll=0)=>box(x+cos(a)*u+sin(a)*f,y+v,z-sin(a)*u+cos(a)*f,w,h,d,c,a,0,roll)}
 const cream=0xfbf7ee,iron=0x1d2022,clay=0xc45c38,stone=0xc4996f,ink=0x202b31,green=0x2c4a3b,ochre=0xd6a23e
@@ -354,6 +377,39 @@ const plasterTex=(()=>{let e=document.createElement('canvas');e.width=e.height=2
  c.globalAlpha=1
  for(let i=0;i<7000;i++){c.fillStyle=r()<.5?'#ffffff26':'#b3aa9b14';c.fillRect(r()*256,r()*256,1+r()*2,1+r()*1.4)}
  let t=new T.CanvasTexture(e);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t})()
+// Texturas de la Medina de 1492: tapial/adobe, tierra y empedrado viejo.
+const oldMaps=(()=>{
+ const rng=s0=>{let s=s0;return()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)}
+ const plaster=paintTex(256,c=>{
+  const r=rng(90210)
+  c.fillStyle='#e6d9c2';c.fillRect(0,0,256,256)
+  for(let i=0;i<70;i++){const x=r()*256,y=r()*256,w=18+r()*56,h=10+r()*36
+   c.fillStyle=r()<.5?'#cbb69026':'#8f775326';c.beginPath();c.ellipse(x,y,w,h,r()*3,0,6.3);c.fill()}
+  for(let i=0;i<900;i++){c.fillStyle=r()<.5?'#6f5b3f1c':'#fff4dd2e';c.fillRect(r()*256,r()*256,1+r()*2,1+r()*2)}
+ })
+ const dirt=paintTex(512,c=>{
+  const r=rng(1492)
+  c.fillStyle='#8d6d48';c.fillRect(0,0,512,512)
+  for(let i=0;i<360;i++){const x=r()*512,y=r()*512,w=20+r()*80,h=8+r()*28
+   c.fillStyle=r()<.5?'#6f543622':'#b3926522';c.beginPath();c.ellipse(x,y,w,h,r()*3,0,6.3);c.fill()}
+  for(let i=0;i<1800;i++){c.fillStyle=r()<.5?'#523e2626':'#c8aa7c33';c.fillRect(r()*512,r()*512,1+r()*3,1+r()*2)}
+ })
+ const stone=paintTex(512,c=>{
+  const r=rng(1493)
+  c.fillStyle='#5f5546';c.fillRect(0,0,512,512)
+  for(let row=0;row<12;row++)for(let i=0;i<9;i++){
+   const w=44+r()*18,h=30+r()*12,x=(i+(row%2)*.5)*56+r()*4,y=row*43+r()*3
+   c.fillStyle=['#8f8370','#9a8d78','#7e7463','#a0927b','#877b68'][(row*9+i)%5]
+   c.beginPath();c.ellipse(x,y,w*.5,h*.5,r()*.2,0,6.3);c.fill()
+  }
+  for(let i=0;i<1200;i++){c.fillStyle=r()<.5?'#3c342a26':'#d6c7ad22';c.fillRect(r()*512,r()*512,1+r()*2,1+r()*2)}
+ })
+ return {plaster,dirt,stone}
+})()
+const oldHouseMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,map:oldMaps.plaster})
+// El material debe existir en la escena antes de lighting() para recibir su
+// shader; el caserío de 1492 se construye de forma diferida al primer viaje.
+{const ph=new T.Mesh(new T.BoxGeometry(.01,.01,.01),oldHouseMat);ph.visible=false;ph.name='Material de casas de 1492';scene.add(ph)}
 function groundMesh(border){
  const n=core+2*border,g=new T.PlaneGeometry(2*half,2*half,n,n)
  const axis=i=>clamp(i-border,0,core)*spacing-half+(i-clamp(i,border,border+core))*outerStep
@@ -386,6 +442,7 @@ const squares=plazas.map(t=>t[1])
 const streetMeshes=buildStreets({scene,height,spacing,paintTex},{
  fondo:pathTex,plaza:plazaTex,paseo:alamedaPlazaTex,anillo:cobbles,cruce:junctionTex
 })
+for(const m of streetMeshes){m.userData.origMap=m.material.map;m.userData.origColor=m.material.color.clone()}
 // Con la portada cerrada no hay línea de visión hacia la calle. El MDT y
 // los pavimentos suman más de un millón de triángulos por fotograma.
 for(const mesh of [land,...streetMeshes])mesh.layers.set(1)
@@ -409,11 +466,11 @@ function tri(a,b,c,k){verts.push(...a,...b,...c);let col=new T.Color(k);for(let 
  let ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2]
  let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,wall=Math.abs(ny)<Math.abs(nx)+Math.abs(nz)
  for(let p of [a,b,c])uvs.push(wall?(p[0]+p[2])*.42:p[0]*.42,wall?p[1]*.42:p[2]*.42)}
-function flush(){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.computeVertexNormals();let m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,map:plasterTex}));m.castShadow=m.receiveShadow=true;scene.add(m);verts=[];colors=[];uvs=[]}
+function flush(){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.computeVertexNormals();let m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,map:plasterTex}));m.castShadow=m.receiveShadow=true;scene.add(m);verts=[];colors=[];uvs=[];return m}
 function streetSign(text,x,y,z,a,w,color='#2a2724'){
  let e=document.createElement('canvas');e.width=512;e.height=112;let c=e.getContext('2d');c.clearRect(0,0,512,112);c.fillStyle=color;c.font='bold 82px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,256,59,480)
  let tex=new T.CanvasTexture(e);tex.colorSpace=T.SRGBColorSpace
- let m=new T.Mesh(new T.PlaneGeometry(w,w*112/512),new T.MeshBasicMaterial({map:tex,transparent:true,side:T.DoubleSide,depthWrite:false}));m.position.set(x,y,z);m.rotation.y=a;scene.add(m)
+ let m=new T.Mesh(new T.PlaneGeometry(w,w*112/512),new T.MeshBasicMaterial({map:tex,transparent:true,side:T.DoubleSide,depthWrite:false}));m.position.set(x,y,z);m.rotation.y=a;m.userData.modernSign=true;streetSigns.push(m);scene.add(m)
 }
 // Each cadastral part has its own floor count. Keep courtyards open in
 // the roof mesh, inside walls, camera collision mask and map.
@@ -433,6 +490,7 @@ function addHouseNumber(cx,cz,a,u,v,f,text){
  }
 }
 let descalzasTop=null
+hidePiece=true
 for(let [p,fac,floors,holes,id] of houses){
  if(id===21){
   seed=3503670909 // Conservar la secuencia de las demás fachadas al sustituir el mercado.
@@ -552,9 +610,12 @@ function sagWire(a,b,sag,n=14){for(let i=0;i<n;i++){let t0=i/n,t1=(i+1)/n,p=t=>[
 sagWire([-1.8,height(-1.8,-86.5)+5.1,-86.5],[-17.85,height(-17.85,-87.2)+5.4,-87.2],.55)
 sagWire([-3.2,height(-3.2,-86.3)+4.7,-86.3],[-18.7,height(-18.7,-92)+5.0,-92],.65)
 sagWire([-1.0,height(-1.0,-86.6)+5.5,-86.6],[-17.3,height(-17.3,-84.2)+5.1,-84.2],.45)
-if(cablePos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cablePos,3));scene.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x2d2f31,transparent:true,opacity:.85})))}
-if(numberPos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(numberPos,3));g.setAttribute('uv',new T.Float32BufferAttribute(numberUv,2));g.setIndex(numberIdx);scene.add(new T.Mesh(g,new T.MeshBasicMaterial({map:numberTex,transparent:true,side:T.DoubleSide,depthWrite:false})))}
-flush()
+if(cablePos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cablePos,3));cableMesh=new T.LineSegments(g,new T.LineBasicMaterial({color:0x2d2f31,transparent:true,opacity:.85}));scene.add(cableMesh)}
+if(numberPos.length){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(numberPos,3));g.setAttribute('uv',new T.Float32BufferAttribute(numberUv,2));g.setIndex(numberIdx);numbersMesh=new T.Mesh(g,new T.MeshBasicMaterial({map:numberTex,transparent:true,side:T.DoubleSide,depthWrite:false}));scene.add(numbersMesh)}
+hidePiece=false
+// Las piezas de las casas actuales van marcadas con hidePiece y se separan en
+// su propio cubo de instancias para poder ocultarlas en el viaje a 1492.
+houseMesh=flush()
 // Muralla completa: casas que faltaban y lienzos nuevos. La geometría se
 // construye en el paquete diferido muralla.js; aquí solo se registran colisiones.
 murallaCollision({poly})
@@ -572,7 +633,7 @@ function arch(f,u,v,r,h,d,color,open=false){
  f(u+(r+.16)*cos(a),v+h+(r+.16)*sin(a),d,.35,(r+.35)*.177,.49,i%3===0?cream:color,a)
  if(!open)f(u+r*cos(a)*.5,v+h+r*sin(a)*.5,d-.23,r*abs(cos(a))+.09,r*sin(a),.18,0x443336)}
 }
-townHall({scene,height,frame,block,box,piece,ball,cream,iron})
+hideIn1492(()=>townHall({scene,height,frame,block,box,piece,ball,cream,iron}))
 // Stone treads follow only the segments tagged as stairs.
 const treads=[]
 for(let {id,kind,p,width} of roads)if(kind==='steps'&&id!==stairId&&id!==1049395483)for(let j=1;j<p.length;j++){
@@ -653,10 +714,11 @@ function groundFrame(x,z,a,r){
   box(x+p.x,y+p.y,z+p.z,w,h,d,c,a,tilt,roll)
  }
 }
-const paseo=promenade({scene,height,groundFrame,block,box,piece,cyl,tube,ball,cone,iron})
+const paseo=hideIn1492(()=>promenade({scene,height,groundFrame,block,box,piece,cyl,tube,ball,cone,iron}))
 seed=2550461774 // La vegetación exterior mantiene su distribución anterior.
 // La Alameda: plataforma peatonal separada del anillo rodado por murete blanco y bancos de forja.
 {
+ hidePiece=true
  const poly=alamedaPoly,N=poly.length
  let cx0=0,cz0=0;for(let [px,pz] of poly){cx0+=px;cz0+=pz}cx0/=N;cz0/=N
  const gaps=[[-9.0,8.0,2.15,1],[14.8,12.0,2.15,1],[-4.2,-30.3,2.4,0],[13.14,33.6,2.2,0]]
@@ -709,9 +771,10 @@ seed=2550461774 // La vegetación exterior mantiene su distribución anterior.
  }
  // Mantener la semilla anterior de árboles y peatones (cuatro ruedas por coche).
  for(let i=0;i<parking.length*4;i++)rand()
+ hidePiece=false
 }
-const alameda=paseo.finish()
-frontage({scene,height,box,groundFrame,block,cyl,iron},plazaFronts)
+const alameda=hideIn1492(()=>paseo.finish())
+hideIn1492(()=>frontage({scene,height,box,groundFrame,block,cyl,iron},plazaFronts))
 for(let [x,z] of [[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!rawFree(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
 // Plaza del cruce de Calle San Juan con Calle Atahona.
 topiary(-15.27,-87.56,.94)
@@ -743,15 +806,15 @@ for(let {id,p,width} of baseRoads)if(width>=4.5&&id!==188035976&&!musulmanesRoad
 }
 const savedSeed=seed
 mark('alameda y entorno')
-const marketTrees=buildMarket({scene,frame,piece,cyl,ball,block,poly,tri,paintTex,height,bench,lamp,crowns:alameda.crowns},houses.find(h=>h[4]===21)[0])
-const victoria=buildVictoria({scene,frame,piece,cyl,ball,block,poly,paintTex,height,groundFrame,crowns:alameda.crowns,terrain:{cx:cxDEM,cz:czDEM,half,spacing},cruzFronts})
-const monasteryMeshes=buildMonastery({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns})
-shopFronts({scene,houses,frame,height,box})
+const marketTrees=hideIn1492(()=>buildMarket({scene,frame,piece,cyl,ball,block,poly,tri,paintTex,height,bench,lamp,crowns:alameda.crowns},houses.find(h=>h[4]===21)[0]))
+const victoria=hideIn1492(()=>buildVictoria({scene,frame,piece,cyl,ball,block,poly,paintTex,height,groundFrame,crowns:alameda.crowns,terrain:{cx:cxDEM,cz:czDEM,half,spacing},cruzFronts}))
+const monasteryMeshes=hideIn1492(()=>buildMonastery({scene,frame,piece,cyl,ball,block,paintTex,height,groundFrame,crowns:alameda.crowns}))
+hideIn1492(()=>shopFronts({scene,houses,frame,height,box}))
 const arrierosMeshes=buildArrieros({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,cyl,poly,treads,lanes,tri})
-const atahonaMeshes=buildAtahona({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,block})
-const sanJuan=buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,block,piece,ball})
+const atahonaMeshes=hideIn1492(()=>buildAtahona({scene,paintTex,height,groundFrame,spacing,box,frame,piece,tube,ball,block}))
+const sanJuan=hideIn1492(()=>buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,block,piece,ball}))
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
-const musulmanesMeshes=buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses})
+const musulmanesMeshes=hideIn1492(()=>buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses}))
 const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
 mark('calles, plazas y templos exteriores')
 let mayorInteriorBuilt=null,mayorInteriorPromise=null
@@ -792,9 +855,9 @@ lanes.reserve(mayorFootprint,'Iglesia Mayor')
 const santiago=buildSantiago({scene,land,streetMeshes,poly,openPavement,height,spacing,frame,piece,block,ball,tube,cone,paintTex,streetSign,groundFrame,lanes})
 mark('Santiago exterior')
 const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,ball,poly,paintTex,block,lanes,frame,stones:arrierosMeshes[0].material.map})
-const alamoMeshes=buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts)
-const puntoMeshes=buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree})
-const descalzasMeshes=buildDescalzas({scene,height,spacing,piece,unit,tube,ball,cone,cyl,block,poly,paintTex,streetSign,descalzasTop})
+const alamoMeshes=hideIn1492(()=>buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts))
+const puntoMeshes=hideIn1492(()=>buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree}))
+const descalzasMeshes=hideIn1492(()=>buildDescalzas({scene,height,spacing,piece,unit,tube,ball,cone,cyl,block,poly,paintTex,streetSign,descalzasTop}))
 // Paquete diferido de la muralla completa: no se construye en el arranque.
 let murallaBuilt=null,murallaPromise=null
 const murallaBuildArgs=()=>({scene,paintTex,height,spacing})
@@ -867,7 +930,7 @@ const molino={
 let sjdBuilt=null,sjdPromise=null
 const sjdBuildArgs=()=>({scene,paintTex,height,spacing})
 function buildSJDPackage(mod){
- sjdBuilt=measure('San Juan de Dios',()=>mod.buildSanJuanDios(sjdBuildArgs()))
+ sjdBuilt=measure('San Juan de Dios',()=>hideIn1492(()=>mod.buildSanJuanDios(sjdBuildArgs())))
  renderer.shadowMap.needsUpdate=true
  return sjdBuilt
 }
@@ -904,11 +967,20 @@ mark('monumentos y castillo')
 flush()
 seed=savedSeed
 const chunks=[...streetMeshes,alameda.crowns,marketTrees,...victoria.meshes,...monasteryMeshes,...arrierosMeshes,...atahonaMeshes,...sanJuan,...belen,...musulmanesMeshes,...mayorMeshes,...santiago.meshes,...pastoraMeshes,...alamoMeshes,...puntoMeshes,...descalzasMeshes,...gardens,...castle.meshes]
-for(let {g,arr,kind} of meshData.values()){
+for(const {g,arr,kind} of meshData.values()){
  const material=kind?mat.clone():mat
  if(kind)bulbs.set(kind,material)
- let m=new T.InstancedMesh(g,material,arr.length);arr.forEach(([matrix,col],i)=>{m.setMatrixAt(i,matrix);m.setColorAt(i,col)})
- m.castShadow=m.receiveShadow=true;m.computeBoundingSphere();scene.add(m);chunks.push(m)}
+ const add=(slice,isHidden)=>{
+  if(!slice.length)return
+  const m=new T.InstancedMesh(g,material,slice.length)
+  slice.forEach(([matrix,col],i)=>{m.setMatrixAt(i,matrix);m.setColorAt(i,col)})
+  m.castShadow=m.receiveShadow=true;m.computeBoundingSphere()
+  if(isHidden){m.userData.ocultoEn1492=true;m.userData.houseDetail=true;houseDetailMeshes.push(m)}
+  scene.add(m);chunks.push(m)
+ }
+ add(arr.filter(e=>!e[2]),false)
+ add(arr.filter(e=>e[2]),true)
+}
 meshData.clear()
 mark('instancias')
 function model(parent,g,x,y,z,w,h,d,c){
@@ -960,7 +1032,7 @@ const groundGrid=grid.slice()
 let driving=null,viewOffset=0,shoulder=0,usingScooter=false
 function parkObstacles(except){
  grid.set(groundGrid)
- if(en1728)return
+ if(en1492)return
  for(const car of cars)if(car!==except)poly(outline(car),.47,[],false)
 }
 parkObstacles(null)
@@ -1041,7 +1113,7 @@ function currentPose(){
 function exportSnapshot(){
  return {pose:currentPose(),time:+lightingRig.seconds.toFixed(3),worldTime:+worldTime.toFixed(3),
   distance:+odometer.toFixed(3),missions:missions.snapshot(),scooter:!!usingScooter,
-  viaje:!!en1728,showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
+  viaje:!!en1492,showGuide:!!showGuide,waypoint:waypoint?[...waypoint]:null}
 }
 function updateSaveStatus(){
  const el=$('saveStatus');if(!el)return
@@ -1055,7 +1127,7 @@ function saveState(){
 }
 function applyPose(data){
  const num=v=>typeof v==='number'&&Number.isFinite(v),savedFirst=!!data.first
- if(!en1728&&data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
+ if(!en1492&&data.mode==='drive'&&num(data.x)&&num(data.z)&&num(data.yaw)){
   const car=Number.isInteger(data.car)?cars[data.car]:null
   if(car&&inZone(data.x,data.z)&&!collision({x:data.x,z:data.z,yaw:data.yaw},car,cars,[],lanes,inZone)){
    for(const other of cars)other.reset()
@@ -1089,8 +1161,8 @@ function applyPose(data){
 function applySnapshot(data){
  if(!data||typeof data!=='object')return false
  if(data.missions)missions.restore(data.missions)
- en1728=data.viaje===true&&viajeDesbloqueado()
- usingScooter=data.scooter===true&&!en1728
+ en1492=data.viaje===true&&viajeDesbloqueado()
+ usingScooter=data.scooter===true&&!en1492
  syncLevelZones()
  if(typeof data.time==='number'&&Number.isFinite(data.time))lightingRig.setTime(data.time)
  if(typeof data.worldTime==='number'&&Number.isFinite(data.worldTime))worldTime=data.worldTime
@@ -1136,7 +1208,7 @@ function spawn(){
 }
 function newGame(){
  waypoint=null;auto=false;showGuide=true;first=false;step=0;usingScooter=false;playerScooter.visible=false;resetJoystick()
- en1728=false
+ en1492=false
  missions.reset();syncLevelZones();applyViajeVisuals();updateScooterUI();lightingRig.setTime(0);worldTime=0;odometer=0
  if(driving){driving=null;setDrivingUI()}
  for(const car of cars)car.reset()
@@ -1186,7 +1258,7 @@ const START_FEATURES=[
  'Puedes visitar la Plaza de Abastos, el castillo, la muralla y el molino.',
  'Puedes cambiar a primera persona con «Hacer foto» para encuadrar monumentos y calles.',
  'Puedes usar el patín eléctrico desde el nivel 3 con el botón Patín o la tecla P; se desactiva al entrar en un edificio.',
- 'Al completar el nivel 9 podrás viajar al Medina Sidonia de 1728 desde el Arco de la Pastora.',
+ 'Al completar el nivel 9 podrás viajar al Medina Sidonia de 1492 desde el Arco de la Pastora.',
  'Muy pronto podrás bajar a las cloacas romanas y entrar en el castillo.',
  'Puedes consultar al Doctor Thebussem en Calle San Juan: te dará la respuesta exacta de una pregunta abierta a cambio de kilómetros recorridos.',
  'Muy pronto habrá más secretos y logros por descubrir.'
@@ -1468,7 +1540,7 @@ function accessible(car,u,v){
  return true
 }
 function nearCar(){
- if(en1728)return null
+ if(en1492)return null
  let best=null,dist=Infinity
  for(const car of cars){
   const d=hypot(car.x-x,car.z-z)
@@ -1493,7 +1565,7 @@ function cancelAuto(){
  auto=false;uiTime=-200
 }
 function enterCar(car){
- if(en1728){msg('En 1728 todavía no hay coches.');return}
+ if(en1492){msg('En 1492 todavía no hay coches.');return}
  if(!accessible(car,x,z)){msg('Acércate un poco más al coche.');return}
  if(usingScooter){usingScooter=false;playerScooter.visible=false}
  driving=car;auto=false;keys={};drag=null;viewOffset=0;resetJoystick()
@@ -1519,7 +1591,7 @@ function inReach(u,v,range){
  if(hypot(x-u,z-v)>range)return false
  for(let j=1;j<=10;j++){
   const a=x+(u-x)*j/10,b=z+(v-z)*j/10
-  if(solidGrid[idx(a,b)]||(!en1728&&cars.some(car=>covers(car,a,b,.06))))return false
+  if(solidGrid[idx(a,b)]||(!en1492&&cars.some(car=>covers(car,a,b,.06))))return false
  }
  return true
 }
@@ -1534,17 +1606,17 @@ function nearby(){
  })
  return best
 }
-function nearOracle(){return !en1728&&!driving&&hypot(x-ORACLE.x,z-ORACLE.z)<=ORACLE.r}
+function nearOracle(){return !en1492&&!driving&&hypot(x-ORACLE.x,z-ORACLE.z)<=ORACLE.r}
 function scooterUnlocked(){return missions.unlockedLevels().includes(3)}
 function insideBuilding(u,v){return !!(mayorRoom(u,v)||santiagoRoom(u,v)||victoriaRoom(u,v)||marketFloor(u,v)!==null)}
 function updateScooterUI(){
  const btn=$('scooter');if(!btn)return
- btn.hidden=!scooterUnlocked()||!!driving||en1728
+ btn.hidden=!scooterUnlocked()||!!driving||en1492
  btn.textContent=usingScooter?'Bajar patín':'Patín'
  btn.classList.toggle('active',!!usingScooter)
 }
 function toggleScooter(){
- if(en1728){msg('En 1728 todavía no hay patinetes eléctricos.');return}
+ if(en1492){msg('En 1492 todavía no hay patinetes eléctricos.');return}
  if(!scooterUnlocked()){msg('El patín eléctrico se desbloquea al llegar al nivel 3.');return}
  if(driving){msg('Baja del coche para usar el patín.');return}
  if(!usingScooter){
@@ -1578,7 +1650,6 @@ function openZoneNames(){
  return missions.unlockedLevels().map(id=>NIVELES.find(n=>n.id===id)).filter(Boolean).map(n=>n.zona||n.nombre).join(' · ')
 }
 function blockedZoneMessage(placeName){
- if(en1728)return 'Zona bloqueada · En 1728 aún no se puede salir de Medina Sidonia y sus alrededores ('+placeName+').'
  const prefix=placeName?'Zona bloqueada · '+placeName+' se abrirá en un nivel posterior.':'Zona bloqueada ·'
  return prefix+' Ahora está abierta: '+openZoneNames()+'.'
 }
@@ -1589,13 +1660,12 @@ function viajeDesbloqueado(){return allLevelsComplete()}
 // Abre en la máscara de celdas las zonas de todos los niveles desbloqueados y
 // recalcula la conectividad y la ruta. Se llama al restaurar, al empezar y
 // después de cada cambio de preguntas (por ejemplo al completar el nivel 1).
-// Cuando el nivel 9 está completo, la máscara abre todo el mapa. En 1728 la
-// máscara se cierra a los niveles 1–7 (Medina y alrededores, sin Caminillo ni
-// San Juan de Dios, que quedan fuera de la ciudad de la época).
+// Cuando el nivel 9 está completo, la máscara abre todo el mapa, también en
+// el viaje al tiempo (nivel 10): en 1492 se puede recorrer toda la ciudad.
 function syncLevelZones(){
- const ids=en1728?NIVELES_1728.slice():missions.unlockedLevels()
- const full=!en1728&&allLevelsComplete()
- const key=ids.join(',')+(full?',full':'')+(en1728?',1728':'')
+ const ids=missions.unlockedLevels()
+ const full=allLevelsComplete()
+ const key=ids.join(',')+(full?',full':'')+(en1492?',1492':'')
  if(portalSprite)portalSprite.visible=viajeDesbloqueado()
  if(key===syncedLevelKey)return false
  syncedLevelKey=key
@@ -1629,13 +1699,13 @@ const freshBubble=bubble('?','#ffcf70'),leadBubble=bubble('!','#86e6cd'),oracleB
 const oracleSprite=new T.Sprite(oracleBubble)
 oracleSprite.position.set(ORACLE.x,height(ORACLE.x,ORACLE.z)+2.95,ORACLE.z)
 oracleSprite.scale.setScalar(.62);oracleSprite.name='Dr. Thebussem';scene.add(oracleSprite)
-// Portal del viaje al tiempo (nivel 10, año 1728) sobre el Arco de la Pastora.
+// Portal del viaje al tiempo (nivel 10, año 1492) sobre el Arco de la Pastora.
 const portalTex=paintTex(256,c=>{
  c.clearRect(0,0,256,256)
  c.fillStyle='#1b1208cc';c.beginPath();c.arc(128,128,112,0,6.3);c.fill()
  c.lineWidth=12;c.strokeStyle='#ffcf70';c.beginPath();c.arc(128,128,96,0,6.3);c.stroke()
  c.lineWidth=4;c.strokeStyle='#fff3c9';c.beginPath();c.arc(128,128,79,0,6.3);c.stroke()
- c.fillStyle='#fff3c9';c.font='bold 54px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('1728',128,128)
+ c.fillStyle='#fff3c9';c.font='bold 54px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('1492',128,128)
 },1)
 portalSprite=new T.Sprite(new T.SpriteMaterial({map:portalTex,transparent:true,depthWrite:false}))
 portalSprite.position.set(-62.6,height(-62.6,-394.1)+8.9,-394.1)
@@ -1658,14 +1728,99 @@ function updateBubbles(){
   sprite.material=lead?leadBubble:fresh?freshBubble:original||freshBubble
   sprite.visible=!!(original||lead||fresh)
  }
- oracleSprite.visible=!en1728&&!driving&&openLevelIds.includes(2)&&hypot(x-ORACLE.x,z-ORACLE.z)<55
+ oracleSprite.visible=!en1492&&!driving&&openLevelIds.includes(2)&&hypot(x-ORACLE.x,z-ORACLE.z)<55
 }
-// --- Viaje al tiempo (nivel 10, Medina Sidonia 1728) ------------------------
-// Se desbloquea al completar el nivel 9. En 1728 se ocultan los coches, el
-// patín y el busto del Doctor Thebussem, se cierra la máscara a los niveles
-// 1–7 y se aplica una atmósfera sepia; el estado viaja en el guardado.
+// --- Viaje al tiempo (nivel 10, Medina Sidonia 1492) ------------------------
+// Se desbloquea al completar el nivel 9. En 1492 se ocultan las casas
+// actuales, se levanta un caserío medieval de tapial, adobe y teja árabe
+// sobre las mismas huellas, se cambian calles por tierra/empedrado viejo y
+// se retiran coches, patín, busto moderno, rótulos, números, cables y rejillas.
+// Todo el mapa sigue desbloqueado y el estado viaja en el guardado.
+function ensureOldHouseMesh(){
+ if(oldHouseMesh)return oldHouseMesh
+ const pos=[],col=[],uv=[]
+ const addTri=(a,b,c,color)=>{const k=new T.Color(color);for(const p of [a,b,c]){pos.push(p[0],p[1],p[2]);col.push(k.r,k.g,k.b);uv.push((p[0]+p[2])*.36,p[1]*.36)}}
+ const addQuad=(a,b,c,d,color)=>{addTri(a,b,c,color);addTri(a,c,d,color)}
+ const wallPalette=[0xb08a5e,0xa57d54,0x9a744e,0x8c7157,0xc0a47a,0x8f7b63,0xd6c7aa,0xbfa780]
+ const roofPalette=[0x8b4a2c,0x7d3f26,0x95522e,0x6f3924,0x8a5130]
+ for(const [p,fac,floors,holes,id] of houses){
+  if(id===21)continue
+  const ringAll=[p,...holes],pts=ringAll.flat()
+  let base=-Infinity,minY=Infinity
+  for(const [x,z] of pts){const y=height(x,z);if(y>base)base=y;if(y<minY)minY=y}
+  const bottom=minY-.8
+  const h=((id*2654435761)>>>0)
+  const oldFloors=1+(h%4===0?1:0)
+  const top=base+(oldFloors===1?3.0:5.6)+.25
+  const wallColor=wallPalette[h%wallPalette.length]
+  const roofColor=roofPalette[(h>>>4)%roofPalette.length]
+  for(const ring of ringAll)for(let i=0;i<ring.length;i++){
+   const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length]
+   if(ax===bx&&az===bz)continue
+   addQuad([ax,bottom,az],[ax,top,az],[bx,top,bz],[bx,bottom,bz],wallColor)
+  }
+  if(holes.length===0&&p.length>2){
+   let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
+   const apex=[cx0,top+1.0+((h>>>8)%5)*.12,cz0]
+   for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];addTri([a[0],top,a[1]],[b[0],top,b[1]],apex,roofColor)}
+  }else{
+   const outer=p.map(([x,z])=>new T.Vector2(x,z))
+   const inner=holes.map(r=>r.map(([x,z])=>new T.Vector2(x,z)))
+   for(const f of T.ShapeUtils.triangulateShape(outer,inner)){
+    const A=pts[f[0]],B=pts[f[1]],C=pts[f[2]]
+    if(A&&B&&C)addTri([A[0],top+.05,A[1]],[B[0],top+.05,B[1]],[C[0],top+.05,C[1]],roofColor)
+   }
+  }
+  let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
+  const doorEdge=(h>>>12)%p.length
+  for(let i=0;i<p.length;i++){
+   const [ax,az]=p[i],[bx,bz]=p[(i+1)%p.length]
+   const len=Math.hypot(bx-ax,bz-az);if(len<1.8)continue
+   let nx=bz-az,nz=-(bx-ax),nl=Math.hypot(nx,nz)||1;nx/=nl;nz/=nl
+   const mx=(ax+bx)/2,mz=(az+bz)/2
+   if((mx-cx0)*nx+(mz-cz0)*nz<0){nx=-nx;nz=-nz}
+   const dx=(bx-ax)/len,dz=(bz-az)/len,off=.035
+   const gy=height(mx,mz)
+   const panel=(t0,t1,v0,v1,color)=>{
+    const P=(t,v)=>[ax+dx*t+nx*off,v,az+dz*t+nz*off]
+    addQuad(P(t0,v0),P(t1,v0),P(t1,v1),P(t0,v1),color)
+   }
+   if(i===doorEdge&&len>2.6){const t0=len*.5-.43;panel(t0,t0+.86,gy-.05,gy+1.7,0x352317)}
+   panel(0,len,top-.18,top+.02,0x4a3222)
+   const eh=((((id*73856093)>>>0)^Math.imul(i+1,19349663))>>>0)
+   if(len>2.2&&(eh&1)===0){
+    const w=.42,hh=.55,t=len*.5
+    const v0=oldFloors===1?gy+1.55:gy+((eh&8)?1.45:3.35)
+    panel(t-w/2,t+w/2,v0,v0+hh,0x261810)
+    if(len>3.6)panel(t+w/2+.55,t+w/2+.55+w,v0,v0+hh,0x261810)
+   }
+  }
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ g.setAttribute('color',new T.Float32BufferAttribute(col,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.computeVertexNormals();g.computeBoundingSphere()
+ const m=new T.Mesh(g,oldHouseMat);m.name='Casas de 1492';m.castShadow=m.receiveShadow=true;m.visible=false;scene.add(m)
+ oldHouseMesh=m;return m
+}
 function applyViajeVisuals(){
- const on=!!en1728
+ const on=!!en1492
+ if(on){const oh=ensureOldHouseMesh();oh.visible=true}else if(oldHouseMesh)oldHouseMesh.visible=false
+ if(houseMesh)houseMesh.visible=!on
+ for(const o of hiddenSceneObjects)o.visible=!on
+ for(const m of houseDetailMeshes)m.visible=!on
+ for(const m of streetMeshes){
+  const n=m.name||''
+  if(n==='Pavimento · rejilla'||n==='Cantos de acera'){m.userData.ocultoEn1492=true;m.visible=!on;continue}
+  const map=on?((n==='Pavimento · plaza'||n==='Pavimento · piedra'||n==='Pavimento · compartida'||n==='Pavimento · losa'||n==='Pavimento · acera')?oldMaps.stone:oldMaps.dirt):m.userData.origMap
+  m.material.map=map;m.material.color.setHex(on?0xffffff:m.userData.origColor.getHex());m.material.needsUpdate=true
+ }
+ for(const m of streetSigns)m.visible=!on
+ if(cableMesh)cableMesh.visible=!on
+ if(numbersMesh)numbersMesh.visible=!on
+ if(!land.userData.origColor)land.userData.origColor=land.material.color.clone()
+ land.material.color.setHex(on?0x8e8b5a:land.userData.origColor.getHex())
  for(const car of cars){car.root.visible=!on;if(on)car.reset()}
  if(on){usingScooter=false;playerScooter.visible=false;updateScooterUI()}
  if(scooter&&scooter.m)scooter.m.visible=false
@@ -1673,25 +1828,29 @@ function applyViajeVisuals(){
   portalSprite.visible=viajeDesbloqueado()
   portalSprite.material.color.setHex(on?0x9fe7ff:0xffffff)
  }
- if(typeof document!=='undefined'&&document.body&&document.body.classList)document.body.classList.toggle('viaje-1728',on)
- if(canvas&&canvas.classList)canvas.classList.toggle('viaje-1728',on)
+ if(typeof document!=='undefined'&&document.body&&document.body.classList)document.body.classList.toggle('viaje-1492',on)
+ if(canvas&&canvas.classList)canvas.classList.toggle('viaje-1492',on)
  const badge=$('timeTravelBadge');if(badge)badge.hidden=!on
 }
-function nearViaje(){return !driving&&viajeDesbloqueado()&&hypot(x-VIAJE_1728.x,z-VIAJE_1728.z)<=VIAJE_1728.r}
+function nearViaje(){return !driving&&viajeDesbloqueado()&&hypot(x-VIAJE_1492.x,z-VIAJE_1492.z)<=VIAJE_1492.r}
 function viajarEnTiempo(){
  if(!viajeDesbloqueado()){msg('El viaje al tiempo se desbloquea al completar el nivel 9.');return false}
  if(driving){msg('Baja del coche para viajar al tiempo.');return false}
- en1728=!en1728
- if(en1728){
+ en1492=!en1492
+ if(en1492){
   usingScooter=false;playerScooter.visible=false;auto=false;waypoint=null;keys={};drag=null
   resetJoystick();updateScooterUI()
+  timeBefore1492=lightingRig.seconds
+  lightingRig.setTime(330)
+ }else if(timeBefore1492!==null){
+  lightingRig.setTime(timeBefore1492);timeBefore1492=null
  }
  applyViajeVisuals()
  syncLevelZones()
  refreshGrid(driving||null);plan()
  saveState()
- if(typeof journal!=='undefined'&&journal&&journal.viajeTiempo)journal.viajeTiempo(en1728)
- else msg(en1728?'Viaje al tiempo · Medina Sidonia, 1728':'De vuelta en 2027',4800)
+ if(typeof journal!=='undefined'&&journal&&journal.viajeTiempo)journal.viajeTiempo(en1492)
+ else msg(en1492?'Viaje al tiempo · Medina Sidonia, 1492':'De vuelta en 2027',4800)
  return true
 }
 function action(){
@@ -1747,7 +1906,7 @@ function mapToggle(){
  for(const id of ['missions','tools','atlas','joystick','pedals'])$(id).inert=open
  if(open){
   const level=missions.levelInfo()
-  $('mapStatus').textContent=fullMapOpen?(driving?'La ruta verde es peatonal. Puedes marcar cualquier destino del mapa.':'Todo el mapa de Medina Sidonia abierto. Elige una calle o toca el plano.'):en1728?(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la Medina de 1728.':'Medina Sidonia en 1728. Elige una calle o toca el plano dentro de la zona dorada.'):(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.')
+  $('mapStatus').textContent=en1492?(driving?'La ruta verde es peatonal. Puedes marcar cualquier destino de la Medina de 1492.':'Medina Sidonia en 1492. Todo el mapa abierto. Elige una calle o toca el plano.'):fullMapOpen?(driving?'La ruta verde es peatonal. Puedes marcar cualquier destino del mapa.':'Todo el mapa de Medina Sidonia abierto. Elige una calle o toca el plano.'):(driving?'La ruta verde es peatonal. Puedes marcar un destino dentro de la zona abierta.':'Nivel '+level.id+' · '+level.zona+'. Elige una calle o toca el plano dentro de la zona dorada.')
   drawMap(true);$('panel').scrollTop=0;$('close').focus({preventScroll:true})
  }else{
   $('search').blur();$('atlas').focus({preventScroll:true})
@@ -2297,16 +2456,16 @@ function hud(t){
  $('daytime').className=lightingRig.name==='Noche'?'night':lightingRig.name==='Día'?'':'twilight'
  const level=missions.levelInfo()
  const viajeCerca=!driving&&nearViaje()
- $('count').innerText=en1728?'1728':level.done+' / '+level.total
+ $('count').innerText=en1492?'1492':level.done+' / '+level.total
  updateScooterUI()
  const levelText='Nivel '+level.id+' · '+level.nombre
- if($('level'))$('level').textContent=en1728?'Nivel 10 · Viaje al tiempo · Medina Sidonia, 1728':levelText
+ if($('level'))$('level').textContent=en1492?'Nivel 10 · Viaje al tiempo · Medina Sidonia, 1492':levelText
  const clue=!driving&&investigations()[0]
  const item=!clue&&!driving&&nearby()
  const oracle=!driving&&!clue&&!item&&nearOracle()
  const oracleState=oracle?missions.oracleStatus(odometer):null
  const close=clue||item||oracle||(!driving&&nearCar())||viajeCerca
- $('missionCount').textContent=en1728?'1728':level.done+'/'+level.total
+ $('missionCount').textContent=en1492?'1492':level.done+'/'+level.total
  const topics=item?.npc?journal.newCount(item):0
  const lead=item?.name&&journal.hasLead(item)
  $('action').classList.toggle('fresh',!!topics&&!lead)
@@ -2316,8 +2475,8 @@ function hud(t){
  $('action').classList.toggle('ready',!!close||!!driving)
  $('action').classList.toggle('oracle',!!oracle)
  $('action').classList.toggle('viaje',!!viajeCerca)
- $('actionText').textContent=driving?'Bajar':viajeCerca?(en1728?'Volver a 2027':'Viajar a 1728'):clue?'Investigar':item?'Hablar':oracle?'Dr. Thebussem':close?'Entrar':'Acción'
- $('task').innerText=clue?.title||(oracle?ORACLE.label:(viajeCerca?'Arco de la Pastora · Viaje al tiempo':destination()?.[0]||(en1728?'Medina Sidonia, 1728':'Descubre Medina')))
+ $('actionText').textContent=driving?'Bajar':viajeCerca?(en1492?'Volver a 2027':'Viajar a 1492'):clue?'Investigar':item?'Hablar':oracle?'Dr. Thebussem':close?'Entrar':'Acción'
+ $('task').innerText=clue?.title||(oracle?ORACLE.label:(viajeCerca?'Arco de la Pastora · Viaje al tiempo':destination()?.[0]||(en1492?'Medina Sidonia, 1492':'Descubre Medina')))
  let gear=driving?.speed<-.1?'Marcha atrás':'Conduciendo'
  if(driving?.blocked)gear=driving.blockedBy==='Peatón'?'Espera al peatón':
   (driving.blockedBy==='Límite del mapa'?'Zona bloqueada':driving.blockedBy)+(driving.blocked>0?' · Retrocede':' · Avanza')
@@ -2326,7 +2485,7 @@ function hud(t){
   const d=Math.sign(driving.speed)*clamp(abs(driving.speed)*.75,2,6)
   if(lanes.obstacle({x:x+sin(yaw)*d,z:z+cos(yaw)*d,yaw})===sanJuanLimit)gear=sanJuanLimit
  }
- $('mode').innerText=driving?gear:viajeCerca?'Viaje al tiempo':usingScooter?'Patín eléctrico':clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):en1728?'Medina Sidonia, 1728':'Descubre Medina'
+ $('mode').innerText=driving?gear:viajeCerca?'Viaje al tiempo':usingScooter?'Patín eléctrico':clue?'Investiga la pista':oracle?(oracleState.ready?'Dr. Thebussem disponible':'Dr. Thebussem · faltan '+Math.ceil(oracleState.remaining)+' m'):lead?'Pregunta por la pista':topics?'Nuevas preguntas':waypoint?'Destino libre':missions.active().length?'Descubre Medina · '+missions.active().length+(missions.active().length===1?' activa':' activas'):en1492?'Medina Sidonia, 1492':'Descubre Medina'
  $('distance').innerText=driving?round(abs(driving.speed)*3.6)+' km/h':clue||topics||viajeCerca?'Acción · E':!destination()?'Explora libremente':round(routeLength)+' m'
  let f1=n=>n.toFixed(1).replace('.',',')
  $('coords').innerText='X '+f1(x)+' · Y '+f1(z)+' · Z '+f1(surface(x,z))
@@ -2367,7 +2526,7 @@ function frameLoop(t){
   for(let i=.35;i<dist;i+=.17){
    const u=x-s*i,v=z-c*i
    const lintel=hitsMarketLintel(x-s*i*cos(pitch),y+1.62+i*sin(pitch),z-c*i*cos(pitch))
-   if(lintel||inside(u,v)&&(solidGrid[idx(u,v)]||(!en1728&&cars.some(car=>covers(car,u,v,.12))))){
+   if(lintel||inside(u,v)&&(solidGrid[idx(u,v)]||(!en1492&&cars.some(car=>covers(car,u,v,.12))))){
     dist=max(.25,i-.25);break
    }
   }
@@ -2394,13 +2553,13 @@ function frameLoop(t){
   pin.rotation.y=atan2(cam.position.x-u,cam.position.z-v)
  }
  if(hypot(x-lightX,z-lightZ)>23){lightX=x;lightZ=z;lightingRig.follow(x,y,z);renderer.shadowMap.needsUpdate=true
- for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;m.visible=hypot(p.x-x,p.z-z)<(m.userData.range??130)+r}}
+ for(let m of chunks){let {center:p,radius:r}=m.boundingSphere;const oculto=en1492&&(m.userData.houseDetail||m.userData.ocultoEn1492);m.visible=!oculto&&hypot(p.x-x,p.z-z)<(m.userData.range??130)+r}}
  people.forEach(({npc,x,z,r,a,offset=0},i)=>{
  const phase=time*1.14/r+i*2.1+offset,d=sin(phase)*r,u=x+sin(a)*d,v=z+cos(a)*d
  // Al llegar a un coche, invertir la marcha en el mismo punto de la acera.
  if(cars.some(car=>covers(car,u,v,.28))){people[i].offset=offset+PI-2*phase;return}
  npc.m.rotation.y=a+(cos(phase)<0?PI:0);npc.place(u,v);npc.pose(time*4.2+i,.7)})
- if(en1728)scooter.m.visible=false;else scooter.update(dt,cars,people,x,z)
+ if(en1492)scooter.m.visible=false;else scooter.update(dt,cars,people,x,z)
  if(t-uiTime>100){drawMap(false);hud(t);uiTime=t}
  renderer.render(scene,cam);$('loading').hidden=true
 }
@@ -2410,7 +2569,7 @@ function frameLoop(t){
 // (medina.partida.3.dev) para no pisar la partida real. Sin ?dev=1 no se crea
 // el panel ni se llama a ninguna de estas funciones.
 function devNivel(id){return NIVELES.find(n=>n.id===id)||null}
-function devSalirViaje(){if(en1728){en1728=false;applyViajeVisuals()}}
+function devSalirViaje(){if(en1492){en1492=false;applyViajeVisuals()}}
 function devSetCompleted(ids,{save=true}={}){
  const done=new Set((ids||[]).filter(id=>PREGUNTAS.some(q=>q.id===id)))
  const snap=missions.snapshot()
@@ -2465,7 +2624,7 @@ function devOpenAll(){
  return missions.levelInfo()
 }
 function devResetSession(){
- en1728=false
+ en1492=false
  newGame()
  devRenderPanel()
  msg('Partida de desarrollo reiniciada')
@@ -2482,7 +2641,7 @@ function devToggleQuestion(id){
 }
 function devViajar(){
  const target=devNivel(7).inicio
- if(en1728){
+ if(en1492){
   x=target[0];z=target[1];refreshGrid();plan()
   const ok=viajarEnTiempo();devRenderPanel();return ok
  }
@@ -2503,7 +2662,7 @@ function devEnsurePanel(){
  panel=document.createElement('aside');panel.id='devPanel'
  panel.innerHTML='<div class="dev-head"><strong>🛠 Depuración</strong><span id="devActual"></span><button type="button" id="devCollapse" title="Plegar">▾</button></div>'+
   '<div class="dev-body"><label class="dev-row">Nivel <select id="devSelect" aria-label="Ir a un nivel"></select></label>'+
-  '<div class="dev-btns"><button type="button" id="devCompletar">✓ Completar nivel</button><button type="button" id="devTodo">Abrir todos</button><button type="button" id="devViaje">Viaje 1728</button><button type="button" id="devReiniciar">↺ Reiniciar</button></div>'+
+  '<div class="dev-btns"><button type="button" id="devCompletar">✓ Completar nivel</button><button type="button" id="devTodo">Abrir todos</button><button type="button" id="devViaje">Viaje 1492</button><button type="button" id="devReiniciar">↺ Reiniciar</button></div>'+
   '<ul id="devPreguntas"></ul><p class="dev-nota">Ranura dev · no toca tu partida real · <code>?dev=1&amp;nivel=N</code></p></div>'
  document.body.append(panel)
  const style=document.createElement('style');style.id='devStyle'

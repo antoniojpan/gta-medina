@@ -3219,17 +3219,17 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Mapa completo al completar el nivel 9: calles abiertas, aviso de viaje al tiempo, guardado/restauración y partida nueva OK')
 }
 
-// Viaje al tiempo (nivel 10, Medina Sidonia 1728) (0.74.0).
+// Viaje al tiempo (nivel 10, Medina Sidonia 1492) (0.75.0).
 {
  const mem=new Map()
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
  newGame();journal.close();syncLevelZones()
  assert(!viajeDesbloqueado(),'El viaje al tiempo no puede estar disponible al empezar')
- assert.equal(en1728,false)
+ assert.equal(en1492,false)
  assert(!portalSprite.visible,'El portal no debe verse antes de completar el nivel 9')
  assert(!nearViaje())
  assert(!viajarEnTiempo(),'No se puede viajar al tiempo antes de completar el nivel 9')
- assert.equal(en1728,false)
+ assert.equal(en1492,false)
  // Completar los nueve niveles.
  for(let lvl=1;lvl<=9;lvl++){
   for(const q of missions.levelQuestions().slice()){
@@ -3245,58 +3245,73 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(inZone(x,z)&&free(x,z),'El punto de entrada debe ser transitable')
  assert(nearViaje(),'Cerca del Arco de la Pastora debe poder viajarse al tiempo')
  hud(4000)
- assert.equal(ui.actionText.textContent,'Viajar a 1728')
- // Viajar a 1728.
+ assert.equal(ui.actionText.textContent,'Viajar a 1492')
+ // Viajar a 1492.
  assert(viajarEnTiempo())
- assert.equal(en1728,true)
- assert(fullMapOpen===false,'En 1728 el mapa se cierra a la ciudad de la época')
+ assert.equal(en1492,true)
+ assert(fullMapOpen===true,'En 1492 el nivel 10 debe tener todo el mapa desbloqueado')
  assert.deepEqual(missions.unlockedLevels(),[1,2,3,4,5,6,7,8,9])
- assert(inZone(-7,-23)&&inZone(-57.5,-389),'Las zonas 1 y 7 deben estar abiertas en 1728')
- for(const id of [8,9]){
+ for(const id of [1,7,8,9]){
   const ini=NIVELES.find(n=>n.id===id).inicio
-  assert(!inZone(ini[0],ini[1]),'El nivel '+id+' queda fuera de la Medina de 1728')
+  assert(inZone(ini[0],ini[1]),'El nivel '+id+' debe seguir accesible en la Medina de 1492')
  }
- assert(ui.chapter.textContent.includes('1728'),'El diálogo de llegada debe anunciar 1728')
- assert(ui.story.textContent.includes('Ayuntamiento')&&ui.story.textContent.includes('Iglesia Mayor'))
+ assert(ui.chapter.textContent.includes('1492'),'El diálogo de llegada debe anunciar 1492')
+ assert(ui.story.textContent.includes('tapial')&&ui.story.textContent.includes('Iglesia Mayor'))
  journal.close()
- assert(!cars[0].root.visible,'Los coches deben ocultarse en 1728')
+ // Caserío y calles de 1492: se ocultan las casas y detalles actuales y se
+ // muestran las casas antiguas; las calles pasan a tierra/empedrado.
+ assert.equal(houseMesh.visible,false,'La malla de casas actuales debe ocultarse en 1492')
+ assert(oldHouseMesh&&oldHouseMesh.visible,'Debe mostrarse el caserío de 1492')
+ assert(oldHouseMesh.geometry.attributes.position.count>3000,'El caserío de 1492 debe tener geometría propia')
+ assert(houseDetailMeshes.length>0&&houseDetailMeshes.every(m=>!m.visible),'Los detalles modernos de las casas deben ocultarse en 1492')
+ assert(streetMeshes.some(m=>m.material.map===oldMaps.dirt),'Las calles deben usar la textura de tierra en 1492')
+ assert(streetMeshes.some(m=>m.material.map===oldMaps.stone),'Las plazas deben usar empedrado viejo en 1492')
+ assert(streetMeshes.filter(m=>m.name==='Pavimento · rejilla'||m.name==='Cantos de acera').every(m=>!m.visible),'Rejillas y aceras modernas deben ocultarse')
+ assert(streetSigns.length>0&&streetSigns.every(m=>!m.visible),'Los rótulos modernos deben ocultarse')
+ assert(cableMesh&&!cableMesh.visible,'Los cables deben ocultarse')
+ assert(numbersMesh&&!numbersMesh.visible,'Los números de portal deben ocultarse')
+ assert(!cars[0].root.visible,'Los coches deben ocultarse en 1492')
  assert.equal(nearCar(),null)
  assert.equal(nearOracle(),false)
  toggleScooter()
- assert(ui.toast.textContent.includes('1728'),'El patín no debe funcionar en 1728')
+ assert(ui.toast.textContent.includes('1492'),'El patín no debe funcionar en 1492')
  hud(4100)
  assert.equal(ui.actionText.textContent,'Volver a 2027')
- assert(ui.level.textContent.includes('1728'))
- assert.equal(ui.count.innerText,'1728')
- assert.equal(ui.missionCount.textContent,'1728')
- assert.equal(ui.timeTravelBadge.hidden,false,'Debe verse el distintivo de 1728')
- // Guardado y restauración en 1728.
+ assert(ui.level.textContent.includes('1492'))
+ assert.equal(ui.count.innerText,'1492')
+ assert.equal(ui.missionCount.textContent,'1492')
+ assert.equal(ui.timeTravelBadge.hidden,false,'Debe verse el distintivo de 1492')
+ // Guardado y restauración en 1492.
  saveState()
  const raw=JSON.parse(localStorage.getItem('medina.partida.3.principal'))
  assert.equal(raw.state.viaje,true,'El guardado debe incluir viaje=true')
- en1728=false;applyViajeVisuals();missions.reset();syncedLevelKey='';syncLevelZones();journal.close()
+ en1492=false;applyViajeVisuals();missions.reset();syncedLevelKey='';syncLevelZones();journal.close()
  assert(restoreState())
- assert.equal(en1728,true,'Al cargar la partida debe restaurarse el viaje a 1728')
- assert(fullMapOpen===false)
- assert(inZone(-7,-23))
- for(const id of [8,9]){
-  const ini=NIVELES.find(n=>n.id===id).inicio
-  assert(!inZone(ini[0],ini[1]))
- }
+ assert.equal(en1492,true,'Al cargar la partida debe restaurarse el viaje a 1492')
+ assert(fullMapOpen===true,'Al restaurar 1492 todo el mapa sigue abierto')
+ assert(inZone(-7,-23)&&inZone(...NIVELES.find(n=>n.id===9).inicio))
+ assert(oldHouseMesh&&oldHouseMesh.visible,'Al restaurar 1492 debe verse el caserío antiguo')
+ assert.equal(houseMesh.visible,false)
  assert.equal(ui.timeTravelBadge.hidden,false)
  // Volver a 2027 desde el Arco de la Pastora.
  assert(nearViaje())
  assert(viajarEnTiempo())
- assert.equal(en1728,false)
+ assert.equal(en1492,false)
  assert(fullMapOpen===true,'Al volver a 2027 debe reabrirse todo el mapa')
  assert(ui.chapter.textContent.includes('2027'),'El diálogo de vuelta debe anunciar 2027')
  journal.close()
  assert(cars[0].root.visible,'Los coches vuelven en 2027')
+ assert.equal(houseMesh.visible,true,'Las casas actuales vuelven en 2027')
+ assert.equal(oldHouseMesh.visible,false,'El caserío de 1492 se oculta al volver')
+ assert(houseDetailMeshes.every(m=>m.visible),'Los detalles modernos vuelven en 2027')
+ assert(streetMeshes.every(m=>m.material.map===m.userData.origMap),'Las texturas de calles se restauran en 2027')
+ assert(streetSigns.every(m=>m.visible),'Los rótulos vuelven en 2027')
+ assert(cableMesh.visible&&numbersMesh.visible,'Cables y números vuelven en 2027')
  assert.equal(ui.timeTravelBadge.hidden,true)
  // Partida nueva: se cierra el portal y el viaje.
  newGame();journal.close();syncLevelZones()
- assert.equal(en1728,false)
+ assert.equal(en1492,false)
  assert.equal(portalSprite.visible,false)
  assert(!fullMapOpen)
- console.log('Viaje al tiempo (nivel 10, 1728): desbloqueo tras el nivel 9, portal en el Arco de la Pastora, mapa de época, coches ocultos, guardado/restauración y vuelta a 2027 OK')
+ console.log('Viaje al tiempo (nivel 10, 1492): desbloqueo tras el nivel 9, portal en el Arco de la Pastora, mapa completo, casas y calles antiguas, coches ocultos, guardado/restauración y vuelta a 2027 OK')
 }
