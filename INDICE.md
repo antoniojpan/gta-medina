@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 2 de enero de 2027 · Versión 0.75.0**
+**Estado a 2 de enero de 2027 · Versión 0.76.0**
 
 **Controles táctiles** · [Joystick en móvil 0.65.0](desarrollo/referencias/joystick-0.65.0.jpg)
 
@@ -945,9 +945,18 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Comprobación en navegador.** Chrome sin interfaz con `Medina.html?dev=1` y **Viaje 1492**: la Alameda es una plaza de tierra entre casas de tapial con tejados a cuatro aguas, sin Ayuntamiento ni árboles, bancos y fuentes modernos; HUD `Nivel 10 · Viaje al tiempo · Medina Sidonia, 1492`, badge 1492 y luz de las 17:00. Vista: [viaje a 1492](desarrollo/referencias/viaje-1492-nivel10-0.75.0.jpg).
 - **Pendiente.** Sustituir la Iglesia Mayor gótica actual por la mudéjar de 1492, revisar Santiago, retirar farolas y bancos sueltos de módulos no envueltos y mostrar campos/huertas/arrabales fuera de la muralla; preguntas del nivel 10 por definir.
 
+### Iglesia Mayor mudéjar de 1492 y limpieza del mobiliario moderno · 2 de enero de 2027 · versión 0.76.0
+
+- **Encargo.** Seguir un paso más en el viaje a 1492: sustituir la Iglesia Mayor gótica actual por una de 1492 y retirar los restos modernos.
+- **Iglesia mudéjar.** [main.js](desarrollo/main.js) envuelve con `hideIn1492()` `buildMayor()`, `buildSquare()` y `buildMayorInterior()`; en 1492 desaparecen iglesia gótica, torre, anexo, plaza e interior actuales. `ensureOldIglesiaMesh()` construye la iglesia mudéjar de 1492 en el mismo eje (`x=196,z=-155,a=-0.755`): nave de 17 × 44 m y 9,5 m de muros de tapial y ladrillo, tejado de teja árabe a dos aguas, hastiales, contrafuertes, ventanas estrechas, portada con arco y rosetón, y torre de ladrillo de 16,5 m con bandas, huecos y chapitel. Usa `oldHouseMat`, se muestra solo en 1492 y se oculta al volver.
+- **Limpieza.** `hidePiece` oculta árboles, setos, bancos, farolas, jardineras y señales de San Juan y de las calles; el modo desarrollador expone `window.__medinaDev` (`teleport`, `viaje`, `estado`) para inspeccionar zonas de 1492.
+- **Pruebas y compilación.** `npm test` supera toda la batería; el bloque del viaje a 1492 comprueba `oldIglesiaMesh` visible en 1492, con geometría propia, y oculto al volver y al restaurar. `npm run build` regenera `Medina.html` (3.856.916 bytes), `index.html` (36.999 bytes), `light.html` (236.279 bytes), 14 chunks y `sw.js` con caché `medina-0.76.0-bcf974d4d2`; MD5 de `Medina.html` `908b7bf827cc10df9cb53a477b62916c`, `index.html` `8ed2b756da18055e1a6e723691eb952c`, `light.html` `73abc1c117f855f93514886dd36fcc73` y `sw.js` `904d1e922ad5081811cb4079406a293e`.
+- **Comprobación en navegador.** Chrome sin interfaz con `Medina.html?dev=1` y `window.__medinaDev.teleport(151.9,-161.7,1.44)` en 1492: se ve la iglesia mudéjar con torre de ladrillo, contrafuertes y rosetón en lugar de la gótica actual. Vista: [iglesia mudéjar de 1492](desarrollo/referencias/iglesia-mudejar-1492-0.76.0.jpg).
+- **Pendiente.** Revisar Santiago en 1492, terminar de retirar farolas de módulos no envueltos, mostrar campos/huertas/arrabales fuera de la muralla y definir las preguntas del nivel 10.
+
 ## 5. Trabajo pendiente y continuidad
 
-**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
+**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 

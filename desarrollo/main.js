@@ -64,6 +64,7 @@ const VIAJE_1492={x:-61.2,z:-392.2,r:8,anio:1492}
 let en1492=false
 let portalSprite=null
 let oldHouseMesh=null
+let oldIglesiaMesh=null
 let houseMesh=null
 let timeBefore1492=null
 const houseDetailMeshes=[]
@@ -664,7 +665,7 @@ function footHeight(x,z){
  }
  return y
 }
-buildMayor({frame,piece,block,height,ball,tube,cone,arch})
+hideIn1492(()=>buildMayor({frame,piece,block,height,ball,tube,cone,arch}))
 excavateMayor([land,...streetMeshes])
 excavateVictoria([land,...streetMeshes])
 // buildBelen prolonga la muralla a partir de walls[0][2].
@@ -775,6 +776,7 @@ seed=2550461774 // La vegetación exterior mantiene su distribución anterior.
 }
 const alameda=hideIn1492(()=>paseo.finish())
 hideIn1492(()=>frontage({scene,height,box,groundFrame,block,cyl,iron},plazaFronts))
+hidePiece=true
 for(let [x,z] of [[27,83],[212,-99],[225,-115],[214,-51],[222,-18],[223,16],[205,24],[212,49],[267,-102],[283,-70],[299,-33],[183,-213],[196,-229]])if(!rawFree(x,z)&&!solidGrid[idx(x,z)])tree(x,z)
 // Plaza del cruce de Calle San Juan con Calle Atahona.
 topiary(-15.27,-87.56,.94)
@@ -804,6 +806,7 @@ for(let {id,p,width} of baseRoads)if(width>=4.5&&id!==188035976&&!musulmanesRoad
  if(a<-155&&a>-235&&b<-247||b<-432&&b>-505&&a<-95&&a>-170)continue
  if(rawFree(a,b)&&hypot(a-monasteryLamp[0],b-monasteryLamp[1])>5)lamp(a,b)
 }
+hidePiece=false
 const savedSeed=seed
 mark('alameda y entorno')
 const marketTrees=hideIn1492(()=>buildMarket({scene,frame,piece,cyl,ball,block,poly,tri,paintTex,height,bench,lamp,crowns:alameda.crowns},houses.find(h=>h[4]===21)[0]))
@@ -815,12 +818,12 @@ const atahonaMeshes=hideIn1492(()=>buildAtahona({scene,paintTex,height,groundFra
 const sanJuan=hideIn1492(()=>buildSanJuan({scene,paintTex,height,groundFrame,spacing,frame,block,piece,ball}))
 const belen=buildBelen({scene,paintTex,height,spacing,frame,block,piece,ball,tube,walls,stones:arrierosMeshes[0].material.map})
 const musulmanesMeshes=hideIn1492(()=>buildMusulmanes({scene,paintTex,height,groundFrame,spacing,frame,block,piece,unit,tube,ball,cyl,houses}))
-const mayorMeshes=buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1])
+const mayorMeshes=hideIn1492(()=>buildSquare({scene,height,frame,piece,block,ball,tube,cone,paintTex,spacing,lanes},belen.at(-1).material.map,plazas.find(([n])=>n==='Plaza de la Iglesia Mayor')[1]))
 mark('calles, plazas y templos exteriores')
 let mayorInteriorBuilt=null,mayorInteriorPromise=null
 const mayorBuildArgs=()=>({scene,paintTex,block:()=>{},poly:()=>{},height,lanes})
 function buildMayorPackage(mod){
- mayorInteriorBuilt=measure('interior de Santa María',()=>mod.buildMayorInterior(mayorBuildArgs()))
+ mayorInteriorBuilt=measure('interior de Santa María',()=>hideIn1492(()=>mod.buildMayorInterior(mayorBuildArgs())))
  return mayorInteriorBuilt
 }
 function ensureMayorInterior(){
@@ -1804,9 +1807,83 @@ function ensureOldHouseMesh(){
  const m=new T.Mesh(g,oldHouseMat);m.name='Casas de 1492';m.castShadow=m.receiveShadow=true;m.visible=false;scene.add(m)
  oldHouseMesh=m;return m
 }
+// Iglesia Mayor de 1492: iglesia mudéjar de una nave, muros de tapial y
+// ladrillo, tejado de teja árabe, portada con arco y rosetón, y torre de
+// ladrillo. Sustituye en 1492 a la iglesia gótica actual (siglos XVI-XVII).
+function ensureOldIglesiaMesh(){
+ if(oldIglesiaMesh)return oldIglesiaMesh
+ const pos=[],col=[],uv=[]
+ const addTri=(A,B,C,color)=>{const k=new T.Color(color);for(const p of [A,B,C]){pos.push(p[0],p[1],p[2]);col.push(k.r,k.g,k.b);uv.push((p[0]+p[2])*.35,p[1]*.35)}}
+ const addQuad=(A,B,C,D,color)=>{addTri(A,B,C,color);addTri(A,C,D,color)}
+ const x=196,z=-155,a=-.755,y=height(175,-133)-.4,fl=40.65-y
+ const C=Math.cos(a),S=Math.sin(a)
+ const at=(u,h,v)=>[x+u*C+v*S,y+h,z-u*S+v*C]
+ const wall=0xbf9a70,brick=0xa8573c,stone=0x9a8b76,pale=0xd6c4a4,roof=0x8a4a2c,dark=0x2c1d14
+ const W=8.5,V0=-22,V1=22,H=9.5,top=fl+H,rh=top+3.2,bottom=fl-.7
+ for(const s of [-1,1])addQuad(at(s*W,bottom,V0),at(s*W,top,V0),at(s*W,top,V1),at(s*W,bottom,V1),wall)
+ addQuad(at(-W,bottom,V1),at(-W,top,V1),at(W,top,V1),at(W,bottom,V1),wall)
+ addTri(at(-W,top,V1),at(W,top,V1),at(0,rh,V1),wall)
+ addQuad(at(W,bottom,V0),at(W,top,V0),at(-W,top,V0),at(-W,bottom,V0),wall)
+ addTri(at(W,top,V0),at(-W,top,V0),at(0,rh,V0),wall)
+ addQuad(at(-W,top,V0),at(-W,top,V1),at(0,rh,V1),at(0,rh,V0),roof)
+ addQuad(at(W,top,V0),at(W,top,V1),at(0,rh,V1),at(0,rh,V0),roof)
+ for(const s of [-1,1])addQuad(at(s*(W+.06),top-.16,V0),at(s*(W+.06),top+.04,V0),at(s*(W+.06),top+.04,V1),at(s*(W+.06),top-.16,V1),0x4a3222)
+ const bays=[-18,-13,-8,-3,2,7,12,17]
+ for(const s of [-1,1])for(let i=0;i<bays.length;i++){
+  const v=bays[i],u=s*(W+.07)
+  addQuad(at(u,bottom,v-.42),at(u,top-.4,v-.42),at(u,top-.4,v+.42),at(u,bottom,v+.42),brick)
+  if(i%2===0)addQuad(at(u+s*.01,fl+5.0,v-.26),at(u+s*.01,fl+5.0,v+.26),at(u+s*.01,fl+6.7,v+.26),at(u+s*.01,fl+6.7,v-.26),dark)
+ }
+ const fan=(cu,ch,r,color,vv,segs=12)=>{
+  const center=at(cu,ch,vv)
+  for(let i=0;i<segs;i++){
+   const a0=PI*i/segs,a1=PI*(i+1)/segs
+   addTri(center,at(cu+r*Math.cos(a0),ch+r*Math.sin(a0),vv),at(cu+r*Math.cos(a1),ch+r*Math.sin(a1),vv),color)
+  }
+ }
+ const disc=(cu,ch,r,color,vv,segs=16)=>{
+  const center=at(cu,ch,vv)
+  for(let i=0;i<segs;i++){
+   const a0=2*PI*i/segs,a1=2*PI*(i+1)/segs
+   addTri(center,at(cu+r*Math.cos(a0),ch+r*Math.sin(a0),vv),at(cu+r*Math.cos(a1),ch+r*Math.sin(a1),vv),color)
+  }
+ }
+ const fv=V1+.06,doorH=fl+3.3
+ addQuad(at(-1.3,fl-.1,fv),at(-1.3,doorH,fv),at(1.3,doorH,fv),at(1.3,fl-.1,fv),dark)
+ fan(0,doorH,1.78,stone,fv-.02);fan(0,doorH,1.3,dark,fv+.02)
+ for(const s of [-1,1])addQuad(at(s*1.3,fl-.1,fv+.03),at(s*1.3,doorH,fv+.03),at(s*1.82,doorH,fv+.03),at(s*1.82,fl-.1,fv+.03),stone)
+ disc(0,fl+7.2,1.62,pale,fv+.01);disc(0,fl+7.2,1.18,dark,fv+.03)
+ const tu=-12.4,tv=-17.5,hw=2.4,th=fl+16.5,tb=fl-.8
+ const corners=[[-hw,-hw],[hw,-hw],[hw,hw],[-hw,hw]]
+ for(let i=0;i<4;i++){
+  const [u1,v1]=corners[i],[u2,v2]=corners[(i+1)%4]
+  addQuad(at(tu+u1,tb,tv+v1),at(tu+u1,th,tv+v1),at(tu+u2,th,tv+v2),at(tu+u2,tb,tv+v2),brick)
+  for(const hh of [fl+4,fl+8,fl+12]){
+   const off=.03
+   addQuad(at(tu+u1*(1+off/hw),hh-.16,tv+v1*(1+off/hw)),at(tu+u1*(1+off/hw),hh+.16,tv+v1*(1+off/hw)),at(tu+u2*(1+off/hw),hh+.16,tv+v2*(1+off/hw)),at(tu+u2*(1+off/hw),hh-.16,tv+v2*(1+off/hw)),pale)
+  }
+  // Hueco oscuro centrado en cada cara de la torre (coordenadas u/v).
+  if(Math.abs(u1-u2)<.01){
+   const uu=tu+u1
+   addQuad(at(uu,fl+11,tv-.9),at(uu,fl+11,tv+.9),at(uu,fl+13.8,tv+.9),at(uu,fl+13.8,tv-.9),dark)
+  }else{
+   const vv=tv+v1
+   addQuad(at(tu-.9,fl+11,vv),at(tu+.9,fl+11,vv),at(tu+.9,fl+13.8,vv),at(tu-.9,fl+13.8,vv),dark)
+  }
+ }
+ const apex=at(tu,th+2.6,tv)
+ for(let i=0;i<4;i++){const [u1,v1]=corners[i],[u2,v2]=corners[(i+1)%4];addTri(at(tu+u1,th,tv+v1),at(tu+u2,th,tv+v2),apex,roof)}
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ g.setAttribute('color',new T.Float32BufferAttribute(col,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.computeVertexNormals();g.computeBoundingSphere()
+ const m=new T.Mesh(g,oldHouseMat);m.name='Iglesia Mayor mudéjar de 1492';m.castShadow=m.receiveShadow=true;m.visible=false;scene.add(m)
+ oldIglesiaMesh=m;return m
+}
 function applyViajeVisuals(){
  const on=!!en1492
- if(on){const oh=ensureOldHouseMesh();oh.visible=true}else if(oldHouseMesh)oldHouseMesh.visible=false
+ if(on){const oh=ensureOldHouseMesh();oh.visible=true;const oi=ensureOldIglesiaMesh();oi.visible=true}else{if(oldHouseMesh)oldHouseMesh.visible=false;if(oldIglesiaMesh)oldIglesiaMesh.visible=false}
  if(houseMesh)houseMesh.visible=!on
  for(const o of hiddenSceneObjects)o.visible=!on
  for(const m of houseDetailMeshes)m.visible=!on
@@ -2738,6 +2815,11 @@ function iniciarModoDesarrollador(restored){
   updateSaveStatus();devRenderPanel()
  }else newGame()
  devEnsurePanel();devRenderPanel()
+ if(typeof window!=='undefined')window.__medinaDev={
+  teleport(tx,tz,tyaw=.36){if(!free(tx,tz)){const q=nearest(tx,tz,24);if(q){tx=q[0];tz=q[1]}}x=tx;z=tz;yaw=tyaw;auto=false;keys={};waypoint=null;refreshGrid();plan();uiTime=-200},
+  viaje:viajarEnTiempo,
+  estado:()=>({x,z,en1492,fullMapOpen,nivel:missions.levelInfo().id})
+ }
  msg('Modo desarrollador · nivel '+missions.levelInfo().id+' · añade &nivel=N para abrir otro')
  return true
 }
