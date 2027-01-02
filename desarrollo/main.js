@@ -7,6 +7,7 @@ import {junctionRings,alamedaRoadRings} from './anillos.js'
 import {buildSantiago,santiagoRing,santiagoTower,onSantiago} from './santiago.js'
 import {buildAlamo,alamoDestination,gradeAlamo,alamoRoof,alamoPaving,alamoFront} from './alamo.js'
 import {buildPastora,gradePastora,saladaFloor,saladaPaving,pastoraHouses,showDestination,saladaView,fuenteDestination,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
+import {gradeMuro} from './rasanteMuro.js'
 import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
@@ -150,6 +151,7 @@ gradeVictoria(limitElevation,spacing)
 gradeCastle(limitElevation,spacing)
 gradeSantiago((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeDescalzasSol((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
+gradeMuro((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))

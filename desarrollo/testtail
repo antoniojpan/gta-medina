@@ -3400,3 +3400,34 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  journal.close()
  console.log('Parque El Caminillo:',parqueCaminillo.meshes.length,'mallas, polígono OSM, entradas, Avenida del Mar y Avenida de Pascual Cervera, muros, palmeras, bancos, juegos, cartel y ocultación en 1492 OK')
 }
+
+// Calle Muro (0.79.2): desde la Plaza del Llanete se llega al Arco de la
+// Pastora por el interior de la muralla, en 2027 y en 1492.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close();devOpenAll();syncLevelZones()
+ function checkLlanetePastora(label){
+  const start=[26,-240]
+  assert(free(...start)&&inZone(...start),'Inicio en Llanete sin paso ('+label+')')
+  x=start[0];z=start[1];yaw=0;auto=false;keys={};waypoint=null
+  selectPlace(arcoPastoraDestination);updatePath()
+  assert(route.length>150,'Sin ruta interior Llanete–Pastora en '+label+': '+route.length)
+  assert.deepEqual(route.at(-1),arcoPastoraDestination.slice(1),'La ruta no termina en el Arco de la Pastora en '+label)
+  const outside=route.filter(p=>!enPoligono1492(p[0],p[1],CIRCUITO_1492)).length
+  assert.equal(outside,0,'La ruta Llanete–Pastora sale de la muralla en '+label+': '+outside+' puntos')
+  assert(route.some(p=>hypot(p[0]+15,p[1]+313)<8),'La ruta no atraviesa Calle Muro en '+label)
+  assert(travel(arcoPastoraDestination),'No arranca el paseo Llanete–Pastora en '+label)
+  for(let i=0;i<20*70&&auto;i++)move(1/20)
+  assert(!auto&&hypot(x+57.5,z+389)<1.3,'No se llega andando al Arco de la Pastora desde el Llanete en '+label+': '+x.toFixed(1)+','+z.toFixed(1))
+ }
+ checkLlanetePastora('2027')
+ journal.close()
+ assert(viajarEnTiempo()&&en1492,'Debe poder viajarse a 1492')
+ journal.close();syncLevelZones()
+ checkLlanetePastora('1492')
+ journal.close()
+ assert(viajarEnTiempo()&&!en1492,'Debe poder volver a 2027')
+ journal.close()
+ console.log('Calle Muro: Llanete → Arco de la Pastora por dentro de la muralla en 2027 y 1492, andando OK')
+}
