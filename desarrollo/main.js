@@ -36,7 +36,7 @@ import {buildPunto,gradePunto,puntoParking,puntoRoads,puntoPaving,puntoWalk,punt
 import {casasDescalzas,plazaDescalzas,apronsDescalzas,corredor,explanada,plazoletaSol,apronSol,apronWB,escaleraSol,plazuelaDescalzas,conventoDescalzas,puertaDelSol,descalzasStreetName,descalzasMap,buildDescalzas,descalzasFloor,gradeDescalzasSol} from './descalzas.js'
 import {PRIMARY_SLOT,DEV_SLOT,SLOT_IDS,SLOT_NAMES,SAVE_VERSION,CANONICAL_URL,LEGACY_POSE_KEY,slotKey,loadSlot,saveToSlot,writeSlot,deleteSlot,listSlots,makeSave,migrateSave,summarizeSave,formatAgo,encodeSaveCode,decodeSaveCode,extractCode,requestPersistence} from './guardado.js'
 import {houses as rawHouses,roads as baseRoads,bounds,paving as streets,plazas,parks,monuments,walls} from './barrio.json'
-import {MURALLA_ROADS,MURALLA_LABELS,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
+import {MURALLA_ROADS,MURALLA_LABELS,MURALLA_TRAZADO as MURALLA_TRAZADO_1492,puertaJerez,postiguillo,puertaCarniceria,distanciaMuralla} from './murallaDatos.js'
 import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
 import {murallaMap} from './murallaMap.js'
 import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
@@ -61,7 +61,23 @@ let currentSlot=devMode?DEV_SLOT:PRIMARY_SLOT
 // Viaje al tiempo (nivel 10, Medina Sidonia 1492). Se desbloquea al completar
 // el nivel 9 y la entrada está en el Arco de la Pastora / Fuente Salada.
 const VIAJE_1492={x:-61.2,z:-392.2,r:8,anio:1492}
+// Recinto amurallado de 1492: el trazado de la muralla urbana más el pequeño
+// arrabal en torno a la ermita de Santiago. Fuera de ahí solo hay campos.
+const CIRCUITO_1492=MURALLA_TRAZADO_1492.circuito
+const ARRABAL_SANTIAGO_1492={x:-184.19,z:-254.81,r:55}
+function enPoligono1492(x,z,ring){
+ let hit=false
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const [xi,zi]=ring[i],[xj,zj]=ring[j]
+  if((zi>z)!==(zj>z)&&x<xi+(xj-xi)*(z-zi)/(zj-zi))hit=!hit
+ }
+ return hit
+}
+function enRecinto1492(x,z){
+ return enPoligono1492(x,z,CIRCUITO_1492)||hypot(x-ARRABAL_SANTIAGO_1492.x,z-ARRABAL_SANTIAGO_1492.z)<ARRABAL_SANTIAGO_1492.r
+}
 let en1492=false
+let oldHouseIds1492=[]
 let portalSprite=null
 let oldHouseMesh=null
 let oldIglesiaMesh=null
@@ -405,8 +421,23 @@ const oldMaps=(()=>{
   }
   for(let i=0;i<1200;i++){c.fillStyle=r()<.5?'#3c342a26':'#d6c7ad22';c.fillRect(r()*512,r()*512,1+r()*2,1+r()*2)}
  })
- return {plaster,dirt,stone}
+ // Campos y huertas de 1492: parcelas irregulares verdes y ocres.
+ const field=paintTex(512,c=>{
+  const r=rng(1494)
+  c.fillStyle='#94894f';c.fillRect(0,0,512,512)
+  const pal=['#7d8a4c','#8c944f','#a39454','#6f7f45','#b09d5e','#8a7b49','#76874a','#9b8b50']
+  for(let i=0;i<48;i++){
+   const x=r()*512,y=r()*512,w=50+r()*120,h=36+r()*90
+   c.fillStyle=pal[Math.floor(r()*pal.length)];c.beginPath();c.ellipse(x,y,w*.5,h*.5,r()*.5,0,6.3);c.fill()
+  }
+  c.strokeStyle='#5a4d3433';c.lineWidth=2
+  for(let i=0;i<14;i++){c.beginPath();c.moveTo(r()*512,0);c.lineTo(r()*512,512);c.stroke()}
+  for(let i=0;i<10;i++){c.beginPath();c.moveTo(0,r()*512);c.lineTo(512,r()*512);c.stroke()}
+  for(let i=0;i<900;i++){c.fillStyle=r()<.5?'#4f5f3533':'#d6c59026';c.fillRect(r()*512,r()*512,1+r()*3,1+r()*2)}
+ },1)
+ return {plaster,dirt,stone,field}
 })()
+oldMaps.field.repeat.set(16,16)
 const oldHouseMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,map:oldMaps.plaster})
 // El material debe existir en la escena antes de lighting() para recibir su
 // shader; el caserío de 1492 se construye de forma diferida al primer viaje.
@@ -1746,8 +1777,12 @@ function ensureOldHouseMesh(){
  const addQuad=(a,b,c,d,color)=>{addTri(a,b,c,color);addTri(a,c,d,color)}
  const wallPalette=[0xb08a5e,0xa57d54,0x9a744e,0x8c7157,0xc0a47a,0x8f7b63,0xd6c7aa,0xbfa780]
  const roofPalette=[0x8b4a2c,0x7d3f26,0x95522e,0x6f3924,0x8a5130]
+ oldHouseIds1492=[]
  for(const [p,fac,floors,holes,id] of houses){
   if(id===21)continue
+  let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
+  if(!enRecinto1492(cx0,cz0))continue
+  oldHouseIds1492.push(id)
   const ringAll=[p,...holes],pts=ringAll.flat()
   let base=-Infinity,minY=Infinity
   for(const [x,z] of pts){const y=height(x,z);if(y>base)base=y;if(y<minY)minY=y}
@@ -1774,7 +1809,6 @@ function ensureOldHouseMesh(){
     if(A&&B&&C)addTri([A[0],top+.05,A[1]],[B[0],top+.05,B[1]],[C[0],top+.05,C[1]],roofColor)
    }
   }
-  let cx0=0,cz0=0;for(const [x,z] of p){cx0+=x;cz0+=z}cx0/=p.length;cz0/=p.length
   const doorEdge=(h>>>12)%p.length
   for(let i=0;i<p.length;i++){
    const [ax,az]=p[i],[bx,bz]=p[(i+1)%p.length]
@@ -1897,7 +1931,9 @@ function applyViajeVisuals(){
  if(cableMesh)cableMesh.visible=!on
  if(numbersMesh)numbersMesh.visible=!on
  if(!land.userData.origColor)land.userData.origColor=land.material.color.clone()
- land.material.color.setHex(on?0x8e8b5a:land.userData.origColor.getHex())
+ land.material.map=on?oldMaps.field:null
+ land.material.color.setHex(on?0xffffff:land.userData.origColor.getHex())
+ land.material.needsUpdate=true
  for(const car of cars){car.root.visible=!on;if(on)car.reset()}
  if(on){usingScooter=false;playerScooter.visible=false;updateScooterUI()}
  if(scooter&&scooter.m)scooter.m.visible=false

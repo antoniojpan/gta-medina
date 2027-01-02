@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 2 de enero de 2027 · Versión 0.76.0**
+**Estado a 2 de enero de 2027 · Versión 0.77.0**
 
 **Controles táctiles** · [Joystick en móvil 0.65.0](desarrollo/referencias/joystick-0.65.0.jpg)
 
@@ -954,9 +954,17 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Comprobación en navegador.** Chrome sin interfaz con `Medina.html?dev=1` y `window.__medinaDev.teleport(151.9,-161.7,1.44)` en 1492: se ve la iglesia mudéjar con torre de ladrillo, contrafuertes y rosetón en lugar de la gótica actual. Vista: [iglesia mudéjar de 1492](desarrollo/referencias/iglesia-mudejar-1492-0.76.0.jpg).
 - **Pendiente.** Revisar Santiago en 1492, terminar de retirar farolas de módulos no envueltos, mostrar campos/huertas/arrabales fuera de la muralla y definir las preguntas del nivel 10.
 
+### Campos y huertas fuera de la muralla en 1492 · 2 de enero de 2027 · versión 0.77.0
+
+- **Encargo.** Antonio preguntó si las casas modernas de fuera de la muralla habría que quitarlas; se confirma y se implementa.
+- **Recinto y arrabal.** [main.js](desarrollo/main.js) importa `MURALLA_TRAZADO` (alias `MURALLA_TRAZADO_1492`) y define `CIRCUITO_1492`, `ARRABAL_SANTIAGO_1492={x:-184.19,z:-254.81,r:55}`, `enPoligono1492()` y `enRecinto1492()`. `ensureOldHouseMesh()` solo construye casas de 1492 con centroide dentro del recinto o del arrabal (del orden de 126 y 66 frente a 1.546 partes actuales) y guarda sus IDs en `oldHouseIds1492`; fuera de la muralla no queda ninguna casa. `oldMaps.field` pinta el terreno `land` con parcelas verdes y ocres en 1492 y se retira al volver a 2027.
+- **Pruebas y compilación.** `npm test` supera toda la batería; el bloque del viaje comprueba intramuros/extramuros (Iglesia Mayor dentro; Alameda y San Juan de Dios fuera; Santiago dentro), que una casa extramuros no está en `oldHouseIds1492` y una de dentro sí, y que `land` usa `oldMaps.field` en 1492 y `null` en 2027. `npm run build` regenera `Medina.html` (3.857.974 bytes), `index.html` (36.999 bytes), `light.html` (236.279 bytes), 14 chunks y `sw.js` con caché `medina-0.77.0-895b0d7810`; MD5 de `Medina.html` `895a60373f8a1aa514411aefe78b9681`, `index.html` `5569d0a0f154cb97e0144b04cbbd1122`, `light.html` `b4894383ff5325700ef60c61878c986a` y `sw.js` `6be05087e7b46025906377a5e8928766`.
+- **Comprobación en navegador.** Chrome sin interfaz con `?dev=1` y `window.__medinaDev.teleport(2,4,.36)` en 1492: la Alameda se ve como campos abiertos con parcelas y caminos de tierra, sin ninguna casa ni edificio moderno. Vista: [campos extramuros de 1492](desarrollo/referencias/campos-extramuros-1492-0.77.0.jpg).
+- **Pendiente.** Colisiones invisibles de casas eliminadas extramuros, revisar Santiago en 1492, farolas sueltas de módulos no envueltos y preguntas del nivel 10.
+
 ## 5. Trabajo pendiente y continuidad
 
-**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
+**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. En 0.77.0 las casas de 1492 se limitan al recinto amurallado y al arrabal de Santiago; fuera solo hay campos. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 

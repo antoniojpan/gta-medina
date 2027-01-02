@@ -1,6 +1,6 @@
 # Niveles, desbloqueo de zonas y expansiones
 
-**Estado a 2 de enero de 2027 · versión 0.76.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Al completar el nivel 9 se abre **todo el mapa** de Medina Sidonia (0.73.0) y se desbloquea el **nivel 10: Viaje al tiempo**, con entrada en el Arco de la Pastora / Fuente Salada y destino en la **Medina Sidonia de 1492** (finales del siglo XV), con todo el mapa también desbloqueado y caserío y calles de estilo medieval (0.75.0). Los códigos de nivel y las demás expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
+**Estado a 2 de enero de 2027 · versión 0.77.0.** El juego 3D tiene implantados los **niveles 1 a 9**: La Alameda y alrededores, Calle San Juan e Iglesia de la Victoria, La Iglesia Mayor y el Arco de Belén, Convento de las Descalzas y Puerta del Sol, Iglesia de Santiago, El Castillo, Arco de la Pastora, El Caminillo e Iglesia de San Juan de Dios y el Instituto. Cada nivel se abre al completar las 5 preguntas del anterior. La **versión light** de depuración muestra los mismos 9 paquetes. Desde la 0.63.0 **cada nivel consta de 5 preguntas curadas** (45 en total) y la asignación vive en la columna `nivel` del libro maestro `preguntas.xlsx`, que alimenta tanto los niveles del 3D como los 9 niveles de `light.html`. El **modo desarrollador** (`?dev=1&nivel=N`) permite abrir cualquier nivel sin responder preguntas (sección propia más abajo). Al completar el nivel 9 se abre **todo el mapa** de Medina Sidonia (0.73.0) y se desbloquea el **nivel 10: Viaje al tiempo**, con entrada en el Arco de la Pastora / Fuente Salada y destino en la **Medina Sidonia de 1492** (finales del siglo XV), con todo el mapa también desbloqueado y caserío y calles de estilo medieval (0.75.0). Los códigos de nivel y las demás expansiones siguen siendo plan futuro. El patinete eléctrico del jugador está implantado desde el nivel 3 (0.70.0).
 
 ## Idea general
 
@@ -165,7 +165,14 @@ El nivel 10 es el siguiente nivel acordado; el 11 es una expansión posterior si
 - **Pruebas:** `testtail` comprueba `oldIglesiaMesh` visible en 1492, con geometría propia, y oculto al volver y al restaurar.
 - **Vista:** [iglesia mudéjar de 1492](../desarrollo/referencias/iglesia-mudejar-1492-0.76.0.jpg).
 
-**Qué queda pendiente.** Revisar Santiago en 1492, retirar las farolas sueltas que aún proceden de módulos no envueltos, mostrar fuera de la muralla campos/huertas/arrabales en lugar de casas en todo el mapa y definir las preguntas del nivel 10.
+### Implantado en la 0.77.0: campos y huertas fuera de la muralla
+
+- **Solo casas dentro del recinto:** `CIRCUITO_1492=MURALLA_TRAZADO.circuito` y `ARRABAL_SANTIAGO_1492` (radio 55 m en torno a `-184.19,-254.81`) definen `enRecinto1492()`. `ensureOldHouseMesh()` descarta las huellas cuyo centroide queda fuera: quedan **del orden de 126 casas dentro del circuito y 66 en el arrabal**, frente a las 1.546 partes actuales; fuera de la muralla no hay ninguna casa. `oldHouseIds1492` guarda los IDs incluidos.
+- **Campos:** `oldMaps.field` es una textura procedural de parcelas verdes y ocres que se aplica al terreno `land` en 1492 (repetición 16×16) y se retira al volver a 2027. La Alameda y los alrededores extramuros se ven como campos abiertos con caminos de tierra.
+- **Pruebas:** `testtail` comprueba `enRecinto1492` (Iglesia Mayor dentro, Alameda y San Juan de Dios fuera, Santiago dentro), que una casa extramuros no está en `oldHouseIds1492` y una de dentro sí, y que el terreno usa `oldMaps.field` en 1492 y vuelve a `null` en 2027.
+- **Vista:** [campos extramuros de 1492](referencias/campos-extramuros-1492-0.77.0.jpg).
+
+**Qué queda pendiente.** Las colisiones invisibles de las casas eliminadas extramuros (la rejilla física mantiene sus huellas), revisar Santiago en 1492, retirar las farolas sueltas de módulos no envueltos y definir las preguntas del nivel 10.
 
 ## Versión light de depuración (0.71.0)
 
