@@ -3334,6 +3334,14 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(streetSigns.every(m=>m.visible),'Los rótulos vuelven en 2027')
  assert(cableMesh.visible&&numbersMesh.visible,'Cables y números vuelven en 2027')
  assert.equal(ui.timeTravelBadge.hidden,true)
+ // El botón Viaje 1492 del modo desarrollador tampoco mueve al personaje.
+ x=2;z=4;yaw=.36;auto=false;keys={};waypoint=null
+ assert(devViajar())
+ assert.equal(en1492,true);assert.equal(x,2);assert.equal(z,4)
+ journal.close()
+ assert(devViajar())
+ assert.equal(en1492,false);assert.equal(x,2);assert.equal(z,4)
+ journal.close()
  // Partida nueva: se cierra el portal y el viaje.
  newGame();journal.close();syncLevelZones()
  assert.equal(en1492,false)

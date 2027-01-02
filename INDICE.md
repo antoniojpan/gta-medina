@@ -1,6 +1,6 @@
 # GTA Medina Sidonia · Índice para continuar el proyecto
 
-**Estado a 2 de enero de 2027 · Versión 0.78.0**
+**Estado a 2 de enero de 2027 · Versión 0.78.1**
 
 **Controles táctiles** · [Joystick en móvil 0.65.0](desarrollo/referencias/joystick-0.65.0.jpg)
 
@@ -969,9 +969,15 @@ Las pruebas recorren el centro y ambos lados de los tres tramos y comprueban que
 - **Pruebas y compilación.** `npm test` supera toda la batería. `npm run build` regenera `Medina.html` (3.858.138 bytes), `index.html` (36.999 bytes), `light.html` (236.279 bytes), 14 chunks y `sw.js` con caché `medina-0.78.0-c590b5c725`; MD5 de `Medina.html` `e5e8e73056487a95fe9e0fc611b67a7e`, `index.html` `e6c130b5e4914b192346768e92ec593c`, `light.html` `5f957eff1d76f03558e2ea717a2f55a8` y `sw.js` `d46739b9a02c8199224d04eba8e6db9f`.
 - **Comprobación en navegador.** Chrome sin interfaz en la plaza del Llanete en 2027: sin bloques de piedra en el centro de la plaza. Vista: [plaza del Llanete en 2027](desarrollo/referencias/llanete-presente-0.78.0.jpg).
 
+### El viaje al tiempo no mueve al personaje · 2 de enero de 2027 · versión 0.78.1
+
+- **Encargo.** Antonio pidió que al pulsar el viaje en el tiempo el personaje se quede en la misma ubicación.
+- **Cambio.** `devViajar()` en [main.js](desarrollo/main.js) ya no teletransporta al inicio del nivel 7: solo completa niveles si hace falta, sale del coche si procede y llama a `viajarEnTiempo()`, que conserva `x`, `z`, `yaw`, `pitch` y cámara. La acción del portal ya conservaba la posición. `testtail` comprueba que desde `x=2,z=4` el viaje de ida y vuelta mantiene las coordenadas. [package.json](desarrollo/package.json), [package-lock.json](desarrollo/package-lock.json), [page.html](desarrollo/page.html), [lightPage.html](desarrollo/lightPage.html) y [lightMain.js](desarrollo/lightMain.js) suben a 0.78.1.
+- **Pruebas y compilación.** `npm test` supera toda la batería. `npm run build` regenera `Medina.html` (3.857.988 bytes), `index.html` (36.999 bytes), `light.html` (236.279 bytes), 14 chunks y `sw.js` con caché `medina-0.78.1-5170e6f630`; MD5 de `Medina.html` `5bcdea1f50f3bff3b4a7abe064c13f83`, `index.html` `198c0c2ceef109161647ef24abe338fc`, `light.html` `6256c0eb4a76fd3a375d4ff536b580df` y `sw.js` `2cb7cfe976cab47f6231943cee5ee17b`.
+
 ## 5. Trabajo pendiente y continuidad
 
-**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. En 0.77.0 las casas de 1492 se limitan al recinto amurallado y al arrabal de Santiago; fuera solo hay campos. En 0.78.0 las piedras de la Puerta de la Carnicería solo se ven en 1492 y no en el presente. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
+**Niveles:** los nueve niveles están implantados en el 3D (1 en 0.57.0 con 5 preguntas curadas desde 0.63.0; 2 en 0.64.0; 3 en 0.69.0; 4–9 en 0.71.0) y la versión light de depuración muestra los mismos 9 paquetes. El modo desarrollador (`?dev=1&nivel=N`) abre cualquier nivel en el 3D sin responder preguntas (0.72.0). Al completar el nivel 9 se abre todo el mapa (0.73.0) y el nivel 10 (viaje al tiempo) queda anotado como siguiente nivel sin implementar. Se probó 1728 en 0.74.0 y en 0.75.0 se pasó a **1492** con todo el mapa abierto, caserío medieval de tapial y teja árabe, calles de tierra/empedrado y ocultación de casas y edificios modernos. En 0.76.0 se sustituye la Iglesia Mayor gótica actual por la iglesia mudéjar de 1492 y se limpian los restos modernos. En 0.77.0 las casas de 1492 se limitan al recinto amurallado y al arrabal de Santiago; fuera solo hay campos. En 0.78.0 las piedras de la Puerta de la Carnicería solo se ven en 1492 y no en el presente. En 0.78.1 el viaje en el tiempo no mueve al personaje. [desarrollo/NIVELES.md](desarrollo/NIVELES.md) documenta las zonas, los paquetes curados, los códigos de nivel, el patinete eléctrico desde el nivel 3, el joystick táctil y las expansiones futuras.
 
 Orden sugerido para próximas sesiones, sujeto a las prioridades de Antonio.
 

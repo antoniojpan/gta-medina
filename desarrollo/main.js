@@ -2759,16 +2759,10 @@ function devToggleQuestion(id){
  return true
 }
 function devViajar(){
- const target=devNivel(7).inicio
- if(en1492){
-  x=target[0];z=target[1];refreshGrid();plan()
-  const ok=viajarEnTiempo();devRenderPanel();return ok
- }
+ // El viaje no mueve al personaje: cambia de época en la ubicación actual.
  if(!viajeDesbloqueado())devOpenAll()
- x=target[0];z=target[1];yaw=.36;pitch=.154;first=false;auto=false;keys={};resetJoystick();waypoint=null
  if(driving){driving=null;setDrivingUI()}
- for(const car of cars)car.reset()
- refreshGrid();plan()
+ auto=false;keys={};resetJoystick();waypoint=null
  const ok=viajarEnTiempo();devRenderPanel();return ok
 }
 function devPanelEl(){
