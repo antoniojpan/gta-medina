@@ -39,10 +39,14 @@ export const PARQUE_CAMINILLO={
  bins:[[-114,-522],[-106,-548],[-139,-645]],
  sign:{pos:[-111.5,-512],yaw:1.2},
  play:{slide:[-108,-573],swings:[-94.5,-602]},
+ links:[
+  [[-92.61,-548.16],[-91.73,-551.24],[-101.56,-554.04],[-102.44,-550.96]],
+  [[-163.55,-601],[-163.14,-597.82],[-154.79,-598.91],[-155.21,-602.09]]
+ ],
  paths:[
   [[-118.5,-493],[-118.2,-505],[-116.5,-520],[-115.5,-538],[-116.5,-556],[-119.5,-574],[-124.5,-592],[-130.5,-608],[-138.5,-624],[-145,-636],[-147,-641]],
-  [[-116,-550],[-108,-552],[-100.08,-553.4]],
-  [[-124.5,-592],[-140,-597],[-156.42,-601.02]]
+  [[-116,-550],[-108,-552],[-100.08,-553.4],[-93.17,-549.7]],
+  [[-124.5,-592],[-140,-597],[-156.42,-601.02],[-163.35,-599.41]]
  ]
 }
 function edgeAt(edge,t){
@@ -80,6 +84,7 @@ function rotated(x,z,w,d,yaw){
 }
 export function openParquePavement(openPavement){
  openPavement([PARQUE_CAMINILLO.polygon])
+ for(const link of PARQUE_CAMINILLO.links)openPavement([link])
 }
 export function parqueCollision({poly}){
  const label='Parque El Caminillo',P=PARQUE_CAMINILLO

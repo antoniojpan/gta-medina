@@ -276,7 +276,7 @@ console.log("Move, wall, camera, map, reset OK")
 
 // Los destinos gratuitos se pueden cambiar sin sellos ni premios.
 spawn();plan();mapToggle()
- assert.equal(places.length,156)
+ assert.equal(places.length,158)
 for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria','molino']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,term==='iglesia victoria'||term==='cerro del castillo'?2:1,term)
@@ -456,7 +456,7 @@ assert(arrivalViews.has(pabellonDestination))
 tapMap(-125.2,-467.85);assert.equal(waypoint,puntoView)
 tapMap(-143.14,-473.96);assert.equal(waypoint,moeveView)
 {
- assert.equal(new Set(roads.map(r=>r.id)).size,new Set(baseRoads.map(r=>r.id)).size+puntoRoads.length)
+ assert.equal(new Set(roads.map(r=>r.id)).size,new Set(baseRoads.map(r=>r.id)).size+puntoRoads.length+CALLES_JEREZ_ROADS.length)
  assert(scene.getObjectByName('Togado del Punto')&&scene.getObjectByName('Tienda Moeve'))
  assert(!free(-125.2,-467.85)&&!free(-151,-478))
  assert.equal(lanes.obstacle({x:-125.2,z:-467.85,yaw:0}),'Fuente del Punto')
@@ -3453,4 +3453,59 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(viajarEnTiempo()&&!en1492,'Debe poder volver a 2027')
  journal.close()
  console.log('Calle Muro: Llanete → Arco de la Pastora por dentro de la muralla en 2027 y 1492, andando OK')
+}
+
+// Conexión exterior Puerta de Jerez – calles del Caminillo (0.79.4): en 2027
+// y en 1492 se sale por Calle Puerta de Jerez y se llega andando a El Caminillo.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close();devOpenAll();syncLevelZones()
+ function checkJerezCaminillo(label){
+  const start=puertaJerez.slice(1)
+  const fuera=['Calle Puerta de Jerez',-25.95,-662.46]
+  assert(free(...start)&&inZone(...start),'Puerta de Jerez sin paso en '+label)
+  assert(free(...fuera.slice(1))&&inZone(...fuera.slice(1)),'Calle Puerta de Jerez exterior cortada en '+label)
+  x=start[0];z=start[1];yaw=0;auto=false;keys={};waypoint=null
+  selectPlace(fuera);updatePath()
+  assert(route.length>100&&route.length<420,'La salida por Calle Puerta de Jerez no sigue la calle en '+label+': '+route.length)
+  assert.deepEqual(route.at(-1),fuera.slice(1),'No se alcanza el tramo exterior de Calle Puerta de Jerez en '+label)
+  assert(route.some(p=>hypot(p[0]+18,p[1]+600)<8),'La ruta exterior no pasa por Calle Puerta de Jerez en '+label)
+  assert(travel(fuera),'No arranca el paseo por Calle Puerta de Jerez en '+label)
+  for(let i=0;i<20*45&&auto;i++)move(1/20)
+  assert(!auto&&hypot(x-fuera[1],z-fuera[2])<1.3,'No se llega al tramo exterior de Calle Puerta de Jerez en '+label)
+  // Siguiendo hacia fuera: Jerez norte, Avenida de la Sierra, glorieta y Avenida de Andalucía.
+  const avAndNorte=['Avenida de Andalucía',-31.67,-777.83]
+  x=fuera[1];z=fuera[2];waypoint=null;auto=false;keys={}
+  selectPlace(avAndNorte);updatePath()
+  assert(route.length>200&&route.length<540,'La conexión exterior Jerez–Avenida de Andalucía no es directa en '+label+': '+route.length)
+  assert.deepEqual(route.at(-1),avAndNorte.slice(1),'No se alcanza la Avenida de Andalucía en '+label)
+  assert(route.some(p=>hypot(p[0]-28.35,p[1]+799.25)<9),'La ruta no sigue la Calle Puerta de Jerez hasta la Avenida de la Sierra en '+label)
+  assert(route.some(p=>hypot(p[0]+17.51,p[1]+803.25)<9),'La ruta no pasa por la glorieta en '+label)
+  assert(travel(avAndNorte),'No arranca el paseo exterior por Avenida de Andalucía en '+label)
+  for(let i=0;i<20*55&&auto;i++)move(1/20)
+  assert(!auto&&hypot(x-avAndNorte[1],z-avAndNorte[2])<1.3,'No se llega a la Avenida de Andalucía en '+label)
+  // Desde la Avenida de Andalucía se enlaza con Avenida de Pascual Cervera y El Caminillo.
+  x=avAndNorte[1];z=avAndNorte[2];waypoint=null;auto=false;keys={}
+  selectPlace(parqueCaminilloDestination);updatePath()
+  assert(route.length>350&&route.length<700&&route.at(-1)[0]===parqueCaminilloDestination[1]&&route.at(-1)[1]===parqueCaminilloDestination[2],'Sin ruta exterior desde Avenida de Andalucía hasta El Caminillo en '+label+': '+route.length)
+  assert(route.some(p=>hypot(p[0]+80.1,p[1]+597.5)<10),'La ruta no enlaza con Avenida de Pascual Cervera en '+label)
+  assert(travel(parqueCaminilloDestination),'No arranca el paseo exterior hasta El Caminillo en '+label)
+  for(let i=0;i<20*90&&auto;i++)move(1/20)
+  assert(!auto&&hypot(x-parqueCaminilloDestination[1],z-parqueCaminilloDestination[2])<1.3,'No se llega andando a El Caminillo desde Puerta de Jerez en '+label)
+ }
+ checkJerezCaminillo('2027')
+ journal.close()
+ assert(!scene.children.some(m=>m.name==='Pavimento · Calle Puerta de Jerez y conexión con El Caminillo'),'La calle exterior no debe construirse al arrancar')
+ const builtCalles=callesJerez.ensure()
+ assert(builtCalles&&callesJerez.meshes.length>=1,'La conexión Jerez–Caminillo debe generar su pavimento')
+ assert(scene.getObjectByName('Pavimento · Calle Puerta de Jerez y conexión con El Caminillo'))
+ assert(window.__medinaPerf.marks.some(m=>m.name==='calles Jerez-Caminillo'),'Sin marca de rendimiento de las calles Jerez–Caminillo')
+ assert(viajarEnTiempo()&&en1492,'Debe poder viajarse a 1492')
+ journal.close();syncLevelZones()
+ checkJerezCaminillo('1492')
+ journal.close()
+ assert(viajarEnTiempo()&&!en1492,'Debe poder volver a 2027')
+ journal.close()
+ console.log('Puerta de Jerez → Calle Puerta de Jerez → Avenida de Andalucía → Pascual Cervera → El Caminillo en 2027 y 1492, andando OK')
 }

@@ -8,6 +8,7 @@ import {buildSantiago,santiagoRing,santiagoTower,onSantiago} from './santiago.js
 import {buildAlamo,alamoDestination,gradeAlamo,alamoRoof,alamoPaving,alamoFront} from './alamo.js'
 import {buildPastora,gradePastora,saladaFloor,saladaPaving,pastoraHouses,showDestination,saladaView,fuenteDestination,arcoPastoraDestination,onArco,arcoMap} from './pastora.js'
 import {gradeMuro} from './rasanteMuro.js'
+import {gradeCallesJerez} from './rasanteJerez.js'
 import {buildScooter} from './patinete.js'
 import {musulmanesDestination,musulmanesRoadIds,musulmanesFront,musulmanesPaving,buildMusulmanes} from './musulmanes.js'
 import {mayorView,mayorMap,mayorFloor,buildSquare} from './plazaMayor.js'
@@ -42,6 +43,7 @@ import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
 import {murallaMap} from './murallaMap.js'
 import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
 import {openParquePavement,parqueCollision,PARQUE_CAMINILLO,parqueEntrancePoint,parqueContains} from './colisionParqueCaminillo.js'
+import {CALLES_JEREZ_ROADS,CALLES_JEREZ_PAVING,openCallesJerezPavement} from './callesJerezDatos.js'
 import {openSJDPavement,sjdCollision} from './colisionSanJuanDios.js'
 import {SJD_PLAZA,SJD_PAVING,SJD_CENTER,iglesiaSJDDestination,institutoSJDDestination,sjdMap,sjdPick,sjdStreetName} from './sjdDatos.js'
 import {showPerfPanel,mark,measure} from './perf.js'
@@ -106,7 +108,7 @@ function hideIn1492(fn){
   }
  }
 }
-const roads=[...baseRoads,...puntoRoads]
+const roads=[...baseRoads,...puntoRoads,...CALLES_JEREZ_ROADS]
 const namedRoads=[...roads,...MURALLA_ROADS]
 // La huella 683 es una pequeña instalación en el anillo, no una casa.
 // El antiguo convento-hospital y su iglesia se modelan en San Juan de Dios:
@@ -152,6 +154,7 @@ gradeCastle(limitElevation,spacing)
 gradeSantiago((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeDescalzasSol((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 gradeMuro((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
+gradeCallesJerez((x,z,y)=>{elevations[elevationIndex(x,z)]=y},height,spacing)
 function height(x,z){
  // Same SW–NE diagonal as PlaneGeometry. Bilinear interpolation would cut through the pavement.
  const u=gridCoord(x-cxDEM),v=gridCoord(z-czDEM),i=min(size-2,floor(u)),j=min(size-2,floor(v))
@@ -255,6 +258,7 @@ openMurallaPavement(openPavement)
 openMolinoPavement(openPavement)
 openSJDPavement(openPavement)
 openParquePavement(openPavement)
+openCallesJerezPavement(openPavement)
 // Interior de Santa María: nave, capillas, crucero, presbiterio y túnel del portal.
 for(const [u0,v0,u1,v1] of mayorOpenRects)
  openPavement([[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>mayorPoint(u,v))])
@@ -1011,6 +1015,40 @@ const parqueCaminillo={
     if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Parque El Caminillo:',err))
    }catch(err){console.warn('Parque El Caminillo:',err)}
    if(!parqueBuilt)return false
+  }
+  return true
+ }
+}
+// Paquete diferido de las calles exteriores entre Puerta de Jerez y El Caminillo.
+let callesJerezBuilt=null,callesJerezPromise=null
+const callesJerezBuildArgs=()=>({scene,height,spacing,paintTex})
+function buildCallesJerezPackage(mod){
+ callesJerezBuilt=measure('calles Jerez-Caminillo',()=>mod.buildCallesJerez(callesJerezBuildArgs()))
+ renderer.shadowMap.needsUpdate=true
+ return callesJerezBuilt
+}
+function ensureCallesJerez(){
+ if(callesJerezBuilt)return callesJerezBuilt
+ const ready=registeredPackage('calles-jerez')
+ if(ready)return buildCallesJerezPackage(ready)
+ if(!callesJerezPromise){
+  callesJerezPromise=loadPackage('calles-jerez',()=>import('./callesJerez.js')).then(mod=>{
+   callesJerezPromise=null;return callesJerezBuilt||buildCallesJerezPackage(mod)
+  }).catch(err=>{callesJerezPromise=null;throw err})
+ }
+ return callesJerezPromise
+}
+const callesJerez={
+ get meshes(){return callesJerezBuilt?.meshes??[]},
+ ensure:ensureCallesJerez,
+ update(x,z){
+  if(!callesJerezBuilt){
+   if(x<-145||x>75||z<-865||z>-445)return false
+   try{
+    const pending=ensureCallesJerez()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Calles Jerez-Caminillo:',err))
+   }catch(err){console.warn('Calles Jerez-Caminillo:',err)}
+   if(!callesJerezBuilt)return false
   }
   return true
  }
@@ -2468,7 +2506,7 @@ function itinerary(){
 const labels=[
  ['Arco de la Pastora',-57,-393,0],['Álamos',-67,-332,71],['El Show',-106,-419,41],
  ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],['Parque El Caminillo',-125.8,-590.7,-18],
- ['Avenida del Mar',-150,-545,67],['Avenida de Pascual Cervera',-97,-545,-68],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
+ ['Avenida del Mar',-150,-545,67],['Avenida de Pascual Cervera',-97,-545,-68],['Calle Puerta de Jerez',-17,-612,82],['Avenida de Andalucía',-57,-692,64],['Avenida de la Sierra',25,-805,78],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
  ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
  ['San Francisco de Asís',-201,-221,-65],['La Loba',-155,-209,43],
@@ -2502,6 +2540,7 @@ function drawMap(full){
  c.beginPath();for(const p of sanJuanRings)trace(c,p);c.fill('evenodd')
  for(const ring of [...arrierosRings,...atahonaPaving,...belenPaving,...subida,atrio,...musulmanesPaving,...saladaPaving,alamoPaving,puntoPaving,...puntoWalk]){c.beginPath();trace(c,ring);c.fill()}
  for(const ring of SJD_PAVING){c.beginPath();trace(c,ring);c.fill()}
+ c.beginPath();for(const ring of CALLES_JEREZ_PAVING)trace(c,ring);c.fill()
  // The shade on the map indicates the number of storeys above ground.
  for(let [p,,floors,holes] of houses){
   if(!full&&hypot(p[0][0]-x,p[0][1]-z)>130)continue
@@ -2715,6 +2754,7 @@ function frameLoop(t){
  muralla.update(x,z)
  molino.update(x,z)
  parqueCaminillo.update(x,z)
+ callesJerez.update(x,z)
  sanJuanDios.update(x,z)
  if(insideSantiago||insideMayor||insideVictoria)cam.layers.disable(1)
  else cam.layers.enable(1)
@@ -2944,6 +2984,10 @@ if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
        setTimeout(()=>{
         try{const r=ensureParqueCaminillo();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
         catch(err){console.warn('Precarga:',err)}
+        setTimeout(()=>{
+         try{const r=ensureCallesJerez();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+         catch(err){console.warn('Precarga:',err)}
+        },200)
        },200)
       },200)
      },200)
