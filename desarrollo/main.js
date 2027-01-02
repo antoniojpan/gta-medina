@@ -44,6 +44,7 @@ import {murallaMap} from './murallaMap.js'
 import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
 import {openParquePavement,parqueCollision,PARQUE_CAMINILLO,parqueEntrancePoint,parqueContains} from './colisionParqueCaminillo.js'
 import {CALLES_JEREZ_ROADS,CALLES_JEREZ_PAVING,openCallesJerezPavement} from './callesJerezDatos.js'
+import {CASAS_JEREZ,casasJerezCollision} from './casasJerezDatos.js'
 import {openSJDPavement,sjdCollision} from './colisionSanJuanDios.js'
 import {SJD_PLAZA,SJD_PAVING,SJD_CENTER,iglesiaSJDDestination,institutoSJDDestination,sjdMap,sjdPick,sjdStreetName} from './sjdDatos.js'
 import {showPerfPanel,mark,measure} from './perf.js'
@@ -661,6 +662,7 @@ houseMesh=flush()
 murallaCollision({poly})
 molinoCollision({poly})
 parqueCollision({poly})
+casasJerezCollision({poly})
 sjdCollision({poly})
 // Abrir el suelo interior de la Victoria y limpiar su máscara sólida; los
 // muros y pilares se registran después con el resto de colisiones.
@@ -919,6 +921,10 @@ function syncMuralla1492(){
   else if(m.userData.soloEn2027)m.visible=!en1492
  }
 }
+function syncCallesJerez(){
+ if(!callesJerezBuilt)return
+ for(const m of callesJerezBuilt.meshes)if(m.userData.soloEn2027)m.visible=!en1492
+}
 function buildMurallaPackage(mod){
  murallaBuilt=measure('muralla completa',()=>mod.buildMuralla(murallaBuildArgs()))
  syncMuralla1492()
@@ -1024,6 +1030,7 @@ let callesJerezBuilt=null,callesJerezPromise=null
 const callesJerezBuildArgs=()=>({scene,height,spacing,paintTex})
 function buildCallesJerezPackage(mod){
  callesJerezBuilt=measure('calles Jerez-Caminillo',()=>mod.buildCallesJerez(callesJerezBuildArgs()))
+ syncCallesJerez()
  renderer.shadowMap.needsUpdate=true
  return callesJerezBuilt
 }
@@ -2015,6 +2022,7 @@ function applyViajeVisuals(){
  if(houseMesh)houseMesh.visible=!on
  for(const o of hiddenSceneObjects)if(!o.userData.visibleEn1492)o.visible=!on
  syncMuralla1492()
+ syncCallesJerez()
  for(const m of houseDetailMeshes)m.visible=!on
  for(const m of streetMeshes){
   const n=m.name||''
