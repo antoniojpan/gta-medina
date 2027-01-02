@@ -3350,20 +3350,31 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  console.log('Viaje al tiempo (nivel 10, 1492): desbloqueo tras el nivel 9, portal en el Arco de la Pastora, mapa completo, casas y calles antiguas, coches ocultos, guardado/restauración y vuelta a 2027 OK')
 }
 
-// Parque El Caminillo (0.79.0): parque verde junto al Paseo de la Feria.
+// Parque El Caminillo (0.79.1): polígono OSM real junto al Punto y la Pastora,
+// entre la Avenida del Mar y la Avenida de Pascual Cervera.
 {
  const mem=new Map()
  globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
  newGame();journal.close();devOpenAll();syncLevelZones()
  const P=PARQUE_CAMINILLO
- assert(inZone(...P.center)&&free(...P.center),'El centro del parque debe ser transitable')
+ assert(parqueContains(P.center[0],P.center[1])&&inZone(...P.center)&&free(...P.center),'El centro del parque debe ser transitable')
  assert(free(parqueCaminilloDestination[1],parqueCaminilloDestination[2]),'El destino del Parque El Caminillo debe ser transitable')
  assert(places.includes(parqueCaminilloDestination),'El parque debe estar en el directorio de lugares')
  assert(arrivalViews.has(parqueCaminilloDestination),'El parque debe tener vista de llegada')
  for(let i=0;i<P.entrances.length;i++){
   const p=parqueEntrancePoint(i)
-  assert(inZone(p[0],p[1])&&free(p[0],p[1]),'Entrada del parque cortada: '+i+' '+p)
+  assert(parqueContains(p[0],p[1])&&inZone(p[0],p[1])&&free(p[0],p[1]),'Entrada del parque cortada: '+i+' '+p)
  }
+ // Calles que delimitan el parque: Avenida de Pascual Cervera (este) y
+ // Avenida del Mar (oeste), libres y con su nombre en el callejero.
+ for(const p of [[-110.71,-485.59],[-109.38,-490.49],[-84.3,-582.09],[-80.07,-597.53]]){
+  assert(inZone(p[0],p[1])&&free(p[0],p[1]),'Avenida de Pascual Cervera cortada en '+p)
+ }
+ assert.equal(streetName(-84.3,-582.09),'Avenida de Pascual Cervera')
+ for(const p of [[-127.3,-498.6],[-131.7,-542.4],[-148.9,-573.9],[-176.2,-622.2]]){
+  assert(inZone(p[0],p[1])&&free(p[0],p[1]),'Avenida del Mar cortada en '+p)
+ }
+ assert.equal(streetName(-148.9,-573.9),'Avenida del Mar')
  // Muro perimetral, cartel, palmera y banco con colisión; caminos y zona de juegos libres.
  const muro=[(P.polygon[2][0]+P.polygon[3][0])/2,(P.polygon[2][1]+P.polygon[3][1])/2]
  assert(!free(...muro),'El muro del parque debe bloquear')
@@ -3371,11 +3382,7 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(!free(P.palms[0][0],P.palms[0][1]),'El tronco de la palmera debe bloquear')
  assert(!free(P.benches[0][0],P.benches[0][1]),'El banco debe bloquear')
  for(const path of P.paths)for(const p of path)assert(free(...p),'Camino del parque cortado en '+p)
- for(const [x,z] of P.pads)assert(free(x,z),'Zona de juegos cortada en '+[x,z])
- for(const path of P.paths){
-  const a=path[0],b=path[path.length-1]
-  assert(free(...a)&&free(...b),'Extremos de camino cortados')
- }
+ for(const [x,z] of P.pads)assert(parqueContains(x,z)&&free(x,z),'Zona de juegos cortada en '+[x,z])
  assert(!scene.children.some(m=>m.name&&m.name.startsWith('Parque El Caminillo')),'El parque no debe construirse al arrancar')
  const builtParque=parqueCaminillo.ensure()
  assert(builtParque&&parqueCaminillo.meshes.length>=7,'El parque debe generar sus mallas')
@@ -3391,5 +3398,5 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert(viajarEnTiempo())
  assert(!en1492&&parqueCaminillo.meshes.every(m=>m.visible),'El parque debe volver a verse en 2027')
  journal.close()
- console.log('Parque El Caminillo:',parqueCaminillo.meshes.length,'mallas, entradas, muros, palmeras, bancos, zona de juegos, cartel y ocultación en 1492 OK')
+ console.log('Parque El Caminillo:',parqueCaminillo.meshes.length,'mallas, polígono OSM, entradas, Avenida del Mar y Avenida de Pascual Cervera, muros, palmeras, bancos, juegos, cartel y ocultación en 1492 OK')
 }

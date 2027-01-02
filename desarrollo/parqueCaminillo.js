@@ -75,12 +75,17 @@ function batch(scene,name,map=null){
 export function buildParqueCaminillo({scene,height,spacing,paintTex}){
  const P=PARQUE_CAMINILLO,meshes=[]
  const gy=(x,z,l=0)=>height(x,z)+l
+ const surfaceRing=ring=>{
+  let a=0
+  for(let i=0;i<ring.length;i++){const [x,z]=ring[i],[u,v]=ring[(i+1)%ring.length];a+=x*v-u*z}
+  return a<0?ring.slice().reverse():ring
+ }
  const grass=grassTexture(paintTex),sand=sandTexture(paintTex),wallTex=wallTexture(paintTex),fenceTex=fenceTexture(paintTex)
  // Césped y arena de juegos, adaptados al relieve.
  try{
-  const g=tiledSurface({scene,height,spacing},[P.polygon],grass,.055,[P.center[0],P.center[1]],[1,0])
+  const g=tiledSurface({scene,height,spacing},[surfaceRing(P.polygon)],grass,.055,[P.center[0],P.center[1]],[1,0])
   g.name='Parque El Caminillo · césped';meshes.push(g)
-  const a=tiledSurface({scene,height,spacing},[P.sandArea],sand,.062,[P.center[0],P.center[1]],[1,0])
+  const a=tiledSurface({scene,height,spacing},[surfaceRing(P.sandArea)],sand,.062,[P.center[0],P.center[1]],[1,0])
   a.name='Parque El Caminillo · arena';meshes.push(a)
  }catch{}
  // Caminos de arena: cintas poligonales que unen las dos entradas.
@@ -143,10 +148,12 @@ export function buildParqueCaminillo({scene,height,spacing,paintTex}){
    }
   }
  }
- function fan(b,cx,cz,r,y,color,segs=20){
+ function fan(b,cx,cz,r,lift,color,segs=20){
+  const y=gy(cx,cz,lift)
   for(let i=0;i<segs;i++){
    const a0=2*PI*i/segs,a1=2*PI*(i+1)/segs
-   b.tri([cx,y,cz],[cx+cos(a0)*r,y,cz+sin(a0)*r],[cx+cos(a1)*r,y,cz+sin(a1)*r],color)
+   const x0=cx+cos(a0)*r,z0=cz+sin(a0)*r,x1=cx+cos(a1)*r,z1=cz+sin(a1)*r
+   b.tri([cx,y,cz],[x0,gy(x0,z0,lift),z0],[x1,gy(x1,z1,lift),z1],color)
   }
  }
  // Murete bajo con postes y bolas doradas + valla de malla entre postes.
@@ -202,10 +209,9 @@ export function buildParqueCaminillo({scene,height,spacing,paintTex}){
  }
  // Zona de juegos: círculos azules con aro verde.
  for(const [x,z,r] of P.pads){
-  const y=gy(x,z,.088)
-  fan(solid,x,z,r,y,0x39aa6c,20)
-  fan(solid,x,z,r*.64,y+.008,0x3f8fd8,18)
-  fan(solid,x,z,r*.25,y+.014,0x64b3ef,12)
+  fan(solid,x,z,r,.088,0x39aa6c,20)
+  fan(solid,x,z,r*.64,.096,0x3f8fd8,18)
+  fan(solid,x,z,r*.25,.102,0x64b3ef,12)
  }
  // Palmeras: tronco anillado y corona de frondas.
  for(const [x,z,h] of P.palms){

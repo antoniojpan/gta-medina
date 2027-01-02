@@ -1,54 +1,49 @@
-// Datos ligeros y colisiones del Parque El Caminillo. El parque ocupa una
-// explanada verde junto al Paseo de la Feria, frente al Pabellón Barucio
-// Caropo. Se define en coordenadas locales (s, d) sobre la recta del Paseo:
-// s avanza a lo largo del Paseo y d entra hacia el parque. La geometría
-// visual vive en parqueCaminillo.js (paquete diferido).
-const A=[-238.5,-1001.4],B=[-132.13,-1054.98]
-const DX=B[0]-A[0],DZ=B[1]-A[1],L=Math.hypot(DX,DZ)
-const U=[DX/L,DZ/L],N=[-DZ/L,DX/L]
-const ANG=Math.atan2(-U[1],U[0])
-const D_PARK=3.8
-export const parqueToWorld=(s,d)=>[A[0]+U[0]*s+N[0]*(d+D_PARK),A[1]+U[1]*s+N[1]*(d+D_PARK)]
-const yawLocal=deg=>{
- const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t)
- const wx=U[0]*c+N[0]*s,wz=U[1]*c+N[1]*s
- return Math.atan2(-wz,wx)
-}
-const polyLocal=ring=>ring.map(([s,d])=>parqueToWorld(s,d))
-const localPolygon=[[0,0],[46,0],[46,29],[0,29]]
-// Elementos auxiliares en locales (s,d): se convierten una sola vez.
-const localPads=[[22,7,1.6],[30,7,1.8],[38,9,1.5],[27,20,1.5],[33,22,1.8],[40,25,1.5],[42,16,1.6]]
-const localPalms=[[4,8,5.5],[9,22,4.8],[14,5,5.2],[3,18,4.7]]
-const localTrees=[[18,5,2.5,4.4],[15,24,2.2,4.0],[2,27,2.1,3.8],[44,25,2.0,3.6],[43,6,2.2,4.0]]
-const localBushes=[[7,14,1.3],[12.5,18,1.2],[12,26,1.2],[21,27,1.1],[43,13,1.1],[28,3,1.1],[32,3,1.2],[35,27,1.1]]
-const localBenches=[[6.5,6,0],[11,11,10],[4,13,0],[31.5,15.5,10],[25,25,175],[32,26,5],[42,20,90]]
-const localLamps=[[2.5,2],[42,3],[29,26.5],[44.5,11]]
-const localBins=[[21.5,15.5],[39,6.5],[8,10]]
-const localPaths=[
- [[9,.5],[9,4],[13,8],[20,11],[27,12.5],[34,12],[36,5],[35,.5]],
- [[20,11],[24,15],[29,18],[35,19],[38,22]],
- [[13,8],[16,13],[18,17]]
-]
-const localSand=[[17,2],[45,2],[45,27],[17,27]]
-const localSign=[4.2,3.2,10]
-const localSlide=[24,20],localSwings=[19,22]
+// Datos ligeros y colisiones del Parque del Caminillo. El parque ocupa el
+// polígono OSM 186300248 (0,67 ha) junto al Arco de la Pastora y la Plaza del
+// Punto, entre la Avenida del Mar (oeste) y la Avenida de Pascual Cervera
+// (este). La geometría visual vive en parqueCaminillo.js (paquete diferido).
 export const PARQUE_CAMINILLO={
- center:parqueToWorld(22,15),
- polygon:polyLocal(localPolygon),
- // Tramos sin muro: dos entradas en el lado del Paseo (edge 0, d=0).
- entrances:[{edge:0,from:6/46,to:12/46},{edge:0,from:32/46,to:38/46}],
- wallHeight:.95,wallThickness:.42,postEvery:4.2,
- pads:localPads.map(([s,d,r])=>[...parqueToWorld(s,d),r]),
- palms:localPalms.map(([s,d,h])=>[...parqueToWorld(s,d),h]),
- trees:localTrees.map(([s,d,r,h])=>[...parqueToWorld(s,d),r,h]),
- bushes:localBushes.map(([s,d,r])=>[...parqueToWorld(s,d),r]),
- benches:localBenches.map(([s,d,a])=>[...parqueToWorld(s,d),yawLocal(a)]),
- lamps:localLamps.map(([s,d])=>parqueToWorld(s,d)),
- bins:localBins.map(([s,d])=>parqueToWorld(s,d)),
- sign:{pos:parqueToWorld(localSign[0],localSign[1]),yaw:yawLocal(localSign[2])},
- play:{slide:parqueToWorld(...localSlide),swings:parqueToWorld(...localSwings)},
- paths:localPaths.map(path=>path.map(([s,d])=>parqueToWorld(s,d))),
- sandArea:polyLocal(localSand)
+ center:[-125.75,-590.74],
+ polygon:[
+  [-115.04,-489.84],[-87.1,-593.8],[-96.17,-616.87],[-101.13,-616.09],
+  [-103.94,-621.76],[-108.57,-623.37],[-113.74,-633.91],[-118.66,-647.69],
+  [-122.12,-657.38],[-143.4,-649.29],[-169.33,-639.47],[-177.6,-636.22],
+  [-137.98,-563.16],[-126.73,-540.37],[-121.73,-514.9],[-122.79,-491.63],
+  [-120.75,-488.69],[-117.78,-488.42]
+ ],
+ // Huecos del murete: entrada sur (Plaza del Punto), este (Av. Pascual
+ // Cervera) y oeste (Av. del Mar).
+ gaps:[
+  {edge:15,from:.25,to:1},{edge:16,from:0,to:1},{edge:17,from:0,to:.6},
+  {edge:0,from:.55,to:.63},{edge:11,from:.43,to:.51}
+ ],
+ entrances:[[-118.5,-493],[-100.08,-553.4],[-156.42,-601.02]],
+ wallHeight:.95,wallThickness:.42,postEvery:5,
+ // Zona de juegos sobre arena, en la mitad oriental del parque.
+ sandArea:[
+  [-110,-556],[-99,-559],[-95,-570],[-91,-584],[-91,-596],
+  [-96,-610],[-103,-613],[-110,-607],[-112,-595],[-108,-580]
+ ],
+ pads:[
+  [-104,-565,1.5],[-98,-574,1.7],[-104,-584,1.5],[-96,-590,1.6],
+  [-100,-601,1.7],[-108,-597,1.3],[-102,-607,1.4]
+ ],
+ palms:[[-121,-528,5.4],[-108,-543,4.9],[-128,-563,5.2],[-135,-590,5.4]],
+ trees:[[-136,-575,2.4,4.4],[-155,-615,2.2,4],[-150,-633,2.3,4.2],[-165,-630,2,3.8],[-121,-612,2.1,3.8]],
+ bushes:[[-119.8,-517,1.1],[-106,-532,1.2],[-128,-548,1.1],[-128,-585,1.2],[-150,-605,1.1],[-112,-620,1.1],[-122,-640,1.1],[-144,-642,1.2]],
+ benches:[
+  [-120,-513,1.5708],[-112,-535,1.5708],[-120,-560,1.5708],[-127,-579,1.5708],
+  [-121,-599,1.5708],[-142,-615,1.5708],[-153,-638,1.5708]
+ ],
+ lamps:[[-113,-527],[-110,-547],[-132,-600],[-137,-630]],
+ bins:[[-114,-522],[-106,-548],[-139,-645]],
+ sign:{pos:[-111.5,-512],yaw:1.2},
+ play:{slide:[-108,-573],swings:[-94.5,-602]},
+ paths:[
+  [[-118.5,-493],[-118.2,-505],[-116.5,-520],[-115.5,-538],[-116.5,-556],[-119.5,-574],[-124.5,-592],[-130.5,-608],[-138.5,-624],[-145,-636],[-147,-641]],
+  [[-116,-550],[-108,-552],[-100.08,-553.4]],
+  [[-124.5,-592],[-140,-597],[-156.42,-601.02]]
+ ]
 }
 function edgeAt(edge,t){
  const ring=PARQUE_CAMINILLO.polygon,a=ring[edge],b=ring[(edge+1)%ring.length]
@@ -57,7 +52,7 @@ function edgeAt(edge,t){
 export function parqueWallRuns(){
  const runs=[],poly=PARQUE_CAMINILLO.polygon
  for(let edge=0;edge<poly.length;edge++){
-  const gaps=PARQUE_CAMINILLO.entrances.filter(g=>g.edge===edge).sort((a,b)=>a.from-b.from)
+  const gaps=PARQUE_CAMINILLO.gaps.filter(g=>g.edge===edge).sort((a,b)=>a.from-b.from)
   let t0=0
   for(const g of gaps){
    if(g.from>t0)runs.push({edge,t0,t1:g.from,a:edgeAt(edge,t0),b:edgeAt(edge,g.from)})
@@ -68,8 +63,16 @@ export function parqueWallRuns(){
  return runs
 }
 export function parqueEntrancePoint(i){
- const g=PARQUE_CAMINILLO.entrances[i]||PARQUE_CAMINILLO.entrances[0]
- return parqueToWorld(((g.from+g.to)/2)*46,1.1)
+ return PARQUE_CAMINILLO.entrances[i]||PARQUE_CAMINILLO.entrances[0]
+}
+export function parqueContains(x,z){
+ const ring=PARQUE_CAMINILLO.polygon
+ let hit=false
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const [xi,zi]=ring[i],[xj,zj]=ring[j]
+  if((zi>z)!==(zj>z)&&x<xi+(xj-xi)*(z-zi)/(zj-zi))hit=!hit
+ }
+ return hit
 }
 function rotated(x,z,w,d,yaw){
  const c=Math.cos(yaw),s=Math.sin(yaw)

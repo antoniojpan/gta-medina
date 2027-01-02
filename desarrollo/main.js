@@ -40,7 +40,7 @@ import {MURALLA_ROADS,MURALLA_LABELS,MURALLA_TRAZADO as MURALLA_TRAZADO_1492,pue
 import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
 import {murallaMap} from './murallaMap.js'
 import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
-import {openParquePavement,parqueCollision,PARQUE_CAMINILLO,parqueEntrancePoint} from './colisionParqueCaminillo.js'
+import {openParquePavement,parqueCollision,PARQUE_CAMINILLO,parqueEntrancePoint,parqueContains} from './colisionParqueCaminillo.js'
 import {openSJDPavement,sjdCollision} from './colisionSanJuanDios.js'
 import {SJD_PLAZA,SJD_PAVING,SJD_CENTER,iglesiaSJDDestination,institutoSJDDestination,sjdMap,sjdPick,sjdStreetName} from './sjdDatos.js'
 import {showPerfPanel,mark,measure} from './perf.js'
@@ -2404,7 +2404,7 @@ large.onclick=e=>{
  if(hypot(u+125.2,v+467.85)<8||hypot(u-puntoView[1],v-puntoView[2])<3){selectPlace(puntoView);return}
  if(hypot(u+143.14,v+473.96)<7||hypot(u-moeveView[1],v-moeveView[2])<3){selectPlace(moeveView);return}
  if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}
- if(hypot(u-PARQUE_CAMINILLO.center[0],v-PARQUE_CAMINILLO.center[1])<45){selectPlace(parqueCaminilloDestination);return}
+ if(parqueContains(u,v)){selectPlace(parqueCaminilloDestination);return}
  if(hypot(u-arcoPastoraDestination[1],v-arcoPastoraDestination[2])<3){selectPlace(arcoPastoraDestination);return}
  if(hypot(u-saladaView[1],v-saladaView[2])<1.6){selectPlace(saladaView);return}
  if(hypot(u-fuenteDestination[1],v-fuenteDestination[2])<2){selectPlace(fuenteDestination);return}
@@ -2454,8 +2454,8 @@ function itinerary(){
 }
 const labels=[
  ['Arco de la Pastora',-57,-393,0],['Álamos',-67,-332,71],['El Show',-106,-419,41],
- ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],['Parque El Caminillo',-212.1,-997.9,-10],
- ['Avenida del Mar',-150,-545,67],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
+ ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],['Parque El Caminillo',-125.8,-590.7,-18],
+ ['Avenida del Mar',-150,-545,67],['Avenida de Pascual Cervera',-97,-545,-68],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
  ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
  ['San Francisco de Asís',-201,-221,-65],['La Loba',-155,-209,43],
@@ -2515,6 +2515,7 @@ function drawMap(full){
  c.strokeStyle='#936948';c.lineWidth=2;line(walls[0]);c.stroke()
  if(full||hypot(x-287,z-75)<155)castle.draw(c,line)
  c.fillStyle='#7fa267';for(let p of parks){line(p);c.fill()}
+ line(PARQUE_CAMINILLO.polygon);c.fill()
  c.strokeStyle='#b48e65';c.lineWidth=1.5;c.setLineDash([.48,.65])
  for(let r of roads)if(r.kind==='steps'&&r.id!==stairId){line(r.p);c.stroke()}
  c.setLineDash([])
