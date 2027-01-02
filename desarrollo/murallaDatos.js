@@ -37,6 +37,16 @@ export const MURALLA_TORRES=[
  [-15.9,-289.1,4.4,4.8,122],[-34.2,-330.3,4.2,4.4,117],[-50.2,-362.7,4.0,4.1,117]
 ]
 
+// Restos que aún se ven hoy en el casco antiguo (2027). El resto de lienzos
+// nuevos son reconstrucciones para 1492: en el presente están tapados por
+// casas, embutidos en ellas o destruidos. En Calle Muro solo quedan algunos
+// tramos cortos visibles; el resto del recorrido queda oculto.
+export const MURALLA_RESTOS=[
+ {nombre:'Calle Muro · tramo de la Pastora',altura:2.0,puntos:[[-63.75,-385.94],[-63.47,-384.04],[-54.78,-371.32]]},
+ {nombre:'Calle Muro · tramo central',altura:1.4,puntos:[[-34.47,-330.74],[-31.04,-324.11]]},
+ {nombre:'Calle Muro · tramo del Llanete',altura:1.2,puntos:[[22.8,-239.9],[20.9,-242.9],[19.5,-245.1]]}
+]
+
 export const MURALLA_LABELS=[
  ['Puerta de Jerez',-21,-539,-35],['Postiguillo',144,-405,30],['Carnicería',26,-242,-55],
  ['San Agustín',45,-409,48],['Correo',-5,-352,-65],['Resbala',-18,-437,42],

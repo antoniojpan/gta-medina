@@ -2,7 +2,7 @@
 // torres desmochadas, restos de puertas, pavimento de las calles del casco
 // antiguo y las casas del Catastro que faltaban por modelar.
 import * as T from 'three'
-import {MURALLA_TRAZADO,MURALLA_CASAS,MURALLA_RED,MURALLA_TORRES,desplazarPolilinea} from './murallaDatos.js'
+import {MURALLA_TRAZADO,MURALLA_CASAS,MURALLA_RED,MURALLA_TORRES,MURALLA_RESTOS,desplazarPolilinea} from './murallaDatos.js'
 
 const {PI,sin,cos,atan2,hypot,floor,ceil,max,min,abs}=Math
 
@@ -182,6 +182,27 @@ function buildPaving({scene,meshes,height,tex,spacing}){
  return meshFrom(pos,uv,null,mat,'Pavimento de la muralla · calles del casco antiguo',scene,meshes,false)
 }
 
+function appendWall(pos,uv,puntos,altura,height,phase=0){
+ const {left,right}=desplazarPolilinea(puntos,.8)
+ let dist=0
+ const topAt=i=>{const [x,z]=puntos[i];return height(x,z)+altura+.11*sin(i*1.9+phase)}
+ const push=(p,y,u,v)=>pos.push(p[0],y,p[1])&&uv.push(u,v)
+ function q(a,ya,ua,va,b,yb,ub,vb,c,yc,uc,vc,d,yd,ud,vd){
+  for(const [P,Y,U,W] of [[a,ya,ua,va],[c,yc,uc,vc],[b,yb,ub,vb],[a,ya,ua,va],[d,yd,ud,vd],[c,yc,uc,vc]])push(P,Y,U,W)
+ }
+ for(let i=1;i<puntos.length;i++){
+  const L0=left[i-1],R0=right[i-1],L1=left[i],R1=right[i]
+  const x0=puntos[i-1][0],z0=puntos[i-1][1],x1=puntos[i][0],z1=puntos[i][1]
+  const seg=hypot(x1-x0,z1-z0),u0=dist/2.4,u1=(dist+seg)/2.4
+  const top0=topAt(i-1),top1=topAt(i)
+  const baseAt=p=>height(p[0],p[1])-.7
+  const bL0=baseAt(L0),bL1=baseAt(L1),bR0=baseAt(R0),bR1=baseAt(R1)
+  q(L0,bL0,u0,bL0/2.4,L1,bL1,u1,bL1/2.4,L1,top1,u1,top1/2.4,L0,top0,u0,top0/2.4)
+  q(R0,bR0,u0,bR0/2.4,R1,bR1,u1,bR1/2.4,R1,top1,u1,top1/2.4,R0,top0,u0,top0/2.4)
+  q(L0,top0,u0,bL0/2.4,L1,top1,u1,bL1/2.4,R1,top1,u1,bR1/2.4,R0,top0,u0,bR0/2.4)
+  dist+=seg
+ }
+}
 function buildWall({scene,meshes,height,tex}){
  const out=[]
  for(const tr of MURALLA_TRAZADO.tramos){
@@ -189,35 +210,24 @@ function buildWall({scene,meshes,height,tex}){
   const pieces=(tr.piezas||[]).map(piezas=>piezas).filter(p=>p.length>=2)
   if(!pieces.length)continue
   const altura=tr.altura||2.6,pos=[],uv=[]
-  for(const puntos of pieces){
-  const {left,right}=desplazarPolilinea(puntos,.8)
-  let dist=0
-  const topAt=(i)=>{const [x,z]=puntos[i];return height(x,z)+altura+.11*sin(i*1.9+tr.id.length)}
-  for(let i=1;i<puntos.length;i++){
-   const L0=left[i-1],R0=right[i-1],L1=left[i],R1=right[i]
-   const x0=puntos[i-1][0],z0=puntos[i-1][1],x1=puntos[i][0],z1=puntos[i][1]
-   const seg=hypot(x1-x0,z1-z0),u0=dist/2.4,u1=(dist+seg)/2.4
-   const top0=topAt(i-1),top1=topAt(i)
-   const baseAt=p=>height(p[0],p[1])-.7
-   const bL0=baseAt(L0),bL1=baseAt(L1),bR0=baseAt(R0),bR1=baseAt(R1)
-   const V=(p,y,u,v)=>pos.push(p[0],y,p[1])&&uv.push(u,v)
-   function q(a,ya,ua,va,b,yb,ub,vb,c,yc,uc,vc,d,yd,ud,vd){
-    for(const [P,Y,U,W] of [[a,ya,ua,va],[c,yc,uc,vc],[b,yb,ub,vb],[a,ya,ua,va],[d,yd,ud,vd],[c,yc,uc,vc]]){V(P,Y,U,W)}
-   }
-   // Cara izquierda, cara derecha y coronación.
-   q(L0,bL0,u0,bL0/2.4,L1,bL1,u1,bL1/2.4,L1,top1,u1,top1/2.4,L0,top0,u0,top0/2.4)
-   q(R0,bR0,u0,bR0/2.4,R1,bR1,u1,bR1/2.4,R1,top1,u1,top1/2.4,R0,top0,u0,top0/2.4)
-   q(L0,top0,u0,bL0/2.4,L1,top1,u1,bL1/2.4,R1,top1,u1,bR1/2.4,R0,top0,u0,bR0/2.4)
-   dist+=seg
-  }
-  }
+  for(const puntos of pieces)appendWall(pos,uv,puntos,altura,height,tr.id.length)
   const mat=new T.MeshLambertMaterial({map:tex,side:T.DoubleSide,color:0xf1e7d6})
   const m=meshFrom(pos,uv,null,mat,'Muralla completa · '+tr.nombre,scene,meshes)
+  // Reconstrucción para 1492: en 2027 solo se ven los restos reales.
+  m.userData.soloEn1492=true
   out.push(m)
  }
  return out
 }
-
+function buildRestos({scene,meshes,height,tex}){
+ const pos=[],uv=[]
+ for(const tr of MURALLA_RESTOS)appendWall(pos,uv,tr.puntos,tr.altura,height,tr.nombre.length)
+ if(!pos.length)return null
+ const mat=new T.MeshLambertMaterial({map:tex,side:T.DoubleSide,color:0xeadfca})
+ const m=meshFrom(pos,uv,null,mat,'Restos visibles de la muralla · Calle Muro',scene,meshes)
+ m.userData.soloEn2027=true
+ return m
+}
 function buildTowers({scene,meshes,height,tex}){
  const out=[]
  for(const [x,z,side,alto,deg] of MURALLA_TORRES){
@@ -225,37 +235,53 @@ function buildTowers({scene,meshes,height,tex}){
   const mat=new T.MeshLambertMaterial({map:t,color:0xf2e8d5})
   const m=new T.Mesh(new T.BoxGeometry(side,alto+.9,side),mat)
   m.position.set(x,height(x,z)+alto/2-.45,z);m.rotation.y=deg*PI/180
-  m.name='Torre de la muralla';m.castShadow=m.receiveShadow=true;scene.add(m);meshes.push(m);out.push(m)
+  m.name='Torre de la muralla';m.castShadow=m.receiveShadow=true;m.userData.soloEn1492=true;scene.add(m);meshes.push(m);out.push(m)
  }
  return out
 }
 
-function buildGateRemains({scene,meshes,height,tex}){
+function buildGates({scene,meshes,height,tex}){
  const out=[]
  const tramo=id=>MURALLA_TRAZADO.tramos.find(t=>t.id===id)
- function angleAt(points,end){
-  const a=end?points[points.length-2]:points[0],b=end?points[points.length-1]:points[1]
-  return atan2(-(b[1]-a[1]),b[0]-a[0])
+ const mat=new T.MeshLambertMaterial({map:tex,color:0xf1e7d6,side:T.DoubleSide})
+ function makeGate(name,cx,cz,ux,uz,width,depth,alto,openW,spring){
+  const yaw=atan2(-uz,ux),baseY=height(cx,cz),r=openW/2,hw=width/2
+  const shape=new T.Shape()
+  shape.moveTo(-hw,0);shape.lineTo(-hw,alto);shape.lineTo(hw,alto);shape.lineTo(hw,0)
+  shape.lineTo(r,0);shape.lineTo(r,spring)
+  const n=18
+  for(let i=1;i<=n;i++){const a=i*PI/n;shape.lineTo(r*cos(a),spring+r*sin(a))}
+  shape.lineTo(-r,0);shape.closePath()
+  const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:1})
+  geo.translate(0,0,-depth/2);geo.computeVertexNormals();geo.computeBoundingSphere()
+  const body=new T.Mesh(geo,mat)
+  body.name=name;body.position.set(cx,baseY,cz);body.rotation.y=yaw
+  body.castShadow=body.receiveShadow=true;body.boundingSphere=geo.boundingSphere
+  body.userData.soloEn1492=true;scene.add(body);meshes.push(body);out.push(body)
+  // Almenas que rematan el portillo reconstruido.
+  const mw=.62,mh=.52,md=depth*.55,count=max(1,floor((width-.6)/1.12))
+  for(let i=0;i<count;i++){
+   const u=-hw+.58+i*1.12
+   const m=new T.Mesh(new T.BoxGeometry(mw,mh,md),mat)
+   m.position.set(cx+ux*u,baseY+alto+mh/2-.03,cz+uz*u);m.rotation.y=yaw
+   m.name=name+' · almena';m.castShadow=m.receiveShadow=true;m.userData.soloEn1492=true
+   scene.add(m);meshes.push(m);out.push(m)
+  }
+  return body
  }
- function jamb(name,p,alto,angle,side=1.7,depth=1.45){
-  const t=tex.clone();t.needsUpdate=true;t.repeat.set(1,1)
-  const mat=new T.MeshLambertMaterial({map:t,color:0xefe2cc})
-  const m=new T.Mesh(new T.BoxGeometry(side,alto+.8,depth),mat)
-  m.position.set(p[0],height(p[0],p[1])+alto/2-.35,p[1]);m.rotation.y=angle
-  m.name=name;m.castShadow=m.receiveShadow=true
-  // Los restos aproximados de la Puerta de la Carnicería solo se muestran en
-  // el viaje a 1492; en el presente la plaza del Llanete queda despejada.
-  if(name.startsWith('Puerta de la Carnicería'))m.userData.soloEn1492=true
-  scene.add(m);meshes.push(m);out.push(m)
- }
- const na=tramo('norte_a').puntos,nb=tramo('norte_b').puntos,po=tramo('postiguillo').puntos
- const ti=tramo('tintoreros').puntos,mu=tramo('muro').puntos
- jamb('Puerta de Jerez · jamba oeste',na[na.length-1],2.6,angleAt(na,true))
- jamb('Puerta de Jerez · jamba este',nb[0],1.25,angleAt(nb,false))
- jamb('Postiguillo · jamba oeste',nb[nb.length-1],1.5,angleAt(nb,true),1.35,1.25)
- jamb('Postiguillo · jamba este',po[0],1.15,angleAt(po,false),1.35,1.25)
- jamb('Puerta de la Carnicería · jamba oeste',ti[ti.length-1],1.8,angleAt(ti,true),1.35,1.25)
- jamb('Puerta de la Carnicería · jamba este',mu[0],1.1,angleAt(mu,false),1.35,1.25)
+ const na=tramo('norte_a').puntos,nb=tramo('norte_b').puntos,po=tramo('postiguillo').puntos,ti=tramo('tintoreros').puntos,mu=tramo('muro').puntos
+ // Puerta de Jerez: completa en 1492; hoy está destruida y no se dibuja.
+ const jx=(na.at(-1)[0]+nb[0][0])/2,jz=(na.at(-1)[1]+nb[0][1])/2
+ const jdx=nb[0][0]-na.at(-1)[0],jdz=nb[0][1]-na.at(-1)[1],jl=hypot(jdx,jdz)||1
+ makeGate('Puerta de Jerez · puerta completa',jx,jz,jdx/jl,jdz/jl,6.1,2.2,4.8,2.3,2.65)
+ // Postiguillo.
+ const px=(nb.at(-1)[0]+po[0][0])/2,pz=(nb.at(-1)[1]+po[0][1])/2
+ const pdx=nb.at(-1)[0]-nb.at(-2)[0],pdz=nb.at(-1)[1]-nb.at(-2)[1],pl=hypot(pdx,pdz)||1
+ makeGate('Postiguillo · puerta completa',px,pz,pdx/pl,pdz/pl,4.3,1.9,4.0,1.8,2.4)
+ // Puerta de la Carnicería, entre Tintoreros y Calle Muro.
+ const cx=(ti.at(-1)[0]+mu[0][0])/2,cz=(ti.at(-1)[1]+mu[0][1])/2
+ const cdx=mu[1][0]-ti.at(-1)[0],cdz=mu[1][1]-ti.at(-1)[1],cl=hypot(cdx,cdz)||1
+ makeGate('Puerta de la Carnicería · puerta completa',cx,cz,cdx/cl,cdz/cl,4.1,1.9,3.8,1.9,2.35)
  return out
 }
 
@@ -267,7 +293,8 @@ export function buildMuralla({scene,paintTex,height,spacing}){
  buildPaving({scene,meshes,height,tex:cobble,spacing})
  buildHouses({scene,meshes,height,spacing,tex:plaster})
  buildWall({scene,meshes,height,tex:stone})
+ buildRestos({scene,meshes,height,tex:stone})
  buildTowers({scene,meshes,height,tex:stone})
- buildGateRemains({scene,meshes,height,tex:stone})
+ buildGates({scene,meshes,height,tex:stone})
  return {meshes}
 }

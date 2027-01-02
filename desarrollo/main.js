@@ -897,12 +897,23 @@ const pastoraMeshes=buildPastora({scene,height,spacing,piece,unit,box,tube,cone,
 const alamoMeshes=hideIn1492(()=>buildAlamo({scene,height,spacing,frame,paintTex,piece,tube,cone,block,streetSign},alamoFronts))
 const puntoMeshes=hideIn1492(()=>buildPunto({scene,height,spacing,piece,frame,box,ball,tube,poly,block,lanes,paintTex,lamp,tree}))
 const descalzasMeshes=hideIn1492(()=>buildDescalzas({scene,height,spacing,piece,unit,tube,ball,cone,cyl,block,poly,paintTex,streetSign,descalzasTop}))
+// La Puerta del Sol y los lienzos anejos son medievales: siguen visibles en
+// 1492 aunque el convento de las Descalzas y la plazoleta moderna se oculten.
+for(const o of scene.children){
+ const n=o.name||''
+ if(n==='Puerta del Sol · arco de piedra'||n.startsWith('Muralla de la Puerta del Sol')||n==='Paso de la Puerta del Sol'){
+  o.userData.ocultoEn1492=false;o.userData.visibleEn1492=true;o.visible=true
+ }
+}
 // Paquete diferido de la muralla completa: no se construye en el arranque.
 let murallaBuilt=null,murallaPromise=null
 const murallaBuildArgs=()=>({scene,paintTex,height,spacing})
 function syncMuralla1492(){
  if(!murallaBuilt)return
- for(const m of murallaBuilt.meshes)if(m.userData.soloEn1492)m.visible=!!en1492
+ for(const m of murallaBuilt.meshes){
+  if(m.userData.soloEn1492)m.visible=!!en1492
+  else if(m.userData.soloEn2027)m.visible=!en1492
+ }
 }
 function buildMurallaPackage(mod){
  murallaBuilt=measure('muralla completa',()=>mod.buildMuralla(murallaBuildArgs()))
@@ -1964,7 +1975,7 @@ function applyViajeVisuals(){
  const on=!!en1492
  if(on){const oh=ensureOldHouseMesh();oh.visible=true;const oi=ensureOldIglesiaMesh();oi.visible=true}else{if(oldHouseMesh)oldHouseMesh.visible=false;if(oldIglesiaMesh)oldIglesiaMesh.visible=false}
  if(houseMesh)houseMesh.visible=!on
- for(const o of hiddenSceneObjects)o.visible=!on
+ for(const o of hiddenSceneObjects)if(!o.userData.visibleEn1492)o.visible=!on
  syncMuralla1492()
  for(const m of houseDetailMeshes)m.visible=!on
  for(const m of streetMeshes){
