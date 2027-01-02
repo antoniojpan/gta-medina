@@ -40,6 +40,7 @@ import {MURALLA_ROADS,MURALLA_LABELS,MURALLA_TRAZADO as MURALLA_TRAZADO_1492,pue
 import {openMurallaPavement,murallaCollision} from './colisionMuralla.js'
 import {murallaMap} from './murallaMap.js'
 import {openMolinoPavement,molinoCollision,MOLINO} from './colisionMolino.js'
+import {openParquePavement,parqueCollision,PARQUE_CAMINILLO,parqueEntrancePoint} from './colisionParqueCaminillo.js'
 import {openSJDPavement,sjdCollision} from './colisionSanJuanDios.js'
 import {SJD_PLAZA,SJD_PAVING,SJD_CENTER,iglesiaSJDDestination,institutoSJDDestination,sjdMap,sjdPick,sjdStreetName} from './sjdDatos.js'
 import {showPerfPanel,mark,measure} from './perf.js'
@@ -251,6 +252,7 @@ openPavement([escaleraSol])
 openMurallaPavement(openPavement)
 openMolinoPavement(openPavement)
 openSJDPavement(openPavement)
+openParquePavement(openPavement)
 // Interior de Santa María: nave, capillas, crucero, presbiterio y túnel del portal.
 for(const [u0,v0,u1,v1] of mayorOpenRects)
  openPavement([[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>mayorPoint(u,v))])
@@ -652,6 +654,7 @@ houseMesh=flush()
 // construye en el paquete diferido muralla.js; aquí solo se registran colisiones.
 murallaCollision({poly})
 molinoCollision({poly})
+parqueCollision({poly})
 sjdCollision({poly})
 // Abrir el suelo interior de la Victoria y limpiar su máscara sólida; los
 // muros y pilares se registran después con el resto de colisiones.
@@ -965,6 +968,40 @@ const molino={
   return true
  }
 }
+// Paquete diferido del Parque El Caminillo (junto al Paseo de la Feria).
+let parqueBuilt=null,parquePromise=null
+const parqueBuildArgs=()=>({scene,height,spacing,paintTex})
+function buildParquePackage(mod){
+ parqueBuilt=measure('parque El Caminillo',()=>hideIn1492(()=>mod.buildParqueCaminillo(parqueBuildArgs())))
+ renderer.shadowMap.needsUpdate=true
+ return parqueBuilt
+}
+function ensureParqueCaminillo(){
+ if(parqueBuilt)return parqueBuilt
+ const ready=registeredPackage('parque-caminillo')
+ if(ready)return buildParquePackage(ready)
+ if(!parquePromise){
+  parquePromise=loadPackage('parque-caminillo',()=>import('./parqueCaminillo.js')).then(mod=>{
+   parquePromise=null;return parqueBuilt||buildParquePackage(mod)
+  }).catch(err=>{parquePromise=null;throw err})
+ }
+ return parquePromise
+}
+const parqueCaminillo={
+ get meshes(){return parqueBuilt?.meshes??[]},
+ ensure:ensureParqueCaminillo,
+ update(x,z){
+  if(!parqueBuilt){
+   if(hypot(x-PARQUE_CAMINILLO.center[0],z-PARQUE_CAMINILLO.center[1])>140)return false
+   try{
+    const pending=ensureParqueCaminillo()
+    if(pending&&typeof pending.then==='function')pending.catch(err=>console.warn('Parque El Caminillo:',err))
+   }catch(err){console.warn('Parque El Caminillo:',err)}
+   if(!parqueBuilt)return false
+  }
+  return true
+ }
+}
 // Paquete diferido de los exteriores de San Juan de Dios y su iglesia.
 let sjdBuilt=null,sjdPromise=null
 const sjdBuildArgs=()=>({scene,paintTex,height,spacing})
@@ -1123,6 +1160,7 @@ const caballerizasDestination=['Caballerizas del Duque',134,-47.6]
 const molinoDestination=['Molino del cerro del Castillo',257.4,-74.5]
 const iglesiaSJDDest=iglesiaSJDDestination,institutoSJDDest=institutoSJDDestination
 const pabellonDestination=['Pabellón Barucio Caropo',-238.5,-1001.5]
+const parqueCaminilloDestination=['Parque El Caminillo',...PARQUE_CAMINILLO.center]
 // Lugares singulares del casco histórico: destinos del mapa, sin sellos ni premios.
 const goals=[['Ayuntamiento',18,46],['La Alameda',-7,-23],['Arco de Belén',130,-81.5],['Santa María',161,-148],['El castillo',271,78]]
 // Oráculo del Doctor Thebussem: busto en la esquina de San Juan con Hércules.
@@ -2153,6 +2191,7 @@ const arrivalViews=new Map([
  [fuenteDestination,{aim:[-63.6,-395.15],first:-.245,third:-.18,photo:aspect=>aspect<1?1:1.21}],
  [arcoPastoraDestination,{aim:[-62.6,-394.1],first:-.15,third:-.11}],
  [pabellonDestination,{aim:[-224.5,-1037],first:.03,third:.02}],
+ [parqueCaminilloDestination,{aim:[PARQUE_CAMINILLO.play.slide[0],PARQUE_CAMINILLO.play.slide[1]],first:.02,third:.08}],
  [santiagoDestination,southView],[santiagoSquare,squareView],
  [santiagoTower,{aim:[-162,-265],first:-.336,third:-.2,photo:()=>-2.23}],
  [mayorView,{aim:[177,-155.8],first:-.414,third:-.27,photo:()=>1.34}],
@@ -2327,7 +2366,7 @@ function nearest(u,v,radius,physical=false){
  }
  return point
 }
-const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,iglesiaSJDDest,institutoSJDDest,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],(u,v,r)=>nearest(u,v,r,true),streetName)
+const places=directory(namedRoads,plazas,[...goals,...castleViews.map(([place])=>place),marketDestination,victoriaDestination,monasteryDestination,arrierosDestination,caballerizasDestination,molinoDestination,iglesiaSJDDest,institutoSJDDest,atahonaDestination,umbrellaDestination,belenView,mayorView,santiagoDestination,santiagoSquare,santiagoTower,...santiagoVisits.map(([p])=>p),...mayorVisits.map(([p])=>p),...victoriaVisits.map(([p])=>p),puntoView,moeveView,pabellonDestination,parqueCaminilloDestination,arcoPastoraDestination,showDestination,saladaView,fuenteDestination,alamoDestination,musulmanesDestination,plazuelaDescalzas,conventoDescalzas,puertaDelSol,puertaJerez,postiguillo,puertaCarniceria],(u,v,r)=>nearest(u,v,r,true),streetName)
 mark('directorio de destinos')
 const guide=createGuide(scene,footHeight),pin=createPin(scene)
 const clearSearch=searchBox($('search'),$('results'),places,selectPlace)
@@ -2365,6 +2404,7 @@ large.onclick=e=>{
  if(hypot(u+125.2,v+467.85)<8||hypot(u-puntoView[1],v-puntoView[2])<3){selectPlace(puntoView);return}
  if(hypot(u+143.14,v+473.96)<7||hypot(u-moeveView[1],v-moeveView[2])<3){selectPlace(moeveView);return}
  if(hypot(u-pabellonDestination[1],v-pabellonDestination[2])<6){selectPlace(pabellonDestination);return}
+ if(hypot(u-PARQUE_CAMINILLO.center[0],v-PARQUE_CAMINILLO.center[1])<45){selectPlace(parqueCaminilloDestination);return}
  if(hypot(u-arcoPastoraDestination[1],v-arcoPastoraDestination[2])<3){selectPlace(arcoPastoraDestination);return}
  if(hypot(u-saladaView[1],v-saladaView[2])<1.6){selectPlace(saladaView);return}
  if(hypot(u-fuenteDestination[1],v-fuenteDestination[2])<2){selectPlace(fuenteDestination);return}
@@ -2414,7 +2454,7 @@ function itinerary(){
 }
 const labels=[
  ['Arco de la Pastora',-57,-393,0],['Álamos',-67,-332,71],['El Show',-106,-419,41],
- ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],
+ ['Pabellón',-226,-1036,-26],['Paseo de la Feria',-205,-1015,-24],['Parque El Caminillo',-212.1,-997.9,-10],
  ['Avenida del Mar',-150,-545,67],['Calle Salada',-99,-440,51],['El Punto',-133,-470,0],['Moeve',-161,-482,0],
  ['Santiago',-180,-271,-2],['Torreón',-219,-267,-24],['Ortega',-161,-285,82],
  ['Jesús',-183,-283,-4],['Padre Rivas',-174,-257,0],['Moritos',-116,-268,1],
@@ -2660,6 +2700,7 @@ function frameLoop(t){
  const insideVictoria=victoria.update(x,z,sky.material.uniforms.night.value)
  muralla.update(x,z)
  molino.update(x,z)
+ parqueCaminillo.update(x,z)
  sanJuanDios.update(x,z)
  if(insideSantiago||insideMayor||insideVictoria)cam.layers.disable(1)
  else cam.layers.enable(1)
@@ -2886,6 +2927,10 @@ if(typeof location!=='undefined'&&typeof window.addEventListener==='function'){
       setTimeout(()=>{
        try{const r=ensureSanJuanDios();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
        catch(err){console.warn('Precarga:',err)}
+       setTimeout(()=>{
+        try{const r=ensureParqueCaminillo();if(r&&typeof r.then==='function')r.catch(err=>console.warn('Precarga:',err))}
+        catch(err){console.warn('Precarga:',err)}
+       },200)
       },200)
      },200)
     },200)

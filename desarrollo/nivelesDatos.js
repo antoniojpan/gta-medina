@@ -136,7 +136,8 @@ export const NIVEL_8={
  lugares:['Pabellón Barucio Caropo','Parque El Caminillo','Paseo de la Feria'],
  preguntas:[...PREGUNTAS_POR_NIVEL[8]],
  novedades:[
-  'Nueva zona transitable: Avenida del Mar, Paseo de la Feria, Pabellón Barucio Caropo y El Caminillo'
+  'Nueva zona transitable: Avenida del Mar, Paseo de la Feria, Pabellón Barucio Caropo y El Caminillo',
+  'Parque El Caminillo: explanada verde con juegos, palmeras, árboles, bancos, murete y cartel junto al Paseo de la Feria'
  ],
  pista:'Resuelve preguntas del nivel 8 para abrir el siguiente nivel.'
 }

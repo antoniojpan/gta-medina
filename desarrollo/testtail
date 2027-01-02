@@ -276,7 +276,7 @@ console.log("Move, wall, camera, map, reset OK")
 
 // Los destinos gratuitos se pueden cambiar sin sellos ni premios.
 spawn();plan();mapToggle()
- assert.equal(places.length,155)
+ assert.equal(places.length,156)
 for(let term of ['foso del castillo','cerro del castillo','cisternas','muralla oeste','torres del castillo','iglesia de santiago','entrada sur de santiago','patio de santiago','patio interior de santiago','plazoleta de santiago','campanario de santiago','nave central','interior de santiago','capilla sacramental','artesonado mudejar','retablo mayor de santiago','nazareno','pulpito de santiago','portada de la iglesia','vista de belen','telefonica','paraguas','calle atahona','caballerizas del duque','abastos','mercado municipal','iglesia victoria','plaza de la cruz','monjas de abajo','san cristobal','santa rita','convento de san cristóbal','agustinas','musulmanes','pabellon barucio caropo','paseo de la feria','avenida del mar','calle tahivilla','de la salada','plaza del punto','rotonda','moeve','pascual cervera','balcon de la bahia','plaza de la carretilla','calle san juan de dios','calle nuestra senora de la salud','arco de la pastora','plaza de la pastora','el show','fuente salada','salada hacia el punto','terraza de el show','calle alamos','calle alamo','interior de la iglesia mayor','retablo mayor de santa maria','coro y organo de santa maria','pulpito de santa maria','puerta del claustro','interior de la iglesia de la victoria','retablo mayor de la victoria','cupula de la victoria','pulpito de la victoria','capilla del evangelio','coro alto de la victoria','molino']){
  ui.search.value=term;ui.search.oninput()
  assert.equal(ui.results.children.length,term==='iglesia victoria'||term==='cerro del castillo'?2:1,term)
@@ -3348,4 +3348,48 @@ people.forEach((p,i)=>p.npc.m.position.copy(parkedPos[i]))
  assert.equal(portalSprite.visible,false)
  assert(!fullMapOpen)
  console.log('Viaje al tiempo (nivel 10, 1492): desbloqueo tras el nivel 9, portal en el Arco de la Pastora, mapa completo, casas y calles antiguas, coches ocultos, guardado/restauración y vuelta a 2027 OK')
+}
+
+// Parque El Caminillo (0.79.0): parque verde junto al Paseo de la Feria.
+{
+ const mem=new Map()
+ globalThis.localStorage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)}
+ newGame();journal.close();devOpenAll();syncLevelZones()
+ const P=PARQUE_CAMINILLO
+ assert(inZone(...P.center)&&free(...P.center),'El centro del parque debe ser transitable')
+ assert(free(parqueCaminilloDestination[1],parqueCaminilloDestination[2]),'El destino del Parque El Caminillo debe ser transitable')
+ assert(places.includes(parqueCaminilloDestination),'El parque debe estar en el directorio de lugares')
+ assert(arrivalViews.has(parqueCaminilloDestination),'El parque debe tener vista de llegada')
+ for(let i=0;i<P.entrances.length;i++){
+  const p=parqueEntrancePoint(i)
+  assert(inZone(p[0],p[1])&&free(p[0],p[1]),'Entrada del parque cortada: '+i+' '+p)
+ }
+ // Muro perimetral, cartel, palmera y banco con colisión; caminos y zona de juegos libres.
+ const muro=[(P.polygon[2][0]+P.polygon[3][0])/2,(P.polygon[2][1]+P.polygon[3][1])/2]
+ assert(!free(...muro),'El muro del parque debe bloquear')
+ assert(!free(...P.sign.pos),'El cartel del parque debe bloquear')
+ assert(!free(P.palms[0][0],P.palms[0][1]),'El tronco de la palmera debe bloquear')
+ assert(!free(P.benches[0][0],P.benches[0][1]),'El banco debe bloquear')
+ for(const path of P.paths)for(const p of path)assert(free(...p),'Camino del parque cortado en '+p)
+ for(const [x,z] of P.pads)assert(free(x,z),'Zona de juegos cortada en '+[x,z])
+ for(const path of P.paths){
+  const a=path[0],b=path[path.length-1]
+  assert(free(...a)&&free(...b),'Extremos de camino cortados')
+ }
+ assert(!scene.children.some(m=>m.name&&m.name.startsWith('Parque El Caminillo')),'El parque no debe construirse al arrancar')
+ const builtParque=parqueCaminillo.ensure()
+ assert(builtParque&&parqueCaminillo.meshes.length>=7,'El parque debe generar sus mallas')
+ const parqueNames=parqueCaminillo.meshes.map(m=>m.name)
+ for(const name of ['Parque El Caminillo · césped','Parque El Caminillo · arena','Parque El Caminillo · caminos','Parque El Caminillo · valla','Parque El Caminillo · muros','Parque El Caminillo · mobiliario','Parque El Caminillo · cartel'])
+  assert(parqueNames.includes(name),'Falta malla del parque: '+name)
+ assert(parqueCaminillo.meshes.every(m=>m.geometry.attributes.position.count>0))
+ assert(window.__medinaPerf.marks.some(m=>m.name==='parque El Caminillo'),'Sin marca de rendimiento del parque')
+ assert(parqueCaminillo.meshes.every(m=>m.visible),'El parque debe verse en 2027')
+ assert(viajarEnTiempo(),'Debe poderse viajar a 1492 para ocultar el parque')
+ assert(en1492&&parqueCaminillo.meshes.every(m=>!m.visible),'El parque debe ocultarse en 1492')
+ journal.close()
+ assert(viajarEnTiempo())
+ assert(!en1492&&parqueCaminillo.meshes.every(m=>m.visible),'El parque debe volver a verse en 2027')
+ journal.close()
+ console.log('Parque El Caminillo:',parqueCaminillo.meshes.length,'mallas, entradas, muros, palmeras, bancos, zona de juegos, cartel y ocultación en 1492 OK')
 }
